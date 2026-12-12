@@ -11,6 +11,7 @@ import 'package:bedtimestories/core/state/app_state.dart';
 import 'package:bedtimestories/core/theme/app_theme.dart';
 import 'package:bedtimestories/features/home/home_page.dart';
 import 'package:bedtimestories/features/library/library_page.dart';
+import 'package:bedtimestories/features/paywall/paywall_page.dart';
 import 'package:bedtimestories/features/reader/reader_page.dart';
 import 'package:bedtimestories/features/settings/settings_page.dart';
 import 'package:flutter/services.dart';
@@ -190,5 +191,37 @@ void main() {
     await _settle(t);
     await expectLater(find.byType(MaterialApp),
         matchesGoldenFile('screenshots/ar/reader_long.png'));
+
+    // The purchase sheet as it appears when the store is configured but no
+    // product has come back yet: a real message and a way out, never a dead
+    // button. This is also the only way to see it in a build with no store
+    // keys, where nothing is gated and the sheet is unreachable.
+    final gateContainer = ProviderContainer(overrides: [
+      prefsProvider.overrideWithValue(prefs),
+      billingProvider.overrideWith(_StubBilling.new),
+    ]);
+    addTearDown(gateContainer.dispose);
+    await t.pumpWidget(UncontrolledProviderScope(
+      container: gateContainer,
+      child: MaterialApp(
+        debugShowCheckedModeBanner: false,
+        locale: const Locale('ar'),
+        supportedLocales: const [Locale('ar'), Locale('en')],
+        localizationsDelegates: GlobalMaterialLocalizations.delegates,
+        theme: AppTheme.build(Brightness.light, arabic: true),
+        home: const PaywallPage(),
+      ),
+    ));
+    await _settle(t);
+    await expectLater(find.byType(MaterialApp),
+        matchesGoldenFile('screenshots/ar/paywall.png'));
   });
+}
+
+
+/// Billing that is switched on with no offering yet, so the sheet renders its
+/// "not available right now" state.
+class _StubBilling extends BillingNotifier {
+  @override
+  BillingState build() => const BillingState(configured: true);
 }

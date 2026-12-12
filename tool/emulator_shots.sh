@@ -119,23 +119,11 @@ sleep 4
 tap_text '^الحكايات$|^Library$' 540 2300 5
 wait_node 'مقفل|locked' 90
 shot 06-library
-# Paid covers sit further down the grid, and a tap that lands on a free story
-# would quietly open the reader instead. Try, then check what actually opened.
-opened=0
-for attempt in 1 2 3; do
-  tap_text 'مقفل|locked' 800 700 6
-  if wait_node 'افتح كل الحكايات|Unlock|ليس الآن|Not now' 20; then
-    opened=1
-    break
-  fi
-  echo "no purchase sheet on attempt $attempt, scrolling the grid"
-  adb shell input keyevent 4 || true
-  sleep 3
-  adb shell input swipe 540 1900 540 900 400 || true
-  sleep 3
-done
-shot 07-purchase
-if [ "$opened" = "1" ]; then adb shell input keyevent 4 || true; sleep 4; fi
+# Nothing is locked in a debug build: with no store keys billing is
+# unconfigured and storyLocked() is false for every story, so the purchase
+# sheet cannot be opened from here by design. It is rendered instead by
+# test/screenshot_test.dart (screenshots/ar/paywall.png).
+echo "gating is off without store keys; the purchase sheet is rendered by the golden test"
 
 tap_text '^الإعدادات$|^Settings$' 180 2300 5
 shot 08-settings

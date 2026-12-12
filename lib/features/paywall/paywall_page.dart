@@ -91,18 +91,28 @@ class PaywallPage extends ConsumerWidget {
           else if (billing.loading)
             const Center(child: CircularProgressIndicator())
           else if (package == null)
-            Column(
-              children: [
-                Text(context.tr('paywallUnavailable'),
-                    textAlign: TextAlign.center,
-                    style: theme.textTheme.bodyMedium),
-                const SizedBox(height: 12),
-                OutlinedButton(
-                  onPressed: () =>
-                      ref.read(billingProvider.notifier).refreshOfferings(),
-                  child: Text(context.tr('retry')),
-                ),
-              ],
+            Container(
+              padding: const EdgeInsets.fromLTRB(16, 18, 16, 18),
+              decoration: BoxDecoration(
+                color: theme.colorScheme.primary.withValues(alpha: 0.08),
+                borderRadius: BorderRadius.circular(22),
+              ),
+              child: Column(
+                children: [
+                  Icon(Icons.storefront_outlined,
+                      size: 24, color: theme.colorScheme.primary),
+                  const SizedBox(height: 10),
+                  Text(context.tr('paywallUnavailable'),
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.bodyMedium),
+                  const SizedBox(height: 14),
+                  FilledButton.tonal(
+                    onPressed: () =>
+                        ref.read(billingProvider.notifier).refreshOfferings(),
+                    child: Text(context.tr('retry')),
+                  ),
+                ],
+              ),
             )
           else
             Padding(
