@@ -263,10 +263,10 @@ class _PageText extends StatelessWidget {
 class _NarrationBar extends ConsumerWidget {
   const _NarrationBar();
 
-  static String _clock(Duration d) {
+  static String _clock(BuildContext context, Duration d) {
     final m = d.inMinutes.toString().padLeft(2, '0');
     final s = (d.inSeconds % 60).toString().padLeft(2, '0');
-    return '$m:$s';
+    return Strings.of(context).d('$m:$s');
   }
 
   @override
@@ -294,7 +294,9 @@ class _NarrationBar extends ConsumerWidget {
             ),
           ),
           if (narration.downloadProgress > 0)
-            Text('${(narration.downloadProgress * 100).round()}%',
+            Text(
+                Strings.of(context)
+                    .d('${(narration.downloadProgress * 100).round()}%'),
                 style: theme.textTheme.labelMedium),
         ],
       );
@@ -316,7 +318,7 @@ class _NarrationBar extends ConsumerWidget {
                 ),
           ),
         ),
-        Text(_clock(narration.position),
+        Text(_clock(context, narration.position),
             style: theme.textTheme.labelMedium),
       ],
     );

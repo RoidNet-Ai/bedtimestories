@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'digits.dart';
+
 /// String table. All user-facing text goes through here.
 class Strings {
   Strings(this.code);
@@ -11,8 +13,14 @@ class Strings {
   String t(String key, [Map<String, String> args = const {}]) {
     var value = (_table[code] ?? _table['ar']!)[key] ?? _table['ar']![key] ?? key;
     args.forEach((k, v) => value = value.replaceAll('{$k}', v));
-    return value;
+    return d(value);
   }
+
+  /// A numeral the user will read. Arabic UI shows Arabic-Indic digits.
+  String d(String value) => code == 'ar' ? arabicDigits(value) : value;
+
+  /// The Arabic table, for the guard test that keeps Latin digits out of it.
+  static Map<String, String> get arabicTable => _table['ar']!;
 
   static const Map<String, Map<String, String>> _table = {
     'ar': {

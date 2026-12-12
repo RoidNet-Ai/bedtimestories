@@ -110,7 +110,8 @@ class PaywallPage extends ConsumerWidget {
               child: FilledButton(
                 onPressed: () => _buy(context, ref, package),
                 child: Text(
-                  '${context.tr('paywallCta')} · ${package.storeProduct.priceString}',
+                  '${context.tr('paywallCta')} · '
+                  '${Strings.of(context).d(package.storeProduct.priceString)}',
                 ),
               ),
             ),

@@ -6,6 +6,7 @@ import 'dart:io';
 import 'package:bedtimestories/core/audio/narration_player.dart';
 import 'package:bedtimestories/core/audio/narration_source.dart';
 import 'package:bedtimestories/core/config/narration_config.dart';
+import 'package:bedtimestories/core/l10n/strings.dart';
 import 'package:bedtimestories/core/data/stories.dart';
 import 'package:bedtimestories/core/models/story.dart';
 import 'package:bedtimestories/core/state/app_state.dart';
@@ -190,7 +191,7 @@ void main() {
       );
       expect(find.text('جارٍ تحميل الصوت'), findsNothing);
       expect(find.byType(Slider), findsOneWidget);
-      expect(find.text('01:12'), findsOneWidget);
+      expect(find.text('٠١:١٢'), findsOneWidget);
       expect(find.byIcon(Icons.play_arrow), findsOneWidget);
     });
 
@@ -200,13 +201,13 @@ void main() {
         const NarrationState(
             phase: NarrationPhase.ready, duration: Duration(minutes: 4)),
       );
-      expect(find.text('1 من ${story.pages.length}'), findsOneWidget);
+      expect(find.text('١ من ${Strings('ar').d('${story.pages.length}')}'), findsOneWidget);
       await t.fling(find.byType(Scaffold), const Offset(-320, 0), 1200);
       await t.pumpAndSettle();
-      expect(find.text('2 من ${story.pages.length}'), findsOneWidget);
+      expect(find.text('٢ من ${Strings('ar').d('${story.pages.length}')}'), findsOneWidget);
       await t.fling(find.byType(Scaffold), const Offset(320, 0), 1200);
       await t.pumpAndSettle();
-      expect(find.text('1 من ${story.pages.length}'), findsOneWidget);
+      expect(find.text('١ من ${Strings('ar').d('${story.pages.length}')}'), findsOneWidget);
     });
 
     testWidgets('a story with no narration shows nothing', (t) async {
