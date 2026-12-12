@@ -27,11 +27,11 @@
     "Say goodnight together to one thing in the sky tonight, then to one thing in the room."
    ],
    "art": {
-    "cover": "assets/stories/images/s01/cover.webp",
+    "cover": "assets/stories/covers/s01.webp",
     "scenes": [
-     "assets/stories/images/s01/scene1.webp",
-     "assets/stories/images/s01/scene2.webp",
-     "assets/stories/images/s01/scene3.webp"
+     "assets/stories/scenes/s01_1.webp",
+     "assets/stories/scenes/s01_2.webp",
+     "assets/stories/scenes/s01_3.webp"
     ]
    }
   },
@@ -59,7 +59,10 @@
     "Ask your child: what do they love the way Tamtam loves rain?",
     "Ask them to describe the smell of rain in their own words, not yours.",
     "Ask: why did the lion sit in the rain after laughing at the elephant?"
-   ]
+   ],
+   "art": {
+    "cover": "assets/stories/covers/s02.webp"
+   }
   },
   {
    "id": "s03",
@@ -85,7 +88,10 @@
     "Ask your child: why did Zughb not like the bed pillow or the laundry basket?",
     "Ask them to find a spot in the house they like sitting in, and say why.",
     "Ask: did the cat really need a pillow, or just a quiet place?"
-   ]
+   ],
+   "art": {
+    "cover": "assets/stories/covers/s03.webp"
+   }
   },
   {
    "id": "s04",
@@ -111,7 +117,10 @@
     "Ask your child: what would they put in a memory box if they had one?",
     "Ask them to ask a grandparent about one thing they have kept from long ago.",
     "Choose a box together this week and put one thing from today inside it."
-   ]
+   ],
+   "art": {
+    "cover": "assets/stories/covers/s04.webp"
+   }
   },
   {
    "id": "s05",
@@ -137,7 +146,10 @@
     "Ask your child: if they set off on a journey like the ant, what would they take?",
     "Ask them to tell you about one big thing they have seen that made them feel small.",
     "Ask: why did the ant give half her grain to the smaller ant at the end?"
-   ]
+   ],
+   "art": {
+    "cover": "assets/stories/covers/s05.webp"
+   }
   },
   {
    "id": "s06",
@@ -163,7 +175,10 @@
     "Ask your child: what small thing do they keep in a pocket or a drawer?",
     "Ask them to invent a name for the thing that glows in the dark and is not quite a button.",
     "Ask: why did Sami feel his collection was better with one piece he could not name?"
-   ]
+   ],
+   "art": {
+    "cover": "assets/stories/covers/s06.webp"
+   }
   },
   {
    "id": "s07",
@@ -189,7 +204,10 @@
     "Ask your child: would they rather be fast like the wind or slow like the tortoise? Why?",
     "Ask them to tell you one thing they noticed today that nobody else did.",
     "Walk together slowly next time and count the things you notice."
-   ]
+   ],
+   "art": {
+    "cover": "assets/stories/covers/s07.webp"
+   }
   },
   {
    "id": "s08",
@@ -215,7 +233,10 @@
     "Ask your child: what scared them once and then turned out fine?",
     "Ask them to describe how they felt the first time they tried something new.",
     "Ask: why did the mother duck say nothing while she watched?"
-   ]
+   ],
+   "art": {
+    "cover": "assets/stories/covers/s08.webp"
+   }
   },
   {
    "id": "s17",
@@ -245,7 +266,10 @@
     "Ask your child: what helps them fall asleep?",
     "Count five sounds in the room together, right now.",
     "Ask: why did the sheep finally sleep once someone sat with him?"
-   ]
+   ],
+   "art": {
+    "cover": "assets/stories/covers/s17.webp"
+   }
   },
   {
    "id": "s18",
@@ -275,7 +299,10 @@
     "Ask your child: if they found a key to a locked door, would they open it or ask first?",
     "Ask them to tell you one thing they know about a grandparent that nobody else knows.",
     "Ask: why was the grandmother not angry that Salma opened the door?"
-   ]
+   ],
+   "art": {
+    "cover": "assets/stories/covers/s18.webp"
+   }
   },
   {
    "id": "s19",
@@ -305,7 +332,10 @@
     "Ask your child: what do they share with a sibling that needs a fair rule?",
     "Ask them to propose one fair rule for something they share.",
     "Ask: why did the grandfather say he was not fixing Karim, he was fixing the bicycle?"
-   ]
+   ],
+   "art": {
+    "cover": "assets/stories/covers/s19.webp"
+   }
   },
   {
    "id": "s20",
@@ -335,7 +365,10 @@
     "Ask your child: where does the shadow of a nearby tree fall in the morning, and in the afternoon?",
     "Draw a chalk line at the end of a shadow, then come back an hour later and look.",
     "Ask: why did the teacher say the shadow follows the light and does not know the way?"
-   ]
+   ],
+   "art": {
+    "cover": "assets/stories/covers/s20.webp"
+   }
   },
   {
    "id": "s09",
@@ -369,7 +402,10 @@
     "Ask them to describe an island from their own imagination: its colour, its food, who lives there.",
     "Ask: why did Layan feel heavier when she stepped back onto the ground?",
     "Look out of the window together before bed, choose one cloud, and give it a name."
-   ]
+   ],
+   "art": {
+    "cover": "assets/stories/covers/s09.webp"
+   }
   },
   {
    "id": "s10",
@@ -403,7 +439,10 @@
     "Ask them to describe one ordinary minute of their day, in their own words.",
     "Ask: why was the minute Karim wrote down a good one, even though nothing happened?",
     "Write a small note together tonight and put it somewhere special."
-   ]
+   ],
+   "art": {
+    "cover": "assets/stories/covers/s10.webp"
+   }
   },
   {
    "id": "s11",
@@ -437,7 +476,10 @@
     "Ask them to name something in your home or garden that grows without anyone watching.",
     "Ask: why did the little man say come back when you need to, instead of every day?",
     "Step outside after sunset together and look at one tree in silence for a minute."
-   ]
+   ],
+   "art": {
+    "cover": "assets/stories/covers/s11.webp"
+   }
   },
   {
    "id": "s12",
@@ -471,7 +513,10 @@
     "Ask them to imitate three sounds they hear every day, and guess together.",
     "Ask: why was the bird happy, not sad, when the girl had many sounds of her own?",
     "Sit in silence for a minute tonight and count every sound you can hear."
-   ]
+   ],
+   "art": {
+    "cover": "assets/stories/covers/s12.webp"
+   }
   },
   {
    "id": "s13",
@@ -506,7 +551,10 @@
     "Ask them to invent the title of a book that does not exist yet, and what it would be about.",
     "Ask: why did the old man read one line and then close the book?",
     "Choose one book from your home and put it in a box for the neighbours this month."
-   ]
+   ],
+   "art": {
+    "cover": "assets/stories/covers/s13.webp"
+   }
   },
   {
    "id": "s14",
@@ -540,7 +588,10 @@
     "Ask them to tell you about a time they helped someone, or someone helped them.",
     "Ask: what would they do if a frightened rabbit came into their room?",
     "Open a window together tonight for one minute and listen to what comes in."
-   ]
+   ],
+   "art": {
+    "cover": "assets/stories/covers/s14.webp"
+   }
   },
   {
    "id": "s15",
@@ -574,7 +625,10 @@
     "Ask them to name something that takes a long time to be ready.",
     "Ask: why did the older cloud say rain is not a service? Do they agree?",
     "Water one plant together every evening this week and watch what changes."
-   ]
+   ],
+   "art": {
+    "cover": "assets/stories/covers/s15.webp"
+   }
   },
   {
    "id": "s16",
@@ -608,7 +662,10 @@
     "Ask them to describe their room with their eyes closed, door by door.",
     "Ask: why did the train pass through places where people sleep?",
     "Tell each other a very short story before bed tonight, about a journey on a train."
-   ]
+   ],
+   "art": {
+    "cover": "assets/stories/covers/s16.webp"
+   }
   }
  ]
 }

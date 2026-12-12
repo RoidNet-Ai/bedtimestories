@@ -31,7 +31,8 @@ flutter:
   uses-material-design: true
   assets:
     - assets/stories/
-    - assets/stories/images/s01/
+    - assets/stories/covers/
+    - assets/stories/scenes/
     - assets/art/
   fonts:
     - family: Almarai
