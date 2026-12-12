@@ -11,8 +11,10 @@ Pick 5 or 10 minutes, one story opens, big text, next page, the end. Nothing els
   third-party character is used; a test fails if a known franchise name appears.
 - Every story is Arabic, split into short pages sized for one screen at large
   text, and ends with read-together prompts (not a quiz).
-- Current bank: see `assets/stories/stories.json` (count and word totals are
-  asserted by `test/data_test.dart`).
+- Bank: 16 stories, 6,191 words. 8 five-minute stories (8 pages each) and 8
+ten-minute stories (14-15 pages each). `test/data_test.dart` asserts the shape,
+the Arabic-only pages, the word count against each story's label, and the
+absence of borrowed character names.
 
 ## Child-directed
 This app is designed for children, so:
