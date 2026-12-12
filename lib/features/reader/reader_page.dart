@@ -46,6 +46,14 @@ class _ReaderPageState extends ConsumerState<ReaderPage> {
     super.dispose();
   }
 
+  void _previous() {
+    if (_ended) {
+      setState(() => _ended = false);
+      return;
+    }
+    if (_index > 0) setState(() => _index--);
+  }
+
   void _next() {
     final pages = widget.args.story.pages.length;
     if (_index + 1 < pages) {
@@ -70,19 +78,46 @@ class _ReaderPageState extends ConsumerState<ReaderPage> {
         ),
       ),
       body: SafeArea(
-        child: Padding(
+        child: GestureDetector(
+          // Swipe to turn the page, the way a picture book works: no reaching
+          // for the button, and a swipe the other way goes back a page.
+          onHorizontalDragEnd: (d) {
+            final v = d.primaryVelocity ?? 0;
+            if (v < -150) {
+              _next();
+            } else if (v > 150) {
+              _previous();
+            }
+          },
+          child: Padding(
           padding: const EdgeInsets.fromLTRB(24, 8, 24, 20),
           child: _ended
               ? _End(story: story, code: code)
               : Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Text(
-                      context.tr('pageOf', {
-                        'i': '${_index + 1}',
-                        'n': '${story.pages.length}',
-                      }),
-                      style: theme.textTheme.labelLarge,
+                    Row(
+                      children: [
+                        Expanded(
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(4),
+                            child: LinearProgressIndicator(
+                              value: (_index + 1) / story.pages.length,
+                              minHeight: 4,
+                              backgroundColor: theme.colorScheme.surface
+                                  .withValues(alpha: 0.35),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Text(
+                          context.tr('pageOf', {
+                            'i': '${_index + 1}',
+                            'n': '${story.pages.length}',
+                          }),
+                          style: theme.textTheme.labelLarge,
+                        ),
+                      ],
                     ),
                     const SizedBox(height: 12),
                     if (story.sceneFor(_index) != null) ...[
@@ -116,6 +151,7 @@ class _ReaderPageState extends ConsumerState<ReaderPage> {
                     ),
                   ],
                 ),
+        ),
         ),
       ),
     );

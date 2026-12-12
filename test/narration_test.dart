@@ -194,6 +194,21 @@ void main() {
       expect(find.byIcon(Icons.play_arrow), findsOneWidget);
     });
 
+    testWidgets('a swipe turns the page forward and back', (t) async {
+      await pump(
+        t,
+        const NarrationState(
+            phase: NarrationPhase.ready, duration: Duration(minutes: 4)),
+      );
+      expect(find.text('1 من ${story.pages.length}'), findsOneWidget);
+      await t.fling(find.byType(Scaffold), const Offset(-320, 0), 1200);
+      await t.pumpAndSettle();
+      expect(find.text('2 من ${story.pages.length}'), findsOneWidget);
+      await t.fling(find.byType(Scaffold), const Offset(320, 0), 1200);
+      await t.pumpAndSettle();
+      expect(find.text('1 من ${story.pages.length}'), findsOneWidget);
+    });
+
     testWidgets('a story with no narration shows nothing', (t) async {
       await pump(t, const NarrationState(phase: NarrationPhase.unavailable));
       expect(find.byType(Slider), findsNothing);

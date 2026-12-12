@@ -106,6 +106,16 @@ class SettingsPage extends ConsumerWidget {
                       context.tr('readCount', {'n': '${progress.readIds.length}'})),
                 ),
                 ListTile(
+                  leading: const Icon(Icons.person_off_outlined),
+                  title: Text(context.tr('noAccount')),
+                  subtitle: Text(context.tr('noAccountBody')),
+                ),
+                ListTile(
+                  leading: const Icon(Icons.payments_outlined),
+                  title: Text(context.tr('noSubBody')),
+                  subtitle: Text(context.tr('restoreHint')),
+                ),
+                ListTile(
                   leading: const Icon(Icons.verified_user_outlined),
                   title: Text(context.tr('settingsAbout')),
                   onTap: () => context.push('/disclaimer'),

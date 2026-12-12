@@ -12,6 +12,7 @@ import 'package:bedtimestories/core/theme/app_theme.dart';
 import 'package:bedtimestories/features/home/home_page.dart';
 import 'package:bedtimestories/features/library/library_page.dart';
 import 'package:bedtimestories/features/reader/reader_page.dart';
+import 'package:bedtimestories/features/settings/settings_page.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -166,6 +167,11 @@ void main() {
     await _settle(t);
     await expectLater(find.byType(MaterialApp),
         matchesGoldenFile('screenshots/ar/reader_loading.png'));
+
+    await t.pumpWidget(wrap(const SettingsPage()));
+    await _settle(t);
+    await expectLater(find.byType(MaterialApp),
+        matchesGoldenFile('screenshots/ar/settings.png'));
 
     // The overflow path: a page too long for any type step. It scrolls inside
     // a box trimmed to whole lines, so no line is sliced at the player.
