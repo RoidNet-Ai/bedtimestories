@@ -39,10 +39,6 @@ android {
         // flag during build.
         versionCode = flutter.versionCode
         versionName = flutter.versionName
-        // AdMob app ID comes from the ADMOB_APP_ID environment variable in release builds
-        // (CI secret). Without it Google's public test app ID is used, so no real ID is stored in code.
-        manifestPlaceholders["admobAppId"] =
-            System.getenv("ADMOB_APP_ID") ?: "ca-app-pub-3940256099942544~3347511713"
     }
 
     signingConfigs {
@@ -58,7 +54,6 @@ android {
 
     buildTypes {
         debug {
-            manifestPlaceholders["admobAppId"] = "ca-app-pub-3940256099942544~3347511713"
         }
         release {
             isMinifyEnabled = true
