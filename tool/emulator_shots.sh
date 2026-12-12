@@ -22,12 +22,18 @@ try:
 except Exception:
     sys.exit(0)
 pat = re.compile(sys.argv[1])
+W, H = 1080, 2400
 for node in root.iter('node'):
     text = (node.get('text') or '') + ' ' + (node.get('content-desc') or '')
     m = re.match(r'\[(\d+),(\d+)\]\[(\d+),(\d+)\]', node.get('bounds') or '')
-    if text.strip() and pat.search(text) and m:
-        print((int(m.group(1)) + int(m.group(3))) // 2,
-              (int(m.group(2)) + int(m.group(4))) // 2)
+    if not (text.strip() and pat.search(text) and m):
+        continue
+    x = (int(m.group(1)) + int(m.group(3))) // 2
+    y = (int(m.group(2)) + int(m.group(4))) // 2
+    # A dump lists nodes that are scrolled out of view too; tapping one lands
+    # nowhere, so only take what is really on screen.
+    if 0 <= x <= W and 0 <= y <= H:
+        print(x, y)
         break
 PY
 }
@@ -113,11 +119,23 @@ sleep 4
 tap_text '^الحكايات$|^Library$' 540 2300 5
 wait_node 'مقفل|locked' 90
 shot 06-library
-tap_text 'مقفل|locked' 800 700 6
-wait_node 'افتح كل الحكايات|Unlock' 90
+# Paid covers sit further down the grid, and a tap that lands on a free story
+# would quietly open the reader instead. Try, then check what actually opened.
+opened=0
+for attempt in 1 2 3; do
+  tap_text 'مقفل|locked' 800 700 6
+  if wait_node 'افتح كل الحكايات|Unlock|ليس الآن|Not now' 20; then
+    opened=1
+    break
+  fi
+  echo "no purchase sheet on attempt $attempt, scrolling the grid"
+  adb shell input keyevent 4 || true
+  sleep 3
+  adb shell input swipe 540 1900 540 900 400 || true
+  sleep 3
+done
 shot 07-purchase
-adb shell input keyevent 4 || true
-sleep 4
+if [ "$opened" = "1" ]; then adb shell input keyevent 4 || true; sleep 4; fi
 
 tap_text '^الإعدادات$|^Settings$' 180 2300 5
 shot 08-settings
