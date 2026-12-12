@@ -65,6 +65,7 @@ class Strings {
       // library
       'libraryTitle': 'كل الحكايات',
       'librarySub': 'اختر حكاية بنفسك. الحكايات التي قرأتها سابقًا معلّمة.',
+      'libraryFree': '{n} من {m} حكاية مجانية، وتبقى مجانية.',
       'readTag': 'قُرئت',
       // disclaimer
       'disclaimerTitle': 'قبل أن نبدأ',
@@ -159,6 +160,7 @@ class Strings {
       'doneHome': 'Done',
       'libraryTitle': 'All stories',
       'librarySub': 'Pick one yourself. Stories you have opened are marked.',
+      'libraryFree': '{n} of {m} stories are free, forever.',
       'readTag': 'Read',
       'disclaimerTitle': 'Before we start',
       'disclaimerBody': 'The stories in this app were written for it. They do not adapt any published story and do not use anyone else\'s characters.\n\nThe app is a reading tool for parents: the adult reads the story aloud to the child. There are no ads, the app collects no data, and no external link opens without a simple arithmetic question that a child cannot pass.\n\nThe questions at the end of each story are not a test, they are a way to start talking.\n\nIf your child finds something in a story frightening, skip that story and pick another. Every story here is gentle, but children differ.',

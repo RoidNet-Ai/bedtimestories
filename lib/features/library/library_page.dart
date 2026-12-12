@@ -32,8 +32,40 @@ class LibraryPage extends ConsumerWidget {
             SliverToBoxAdapter(
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(24, 4, 24, 16),
-                child: Text(context.tr('librarySub'),
-                    style: Theme.of(context).textTheme.bodyMedium),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      context.tr('librarySub'),
+                      style: Theme.of(context).textTheme.bodyMedium,
+                    ),
+                    const SizedBox(height: 8),
+                    // The first question a parent asks is how much is free, so
+                    // the shelf answers it before they scroll.
+                    Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 6,
+                        ),
+                        decoration: BoxDecoration(
+                          color: Theme.of(context).colorScheme.primary
+                              .withValues(alpha: 0.10),
+                          borderRadius: BorderRadius.circular(999),
+                        ),
+                        child: Text(
+                          context.tr('libraryFree', {
+                            'n': '${all.where((s) => s.free).length}',
+                            'm': '${all.length}',
+                          }),
+                          style: Theme.of(context).textTheme.labelMedium
+                              ?.copyWith(fontWeight: FontWeight.w700),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
             SliverPadding(
@@ -45,28 +77,26 @@ class LibraryPage extends ConsumerWidget {
                   crossAxisSpacing: 14,
                   childAspectRatio: 0.62,
                 ),
-                delegate: SliverChildBuilderDelegate(
-                  (context, i) {
-                    final story = all[i];
-                    final locked = storyLocked(billing, story);
-                    return _BookCard(
-                      story: story,
-                      code: code,
-                      read: readIds.contains(story.id),
-                      locked: locked,
-                      onTap: () {
-                        if (locked) {
-                          context.push('/paywall',
-                              extra: const PaywallArgs(source: 'library'));
-                          return;
-                        }
-                        context.push('/reader',
-                            extra: ReaderArgs(story: story));
-                      },
-                    );
-                  },
-                  childCount: all.length,
-                ),
+                delegate: SliverChildBuilderDelegate((context, i) {
+                  final story = all[i];
+                  final locked = storyLocked(billing, story);
+                  return _BookCard(
+                    story: story,
+                    code: code,
+                    read: readIds.contains(story.id),
+                    locked: locked,
+                    onTap: () {
+                      if (locked) {
+                        context.push(
+                          '/paywall',
+                          extra: const PaywallArgs(source: 'library'),
+                        );
+                        return;
+                      }
+                      context.push('/reader', extra: ReaderArgs(story: story));
+                    },
+                  );
+                }, childCount: all.length),
               ),
             ),
           ],
@@ -114,8 +144,11 @@ class _BookCard extends StatelessWidget {
                       child: CircleAvatar(
                         radius: 16,
                         backgroundColor: Colors.black.withValues(alpha: 0.45),
-                        child: const Icon(Icons.lock_outline,
-                            size: 16, color: Colors.white),
+                        child: const Icon(
+                          Icons.lock_outline,
+                          size: 16,
+                          color: Colors.white,
+                        ),
                       ),
                     ),
                   )
@@ -126,7 +159,11 @@ class _BookCard extends StatelessWidget {
                     child: CircleAvatar(
                       radius: 14,
                       backgroundColor: Colors.black.withValues(alpha: 0.4),
-                      child: const Icon(Icons.check, size: 14, color: Colors.white),
+                      child: const Icon(
+                        Icons.check,
+                        size: 14,
+                        color: Colors.white,
+                      ),
                     ),
                   ),
               ],
@@ -137,14 +174,17 @@ class _BookCard extends StatelessWidget {
             story.title(code),
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
-            style: theme.textTheme.titleSmall
-                ?.copyWith(fontWeight: FontWeight.w700, height: 1.35),
+            style: theme.textTheme.titleSmall?.copyWith(
+              fontWeight: FontWeight.w700,
+              height: 1.35,
+            ),
           ),
-          Text(context.tr('minutesShort', {'n': '${story.minutes}'}),
-              style: theme.textTheme.bodySmall),
+          Text(
+            context.tr('minutesShort', {'n': '${story.minutes}'}),
+            style: theme.textTheme.bodySmall,
+          ),
         ],
       ),
     );
   }
 }
-
