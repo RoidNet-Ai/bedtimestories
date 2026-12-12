@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
 
+import '../models/story.dart';
 import '../state/app_state.dart';
 
 /// RevenueCat public SDK keys are passed at build time, for example
@@ -26,11 +27,20 @@ class BillingConfig {
     return defaultTargetPlatform == TargetPlatform.iOS ? iosKey : androidKey;
   }
 
-  /// This app sells one thing: the whole story bank. Two shapes, because
-  /// story apps are usually sold as a family subscription with a lifetime
-  /// option (product ids must match Play, App Store and RevenueCat):
-  static const String yearly = 'pro_yearly';
-  static const String lifetime = 'pro_lifetime';
+  /// This app sells one thing at one price: the whole story bank, once. The
+  /// identifier must match Play, the App Store and RevenueCat.
+  static const String product = 'pro_lifetime';
+
+  /// The single package to offer, whatever else the store offering holds. The
+  /// price shown is always the store's own, never written in the app.
+  static Package? singlePackage(Offering? offering) {
+    final packages = offering?.availablePackages ?? const <Package>[];
+    if (packages.isEmpty) return null;
+    for (final package in packages) {
+      if (package.storeProduct.identifier == product) return package;
+    }
+    return packages.first;
+  }
 }
 
 class BillingState {
@@ -154,3 +164,10 @@ class BillingNotifier extends Notifier<BillingState> {
 
 final billingProvider =
     NotifierProvider<BillingNotifier, BillingState>(BillingNotifier.new);
+
+/// True when this story needs the purchase before it can be read.
+///
+/// Free stories are free forever; nothing at all is locked when billing is not
+/// configured for the build, so a build without store keys stays open.
+bool storyLocked(BillingState billing, Story story) =>
+    billing.gating && !story.free;

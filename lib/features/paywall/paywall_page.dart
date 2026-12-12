@@ -43,7 +43,7 @@ class PaywallPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final billing = ref.watch(billingProvider);
-    final packages = billing.current?.availablePackages ?? const <Package>[];
+    final package = BillingConfig.singlePackage(billing.current);
     return Scaffold(
       appBar: AppBar(
         title: Text(context.tr('paywallTitle')),
@@ -90,7 +90,7 @@ class PaywallPage extends ConsumerWidget {
                 style: theme.textTheme.titleMedium)
           else if (billing.loading)
             const Center(child: CircularProgressIndicator())
-          else if (packages.isEmpty)
+          else if (package == null)
             Column(
               children: [
                 Text(context.tr('paywallUnavailable'),
@@ -105,16 +105,15 @@ class PaywallPage extends ConsumerWidget {
               ],
             )
           else
-            for (final package in packages)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 10),
-                child: FilledButton(
-                  onPressed: () => _buy(context, ref, package),
-                  child: Text(
-                    '${context.tr('paywallCta')} · ${package.storeProduct.priceString}',
-                  ),
+            Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: FilledButton(
+                onPressed: () => _buy(context, ref, package),
+                child: Text(
+                  '${context.tr('paywallCta')} · ${package.storeProduct.priceString}',
                 ),
               ),
+            ),
           const SizedBox(height: 4),
           TextButton(
             onPressed: () async {

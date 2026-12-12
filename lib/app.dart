@@ -15,7 +15,8 @@ import 'features/paywall/paywall_page.dart';
 import 'features/reader/reader_page.dart';
 import 'features/settings/settings_page.dart';
 
-final _router = GoRouter(
+/// One router per app instance, so a fresh start always begins at home.
+GoRouter createRouter() => GoRouter(
   initialLocation: '/home',
   routes: [
     StatefulShellRoute.indexedStack(
@@ -46,11 +47,18 @@ final _router = GoRouter(
   ],
 );
 
-class BedtimeStoriesApp extends ConsumerWidget {
+class BedtimeStoriesApp extends ConsumerStatefulWidget {
   const BedtimeStoriesApp({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<BedtimeStoriesApp> createState() => _BedtimeStoriesAppState();
+}
+
+class _BedtimeStoriesAppState extends ConsumerState<BedtimeStoriesApp> {
+  late final GoRouter _router = createRouter();
+
+  @override
+  Widget build(BuildContext context) {
     final progress = ref.watch(storiesProvider);
     ref.watch(billingProvider); // starts billing; limits follow it
     final systemLang =
@@ -73,13 +81,14 @@ class BedtimeStoriesApp extends ConsumerWidget {
       locale: progress.localeCode == 'system' ? null : Locale(progress.localeCode),
       supportedLocales: const [Locale('ar'), Locale('en')],
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
-      builder: (context, child) => _FirstRunGate(child: child!),
+      builder: (context, child) => _FirstRunGate(router: _router, child: child!),
     );
   }
 }
 
 class _FirstRunGate extends ConsumerWidget {
-  const _FirstRunGate({required this.child});
+  const _FirstRunGate({required this.router, required this.child});
+  final GoRouter router;
   final Widget child;
 
   @override
@@ -87,11 +96,11 @@ class _FirstRunGate extends ConsumerWidget {
     final progress = ref.watch(storiesProvider);
     ref.watch(billingProvider); // starts billing; limits follow it
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      final loc = _router.routeInformationProvider.value.uri.path;
+      final loc = router.routeInformationProvider.value.uri.path;
       if (!progress.onboarded) {
-        if (loc != '/onboarding') _router.go('/onboarding');
+        if (loc != '/onboarding') router.go('/onboarding');
       } else if (!progress.disclaimerAccepted) {
-        if (loc != '/disclaimer') _router.go('/disclaimer');
+        if (loc != '/disclaimer') router.go('/disclaimer');
       }
     });
     return child;

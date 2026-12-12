@@ -15,6 +15,7 @@ class Story {
     this.theme = 'family',
     this.moralAr = '',
     this.moralEn = '',
+    this.free = false,
   });
 
   final String id;
@@ -39,6 +40,10 @@ class Story {
   /// The story's one moral, a single line, shown at the end.
   final String moralAr;
   final String moralEn;
+
+  /// Part of the free set: open to everyone, forever, and the stories a parent
+  /// judges the app by. Everything else needs the one purchase.
+  final bool free;
 
   String moral(String code) => code == 'en' ? moralEn : moralAr;
 
@@ -69,6 +74,7 @@ class Story {
         theme: j['theme'] as String? ?? 'family',
         moralAr: j['moralAr'] as String? ?? '',
         moralEn: j['moralEn'] as String? ?? '',
+        free: j['free'] as bool? ?? false,
         cover: (j['art'] as Map<String, dynamic>?)?['cover'] as String?,
         scenes: ((j['art'] as Map<String, dynamic>?)?['scenes'] as List?)
                 ?.cast<String>() ??

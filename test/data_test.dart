@@ -49,6 +49,50 @@ void main() {
     }
   });
 
+  test('every story carries a band, a theme and one moral line', () {
+    const bands = {'3-5', '5-7', '7-9'};
+    const themes = {
+      'animals',
+      'kindness',
+      'honesty',
+      'courage',
+      'family',
+      'patience',
+      'sharing',
+      'nature',
+      'going-to-sleep',
+      'heritage',
+    };
+    for (final s in stories) {
+      expect(bands, contains(s.ageBand), reason: s.id);
+      expect(themes, contains(s.theme), reason: s.id);
+      expect(s.moralAr.trim(), isNotEmpty, reason: s.id);
+      expect(s.moralEn.trim(), isNotEmpty, reason: s.id);
+      expect(s.moralAr.split(RegExp(r'\s+')).length,
+          lessThanOrEqualTo(16), reason: '${s.id} moral is one line');
+      expect(s.cover, isNotNull, reason: s.id);
+      expect(s.scenes.length, 3, reason: s.id);
+    }
+  });
+
+  test('the free set is a real set, not the leftovers', () {
+    final free = stories.where((s) => s.free).toList();
+    expect(free.length, inInclusiveRange(12, 15));
+    for (final band in const ['3-5', '5-7', '7-9']) {
+      expect(free.where((s) => s.ageBand == band).length,
+          greaterThanOrEqualTo(3),
+          reason: band);
+    }
+    expect(free.map((s) => s.theme).toSet().length, greaterThanOrEqualTo(6));
+    expect(free.where((s) => s.minutes == 5), isNotEmpty);
+    expect(free.where((s) => s.minutes == 10), isNotEmpty);
+    // The free set is spread through the bank, not parked at the front.
+    expect(stories.take(10).where((s) => s.free).length,
+        greaterThanOrEqualTo(3));
+    expect(stories.skip(10).where((s) => s.free).length,
+        greaterThanOrEqualTo(3));
+  });
+
   test('no borrowed characters or franchises', () {
     final raw = jsonEncode(j);
     for (final name in [

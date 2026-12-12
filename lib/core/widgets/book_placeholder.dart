@@ -43,9 +43,18 @@ class BookPlaceholder extends StatelessWidget {
 /// Both fill the same box with the same rounded outline, so a shelf row and
 /// the library grid never show tiles of different sizes.
 class CoverArt extends StatelessWidget {
-  const CoverArt({super.key, required this.cover, this.radius = 22});
+  const CoverArt({
+    super.key,
+    required this.cover,
+    this.radius = 22,
+    this.dimmed = false,
+  });
   final String? cover;
   final double radius;
+
+  /// A locked story keeps its cover, dimmed: the parent still sees what the
+  /// story looks like and can read its title, but knows it is not open yet.
+  final bool dimmed;
 
   @override
   Widget build(BuildContext context) {
@@ -56,9 +65,12 @@ class CoverArt extends StatelessWidget {
       children: [
         ClipRRect(
           borderRadius: BorderRadius.circular(radius),
-          child: cover == null
-              ? BookPlaceholder(radius: radius)
-              : Image.asset(cover!, fit: BoxFit.cover),
+          child: Opacity(
+            opacity: dimmed ? 0.45 : 1,
+            child: cover == null
+                ? BookPlaceholder(radius: radius)
+                : Image.asset(cover!, fit: BoxFit.cover),
+          ),
         ),
         IgnorePointer(
           child: DecoratedBox(

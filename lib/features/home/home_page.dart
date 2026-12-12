@@ -3,13 +3,13 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/billing/billing.dart';
-import '../../core/config/app_config.dart';
 import '../../core/data/stories.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/models/story.dart';
 import '../../core/state/app_state.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/book_placeholder.dart';
+import '../paywall/paywall_page.dart';
 import '../reader/reader_page.dart';
 
 /// Tonight, as a child's bookshelf: the question on an illustration, then two
@@ -21,7 +21,8 @@ class HomePage extends ConsumerWidget {
     final all = ref.read(storyBankProvider).asData?.value;
     if (all == null) return;
     final billing = ref.read(billingProvider);
-    final pool = billing.gating ? all.take(AppConfig.freeStories).toList() : all;
+    final free = all.where((s) => s.free).toList();
+    final pool = billing.gating && free.isNotEmpty ? free : all;
     final story = pickStory(pool, ref.read(storiesProvider).readIds, minutes);
     await context.push('/reader', extra: ReaderArgs(story: story));
   }
@@ -32,6 +33,7 @@ class HomePage extends ConsumerWidget {
     final bank = ref.watch(storyBankProvider);
     final dark = Theme.of(context).brightness == Brightness.dark;
     final readIds = ref.watch(storiesProvider).readIds;
+    final billing = ref.watch(billingProvider);
     return Scaffold(
       body: bank.when(
         loading: () => const _MoonLoading(),
@@ -54,8 +56,11 @@ class HomePage extends ConsumerWidget {
                   code: code,
                   readIds: readIds,
                   dark: dark,
+                  isLocked: (s) => storyLocked(billing, s),
                   onOpenStory: (s) => context.push('/reader',
                       extra: ReaderArgs(story: s)),
+                  onLockedStory: (s) => context.push('/paywall',
+                      extra: const PaywallArgs(source: 'home')),
                   onPick: () => _open(context, ref, minutes),
                 ),
               ),
@@ -148,7 +153,9 @@ class _Shelf extends StatelessWidget {
     required this.code,
     required this.readIds,
     required this.dark,
+    required this.isLocked,
     required this.onOpenStory,
+    required this.onLockedStory,
     required this.onPick,
   });
 
@@ -157,7 +164,9 @@ class _Shelf extends StatelessWidget {
   final String code;
   final List<String> readIds;
   final bool dark;
+  final bool Function(Story) isLocked;
   final void Function(Story) onOpenStory;
+  final void Function(Story) onLockedStory;
   final VoidCallback onPick;
 
   @override
@@ -198,12 +207,17 @@ class _Shelf extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
               itemCount: stories.length,
               separatorBuilder: (_, _) => const SizedBox(width: 14),
-              itemBuilder: (context, i) => _CoverCard(
-                story: stories[i],
-                code: code,
-                read: readIds.contains(stories[i].id),
-                onTap: () => onOpenStory(stories[i]),
-              ),
+              itemBuilder: (context, i) {
+                final story = stories[i];
+                final locked = isLocked(story);
+                return _CoverCard(
+                  story: story,
+                  code: code,
+                  read: readIds.contains(story.id),
+                  locked: locked,
+                  onTap: () => locked ? onLockedStory(story) : onOpenStory(story),
+                );
+              },
             ),
           ),
           Padding(
@@ -227,6 +241,7 @@ class _CoverCard extends StatelessWidget {
     required this.story,
     required this.code,
     required this.read,
+    required this.locked,
     required this.onTap,
   });
 
@@ -238,6 +253,7 @@ class _CoverCard extends StatelessWidget {
   final Story story;
   final String code;
   final bool read;
+  final bool locked;
   final VoidCallback onTap;
 
   @override
@@ -255,7 +271,23 @@ class _CoverCard extends StatelessWidget {
             SizedBox(
               width: width,
               height: coverHeight,
-              child: CoverArt(cover: story.cover, radius: 18),
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  CoverArt(cover: story.cover, radius: 18, dimmed: locked),
+                  if (locked)
+                    PositionedDirectional(
+                      top: 8,
+                      end: 8,
+                      child: CircleAvatar(
+                        radius: 13,
+                        backgroundColor: Colors.black.withValues(alpha: 0.5),
+                        child: const Icon(Icons.lock_outline,
+                            size: 14, color: Colors.white),
+                      ),
+                    ),
+                ],
+              ),
             ),
             const SizedBox(height: 6),
             Text(

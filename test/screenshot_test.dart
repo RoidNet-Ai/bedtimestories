@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:bedtimestories/core/audio/narration_player.dart';
+import 'package:bedtimestories/core/billing/billing.dart';
 import 'package:bedtimestories/core/data/stories.dart';
 import 'package:bedtimestories/core/models/story.dart';
 import 'package:bedtimestories/core/state/app_state.dart';
@@ -39,6 +40,15 @@ final bool _runShots = Platform.environment['STORE_SHOTS'] == '1';
 
 /// The screenshots render the player's states directly; no audio device exists
 /// in a test, so the real controller is stubbed.
+/// Billing as a shipped build reports it: the store is configured and nothing
+/// is bought yet, so the locked stories show their lock.
+class _FakeBilling extends BillingNotifier {
+  _FakeBilling(this._state);
+  final BillingState _state;
+  @override
+  BillingState build() => _state;
+}
+
 class _FakeNarration extends NarrationController {
   _FakeNarration(this._initial);
   final NarrationState _initial;
@@ -84,6 +94,8 @@ void main() {
     final container = ProviderContainer(overrides: [
       prefsProvider.overrideWithValue(prefs),
       storyBankProvider.overrideWith((ref) async => stories),
+      billingProvider.overrideWith(
+          () => _FakeBilling(const BillingState(configured: true))),
       narrationProvider.overrideWith(() => _FakeNarration(const NarrationState(
             phase: NarrationPhase.ready,
             playing: true,
@@ -154,5 +166,23 @@ void main() {
     await _settle(t);
     await expectLater(find.byType(MaterialApp),
         matchesGoldenFile('screenshots/ar/reader_loading.png'));
+
+    // The overflow path: a page too long for any type step. It scrolls inside
+    // a box trimmed to whole lines, so no line is sliced at the player.
+    final longStory = Story(
+      id: 'long',
+      minutes: 10,
+      titleAr: story.titleAr,
+      titleEn: story.titleEn,
+      pages: [List.filled(3, story.pages.first).join(' ')],
+      promptsAr: story.promptsAr,
+      promptsEn: story.promptsEn,
+      cover: story.cover,
+      scenes: story.scenes,
+    );
+    await t.pumpWidget(wrap(ReaderPage(args: ReaderArgs(story: longStory))));
+    await _settle(t);
+    await expectLater(find.byType(MaterialApp),
+        matchesGoldenFile('screenshots/ar/reader_long.png'));
   });
 }

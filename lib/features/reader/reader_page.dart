@@ -101,15 +101,10 @@ class _ReaderPageState extends ConsumerState<ReaderPage> {
                       child: GestureDetector(
                         onTap: _next,
                         behavior: HitTestBehavior.opaque,
-                        child: SingleChildScrollView(
-                          child: Text(
-                            story.pages[_index],
-                            style: AppTheme.pageText(theme.brightness)
-                                .copyWith(
-                                    fontSize: 30 * scale,
-                                    height: 1.85),
-                            textAlign: TextAlign.start,
-                          ),
+                        child: _PageText(
+                          text: story.pages[_index],
+                          scale: scale,
+                          brightness: theme.brightness,
                         ),
                       ),
                     ),
@@ -124,6 +119,104 @@ class _ReaderPageState extends ConsumerState<ReaderPage> {
         ),
       ),
     );
+  }
+}
+
+/// One page of story text.
+///
+/// A page is sized to the space above the player: the type steps down from 26
+/// to 24 to 22 before it is allowed to scroll, so an ordinary page reads whole
+/// on one screen. When even the smallest step does not fit, the text scrolls
+/// inside a box trimmed to whole lines, so no line is ever sliced in half at
+/// the boundary with the controls, and the bottom fades to say there is more.
+class _PageText extends StatelessWidget {
+  const _PageText({
+    required this.text,
+    required this.scale,
+    required this.brightness,
+  });
+
+  final String text;
+  final double scale;
+  final Brightness brightness;
+
+  /// Room under the last line, so it never touches the player.
+  static const double bottomRoom = 20;
+
+  /// Largest first. A page that fits at 26 stays at 26.
+  static const List<double> steps = [26, 24, 22];
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final scaler = MediaQuery.textScalerOf(context);
+        final dir = Directionality.of(context);
+        TextStyle styleFor(double size) => AppTheme.pageText(brightness)
+            .copyWith(fontSize: size * scale, height: 1.8);
+
+        double heightOf(TextStyle style) {
+          final painter = TextPainter(
+            text: TextSpan(text: text, style: style),
+            textDirection: dir,
+            textScaler: scaler,
+          )..layout(maxWidth: constraints.maxWidth);
+          return painter.height;
+        }
+
+        for (final size in steps) {
+          final style = styleFor(size);
+          final height = heightOf(style);
+          if (height + bottomRoom <= constraints.maxHeight) {
+            return SingleChildScrollView(
+              padding: const EdgeInsets.only(bottom: bottomRoom),
+              child: Text(text, style: style, textAlign: TextAlign.start),
+            );
+          }
+        }
+
+        final style = styleFor(steps.last);
+        final lineHeight = heightOf(style) <= 0
+            ? style.fontSize! * style.height!
+            : _lineHeight(text, style, dir, scaler, constraints.maxWidth);
+        final usable =
+            (constraints.maxHeight / lineHeight).floor() * lineHeight;
+        final height = usable < lineHeight ? constraints.maxHeight : usable;
+        return SizedBox(
+          height: height,
+          child: ShaderMask(
+            blendMode: BlendMode.dstIn,
+            shaderCallback: (rect) => const LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [Colors.white, Colors.white, Colors.transparent],
+              stops: [0, 0.88, 1],
+            ).createShader(rect),
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.only(bottom: bottomRoom),
+              child: Text(text, style: style, textAlign: TextAlign.start),
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  static double _lineHeight(
+    String text,
+    TextStyle style,
+    TextDirection dir,
+    TextScaler scaler,
+    double maxWidth,
+  ) {
+    final painter = TextPainter(
+      text: TextSpan(text: text, style: style),
+      textDirection: dir,
+      textScaler: scaler,
+    )..layout(maxWidth: maxWidth);
+    final metrics = painter.computeLineMetrics();
+    if (metrics.isEmpty) return style.fontSize! * style.height!;
+    return metrics.first.height;
   }
 }
 

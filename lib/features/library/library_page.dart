@@ -3,7 +3,6 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/billing/billing.dart';
-import '../../core/config/app_config.dart';
 import '../../core/data/stories.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/models/story.dart';
@@ -49,9 +48,7 @@ class LibraryPage extends ConsumerWidget {
                 delegate: SliverChildBuilderDelegate(
                   (context, i) {
                     final story = all[i];
-                    final locked = billing.gating &&
-                        !billing.pro &&
-                        i >= AppConfig.freeStories;
+                    final locked = storyLocked(billing, story);
                     return _BookCard(
                       story: story,
                       code: code,
@@ -107,7 +104,7 @@ class _BookCard extends StatelessWidget {
             child: Stack(
               fit: StackFit.expand,
               children: [
-                CoverArt(cover: story.cover, radius: 24),
+                CoverArt(cover: story.cover, radius: 24, dimmed: locked),
                 if (locked)
                   PositionedDirectional(
                     top: 10,

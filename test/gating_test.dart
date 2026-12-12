@@ -1,0 +1,117 @@
+// The free/paid split: free stories open for everyone, locked ones show a lock
+// and open the one purchase screen instead of the reader, and a purchase
+// unlocks everything for good.
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:bedtimestories/app.dart';
+import 'package:bedtimestories/core/billing/billing.dart';
+import 'package:bedtimestories/core/data/stories.dart';
+import 'package:bedtimestories/core/models/story.dart';
+import 'package:bedtimestories/core/state/app_state.dart';
+import 'package:bedtimestories/features/paywall/paywall_page.dart';
+import 'package:bedtimestories/features/reader/reader_page.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+/// Billing as the store would report it, without touching RevenueCat.
+class _FakeBilling extends BillingNotifier {
+  _FakeBilling(this._state);
+  final BillingState _state;
+  @override
+  BillingState build() => _state;
+}
+
+void main() {
+  final bank =
+      jsonDecode(File('assets/stories/stories.json').readAsStringSync())
+          as Map<String, dynamic>;
+  final stories = (bank['stories'] as List)
+      .map((e) => Story.fromJson(e as Map<String, dynamic>))
+      .toList();
+
+  Future<void> pumpApp(WidgetTester t, {required bool pro}) async {
+    SharedPreferences.setMockInitialValues({
+      'bedtimestories_progress_v1':
+          '{"onboarded":true,"disclaimerAccepted":true,"localeCode":"en","themeCode":"dark"}',
+    });
+    final prefs = await SharedPreferences.getInstance();
+    final container = ProviderContainer(overrides: [
+      prefsProvider.overrideWithValue(prefs),
+      storyBankProvider.overrideWith((ref) async => stories),
+      billingProvider.overrideWith(
+          () => _FakeBilling(BillingState(configured: true, pro: pro))),
+    ]);
+    addTearDown(container.dispose);
+    t.view.physicalSize = const Size(1170, 2532);
+    t.view.devicePixelRatio = 3;
+    addTearDown(t.view.reset);
+    await t.pumpWidget(UncontrolledProviderScope(
+        container: container, child: const BedtimeStoriesApp()));
+    await t.pump(const Duration(seconds: 1));
+    await t.pump(const Duration(seconds: 1));
+  }
+
+  Future<void> openLibrary(WidgetTester t) async {
+    await t.tap(find.byIcon(Icons.auto_stories_outlined).last);
+    await t.pump(const Duration(seconds: 1));
+    await t.pump(const Duration(seconds: 1));
+  }
+
+  testWidgets('without a purchase, locked stories carry a lock and open the '
+      'purchase screen', (t) async {
+    await pumpApp(t, pro: false);
+    await openLibrary(t);
+    expect(find.byIcon(Icons.lock_outline), findsWidgets);
+
+    // A locked story: the tap goes to the paywall, never into the story.
+    await t.tap(find.byIcon(Icons.lock_outline).first);
+    await t.pump(const Duration(seconds: 1));
+    await t.pump(const Duration(seconds: 1));
+    expect(find.byType(PaywallPage), findsOneWidget);
+    expect(find.byType(ReaderPage), findsNothing);
+  });
+
+  testWidgets('a free story opens straight into the reader', (t) async {
+    await pumpApp(t, pro: false);
+    await openLibrary(t);
+    final freeTitle = find.text('The Elephant Who Loved Rain');
+    expect(freeTitle, findsOneWidget);
+    await t.tap(freeTitle);
+    await t.pump(const Duration(seconds: 1));
+    await t.pump(const Duration(seconds: 1));
+    expect(find.byType(ReaderPage), findsOneWidget);
+    expect(find.byType(PaywallPage), findsNothing);
+  });
+
+  testWidgets('with the purchase, nothing is locked', (t) async {
+    await pumpApp(t, pro: true);
+    await openLibrary(t);
+    expect(find.byIcon(Icons.lock_outline), findsNothing);
+  });
+
+  testWidgets('with no store keys, nothing is locked either', (t) async {
+    await pumpApp(t, pro: false);
+    // pumpApp configures billing; re-pump with an unconfigured store instead.
+    await t.pumpWidget(const SizedBox.shrink());
+    SharedPreferences.setMockInitialValues({
+      'bedtimestories_progress_v1':
+          '{"onboarded":true,"disclaimerAccepted":true,"localeCode":"en"}',
+    });
+    final prefs = await SharedPreferences.getInstance();
+    final container = ProviderContainer(overrides: [
+      prefsProvider.overrideWithValue(prefs),
+      storyBankProvider.overrideWith((ref) async => stories),
+      billingProvider.overrideWith(() => _FakeBilling(const BillingState())),
+    ]);
+    addTearDown(container.dispose);
+    await t.pumpWidget(UncontrolledProviderScope(
+        container: container, child: const BedtimeStoriesApp()));
+    await t.pump(const Duration(seconds: 1));
+    await t.pump(const Duration(seconds: 1));
+    await openLibrary(t);
+    expect(find.byIcon(Icons.lock_outline), findsNothing);
+  });
+}

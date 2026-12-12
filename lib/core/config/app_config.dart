@@ -18,9 +18,9 @@ class AppConfig {
   static const bool isHealthApp = false;
   static const String feedbackCollection = 'feedback';
 
-  /// Stories that stay free forever. The rest sit behind the one purchase,
-  /// and only when billing keys are supplied at build time.
-  static const int freeStories = 6;
+  /// The free set is data, not a count: each story carries its own `free`
+  /// flag in assets/stories/stories.json, so free stories stay free forever
+  /// and a locked one is never a leftover at the end of the list.
 
   // Links (all external links carry UTM tracking).
   static String get website =>
