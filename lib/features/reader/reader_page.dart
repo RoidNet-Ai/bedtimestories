@@ -136,10 +136,28 @@ class _ReaderPageState extends ConsumerState<ReaderPage> {
                       child: GestureDetector(
                         onTap: _next,
                         behavior: HitTestBehavior.opaque,
-                        child: _PageText(
-                          text: story.pages[_index],
-                          scale: scale,
-                          brightness: theme.brightness,
+                        // A short fade with a small slide, so a page turns
+                        // rather than jumps. Nothing bouncy at bedtime.
+                        child: AnimatedSwitcher(
+                          duration: const Duration(milliseconds: 220),
+                          switchInCurve: Curves.easeOut,
+                          switchOutCurve: Curves.easeIn,
+                          transitionBuilder: (child, animation) => FadeTransition(
+                            opacity: animation,
+                            child: SlideTransition(
+                              position: Tween<Offset>(
+                                begin: const Offset(0.04, 0),
+                                end: Offset.zero,
+                              ).animate(animation),
+                              child: child,
+                            ),
+                          ),
+                          child: _PageText(
+                            key: ValueKey(_index),
+                            text: story.pages[_index],
+                            scale: scale,
+                            brightness: theme.brightness,
+                          ),
                         ),
                       ),
                     ),
@@ -167,6 +185,7 @@ class _ReaderPageState extends ConsumerState<ReaderPage> {
 /// the boundary with the controls, and the bottom fades to say there is more.
 class _PageText extends StatelessWidget {
   const _PageText({
+    super.key,
     required this.text,
     required this.scale,
     required this.brightness,

@@ -140,16 +140,40 @@ class NarrationController extends Notifier<NarrationState> {
     }
   }
 
+  /// Play and pause ease in and out over a few hundred milliseconds, so a
+  /// story starts the way a voice does, without a click or a hard cut.
+  static const Duration _fade = Duration(milliseconds: 320);
+  static const int _fadeSteps = 8;
+
   Future<void> toggle() async {
     final player = _player;
     if (player == null) return;
     if (player.playing) {
+      await _ramp(player, from: player.volume, to: 0);
       await player.pause();
+      await player.setVolume(1);
     } else {
       if (player.processingState == ProcessingState.completed) {
         await player.seek(Duration.zero);
       }
-      await player.play();
+      await player.setVolume(0);
+      unawaited(player.play());
+      await _ramp(player, from: 0, to: 1);
+    }
+  }
+
+  Future<void> _ramp(
+    AudioPlayer player, {
+    required double from,
+    required double to,
+  }) async {
+    final step = Duration(
+        microseconds: _fade.inMicroseconds ~/ _fadeSteps);
+    for (var i = 1; i <= _fadeSteps; i++) {
+      if (_player != player) return;
+      final value = from + (to - from) * (i / _fadeSteps);
+      await player.setVolume(value.clamp(0.0, 1.0));
+      await Future<void>.delayed(step);
     }
   }
 
