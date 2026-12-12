@@ -31,6 +31,8 @@ flutter:
   uses-material-design: true
   assets:
     - assets/stories/
+    - assets/stories/images/s01/
+    - assets/art/
   fonts:
     - family: Almarai
       fonts:

@@ -72,7 +72,19 @@ class _ReaderPageState extends ConsumerState<ReaderPage> {
                       }),
                       style: theme.textTheme.labelLarge,
                     ),
-                    const SizedBox(height: 16),
+                    const SizedBox(height: 12),
+                    if (story.sceneFor(_index) != null) ...[
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(24),
+                        child: Image.asset(
+                          story.sceneFor(_index)!,
+                          width: double.infinity,
+                          height: 230,
+                          fit: BoxFit.cover,
+                        ),
+                      ),
+                      const SizedBox(height: 18),
+                    ],
                     Expanded(
                       child: GestureDetector(
                         onTap: _next,

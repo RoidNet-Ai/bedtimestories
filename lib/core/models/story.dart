@@ -9,6 +9,8 @@ class Story {
     required this.pages,
     required this.promptsAr,
     required this.promptsEn,
+    this.cover,
+    this.scenes = const <String>[],
   });
 
   final String id;
@@ -19,8 +21,21 @@ class Story {
   final List<String> promptsAr;
   final List<String> promptsEn;
 
+  /// Bundled illustrations, if this story has them yet.
+  final String? cover;
+  final List<String> scenes;
+
   String title(String code) => code == 'en' ? titleEn : titleAr;
   List<String> prompts(String code) => code == 'en' ? promptsEn : promptsAr;
+
+  /// The scene that belongs above page [index], if any: one illustration every
+  /// three pages, so the text stays the point.
+  String? sceneFor(int index) {
+    if (scenes.isEmpty) return null;
+    if (index % 3 != 0) return null;
+    final slot = index ~/ 3;
+    return slot < scenes.length ? scenes[slot] : null;
+  }
 
   int get wordCount =>
       pages.fold(0, (a, p) => a + p.split(RegExp(r'\s+')).where((w) => w.isNotEmpty).length);
@@ -33,5 +48,9 @@ class Story {
         pages: (j['pages'] as List).cast<String>(),
         promptsAr: (j['promptsAr'] as List).cast<String>(),
         promptsEn: (j['promptsEn'] as List).cast<String>(),
+        cover: (j['art'] as Map<String, dynamic>?)?['cover'] as String?,
+        scenes: ((j['art'] as Map<String, dynamic>?)?['scenes'] as List?)
+                ?.cast<String>() ??
+            const <String>[],
       );
 }

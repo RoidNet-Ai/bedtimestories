@@ -25,7 +25,15 @@
     "Ask your child: why did Nour think the moon grew every time she drank her milk?",
     "Ask them to name one thing they can see from their window at night, and one thing they like about it.",
     "Say goodnight together to one thing in the sky tonight, then to one thing in the room."
-   ]
+   ],
+   "art": {
+    "cover": "assets/stories/images/s01/cover.webp",
+    "scenes": [
+     "assets/stories/images/s01/scene1.webp",
+     "assets/stories/images/s01/scene2.webp",
+     "assets/stories/images/s01/scene3.webp"
+    ]
+   }
   },
   {
    "id": "s02",

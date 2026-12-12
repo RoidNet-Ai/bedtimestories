@@ -1,11 +1,16 @@
 import 'package:material_ui/material_ui.dart';
 
+/// Night identity: deep indigo ground, moonlight cream, plum accent. Soft,
+/// generous corners; a picture-book feel rather than a utility app.
 class AppColors {
-  static const Color seed = Color(0xFF3B4472); // night indigo
-  static const Color paper = Color(0xFFFBF7EE); // warm cream page
-  static const Color ink = Color(0xFF22242E);
-  static const Color paperDark = Color(0xFF15161C);
-  static const Color inkDark = Color(0xFFEDE7D9);
+  static const Color indigo = Color(0xFF1B1F3B);
+  static const Color indigoDeep = Color(0xFF12152A);
+  static const Color indigoSoft = Color(0xFF2A3055);
+  static const Color cream = Color(0xFFF7EFDD);
+  static const Color moonlight = Color(0xFFF1DFB2);
+  static const Color plum = Color(0xFF7C3F5D);
+  static const Color plumLight = Color(0xFFC98AA8);
+  static const Color sage = Color(0xFF7E9C86);
 }
 
 class AppTheme {
@@ -14,34 +19,55 @@ class AppTheme {
   /// Almarai so digits inside Arabic sentences match; in any other locale it
   /// stays as the fallback that picks up Arabic glyphs.
   static ThemeData build(Brightness brightness, {bool arabic = false}) {
+    final dark = brightness == Brightness.dark;
     final scheme = ColorScheme.fromSeed(
-      seedColor: AppColors.seed,
+      seedColor: AppColors.plum,
       brightness: brightness,
+    ).copyWith(
+      surface: dark ? AppColors.indigo : AppColors.cream,
+      primary: dark ? AppColors.moonlight : AppColors.plum,
+      secondary: dark ? AppColors.plumLight : AppColors.sage,
     );
     final base = ThemeData(
       useMaterial3: true,
       colorScheme: scheme,
       fontFamily: arabic ? 'Almarai' : null,
-      scaffoldBackgroundColor:
-          brightness == Brightness.light ? AppColors.paper : AppColors.paperDark,
+      scaffoldBackgroundColor: dark ? AppColors.indigoDeep : AppColors.cream,
       cardTheme: CardThemeData(
         elevation: 0,
         margin: EdgeInsets.zero,
-        color: scheme.surfaceContainerHighest.withValues(alpha: 0.45),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+        color: dark ? AppColors.indigo : const Color(0xFFFDF8EC),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
       ),
-      appBarTheme: const AppBarTheme(centerTitle: false),
+      appBarTheme: AppBarTheme(
+        centerTitle: false,
+        backgroundColor: Colors.transparent,
+        foregroundColor: dark ? AppColors.cream : AppColors.indigo,
+        elevation: 0,
+      ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
           minimumSize: const Size.fromHeight(64),
+          backgroundColor: dark ? AppColors.plumLight : AppColors.plum,
+          foregroundColor: dark ? AppColors.indigoDeep : AppColors.cream,
           textStyle: TextStyle(
             fontSize: 20,
             fontWeight: FontWeight.w700,
             fontFamily: arabic ? 'Almarai' : null,
             fontFamilyFallback: const ['Almarai'],
           ),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
         ),
+      ),
+      navigationBarTheme: NavigationBarThemeData(
+        backgroundColor: dark ? AppColors.indigo : const Color(0xFFF2E7CF),
+        indicatorColor: (dark ? AppColors.plumLight : AppColors.plum)
+            .withValues(alpha: 0.25),
+        labelTextStyle: WidgetStatePropertyAll(TextStyle(
+          fontSize: 12,
+          fontFamily: arabic ? 'Almarai' : null,
+          fontFamilyFallback: const ['Almarai'],
+        )),
       ),
     );
     return base.copyWith(
@@ -57,6 +83,8 @@ class AppTheme {
         fontSize: 30,
         height: 1.85,
         fontWeight: FontWeight.w500,
-        color: brightness == Brightness.light ? AppColors.ink : AppColors.inkDark,
+        color: brightness == Brightness.dark
+            ? const Color(0xFFF3EAD6)
+            : const Color(0xFF2A2536),
       );
 }

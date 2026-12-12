@@ -1,11 +1,14 @@
-// Renders the Arabic screens with the bundled Almarai font and writes PNGs:
-//   flutter test test/screenshot_test.dart --update-goldens
+// Renders the Arabic screens with the bundled Almarai font and real art:
+//   STORE_SHOTS=1 flutter test test/screenshot_test.dart --update-goldens
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:bedtimestories/app.dart';
+import 'package:bedtimestories/core/data/stories.dart';
 import 'package:bedtimestories/core/models/story.dart';
 import 'package:bedtimestories/core/state/app_state.dart';
+import 'package:bedtimestories/core/theme/app_theme.dart';
+import 'package:bedtimestories/features/home/home_page.dart';
+import 'package:bedtimestories/features/library/library_page.dart';
 import 'package:bedtimestories/features/reader/reader_page.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -33,62 +36,74 @@ Future<void> _loadFonts() async {
 
 final bool _runShots = Platform.environment['STORE_SHOTS'] == '1';
 
+/// Widget tests decode images on a real event loop, so give the assets time
+/// inside runAsync before taking a golden.
+Future<void> _settle(WidgetTester t) async {
+  for (var i = 0; i < 4; i++) {
+    await t.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 150)));
+    await t.pump(const Duration(milliseconds: 150));
+  }
+}
+
 void main() {
-  testWidgets('arabic home and reader render in Almarai', skip: !_runShots, (t) async {
+  testWidgets('arabic screens with art', skip: !_runShots, (t) async {
     await _loadFonts();
     await _loadIcons();
     const state = StoriesProgress(
       onboarded: true,
       disclaimerAccepted: true,
       localeCode: 'ar',
+      themeCode: 'dark',
     );
     SharedPreferences.setMockInitialValues(
         {'bedtimestories_progress_v1': jsonEncode(state.toJson())});
     final prefs = await SharedPreferences.getInstance();
-    final container =
-        ProviderContainer(overrides: [prefsProvider.overrideWithValue(prefs)]);
+    final bankJson =
+        jsonDecode(File('assets/stories/stories.json').readAsStringSync())
+            as Map<String, dynamic>;
+    final stories = (bankJson['stories'] as List)
+        .map((e) => Story.fromJson(e as Map<String, dynamic>))
+        .toList();
+    final container = ProviderContainer(overrides: [
+      prefsProvider.overrideWithValue(prefs),
+      storyBankProvider.overrideWith((ref) async => stories),
+    ]);
     addTearDown(container.dispose);
     t.view.physicalSize = const Size(1170, 2532);
     t.view.devicePixelRatio = 3;
     addTearDown(t.view.reset);
-    await t.pumpWidget(UncontrolledProviderScope(
-      container: container,
-      child: const BedtimeStoriesApp(),
-    ));
-    await t.pump(const Duration(seconds: 1));
-    await t.pump(const Duration(seconds: 1));
 
+    Widget wrap(Widget child) => UncontrolledProviderScope(
+          container: container,
+          child: MaterialApp(
+            debugShowCheckedModeBanner: false,
+            locale: const Locale('ar'),
+            supportedLocales: const [Locale('ar'), Locale('en')],
+            localizationsDelegates: GlobalMaterialLocalizations.delegates,
+            theme: AppTheme.build(Brightness.dark, arabic: true),
+            home: child,
+          ),
+        );
+
+    Directory('test/screenshots/ar').createSync(recursive: true);
+
+    await t.pumpWidget(wrap(const HomePage()));
+    await _settle(t);
     final element = t.element(find.textContaining('حكاية').first);
     final style = DefaultTextStyle.of(element).style;
     expect([style.fontFamily, ...?style.fontFamilyFallback], contains('Almarai'));
+    await expectLater(
+        find.byType(MaterialApp), matchesGoldenFile('screenshots/ar/home.png'));
 
-    Directory('test/screenshots/ar').createSync(recursive: true);
+    await t.pumpWidget(wrap(const LibraryPage()));
+    await _settle(t);
     await expectLater(find.byType(MaterialApp),
-        matchesGoldenFile('screenshots/ar/home.png'));
+        matchesGoldenFile('screenshots/ar/library.png'));
 
-    // The reading page: large Arabic text on the paper background.
-    final bank = jsonDecode(File('assets/stories/stories.json').readAsStringSync())
-        as Map<String, dynamic>;
-    final all = (bank['stories'] as List)
-        .map((e) => Story.fromJson(e as Map<String, dynamic>))
-        .toList();
-    expect(all, isNotEmpty);
-    await t.pumpWidget(UncontrolledProviderScope(
-      container: container,
-      child: MaterialApp(
-        debugShowCheckedModeBanner: false,
-        locale: const Locale('ar'),
-        supportedLocales: const [Locale('ar'), Locale('en')],
-        localizationsDelegates: GlobalMaterialLocalizations.delegates,
-        theme: ThemeData(
-          useMaterial3: true,
-          fontFamily: 'Almarai',
-          scaffoldBackgroundColor: const Color(0xFFFBF7EE),
-        ),
-        home: ReaderPage(args: ReaderArgs(story: all.first)),
-      ),
-    ));
-    await t.pump(const Duration(seconds: 1));
+    final story = stories.first;
+    await t.pumpWidget(wrap(ReaderPage(args: ReaderArgs(story: story))));
+    await _settle(t);
     await expectLater(find.byType(MaterialApp),
         matchesGoldenFile('screenshots/ar/reader.png'));
   });

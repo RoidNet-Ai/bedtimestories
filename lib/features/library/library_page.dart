@@ -9,8 +9,11 @@ import '../../core/l10n/strings.dart';
 import '../../core/models/story.dart';
 import '../../core/state/app_state.dart';
 import '../paywall/paywall_page.dart';
+import '../../core/widgets/book_placeholder.dart';
 import '../reader/reader_page.dart';
 
+/// The whole shelf: picture-book covers in a grid, the Arabic title and the
+/// length under each one.
 class LibraryPage extends ConsumerWidget {
   const LibraryPage({super.key});
 
@@ -25,55 +28,128 @@ class LibraryPage extends ConsumerWidget {
       body: bank.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (_, _) => Center(child: Text(context.tr('retry'))),
-        data: (all) => ListView(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(4, 4, 4, 12),
-              child: Text(context.tr('librarySub'),
-                  style: Theme.of(context).textTheme.bodyMedium),
+        data: (all) => CustomScrollView(
+          slivers: [
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(24, 4, 24, 16),
+                child: Text(context.tr('librarySub'),
+                    style: Theme.of(context).textTheme.bodyMedium),
+              ),
             ),
-            for (var i = 0; i < all.length; i++)
-              Builder(builder: (_) {
-                final Story story = all[i];
-                final locked = billing.gating &&
-                    !billing.pro &&
-                    i >= AppConfig.freeStories;
-                return Padding(
-                  padding: const EdgeInsets.only(bottom: 10),
-                  child: Card(
-                    child: ListTile(
-                      contentPadding: const EdgeInsets.symmetric(
-                          horizontal: 16, vertical: 6),
-                      title: Text(story.title(code),
-                          style: const TextStyle(
-                              fontSize: 18, fontWeight: FontWeight.w600)),
-                      subtitle: Text(context
-                          .tr('minutesShort', {'n': '${story.minutes}'})),
-                      trailing: locked
-                          ? Icon(Icons.lock_outline,
-                              color: Theme.of(context).colorScheme.primary)
-                          : readIds.contains(story.id)
-                              ? Text(context.tr('readTag'),
-                                  style: TextStyle(
-                                      color:
-                                          Theme.of(context).colorScheme.primary))
-                              : const Icon(Icons.chevron_right),
+            SliverPadding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 32),
+              sliver: SliverGrid(
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 2,
+                  mainAxisSpacing: 18,
+                  crossAxisSpacing: 14,
+                  childAspectRatio: 0.62,
+                ),
+                delegate: SliverChildBuilderDelegate(
+                  (context, i) {
+                    final story = all[i];
+                    final locked = billing.gating &&
+                        !billing.pro &&
+                        i >= AppConfig.freeStories;
+                    return _BookCard(
+                      story: story,
+                      code: code,
+                      read: readIds.contains(story.id),
+                      locked: locked,
                       onTap: () {
                         if (locked) {
                           context.push('/paywall',
                               extra: const PaywallArgs(source: 'library'));
                           return;
                         }
-                        context.push('/reader', extra: ReaderArgs(story: story));
+                        context.push('/reader',
+                            extra: ReaderArgs(story: story));
                       },
-                    ),
-                  ),
-                );
-              }),
+                    );
+                  },
+                  childCount: all.length,
+                ),
+              ),
+            ),
           ],
         ),
       ),
     );
   }
 }
+
+class _BookCard extends StatelessWidget {
+  const _BookCard({
+    required this.story,
+    required this.code,
+    required this.read,
+    required this.locked,
+    required this.onTap,
+  });
+
+  final Story story;
+  final String code;
+  final bool read;
+  final bool locked;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return InkWell(
+      borderRadius: BorderRadius.circular(24),
+      onTap: onTap,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(24),
+                  child: story.cover == null
+                      ? const BookPlaceholder()
+                      : Image.asset(story.cover!, fit: BoxFit.cover),
+                ),
+                if (locked)
+                  PositionedDirectional(
+                    top: 10,
+                    end: 10,
+                    child: CircleAvatar(
+                      radius: 16,
+                      backgroundColor: Colors.black.withValues(alpha: 0.45),
+                      child: const Icon(Icons.lock_outline,
+                          size: 16, color: Colors.white),
+                    ),
+                  )
+                else if (read)
+                  PositionedDirectional(
+                    top: 10,
+                    end: 10,
+                    child: CircleAvatar(
+                      radius: 14,
+                      backgroundColor: Colors.black.withValues(alpha: 0.4),
+                      child: const Icon(Icons.check, size: 14, color: Colors.white),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            story.title(code),
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: theme.textTheme.titleSmall
+                ?.copyWith(fontWeight: FontWeight.w700, height: 1.35),
+          ),
+          Text(context.tr('minutesShort', {'n': '${story.minutes}'}),
+              style: theme.textTheme.bodySmall),
+        ],
+      ),
+    );
+  }
+}
+

@@ -6,9 +6,14 @@ import '../../core/billing/billing.dart';
 import '../../core/config/app_config.dart';
 import '../../core/data/stories.dart';
 import '../../core/l10n/strings.dart';
+import '../../core/models/story.dart';
 import '../../core/state/app_state.dart';
+import '../../core/theme/app_theme.dart';
+import '../../core/widgets/book_placeholder.dart';
 import '../reader/reader_page.dart';
 
+/// Tonight, as a child's bookshelf: the question on an illustration, then two
+/// shelves of picture-book covers. One decision: how long is the story tonight.
 class HomePage extends ConsumerWidget {
   const HomePage({super.key});
 
@@ -16,62 +21,275 @@ class HomePage extends ConsumerWidget {
     final all = ref.read(storyBankProvider).asData?.value;
     if (all == null) return;
     final billing = ref.read(billingProvider);
-    // Without billing keys nothing is gated; with them, tonight's story is
-    // picked from the free set so the free path is never blocked.
-    final pool = billing.gating
-        ? all.take(AppConfig.freeStories).toList()
-        : all;
-    final readIds = ref.read(storiesProvider).readIds;
-    final story = pickStory(pool, readIds, minutes);
+    final pool = billing.gating ? all.take(AppConfig.freeStories).toList() : all;
+    final story = pickStory(pool, ref.read(storiesProvider).readIds, minutes);
     await context.push('/reader', extra: ReaderArgs(story: story));
   }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final theme = Theme.of(context);
+    final code = Localizations.localeOf(context).languageCode;
     final bank = ref.watch(storyBankProvider);
-    final count = bank.asData?.value.length ?? 0;
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    final readIds = ref.watch(storiesProvider).readIds;
     return Scaffold(
-      appBar: AppBar(title: Text(context.tr('appName'))),
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              const Spacer(),
-              Text(context.tr('homeKicker'),
-                  style: theme.textTheme.labelLarge
-                      ?.copyWith(color: theme.colorScheme.primary)),
-              const SizedBox(height: 6),
-              Text(context.tr('homeSub'),
-                  style: theme.textTheme.headlineSmall
-                      ?.copyWith(fontWeight: FontWeight.w700)),
-              const SizedBox(height: 24),
-              FilledButton(
-                onPressed: () => _open(context, ref, 5),
-                child: Text(context.tr('pickFive')),
+      body: bank.when(
+        loading: () => const _MoonLoading(),
+        error: (_, _) => const _MoonLoading(),
+        data: (all) => CustomScrollView(
+          slivers: [
+            SliverToBoxAdapter(
+              child: _Hero(
+                minutesQuestion: context.tr('homeSub'),
+                kicker: context.tr('homeKicker'),
               ),
-              const SizedBox(height: 12),
-              FilledButton(
-                onPressed: () => _open(context, ref, 10),
-                child: Text(context.tr('pickTen')),
+            ),
+            for (final minutes in const [5, 10])
+              SliverToBoxAdapter(
+                child: _Shelf(
+                  label: minutes == 5
+                      ? context.tr('pickFive')
+                      : context.tr('pickTen'),
+                  stories: all.where((s) => s.minutes == minutes).toList(),
+                  code: code,
+                  readIds: readIds,
+                  dark: dark,
+                  onOpenStory: (s) => context.push('/reader',
+                      extra: ReaderArgs(story: s)),
+                  onPick: () => _open(context, ref, minutes),
+                ),
               ),
-              const SizedBox(height: 12),
-              Text(context.tr('pickHint'),
-                  style: theme.textTheme.bodyMedium,
-                  textAlign: TextAlign.center),
-              const Spacer(),
-              const SizedBox(height: 8),
-              TextButton(
-                onPressed: () => context.go('/library'),
-                child: Text(count == 0
-                    ? context.tr('libraryLink')
-                    : '${context.tr('libraryLink')} · ${context.tr('storiesCount', {'n': '$count'})}'),
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(24, 4, 24, 32),
+                child: TextButton(
+                  onPressed: () => context.go('/library'),
+                  child: Text(context.tr('libraryLink')),
+                ),
               ),
-            ],
-          ),
+            ),
+          ],
         ),
+      ),
+    );
+  }
+}
+
+class _Hero extends StatelessWidget {
+  const _Hero({required this.minutesQuestion, required this.kicker});
+  final String minutesQuestion;
+  final String kicker;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(32),
+        child: Stack(
+          children: [
+            Image.asset(
+              'assets/art/hero.webp',
+              width: double.infinity,
+              height: 300,
+              fit: BoxFit.cover,
+            ),
+            Positioned.fill(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [
+                      Colors.transparent,
+                      AppColors.indigoDeep.withValues(alpha: 0.15),
+                      AppColors.indigoDeep.withValues(alpha: 0.82),
+                    ],
+                    stops: const [0.35, 0.6, 1],
+                  ),
+                ),
+              ),
+            ),
+            Positioned(
+              left: 24,
+              right: 24,
+              bottom: 22,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(kicker,
+                      style: theme.textTheme.labelLarge
+                          ?.copyWith(color: AppColors.moonlight)),
+                  const SizedBox(height: 4),
+                  Text(
+                    minutesQuestion,
+                    style: theme.textTheme.headlineSmall?.copyWith(
+                      color: AppColors.cream,
+                      fontWeight: FontWeight.w800,
+                      height: 1.3,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// One shelf: a label, a horizontal row of covers, and the shelf line under it.
+class _Shelf extends StatelessWidget {
+  const _Shelf({
+    required this.label,
+    required this.stories,
+    required this.code,
+    required this.readIds,
+    required this.dark,
+    required this.onOpenStory,
+    required this.onPick,
+  });
+
+  final String label;
+  final List<Story> stories;
+  final String code;
+  final List<String> readIds;
+  final bool dark;
+  final void Function(Story) onOpenStory;
+  final VoidCallback onPick;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 12, 0, 4),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsetsDirectional.only(start: 8, end: 24),
+            child: InkWell(
+              borderRadius: BorderRadius.circular(12),
+              onTap: onPick,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 4),
+                child: Row(
+                  children: [
+                    Text(label,
+                        style: theme.textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.w800,
+                          color: dark ? AppColors.moonlight : AppColors.plum,
+                        )),
+                    const SizedBox(width: 8),
+                    Icon(Icons.chevron_right,
+                        size: 20,
+                        color: dark ? AppColors.moonlight : AppColors.plum),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          SizedBox(
+            height: 262,
+            child: ListView.separated(
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+              itemCount: stories.length,
+              separatorBuilder: (_, _) => const SizedBox(width: 14),
+              itemBuilder: (context, i) => _CoverCard(
+                story: stories[i],
+                code: code,
+                read: readIds.contains(stories[i].id),
+                onTap: () => onOpenStory(stories[i]),
+              ),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsetsDirectional.only(start: 8, end: 24),
+            child: Container(
+              height: 8,
+              decoration: BoxDecoration(
+                color: dark ? AppColors.indigoSoft : const Color(0xFFD9C6A2),
+                borderRadius: BorderRadius.circular(8),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _CoverCard extends StatelessWidget {
+  const _CoverCard({
+    required this.story,
+    required this.code,
+    required this.read,
+    required this.onTap,
+  });
+
+  final Story story;
+  final String code;
+  final bool read;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return SizedBox(
+      width: 124,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(18),
+        onTap: onTap,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            ClipRRect(
+              borderRadius: BorderRadius.circular(18),
+              child: story.cover == null
+                  ? const BookPlaceholder(radius: 18)
+                  : Image.asset(
+                      story.cover!,
+                      width: 124,
+                      height: 150,
+                      fit: BoxFit.cover,
+                    ),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              story.title(code),
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: theme.textTheme.bodyMedium
+                  ?.copyWith(fontWeight: FontWeight.w700, height: 1.3),
+            ),
+            Text(
+              context.tr('minutesShort', {'n': '${story.minutes}'}),
+              style: theme.textTheme.bodySmall,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _MoonLoading extends StatelessWidget {
+  const _MoonLoading();
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Image.asset('assets/art/moon.webp', width: 160, height: 160),
+          const SizedBox(height: 16),
+          Text(context.tr('homeKicker'),
+              style: Theme.of(context).textTheme.titleMedium),
+        ],
       ),
     );
   }
