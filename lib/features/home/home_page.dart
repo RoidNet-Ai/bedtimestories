@@ -92,60 +92,59 @@ class _Hero extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(32),
-        child: Stack(
-          children: [
-            Image.asset(
-              'assets/art/hero.webp',
-              width: double.infinity,
-              height: 236,
-              fit: BoxFit.cover,
-            ),
-            Positioned.fill(
-              child: DecoratedBox(
+        // The card takes the picture's own 16:9 shape, so the hero is never
+        // cropped: what the illustrator drew is what the parent sees.
+        child: AspectRatio(
+          aspectRatio: 16 / 9,
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              Image.asset('assets/art/hero.webp', fit: BoxFit.cover),
+              DecoratedBox(
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
                     colors: [
                       Colors.transparent,
-                      AppColors.indigoDeep.withValues(alpha: 0.15),
-                      AppColors.indigoDeep.withValues(alpha: 0.82),
+                      AppColors.indigoDeep.withValues(alpha: 0.18),
+                      AppColors.indigoDeep.withValues(alpha: 0.88),
                     ],
-                    stops: const [0.35, 0.6, 1],
+                    stops: const [0.32, 0.58, 1],
                   ),
                 ),
               ),
-            ),
-            Positioned(
-              left: 24,
-              right: 24,
-              bottom: 22,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(kicker,
-                      style: theme.textTheme.labelLarge
-                          ?.copyWith(color: AppColors.moonlight)),
-                  const SizedBox(height: 4),
-                  Text(
-                    minutesQuestion,
-                    style: theme.textTheme.headlineSmall?.copyWith(
-                      color: AppColors.cream,
-                      fontWeight: FontWeight.w800,
-                      height: 1.3,
+              Positioned(
+                left: 24,
+                right: 24,
+                bottom: 20,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(kicker,
+                        style: theme.textTheme.labelLarge
+                            ?.copyWith(color: AppColors.moonlight)),
+                    const SizedBox(height: 4),
+                    Text(
+                      minutesQuestion,
+                      style: theme.textTheme.headlineSmall?.copyWith(
+                        color: AppColors.cream,
+                        fontWeight: FontWeight.w800,
+                        height: 1.3,
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
   }
 }
 
-/// One shelf: a label, a horizontal row of covers, and the shelf line under it.
 class _Shelf extends StatelessWidget {
   const _Shelf({
     required this.label,
