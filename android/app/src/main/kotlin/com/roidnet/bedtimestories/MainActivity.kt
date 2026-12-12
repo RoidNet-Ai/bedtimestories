@@ -1,4 +1,4 @@
-package com.roidnet.qisas
+package com.roidnet.bedtimestories
 
 import io.flutter.embedding.android.FlutterActivity
 
