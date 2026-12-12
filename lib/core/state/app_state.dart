@@ -15,7 +15,6 @@ class StoriesProgress {
     this.disclaimerAccepted = false,
     this.textScale = 1.0,
     this.readIds = const <String>[],
-    this.paywallShown = false,
   });
 
   final String themeCode; // system | light | dark
@@ -24,7 +23,6 @@ class StoriesProgress {
   final bool disclaimerAccepted;
   final double textScale; // 1.0 | 1.2 | 1.4
   final List<String> readIds;
-  final bool paywallShown;
 
   StoriesProgress copyWith({
     String? themeCode,
@@ -33,7 +31,6 @@ class StoriesProgress {
     bool? disclaimerAccepted,
     double? textScale,
     List<String>? readIds,
-    bool? paywallShown,
   }) =>
       StoriesProgress(
         themeCode: themeCode ?? this.themeCode,
@@ -42,7 +39,6 @@ class StoriesProgress {
         disclaimerAccepted: disclaimerAccepted ?? this.disclaimerAccepted,
         textScale: textScale ?? this.textScale,
         readIds: readIds ?? this.readIds,
-        paywallShown: paywallShown ?? this.paywallShown,
       );
 
   Map<String, dynamic> toJson() => {
@@ -52,7 +48,6 @@ class StoriesProgress {
         'disclaimerAccepted': disclaimerAccepted,
         'textScale': textScale,
         'readIds': readIds,
-        'paywallShown': paywallShown,
       };
 
   static StoriesProgress fromJson(Map<String, dynamic> j) => StoriesProgress(
@@ -62,7 +57,6 @@ class StoriesProgress {
         disclaimerAccepted: j['disclaimerAccepted'] as bool? ?? false,
         textScale: (j['textScale'] as num?)?.toDouble() ?? 1.0,
         readIds: (j['readIds'] as List? ?? const []).cast<String>(),
-        paywallShown: j['paywallShown'] as bool? ?? false,
       );
 }
 
@@ -113,11 +107,6 @@ class StoriesNotifier extends Notifier<StoriesProgress> {
   Future<void> markRead(String id) async {
     if (state.readIds.contains(id)) return;
     state = state.copyWith(readIds: [...state.readIds, id]);
-    await _save();
-  }
-
-  Future<void> markPaywallShown() async {
-    state = state.copyWith(paywallShown: true);
     await _save();
   }
 

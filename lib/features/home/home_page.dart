@@ -7,7 +7,6 @@ import '../../core/config/app_config.dart';
 import '../../core/data/stories.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/state/app_state.dart';
-import '../paywall/paywall_page.dart';
 import '../reader/reader_page.dart';
 
 class HomePage extends ConsumerWidget {
@@ -32,17 +31,6 @@ class HomePage extends ConsumerWidget {
     final theme = Theme.of(context);
     final bank = ref.watch(storyBankProvider);
     final count = bank.asData?.value.length ?? 0;
-    final billing = ref.watch(billingProvider);
-    final progress = ref.watch(storiesProvider);
-
-    // The unlock is offered after value, never on open: three stories read.
-    if (billing.gating && !progress.paywallShown && progress.readIds.length >= 3) {
-      WidgetsBinding.instance.addPostFrameCallback((_) async {
-        final router = GoRouter.of(context);
-        await ref.read(storiesProvider.notifier).markPaywallShown();
-        router.push('/paywall', extra: const PaywallArgs(source: 'after_stories'));
-      });
-    }
     return Scaffold(
       appBar: AppBar(title: Text(context.tr('appName'))),
       body: SafeArea(
