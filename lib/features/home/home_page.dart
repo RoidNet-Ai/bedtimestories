@@ -92,7 +92,7 @@ class _Hero extends StatelessWidget {
             Image.asset(
               'assets/art/hero.webp',
               width: double.infinity,
-              height: 300,
+              height: 236,
               fit: BoxFit.cover,
             ),
             Positioned.fill(
@@ -164,7 +164,7 @@ class _Shelf extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 12, 0, 4),
+      padding: const EdgeInsets.fromLTRB(16, 6, 0, 2),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -192,10 +192,10 @@ class _Shelf extends StatelessWidget {
             ),
           ),
           SizedBox(
-            height: 262,
+            height: 208,
             child: ListView.separated(
               scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
               itemCount: stories.length,
               separatorBuilder: (_, _) => const SizedBox(width: 14),
               itemBuilder: (context, i) => _CoverCard(
@@ -230,6 +230,11 @@ class _CoverCard extends StatelessWidget {
     required this.onTap,
   });
 
+  /// One cover size for every story, illustrated or not, so a shelf is a row
+  /// of equal books rather than a broken line.
+  static const double width = 116;
+  static const double coverHeight = 145;
+
   final Story story;
   final String code;
   final bool read;
@@ -239,35 +244,30 @@ class _CoverCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return SizedBox(
-      width: 124,
+      width: width,
       child: InkWell(
         borderRadius: BorderRadius.circular(18),
         onTap: onTap,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
           children: [
-            ClipRRect(
-              borderRadius: BorderRadius.circular(18),
-              child: story.cover == null
-                  ? const BookPlaceholder(radius: 18)
-                  : Image.asset(
-                      story.cover!,
-                      width: 124,
-                      height: 150,
-                      fit: BoxFit.cover,
-                    ),
+            SizedBox(
+              width: width,
+              height: coverHeight,
+              child: CoverArt(cover: story.cover, radius: 18),
             ),
             const SizedBox(height: 6),
             Text(
               story.title(code),
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
-              style: theme.textTheme.bodyMedium
+              style: theme.textTheme.bodySmall
                   ?.copyWith(fontWeight: FontWeight.w700, height: 1.3),
             ),
             Text(
               context.tr('minutesShort', {'n': '${story.minutes}'}),
-              style: theme.textTheme.bodySmall,
+              style: theme.textTheme.labelSmall,
             ),
           ],
         ),
@@ -285,8 +285,8 @@ class _MoonLoading extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Image.asset('assets/art/moon.webp', width: 160, height: 160),
-          const SizedBox(height: 16),
+          Image.asset('assets/art/moon.webp', width: 150, height: 150),
+          const SizedBox(height: 14),
           Text(context.tr('homeKicker'),
               style: Theme.of(context).textTheme.titleMedium),
         ],

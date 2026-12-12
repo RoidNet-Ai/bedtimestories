@@ -22,19 +22,53 @@ class BookPlaceholder extends StatelessWidget {
               ? const [Color(0xFF252B4E), Color(0xFF1A1E38)]
               : const [Color(0xFFF6EBD4), Color(0xFFEADCC0)],
         ),
-        border: Border.all(color: tint.withValues(alpha: 0.22)),
       ),
       child: Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.nightlight_round, size: 26, color: tint.withValues(alpha: 0.6)),
+            Icon(Icons.nightlight_round,
+                size: 26, color: tint.withValues(alpha: 0.6)),
             const SizedBox(height: 8),
             Icon(Icons.auto_stories_outlined,
                 size: 16, color: tint.withValues(alpha: 0.35)),
           ],
         ),
       ),
+    );
+  }
+}
+
+/// One cover, whatever the story has: a real illustration or the placeholder.
+/// Both fill the same box with the same rounded outline, so a shelf row and
+/// the library grid never show tiles of different sizes.
+class CoverArt extends StatelessWidget {
+  const CoverArt({super.key, required this.cover, this.radius = 22});
+  final String? cover;
+  final double radius;
+
+  @override
+  Widget build(BuildContext context) {
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    final tint = dark ? AppColors.moonlight : AppColors.plum;
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        ClipRRect(
+          borderRadius: BorderRadius.circular(radius),
+          child: cover == null
+              ? BookPlaceholder(radius: radius)
+              : Image.asset(cover!, fit: BoxFit.cover),
+        ),
+        IgnorePointer(
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(radius),
+              border: Border.all(color: tint.withValues(alpha: 0.22)),
+            ),
+          ),
+        ),
+      ],
     );
   }
 }

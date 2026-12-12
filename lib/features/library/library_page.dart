@@ -107,12 +107,7 @@ class _BookCard extends StatelessWidget {
             child: Stack(
               fit: StackFit.expand,
               children: [
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(24),
-                  child: story.cover == null
-                      ? const BookPlaceholder()
-                      : Image.asset(story.cover!, fit: BoxFit.cover),
-                ),
+                CoverArt(cover: story.cover, radius: 24),
                 if (locked)
                   PositionedDirectional(
                     top: 10,
