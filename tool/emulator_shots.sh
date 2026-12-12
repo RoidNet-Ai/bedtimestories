@@ -10,15 +10,12 @@ mkdir -p "$out"
 shot() { adb exec-out screencap -p > "$out/$1.png" || true; echo "captured $1"; }
 tap() { adb shell input tap "$1" "$2" || true; sleep "${3:-2}"; }
 
-# Tap the first on-screen node whose text or description matches, so the walk
-# survives small layout changes. Falls back to coordinates when semantics are
-# not exposed.
-tap_text() {
-  local pattern="$1" fallback_x="$2" fallback_y="$3" wait="${4:-3}"
+# The first on-screen node whose text or description matches, printed as "x y".
+find_node() {
+  local pattern="$1"
   adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
   adb pull /sdcard/ui.xml /tmp/ui.xml >/dev/null 2>&1 || true
-  local coords
-  coords=$(python3 - "$pattern" <<'PY'
+  python3 - "$pattern" <<'PY'
 import re, sys, xml.etree.ElementTree as ET
 try:
     root = ET.parse('/tmp/ui.xml').getroot()
@@ -33,7 +30,28 @@ for node in root.iter('node'):
               (int(m.group(2)) + int(m.group(4))) // 2)
         break
 PY
-)
+}
+
+# A cold debug build on a slow emulator can take a minute to become tappable,
+# so wait for the node instead of tapping a screen that is still drawing.
+wait_node() {
+  local pattern="$1" limit="${2:-150}" t=0 coords
+  while [ "$t" -lt "$limit" ]; do
+    coords=$(find_node "$pattern")
+    if [ -n "$coords" ]; then
+      echo "'$pattern' is on screen after ${t}s"
+      return 0
+    fi
+    sleep 3
+    t=$((t + 3))
+  done
+  echo "'$pattern' never appeared"
+  return 1
+}
+
+tap_text() {
+  local pattern="$1" fallback_x="$2" fallback_y="$3" wait="${4:-3}" coords
+  coords=$(find_node "$pattern")
   if [ -n "$coords" ]; then
     echo "tap '$pattern' at $coords"
     adb shell input tap $coords || true
@@ -71,32 +89,37 @@ adb install -r build/app/outputs/flutter-apk/app-debug.apk
 
 echo "launching"
 adb shell monkey -p "$pkg" -c android.intent.category.LAUNCHER 1 || adb shell am start -W -n "$pkg/.MainActivity" || true
-sleep 14
+
+# Welcome, the one-time disclaimer, then home.
+wait_node 'لنبدأ|Start' 240
 shot 01-first-screen
-
-# Intro, then the main screens. Coordinates are for a 1080x2400 emulator.
-tap_text 'لنبدأ|Start' 540 2150 4
+tap_text 'لنبدأ|Start' 540 1900 5
+wait_node 'فهمت|I understand|أوافق' 90
 shot 02-second-step
-tap_text 'أوافق|I understand|فهمت|Accept' 540 1800 4
-shot 03-after-intro
+tap_text 'فهمت|I understand|أوافق' 540 1700 6
 
-tap 900 2300 3; shot 04-home
-
-# The hero card is tonight's story: open it and turn a page.
-tap 540 760 5
-shot 05-reader
-tap 900 1200 3
-shot 06-reader-page2
+# Tonight's story: the hero card opens the reader, then a page turn.
+wait_node 'كم دقيقة|دقائق|tonight' 120
+shot 03-home
+tap 540 760 6
+wait_node 'التالي|Next' 90
+shot 04-reader
+tap_text 'التالي|Next' 900 2250 4
+shot 05-reader-page2
 adb shell input keyevent 4 || true
-sleep 3
+sleep 4
 
-# Library: the first locked cover opens the purchase sheet.
-tap 540 2300 3; shot 07-library
-tap_text 'مقفل|locked' 800 700 5
-shot 08-purchase
+# Library, then a locked cover, which should open the purchase sheet.
+tap_text '^الحكايات$|^Library$' 540 2300 5
+wait_node 'مقفل|locked' 90
+shot 06-library
+tap_text 'مقفل|locked' 800 700 6
+wait_node 'افتح كل الحكايات|Unlock' 90
+shot 07-purchase
 adb shell input keyevent 4 || true
-sleep 3
+sleep 4
 
-tap 180 2300 3; shot 09-settings
+tap_text '^الإعدادات$|^Settings$' 180 2300 5
+shot 08-settings
 
 ls -la "$out"
