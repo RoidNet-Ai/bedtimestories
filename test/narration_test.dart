@@ -1,0 +1,203 @@
+// Narration delivery: bundled clips play instantly, the rest are fetched once
+// and cached, and the reader says so instead of showing a dead player.
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:bedtimestories/core/audio/narration_player.dart';
+import 'package:bedtimestories/core/audio/narration_source.dart';
+import 'package:bedtimestories/core/config/narration_config.dart';
+import 'package:bedtimestories/core/data/stories.dart';
+import 'package:bedtimestories/core/models/story.dart';
+import 'package:bedtimestories/core/state/app_state.dart';
+import 'package:bedtimestories/features/reader/reader_page.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+/// Stands in for the real player: the reader is what is under test here, and
+/// no audio device exists in a widget test.
+class _FakeNarration extends NarrationController {
+  _FakeNarration(this._initial);
+  final NarrationState _initial;
+  @override
+  NarrationState build() => _initial;
+  @override
+  Future<void> load(String storyId) async {}
+  @override
+  Future<void> toggle() async {}
+  @override
+  Future<void> stop() async {}
+}
+
+void main() {
+  group('resolver', () {
+    late Directory cache;
+
+    setUp(() {
+      cache = Directory.systemTemp.createTempSync('narration_test');
+    });
+
+    tearDown(() {
+      if (cache.existsSync()) cache.deleteSync(recursive: true);
+    });
+
+    NarrationResolver resolver({
+      Set<String>? bundled,
+      http.Client? client,
+      String base = 'https://example.test/narration/',
+    }) =>
+        NarrationResolver(
+          bundled: bundled,
+          client: client,
+          remoteBaseUrl: base,
+          cacheDirectory: () async => cache,
+        );
+
+    test('a bundled clip resolves to the asset, with no network', () async {
+      var called = false;
+      final r = resolver(
+        bundled: {NarrationConfig.assetPath('s01')},
+        client: MockClient((_) async {
+          called = true;
+          return http.Response('', 200);
+        }),
+      );
+      final source = await r.resolve('s01');
+      expect(source!.kind, NarrationSourceKind.asset);
+      expect(source.path, 'assets/stories/audio/s01.m4a');
+      expect(called, isFalse);
+    });
+
+    test('an unbundled clip downloads once, then comes from the cache',
+        () async {
+      var hits = 0;
+      final r = resolver(
+        bundled: {NarrationConfig.assetPath('s01')},
+        client: MockClient((request) async {
+          hits++;
+          expect(request.url.path, endsWith('/s11.m4a'));
+          return http.Response.bytes(List<int>.filled(2048, 7), 200);
+        }),
+      );
+      final first = await r.resolve('s11');
+      expect(first!.kind, NarrationSourceKind.cache);
+      expect(File(first.path).lengthSync(), 2048);
+
+      final second = await r.resolve('s11');
+      expect(second!.kind, NarrationSourceKind.cache);
+      expect(second.path, first.path);
+      expect(hits, 1, reason: 'the second open must not hit the network');
+    });
+
+    test('a failed download leaves nothing behind and reports unavailable',
+        () async {
+      final r = resolver(
+        bundled: const {},
+        client: MockClient((_) async => http.Response('nope', 404)),
+      );
+      expect(await r.resolve('s12'), isNull);
+      expect(cache.listSync(), isEmpty);
+    });
+
+    test('no network and no remote base means unavailable, not a crash',
+        () async {
+      final r = resolver(
+        bundled: const {},
+        base: '',
+        client: MockClient((_) async => throw const SocketException('offline')),
+      );
+      expect(await r.resolve('s13'), isNull);
+    });
+
+    test('progress is reported while downloading', () async {
+      final seen = <double>[];
+      final r = resolver(
+        bundled: const {},
+        client: MockClient(
+            (_) async => http.Response.bytes(List<int>.filled(100, 1), 200)),
+      );
+      await r.resolve('s14', onProgress: seen.add);
+      expect(seen, isNotEmpty);
+      expect(seen.last, 1);
+    });
+  });
+
+  group('reader bar', () {
+    late List<Story> stories;
+    late Story story;
+
+    setUp(() async {
+      final bank =
+          jsonDecode(File('assets/stories/stories.json').readAsStringSync())
+              as Map<String, dynamic>;
+      stories = (bank['stories'] as List)
+          .map((e) => Story.fromJson(e as Map<String, dynamic>))
+          .toList();
+      story = stories.first;
+    });
+
+    Future<void> pump(WidgetTester t, NarrationState state) async {
+      SharedPreferences.setMockInitialValues({
+        'bedtimestories_progress_v1':
+            '{"onboarded":true,"disclaimerAccepted":true,"localeCode":"ar"}',
+      });
+      final prefs = await SharedPreferences.getInstance();
+      final container = ProviderContainer(overrides: [
+        prefsProvider.overrideWithValue(prefs),
+        storyBankProvider.overrideWith((ref) async => stories),
+        narrationProvider.overrideWith(() => _FakeNarration(state)),
+      ]);
+      addTearDown(container.dispose);
+      t.view.physicalSize = const Size(1170, 2532);
+      t.view.devicePixelRatio = 3;
+      addTearDown(t.view.reset);
+      await t.pumpWidget(UncontrolledProviderScope(
+        container: container,
+        child: MaterialApp(
+          locale: const Locale('ar'),
+          supportedLocales: const [Locale('ar'), Locale('en')],
+          localizationsDelegates: GlobalMaterialLocalizations.delegates,
+          home: ReaderPage(args: ReaderArgs(story: story)),
+        ),
+      ));
+      await t.pump(const Duration(milliseconds: 200));
+    }
+
+    testWidgets('a downloading clip shows a disabled control, not a player',
+        (t) async {
+      await pump(
+          t,
+          const NarrationState(
+              phase: NarrationPhase.loading, downloadProgress: 0.4));
+      expect(find.text('جارٍ تحميل الصوت'), findsOneWidget);
+      final disabled =
+          find.byWidgetPredicate((w) => w is IconButton && w.onPressed == null);
+      expect(disabled, findsOneWidget);
+      expect(find.byType(Slider), findsNothing);
+    });
+
+    testWidgets('a ready clip shows play and a scrubber', (t) async {
+      await pump(
+        t,
+        const NarrationState(
+          phase: NarrationPhase.ready,
+          duration: Duration(minutes: 4, seconds: 24),
+          position: Duration(minutes: 1, seconds: 12),
+        ),
+      );
+      expect(find.text('جارٍ تحميل الصوت'), findsNothing);
+      expect(find.byType(Slider), findsOneWidget);
+      expect(find.text('01:12'), findsOneWidget);
+      expect(find.byIcon(Icons.play_arrow), findsOneWidget);
+    });
+
+    testWidgets('a story with no narration shows nothing', (t) async {
+      await pump(t, const NarrationState(phase: NarrationPhase.unavailable));
+      expect(find.byType(Slider), findsNothing);
+      expect(find.text('جارٍ تحميل الصوت'), findsNothing);
+    });
+  });
+}

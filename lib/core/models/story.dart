@@ -11,6 +11,10 @@ class Story {
     required this.promptsEn,
     this.cover,
     this.scenes = const <String>[],
+    this.ageBand = '5-7',
+    this.theme = 'family',
+    this.moralAr = '',
+    this.moralEn = '',
   });
 
   final String id;
@@ -24,6 +28,19 @@ class Story {
   /// Bundled illustrations, if this story has them yet.
   final String? cover;
   final List<String> scenes;
+
+  /// '3-5', '5-7' or '7-9'. The library groups by this.
+  final String ageBand;
+
+  /// One of the catalogue themes (animals, kindness, honesty, courage, family,
+  /// patience, sharing, nature, going-to-sleep, heritage).
+  final String theme;
+
+  /// The story's one moral, a single line, shown at the end.
+  final String moralAr;
+  final String moralEn;
+
+  String moral(String code) => code == 'en' ? moralEn : moralAr;
 
   String title(String code) => code == 'en' ? titleEn : titleAr;
   List<String> prompts(String code) => code == 'en' ? promptsEn : promptsAr;
@@ -48,6 +65,10 @@ class Story {
         pages: (j['pages'] as List).cast<String>(),
         promptsAr: (j['promptsAr'] as List).cast<String>(),
         promptsEn: (j['promptsEn'] as List).cast<String>(),
+        ageBand: j['ageBand'] as String? ?? '5-7',
+        theme: j['theme'] as String? ?? 'family',
+        moralAr: j['moralAr'] as String? ?? '',
+        moralEn: j['moralEn'] as String? ?? '',
         cover: (j['art'] as Map<String, dynamic>?)?['cover'] as String?,
         scenes: ((j['art'] as Map<String, dynamic>?)?['scenes'] as List?)
                 ?.cast<String>() ??

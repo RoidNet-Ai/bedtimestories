@@ -4,60 +4,105 @@ import 'package:audio_session/audio_session.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:just_audio/just_audio.dart';
 
-import '../config/narration_config.dart';
+import 'narration_source.dart';
+
+/// Where a story's narration is in its life cycle.
+enum NarrationPhase {
+  /// Nothing asked for yet.
+  idle,
+
+  /// Looking for the file, or downloading it for the first time.
+  loading,
+
+  /// A player is loaded and ready.
+  ready,
+
+  /// No narration for this story: no bundled file and no download available.
+  unavailable,
+}
 
 /// Narration state for one story.
 class NarrationState {
   const NarrationState({
-    this.available = false,
+    this.phase = NarrationPhase.idle,
     this.playing = false,
     this.position = Duration.zero,
     this.duration = Duration.zero,
-    this.error = false,
+    this.downloadProgress = 0,
   });
 
-  final bool available;
+  final NarrationPhase phase;
   final bool playing;
   final Duration position;
   final Duration duration;
-  final bool error;
+
+  /// 0..1 while a first-time download runs; 0 when it is not downloading.
+  final double downloadProgress;
+
+  bool get available => phase == NarrationPhase.ready;
+  bool get loading => phase == NarrationPhase.loading;
 
   double get progress => duration.inMilliseconds == 0
       ? 0
       : (position.inMilliseconds / duration.inMilliseconds).clamp(0.0, 1.0);
 
   NarrationState copyWith({
-    bool? available,
+    NarrationPhase? phase,
     bool? playing,
     Duration? position,
     Duration? duration,
-    bool? error,
+    double? downloadProgress,
   }) =>
       NarrationState(
-        available: available ?? this.available,
+        phase: phase ?? this.phase,
         playing: playing ?? this.playing,
         position: position ?? this.position,
         duration: duration ?? this.duration,
-        error: error ?? this.error,
+        downloadProgress: downloadProgress ?? this.downloadProgress,
       );
 }
 
-/// Plays the bundled narration for a story.
+/// Plays a story's narration.
 ///
 /// The audio session is configured for spoken playback, so the story keeps
-/// playing with the screen off. A story with no audio file reports
-/// `available: false` and the reader hides the controls instead of failing.
+/// playing with the screen off. Bundled clips start instantly; a story whose
+/// clip is not bundled is downloaded once, on first open, and cached. While
+/// that happens the reader shows a disabled control, never a broken player.
 class NarrationController extends Notifier<NarrationState> {
   AudioPlayer? _player;
   StreamSubscription<Duration>? _posSub;
   StreamSubscription<Duration?>? _durSub;
   StreamSubscription<PlayerState>? _stateSub;
+  int _loadToken = 0;
 
   @override
   NarrationState build() => const NarrationState();
 
   Future<void> load(String storyId) async {
+    final token = ++_loadToken;
     await _disposePlayer();
+    state = const NarrationState(phase: NarrationPhase.loading);
+
+    NarrationSource? source;
+    try {
+      source = await ref.read(narrationResolverProvider).resolve(
+        storyId,
+        onProgress: (fraction) {
+          if (token == _loadToken) {
+            state = state.copyWith(downloadProgress: fraction);
+          }
+        },
+      );
+    } catch (_) {
+      source = null;
+    }
+    if (token != _loadToken) return;
+
+    if (source == null) {
+      state = const NarrationState(phase: NarrationPhase.unavailable);
+      return;
+    }
+
     final player = AudioPlayer();
     _player = player;
     try {
@@ -66,34 +111,33 @@ class NarrationController extends Notifier<NarrationState> {
     } catch (_) {
       // Session configuration is best effort; playback still works without it.
     }
-    for (final asset in [
-      NarrationConfig.m4aPath(storyId),
-      NarrationConfig.oggPath(storyId),
-    ]) {
-      try {
-        await player.setAsset(asset);
-        _posSub =
-            player.positionStream.listen((p) => state = state.copyWith(position: p));
-        _durSub = player.durationStream.listen(
-            (d) => state = state.copyWith(duration: d ?? Duration.zero));
-        _stateSub = player.playerStateStream.listen((s) {
-          state = state.copyWith(
-            playing:
-                s.playing && s.processingState != ProcessingState.completed,
-            position: player.position,
-          );
-        });
-        state = state.copyWith(
-          available: true,
-          duration: player.duration ?? Duration.zero,
-          error: false,
-        );
+
+    try {
+      final loaded = switch (source.kind) {
+        NarrationSourceKind.asset => await player.setAsset(source.path),
+        NarrationSourceKind.cache => await player.setFilePath(source.path),
+      };
+      if (token != _loadToken) {
+        await player.dispose();
         return;
-      } catch (_) {
-        // Try the next container: iOS needs m4a, Android is happy with both.
       }
+      _posSub =
+          player.positionStream.listen((p) => state = state.copyWith(position: p));
+      _durSub = player.durationStream.listen(
+          (d) => state = state.copyWith(duration: d ?? Duration.zero));
+      _stateSub = player.playerStateStream.listen((s) {
+        state = state.copyWith(
+          playing: s.playing && s.processingState != ProcessingState.completed,
+          position: player.position,
+        );
+      });
+      state = NarrationState(
+        phase: NarrationPhase.ready,
+        duration: loaded ?? Duration.zero,
+      );
+    } catch (_) {
+      state = const NarrationState(phase: NarrationPhase.unavailable);
     }
-    state = const NarrationState(available: false);
   }
 
   Future<void> toggle() async {
@@ -127,7 +171,6 @@ class NarrationController extends Notifier<NarrationState> {
     _durSub = null;
     _stateSub = null;
   }
-
 }
 
 final narrationProvider = NotifierProvider<NarrationController, NarrationState>(

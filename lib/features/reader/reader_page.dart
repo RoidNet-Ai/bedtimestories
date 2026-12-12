@@ -26,19 +26,23 @@ class ReaderPage extends ConsumerStatefulWidget {
 class _ReaderPageState extends ConsumerState<ReaderPage> {
   int _index = 0;
   bool _ended = false;
+  late final NarrationController _narration;
 
   @override
   void initState() {
     super.initState();
+    // Held so the reader can stop the narration after it is unmounted: reading
+    // a provider from dispose() is unsafe.
+    _narration = ref.read(narrationProvider.notifier);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       ref.read(storiesProvider.notifier).markRead(widget.args.story.id);
-      ref.read(narrationProvider.notifier).load(widget.args.story.id);
+      _narration.load(widget.args.story.id);
     });
   }
 
   @override
   void dispose() {
-    ref.read(narrationProvider.notifier).stop();
+    _narration.stop();
     super.dispose();
   }
 
@@ -123,8 +127,10 @@ class _ReaderPageState extends ConsumerState<ReaderPage> {
   }
 }
 
-/// Play, pause and scrub for the story's narration. Hidden entirely when the
-/// story has no audio file yet, so the reader never shows a dead control.
+/// Play, pause and scrub for the story's narration. While a clip is being
+/// fetched for the first time the control stays disabled and says so; a story
+/// with no narration at all shows nothing, so the reader never has a dead
+/// player in it.
 class _NarrationBar extends ConsumerWidget {
   const _NarrationBar();
 
@@ -137,8 +143,34 @@ class _NarrationBar extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final narration = ref.watch(narrationProvider);
-    if (!narration.available) return const SizedBox.shrink();
     final theme = Theme.of(context);
+    if (narration.loading) {
+      return Row(
+        children: [
+          IconButton.filledTonal(
+            onPressed: null,
+            icon: const SizedBox(
+              width: 18,
+              height: 18,
+              child: CircularProgressIndicator(strokeWidth: 2),
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Text(
+              context.tr('audioLoading'),
+              style: theme.textTheme.labelLarge?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ),
+          ),
+          if (narration.downloadProgress > 0)
+            Text('${(narration.downloadProgress * 100).round()}%',
+                style: theme.textTheme.labelMedium),
+        ],
+      );
+    }
+    if (!narration.available) return const SizedBox.shrink();
     return Row(
       children: [
         IconButton.filledTonal(
@@ -180,7 +212,27 @@ class _End extends StatelessWidget {
             textAlign: TextAlign.center,
             style: theme.textTheme.headlineSmall
                 ?.copyWith(fontWeight: FontWeight.w700)),
-        const SizedBox(height: 24),
+        const SizedBox(height: 18),
+        if (story.moral(code).trim().isNotEmpty)
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(18),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(context.tr('moralTitle'),
+                      style: theme.textTheme.labelLarge?.copyWith(
+                          color: theme.colorScheme.primary,
+                          fontWeight: FontWeight.w700)),
+                  const SizedBox(height: 6),
+                  Text(story.moral(code),
+                      style: theme.textTheme.titleMedium
+                          ?.copyWith(height: 1.6, fontWeight: FontWeight.w600)),
+                ],
+              ),
+            ),
+          ),
+        const SizedBox(height: 12),
         Card(
           child: Padding(
             padding: const EdgeInsets.all(18),

@@ -16,8 +16,22 @@ class NarrationConfig {
       'Modern Standard Arabic, slow and calm, soft smile in the voice, '
       'gentle pauses between sentences, soothing rather than dramatic.';
 
-  /// Bundled audio for a story id, preferring the AAC file on iOS, which
-  /// cannot decode Ogg/Opus.
-  static String oggPath(String storyId) => 'assets/stories/audio/$storyId.ogg';
-  static String m4aPath(String storyId) => 'assets/stories/audio/$storyId.m4a';
+  /// The first stories ship with the app: small, instant, work offline.
+  static const String assetDir = 'assets/stories/audio';
+
+  /// Everything after them is fetched once, the first time the story is
+  /// opened, and kept in a small cache. Hundred stories would otherwise add
+  /// hundreds of megabytes to the download. AAC in an m4a container plays on
+  /// both iOS and Android, so one file serves both platforms.
+  static const String remoteBaseUrl =
+      'https://raw.githubusercontent.com/RoidNet-Ai/bedtimestories/main/narration/';
+
+  /// Where downloaded clips are cached, under the app's support directory.
+  static const String cacheFolder = 'narration';
+
+  static String fileName(String storyId) => '$storyId.m4a';
+
+  static String assetPath(String storyId) => '$assetDir/${fileName(storyId)}';
+
+  static String remoteUrl(String storyId) => '$remoteBaseUrl${fileName(storyId)}';
 }

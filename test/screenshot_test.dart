@@ -3,6 +3,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:bedtimestories/core/audio/narration_player.dart';
 import 'package:bedtimestories/core/data/stories.dart';
 import 'package:bedtimestories/core/models/story.dart';
 import 'package:bedtimestories/core/state/app_state.dart';
@@ -36,6 +37,21 @@ Future<void> _loadFonts() async {
 
 final bool _runShots = Platform.environment['STORE_SHOTS'] == '1';
 
+/// The screenshots render the player's states directly; no audio device exists
+/// in a test, so the real controller is stubbed.
+class _FakeNarration extends NarrationController {
+  _FakeNarration(this._initial);
+  final NarrationState _initial;
+  @override
+  NarrationState build() => _initial;
+  @override
+  Future<void> load(String storyId) async {}
+  @override
+  Future<void> toggle() async {}
+  @override
+  Future<void> stop() async {}
+}
+
 /// Widget tests decode images on a real event loop, so give the assets time
 /// inside runAsync before taking a golden.
 Future<void> _settle(WidgetTester t) async {
@@ -68,6 +84,12 @@ void main() {
     final container = ProviderContainer(overrides: [
       prefsProvider.overrideWithValue(prefs),
       storyBankProvider.overrideWith((ref) async => stories),
+      narrationProvider.overrideWith(() => _FakeNarration(const NarrationState(
+            phase: NarrationPhase.ready,
+            playing: true,
+            duration: Duration(minutes: 4, seconds: 24),
+            position: Duration(minutes: 1, seconds: 12),
+          ))),
     ]);
     addTearDown(container.dispose);
     t.view.physicalSize = const Size(1170, 2532);
@@ -106,5 +128,31 @@ void main() {
     await _settle(t);
     await expectLater(find.byType(MaterialApp),
         matchesGoldenFile('screenshots/ar/reader.png'));
+
+    // A story whose narration is still being fetched the first time it opens:
+    // a disabled control that says so, never a broken player.
+    final loadingContainer = ProviderContainer(overrides: [
+      prefsProvider.overrideWithValue(prefs),
+      storyBankProvider.overrideWith((ref) async => stories),
+      narrationProvider.overrideWith(() => _FakeNarration(const NarrationState(
+            phase: NarrationPhase.loading,
+            downloadProgress: 0.42,
+          ))),
+    ]);
+    addTearDown(loadingContainer.dispose);
+    await t.pumpWidget(UncontrolledProviderScope(
+      container: loadingContainer,
+      child: MaterialApp(
+        debugShowCheckedModeBanner: false,
+        locale: const Locale('ar'),
+        supportedLocales: const [Locale('ar'), Locale('en')],
+        localizationsDelegates: GlobalMaterialLocalizations.delegates,
+        theme: AppTheme.build(Brightness.dark, arabic: true),
+        home: ReaderPage(args: ReaderArgs(story: story)),
+      ),
+    ));
+    await _settle(t);
+    await expectLater(find.byType(MaterialApp),
+        matchesGoldenFile('screenshots/ar/reader_loading.png'));
   });
 }

@@ -19,6 +19,8 @@ dependencies:
   shared_preferences: ^2.5.6
   url_launcher: ^6.3.3
   share_plus: ^13.3.1
+  http: ^1.2.2
+  path_provider: ^2.1.5
   package_info_plus: ^10.2.2
   in_app_review: ^2.0.12
   flutter_localizations:
