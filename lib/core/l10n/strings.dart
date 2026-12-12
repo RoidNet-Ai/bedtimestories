@@ -65,7 +65,7 @@ class Strings {
       // library
       'libraryTitle': 'كل الحكايات',
       'librarySub': 'اختر حكاية بنفسك. الحكايات التي قرأتها سابقًا معلّمة.',
-      'libraryFree': '{n} من {m} حكاية مجانية، وتبقى مجانية.',
+      'libraryFree': '{n} حكاية مجانية من {m}، وتبقى مجانية.',
       'readTag': 'قُرئت',
       // disclaimer
       'disclaimerTitle': 'قبل أن نبدأ',
