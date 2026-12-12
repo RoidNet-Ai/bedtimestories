@@ -53,6 +53,17 @@ adb shell wm size || true
 # The stock launcher ANRs on a cold, slow emulator and covers the app with a
 # dialog. Our app does not need it.
 adb shell am force-stop com.google.android.apps.nexuslauncher || true
+# Arabic, the way a parent here will run it. The framework restarts once.
+adb root >/dev/null 2>&1 || true
+sleep 2
+adb shell setprop persist.sys.locale ar-SA || true
+adb shell setprop persist.sys.language ar || true
+adb shell setprop persist.sys.country SA || true
+adb shell stop || true
+sleep 2
+adb shell start || true
+adb wait-for-device
+sleep 20
 adb shell settings put global anr_show_background 0 || true
 
 echo "installing"
@@ -64,9 +75,9 @@ sleep 14
 shot 01-first-screen
 
 # Intro, then the main screens. Coordinates are for a 1080x2400 emulator.
-tap_text 'Start|ابدأ|لنبدأ' 540 2150 4
+tap_text 'لنبدأ|Start' 540 2150 4
 shot 02-second-step
-tap_text 'Accept|أوافق|موافق|Continue|متابعة' 540 2150 4
+tap_text 'أوافق|I understand|فهمت|Accept' 540 1800 4
 shot 03-after-intro
 
 tap 900 2300 3; shot 04-home
