@@ -47,6 +47,19 @@ and asserts the resolved style is Almarai.
   unconfigured and nothing is gated; an empty offering shows a message and a way
   out rather than a dead button. `test/free_path_test.dart` covers that.
 
+## Narration
+- One narrator for the whole catalogue: voice and delivery style live in
+  `lib/core/config/narration_config.dart` (voice `Sulafat`, warm bedtime
+  storyteller, Modern Standard Arabic, fixed style).
+- Audio is bundled per story as `assets/stories/audio/sNN.ogg` (mono Opus
+  48 kbps) with an `sNN.m4a` twin for iOS, which cannot decode Ogg/Opus.
+- `scripts/build_audio.sh <wav-dir>` turns narrator WAVs into both files.
+- The reader shows play, pause and scrub only when a story actually has audio;
+  the session is configured for spoken playback and iOS declares the audio
+  background mode, so a story keeps playing with the screen off.
+- No runtime fetching. When the catalogue is large enough to justify it, the
+  switch is per-story download on first open, not before.
+
 ## Technical
 - Flutter, Riverpod, GoRouter, shared_preferences. Offline, no account.
 - Arabic and English UI strings; stories are Arabic only.

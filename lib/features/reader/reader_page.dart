@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/audio/narration_player.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/models/story.dart';
 import '../../core/state/app_state.dart';
@@ -31,7 +32,14 @@ class _ReaderPageState extends ConsumerState<ReaderPage> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       ref.read(storiesProvider.notifier).markRead(widget.args.story.id);
+      ref.read(narrationProvider.notifier).load(widget.args.story.id);
     });
+  }
+
+  @override
+  void dispose() {
+    ref.read(narrationProvider.notifier).stop();
+    super.dispose();
   }
 
   void _next() {
@@ -101,7 +109,8 @@ class _ReaderPageState extends ConsumerState<ReaderPage> {
                         ),
                       ),
                     ),
-                    const SizedBox(height: 12),
+                    const _NarrationBar(),
+                    const SizedBox(height: 8),
                     FilledButton(
                       onPressed: _next,
                       child: Text(context.tr('next')),
@@ -110,6 +119,45 @@ class _ReaderPageState extends ConsumerState<ReaderPage> {
                 ),
         ),
       ),
+    );
+  }
+}
+
+/// Play, pause and scrub for the story's narration. Hidden entirely when the
+/// story has no audio file yet, so the reader never shows a dead control.
+class _NarrationBar extends ConsumerWidget {
+  const _NarrationBar();
+
+  static String _clock(Duration d) {
+    final m = d.inMinutes.toString().padLeft(2, '0');
+    final s = (d.inSeconds % 60).toString().padLeft(2, '0');
+    return '$m:$s';
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final narration = ref.watch(narrationProvider);
+    if (!narration.available) return const SizedBox.shrink();
+    final theme = Theme.of(context);
+    return Row(
+      children: [
+        IconButton.filledTonal(
+          onPressed: () => ref.read(narrationProvider.notifier).toggle(),
+          icon: Icon(narration.playing ? Icons.pause : Icons.play_arrow),
+        ),
+        Expanded(
+          child: Slider(
+            value: narration.progress,
+            onChanged: (v) => ref.read(narrationProvider.notifier).seek(
+                  Duration(
+                      milliseconds:
+                          (v * narration.duration.inMilliseconds).round()),
+                ),
+          ),
+        ),
+        Text(_clock(narration.position),
+            style: theme.textTheme.labelMedium),
+      ],
     );
   }
 }

@@ -14,6 +14,8 @@ dependencies:
   flutter_riverpod: ^3.5.0
   go_router: ^18.1.4
   purchases_flutter: ^11.0.0
+  just_audio: ^0.10.5
+  audio_session: ^0.2.2
   shared_preferences: ^2.5.6
   url_launcher: ^6.3.3
   share_plus: ^13.3.1
@@ -33,6 +35,7 @@ flutter:
     - assets/stories/
     - assets/stories/covers/
     - assets/stories/scenes/
+    - assets/stories/audio/
     - assets/art/
   fonts:
     - family: Almarai

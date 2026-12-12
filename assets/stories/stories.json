@@ -61,7 +61,12 @@
     "Ask: why did the lion sit in the rain after laughing at the elephant?"
    ],
    "art": {
-    "cover": "assets/stories/covers/s02.webp"
+    "cover": "assets/stories/covers/s02.webp",
+    "scenes": [
+     "assets/stories/scenes/s02_1.webp",
+     "assets/stories/scenes/s02_2.webp",
+     "assets/stories/scenes/s02_3.webp"
+    ]
    }
   },
   {
@@ -90,7 +95,12 @@
     "Ask: did the cat really need a pillow, or just a quiet place?"
    ],
    "art": {
-    "cover": "assets/stories/covers/s03.webp"
+    "cover": "assets/stories/covers/s03.webp",
+    "scenes": [
+     "assets/stories/scenes/s03_1.webp",
+     "assets/stories/scenes/s03_2.webp",
+     "assets/stories/scenes/s03_3.webp"
+    ]
    }
   },
   {
@@ -119,7 +129,12 @@
     "Choose a box together this week and put one thing from today inside it."
    ],
    "art": {
-    "cover": "assets/stories/covers/s04.webp"
+    "cover": "assets/stories/covers/s04.webp",
+    "scenes": [
+     "assets/stories/scenes/s04_1.webp",
+     "assets/stories/scenes/s04_2.webp",
+     "assets/stories/scenes/s04_3.webp"
+    ]
    }
   },
   {
@@ -148,7 +163,12 @@
     "Ask: why did the ant give half her grain to the smaller ant at the end?"
    ],
    "art": {
-    "cover": "assets/stories/covers/s05.webp"
+    "cover": "assets/stories/covers/s05.webp",
+    "scenes": [
+     "assets/stories/scenes/s05_1.webp",
+     "assets/stories/scenes/s05_2.webp",
+     "assets/stories/scenes/s05_3.webp"
+    ]
    }
   },
   {
@@ -177,7 +197,12 @@
     "Ask: why did Sami feel his collection was better with one piece he could not name?"
    ],
    "art": {
-    "cover": "assets/stories/covers/s06.webp"
+    "cover": "assets/stories/covers/s06.webp",
+    "scenes": [
+     "assets/stories/scenes/s06_1.webp",
+     "assets/stories/scenes/s06_2.webp",
+     "assets/stories/scenes/s06_3.webp"
+    ]
    }
   },
   {
@@ -206,7 +231,12 @@
     "Walk together slowly next time and count the things you notice."
    ],
    "art": {
-    "cover": "assets/stories/covers/s07.webp"
+    "cover": "assets/stories/covers/s07.webp",
+    "scenes": [
+     "assets/stories/scenes/s07_1.webp",
+     "assets/stories/scenes/s07_2.webp",
+     "assets/stories/scenes/s07_3.webp"
+    ]
    }
   },
   {
@@ -235,7 +265,12 @@
     "Ask: why did the mother duck say nothing while she watched?"
    ],
    "art": {
-    "cover": "assets/stories/covers/s08.webp"
+    "cover": "assets/stories/covers/s08.webp",
+    "scenes": [
+     "assets/stories/scenes/s08_1.webp",
+     "assets/stories/scenes/s08_2.webp",
+     "assets/stories/scenes/s08_3.webp"
+    ]
    }
   },
   {
@@ -268,7 +303,12 @@
     "Ask: why did the sheep finally sleep once someone sat with him?"
    ],
    "art": {
-    "cover": "assets/stories/covers/s17.webp"
+    "cover": "assets/stories/covers/s17.webp",
+    "scenes": [
+     "assets/stories/scenes/s17_1.webp",
+     "assets/stories/scenes/s17_2.webp",
+     "assets/stories/scenes/s17_3.webp"
+    ]
    }
   },
   {
@@ -301,7 +341,12 @@
     "Ask: why was the grandmother not angry that Salma opened the door?"
    ],
    "art": {
-    "cover": "assets/stories/covers/s18.webp"
+    "cover": "assets/stories/covers/s18.webp",
+    "scenes": [
+     "assets/stories/scenes/s18_1.webp",
+     "assets/stories/scenes/s18_2.webp",
+     "assets/stories/scenes/s18_3.webp"
+    ]
    }
   },
   {
@@ -334,7 +379,12 @@
     "Ask: why did the grandfather say he was not fixing Karim, he was fixing the bicycle?"
    ],
    "art": {
-    "cover": "assets/stories/covers/s19.webp"
+    "cover": "assets/stories/covers/s19.webp",
+    "scenes": [
+     "assets/stories/scenes/s19_1.webp",
+     "assets/stories/scenes/s19_2.webp",
+     "assets/stories/scenes/s19_3.webp"
+    ]
    }
   },
   {
@@ -367,7 +417,12 @@
     "Ask: why did the teacher say the shadow follows the light and does not know the way?"
    ],
    "art": {
-    "cover": "assets/stories/covers/s20.webp"
+    "cover": "assets/stories/covers/s20.webp",
+    "scenes": [
+     "assets/stories/scenes/s20_1.webp",
+     "assets/stories/scenes/s20_2.webp",
+     "assets/stories/scenes/s20_3.webp"
+    ]
    }
   },
   {
@@ -404,7 +459,12 @@
     "Look out of the window together before bed, choose one cloud, and give it a name."
    ],
    "art": {
-    "cover": "assets/stories/covers/s09.webp"
+    "cover": "assets/stories/covers/s09.webp",
+    "scenes": [
+     "assets/stories/scenes/s09_1.webp",
+     "assets/stories/scenes/s09_2.webp",
+     "assets/stories/scenes/s09_3.webp"
+    ]
    }
   },
   {
@@ -441,7 +501,12 @@
     "Write a small note together tonight and put it somewhere special."
    ],
    "art": {
-    "cover": "assets/stories/covers/s10.webp"
+    "cover": "assets/stories/covers/s10.webp",
+    "scenes": [
+     "assets/stories/scenes/s10_1.webp",
+     "assets/stories/scenes/s10_2.webp",
+     "assets/stories/scenes/s10_3.webp"
+    ]
    }
   },
   {
@@ -478,7 +543,12 @@
     "Step outside after sunset together and look at one tree in silence for a minute."
    ],
    "art": {
-    "cover": "assets/stories/covers/s11.webp"
+    "cover": "assets/stories/covers/s11.webp",
+    "scenes": [
+     "assets/stories/scenes/s11_1.webp",
+     "assets/stories/scenes/s11_2.webp",
+     "assets/stories/scenes/s11_3.webp"
+    ]
    }
   },
   {
@@ -515,7 +585,12 @@
     "Sit in silence for a minute tonight and count every sound you can hear."
    ],
    "art": {
-    "cover": "assets/stories/covers/s12.webp"
+    "cover": "assets/stories/covers/s12.webp",
+    "scenes": [
+     "assets/stories/scenes/s12_1.webp",
+     "assets/stories/scenes/s12_2.webp",
+     "assets/stories/scenes/s12_3.webp"
+    ]
    }
   },
   {
@@ -553,7 +628,12 @@
     "Choose one book from your home and put it in a box for the neighbours this month."
    ],
    "art": {
-    "cover": "assets/stories/covers/s13.webp"
+    "cover": "assets/stories/covers/s13.webp",
+    "scenes": [
+     "assets/stories/scenes/s13_1.webp",
+     "assets/stories/scenes/s13_2.webp",
+     "assets/stories/scenes/s13_3.webp"
+    ]
    }
   },
   {
@@ -590,7 +670,12 @@
     "Open a window together tonight for one minute and listen to what comes in."
    ],
    "art": {
-    "cover": "assets/stories/covers/s14.webp"
+    "cover": "assets/stories/covers/s14.webp",
+    "scenes": [
+     "assets/stories/scenes/s14_1.webp",
+     "assets/stories/scenes/s14_2.webp",
+     "assets/stories/scenes/s14_3.webp"
+    ]
    }
   },
   {
@@ -627,7 +712,12 @@
     "Water one plant together every evening this week and watch what changes."
    ],
    "art": {
-    "cover": "assets/stories/covers/s15.webp"
+    "cover": "assets/stories/covers/s15.webp",
+    "scenes": [
+     "assets/stories/scenes/s15_1.webp",
+     "assets/stories/scenes/s15_2.webp",
+     "assets/stories/scenes/s15_3.webp"
+    ]
    }
   },
   {
@@ -664,7 +754,12 @@
     "Tell each other a very short story before bed tonight, about a journey on a train."
    ],
    "art": {
-    "cover": "assets/stories/covers/s16.webp"
+    "cover": "assets/stories/covers/s16.webp",
+    "scenes": [
+     "assets/stories/scenes/s16_1.webp",
+     "assets/stories/scenes/s16_2.webp",
+     "assets/stories/scenes/s16_3.webp"
+    ]
    }
   }
  ]
