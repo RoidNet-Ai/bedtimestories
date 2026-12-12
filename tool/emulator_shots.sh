@@ -81,14 +81,22 @@ tap_text 'أوافق|I understand|فهمت|Accept' 540 1800 4
 shot 03-after-intro
 
 tap 900 2300 3; shot 04-home
-tap 540 2300 3; shot 05-library
-tap 180 2300 3; shot 06-settings
 
-# Into a story from the library, then a page turn.
-tap 540 2300 3
-tap_text 'ليال|Nour|القمر' 300 900 4
-shot 07-story
-tap 540 2150 3
-shot 08-story-next-page
+# The hero card is tonight's story: open it and turn a page.
+tap 540 760 5
+shot 05-reader
+tap 900 1200 3
+shot 06-reader-page2
+adb shell input keyevent 4 || true
+sleep 3
+
+# Library: the first locked cover opens the purchase sheet.
+tap 540 2300 3; shot 07-library
+tap_text 'مقفل|locked' 800 700 5
+shot 08-purchase
+adb shell input keyevent 4 || true
+sleep 3
+
+tap 180 2300 3; shot 09-settings
 
 ls -la "$out"

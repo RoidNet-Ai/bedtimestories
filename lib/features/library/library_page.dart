@@ -109,11 +109,14 @@ class _BookCard extends StatelessWidget {
                   PositionedDirectional(
                     top: 10,
                     end: 10,
-                    child: CircleAvatar(
-                      radius: 16,
-                      backgroundColor: Colors.black.withValues(alpha: 0.45),
-                      child: const Icon(Icons.lock_outline,
-                          size: 16, color: Colors.white),
+                    child: Semantics(
+                      label: 'مقفل',
+                      child: CircleAvatar(
+                        radius: 16,
+                        backgroundColor: Colors.black.withValues(alpha: 0.45),
+                        child: const Icon(Icons.lock_outline,
+                            size: 16, color: Colors.white),
+                      ),
                     ),
                   )
                 else if (read)
