@@ -18,6 +18,10 @@ class AppConfig {
   static const bool isHealthApp = false;
   static const String feedbackCollection = 'feedback';
 
+  /// Stories that stay free forever. The rest sit behind the one purchase,
+  /// and only when billing keys are supplied at build time.
+  static const int freeStories = 6;
+
   // Links (all external links carry UTM tracking).
   static String get website =>
       'https://roidnet.com/?utm_source=$packageSuffix';

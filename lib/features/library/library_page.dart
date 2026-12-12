@@ -2,10 +2,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/billing/billing.dart';
+import '../../core/config/app_config.dart';
 import '../../core/data/stories.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/models/story.dart';
 import '../../core/state/app_state.dart';
+import '../paywall/paywall_page.dart';
 import '../reader/reader_page.dart';
 
 class LibraryPage extends ConsumerWidget {
@@ -16,6 +19,7 @@ class LibraryPage extends ConsumerWidget {
     final code = Localizations.localeOf(context).languageCode;
     final bank = ref.watch(storyBankProvider);
     final readIds = ref.watch(storiesProvider).readIds;
+    final billing = ref.watch(billingProvider);
     return Scaffold(
       appBar: AppBar(title: Text(context.tr('libraryTitle'))),
       body: bank.when(
@@ -29,28 +33,44 @@ class LibraryPage extends ConsumerWidget {
               child: Text(context.tr('librarySub'),
                   style: Theme.of(context).textTheme.bodyMedium),
             ),
-            for (final Story story in all)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 10),
-                child: Card(
-                  child: ListTile(
-                    contentPadding:
-                        const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-                    title: Text(story.title(code),
-                        style: const TextStyle(
-                            fontSize: 18, fontWeight: FontWeight.w600)),
-                    subtitle: Text(context
-                        .tr('minutesShort', {'n': '${story.minutes}'})),
-                    trailing: readIds.contains(story.id)
-                        ? Text(context.tr('readTag'),
-                            style: TextStyle(
-                                color: Theme.of(context).colorScheme.primary))
-                        : const Icon(Icons.chevron_right),
-                    onTap: () => context.push('/reader',
-                        extra: ReaderArgs(story: story)),
+            for (var i = 0; i < all.length; i++)
+              Builder(builder: (_) {
+                final Story story = all[i];
+                final locked = billing.gating &&
+                    !billing.pro &&
+                    i >= AppConfig.freeStories;
+                return Padding(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: Card(
+                    child: ListTile(
+                      contentPadding: const EdgeInsets.symmetric(
+                          horizontal: 16, vertical: 6),
+                      title: Text(story.title(code),
+                          style: const TextStyle(
+                              fontSize: 18, fontWeight: FontWeight.w600)),
+                      subtitle: Text(context
+                          .tr('minutesShort', {'n': '${story.minutes}'})),
+                      trailing: locked
+                          ? Icon(Icons.lock_outline,
+                              color: Theme.of(context).colorScheme.primary)
+                          : readIds.contains(story.id)
+                              ? Text(context.tr('readTag'),
+                                  style: TextStyle(
+                                      color:
+                                          Theme.of(context).colorScheme.primary))
+                              : const Icon(Icons.chevron_right),
+                      onTap: () {
+                        if (locked) {
+                          context.push('/paywall',
+                              extra: const PaywallArgs(source: 'library'));
+                          return;
+                        }
+                        context.push('/reader', extra: ReaderArgs(story: story));
+                      },
+                    ),
                   ),
-                ),
-              ),
+                );
+              }),
           ],
         ),
       ),

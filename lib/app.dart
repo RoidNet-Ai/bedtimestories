@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'core/billing/billing.dart';
 import 'core/l10n/strings.dart';
 import 'core/state/app_state.dart';
 import 'core/theme/app_theme.dart';
@@ -10,6 +11,7 @@ import 'features/about/disclaimer_page.dart';
 import 'features/home/home_page.dart';
 import 'features/library/library_page.dart';
 import 'features/onboarding/onboarding_page.dart';
+import 'features/paywall/paywall_page.dart';
 import 'features/reader/reader_page.dart';
 import 'features/settings/settings_page.dart';
 
@@ -33,6 +35,11 @@ final _router = GoRouter(
     GoRoute(path: '/onboarding', builder: (_, _) => const OnboardingPage()),
     GoRoute(path: '/disclaimer', builder: (_, _) => const DisclaimerPage()),
     GoRoute(
+      path: '/paywall',
+      builder: (_, state) => PaywallPage(
+          args: state.extra as PaywallArgs? ?? const PaywallArgs()),
+    ),
+    GoRoute(
       path: '/reader',
       builder: (_, state) => ReaderPage(args: state.extra as ReaderArgs),
     ),
@@ -45,6 +52,12 @@ class BedtimeStoriesApp extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final progress = ref.watch(storiesProvider);
+    ref.watch(billingProvider); // starts billing; limits follow it
+    final systemLang =
+        WidgetsBinding.instance.platformDispatcher.locale.languageCode;
+    final lang =
+        progress.localeCode == 'system' ? systemLang : progress.localeCode;
+    final arabic = lang == 'ar';
     final mode = switch (progress.themeCode) {
       'light' => ThemeMode.light,
       'dark' => ThemeMode.dark,
@@ -54,8 +67,8 @@ class BedtimeStoriesApp extends ConsumerWidget {
       routerConfig: _router,
       onGenerateTitle: (ctx) => ctx.tr('appName'),
       debugShowCheckedModeBanner: false,
-      theme: AppTheme.build(Brightness.light),
-      darkTheme: AppTheme.build(Brightness.dark),
+      theme: AppTheme.build(Brightness.light, arabic: arabic),
+      darkTheme: AppTheme.build(Brightness.dark, arabic: arabic),
       themeMode: mode,
       locale: progress.localeCode == 'system' ? null : Locale(progress.localeCode),
       supportedLocales: const [Locale('ar'), Locale('en')],
@@ -72,6 +85,7 @@ class _FirstRunGate extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final progress = ref.watch(storiesProvider);
+    ref.watch(billingProvider); // starts billing; limits follow it
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final loc = _router.routeInformationProvider.value.uri.path;
       if (!progress.onboarded) {

@@ -28,6 +28,25 @@ This app is designed for children, so:
 **Monetisation is deliberately left open** (see the delivery report): free now,
 no ads wired, no IAP wired.
 
+## Typography
+Arabic is always drawn in **Almarai**, bundled in `assets/fonts/almarai`
+(Regular/Bold/ExtraBold plus the SIL OFL 1.1 licence). In Arabic the whole theme
+switches to Almarai so digits inside Arabic sentences match; in any other locale
+it stays as the fallback that picks up Arabic glyphs. Latin keeps the platform
+font. `test/screenshot_test.dart` renders the Arabic screens with the real font
+and asserts the resolved style is Almarai.
+
+## Monetisation
+- One unlock: the whole story bank. Product ids `pro_yearly` and `pro_lifetime`
+  (Play, App Store and RevenueCat must match), entitlement `pro`.
+- The paywall never appears on open. It appears after the parent has read three
+  stories, or when they tap a locked story; the first six stories stay free.
+- In this child-directed app every purchase and restore action sits behind the
+  parental gate.
+- Safe with no store side: without `RC_ANDROID_KEY` / `RC_IOS_KEY` billing stays
+  unconfigured and nothing is gated; an empty offering shows a message and a way
+  out rather than a dead button. `test/free_path_test.dart` covers that.
+
 ## Technical
 - Flutter, Riverpod, GoRouter, shared_preferences. Offline, no account.
 - Arabic and English UI strings; stories are Arabic only.

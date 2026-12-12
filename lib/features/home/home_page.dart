@@ -2,9 +2,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/billing/billing.dart';
+import '../../core/config/app_config.dart';
 import '../../core/data/stories.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/state/app_state.dart';
+import '../paywall/paywall_page.dart';
 import '../reader/reader_page.dart';
 
 class HomePage extends ConsumerWidget {
@@ -13,8 +16,14 @@ class HomePage extends ConsumerWidget {
   Future<void> _open(BuildContext context, WidgetRef ref, int minutes) async {
     final all = ref.read(storyBankProvider).asData?.value;
     if (all == null) return;
+    final billing = ref.read(billingProvider);
+    // Without billing keys nothing is gated; with them, tonight's story is
+    // picked from the free set so the free path is never blocked.
+    final pool = billing.gating
+        ? all.take(AppConfig.freeStories).toList()
+        : all;
     final readIds = ref.read(storiesProvider).readIds;
-    final story = pickStory(all, readIds, minutes);
+    final story = pickStory(pool, readIds, minutes);
     await context.push('/reader', extra: ReaderArgs(story: story));
   }
 
@@ -23,6 +32,17 @@ class HomePage extends ConsumerWidget {
     final theme = Theme.of(context);
     final bank = ref.watch(storyBankProvider);
     final count = bank.asData?.value.length ?? 0;
+    final billing = ref.watch(billingProvider);
+    final progress = ref.watch(storiesProvider);
+
+    // The unlock is offered after value, never on open: three stories read.
+    if (billing.gating && !progress.paywallShown && progress.readIds.length >= 3) {
+      WidgetsBinding.instance.addPostFrameCallback((_) async {
+        final router = GoRouter.of(context);
+        await ref.read(storiesProvider.notifier).markPaywallShown();
+        router.push('/paywall', extra: const PaywallArgs(source: 'after_stories'));
+      });
+    }
     return Scaffold(
       appBar: AppBar(title: Text(context.tr('appName'))),
       body: SafeArea(
@@ -31,7 +51,7 @@ class HomePage extends ConsumerWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const SizedBox(height: 8),
+              const Spacer(),
               Text(context.tr('homeKicker'),
                   style: theme.textTheme.labelLarge
                       ?.copyWith(color: theme.colorScheme.primary)),
@@ -54,10 +74,12 @@ class HomePage extends ConsumerWidget {
                   style: theme.textTheme.bodyMedium,
                   textAlign: TextAlign.center),
               const Spacer(),
+              const SizedBox(height: 8),
               TextButton(
                 onPressed: () => context.go('/library'),
-                child: Text(
-                    '${context.tr('libraryLink')} · ${context.tr('storiesCount', {'n': '$count'})}'),
+                child: Text(count == 0
+                    ? context.tr('libraryLink')
+                    : '${context.tr('libraryLink')} · ${context.tr('storiesCount', {'n': '$count'})}'),
               ),
             ],
           ),

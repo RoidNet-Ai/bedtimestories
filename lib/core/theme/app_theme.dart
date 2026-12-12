@@ -9,14 +9,19 @@ class AppColors {
 }
 
 class AppTheme {
-  static ThemeData build(Brightness brightness) {
+  /// Arabic text is always drawn in Almarai, bundled with the app
+  /// (assets/fonts/almarai, SIL OFL 1.1). In Arabic the whole theme switches to
+  /// Almarai so digits inside Arabic sentences match; in any other locale it
+  /// stays as the fallback that picks up Arabic glyphs.
+  static ThemeData build(Brightness brightness, {bool arabic = false}) {
     final scheme = ColorScheme.fromSeed(
       seedColor: AppColors.seed,
       brightness: brightness,
     );
-    return ThemeData(
+    final base = ThemeData(
       useMaterial3: true,
       colorScheme: scheme,
+      fontFamily: arabic ? 'Almarai' : null,
       scaffoldBackgroundColor:
           brightness == Brightness.light ? AppColors.paper : AppColors.paperDark,
       cardTheme: CardThemeData(
@@ -29,15 +34,26 @@ class AppTheme {
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
           minimumSize: const Size.fromHeight(64),
-          textStyle: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
+          textStyle: TextStyle(
+            fontSize: 20,
+            fontWeight: FontWeight.w700,
+            fontFamily: arabic ? 'Almarai' : null,
+            fontFamilyFallback: const ['Almarai'],
+          ),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         ),
       ),
+    );
+    return base.copyWith(
+      textTheme: base.textTheme.apply(fontFamilyFallback: const ['Almarai']),
+      primaryTextTheme:
+          base.primaryTextTheme.apply(fontFamilyFallback: const ['Almarai']),
     );
   }
 
   /// The reading page: large, high-contrast, comfortable in dim light.
   static TextStyle pageText(Brightness brightness) => TextStyle(
+        fontFamily: 'Almarai',
         fontSize: 30,
         height: 1.85,
         fontWeight: FontWeight.w500,
