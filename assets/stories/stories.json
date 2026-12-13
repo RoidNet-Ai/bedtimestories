@@ -199,7 +199,17 @@
       "theme": "family",
       "moralAr": "الذكريات الصغيرة تصير كنزًا حين نحفظها.",
       "moralEn": "Small memories become treasure when we keep them.",
-      "free": true
+      "free": true,
+      "pagesEn": [
+        "In Grandmother's room there was an old wooden box, set on a high shelf. Whenever her grandson Yusuf asked about it, Grandmother said: \"That is a box of memories, not now.\" So Yusuf went quiet, looked at it, and imagined what was inside.",
+        "On a rainy day Yusuf could not go out to play. He sat in Grandmother's room, looked at the box, and said: \"Grandmother, the weather is boring.\" She laughed and said: \"Then open the box.\" He got up quickly, took a chair, and climbed up carefully.",
+        "The first thing in the box was a blue woollen thread, wound on itself. Grandmother said: \"That is from a sweater I knitted for your mother when she was small.\" She put the thread in Yusuf's hand and said: \"Touch it. It is thirty years old.\" He rubbed it with his finger, and it was very soft.",
+        "Then Yusuf took out a small photograph: a mud house, a tree, and a girl standing by the door. Grandmother said: \"That is our old house, and that is me.\" Yusuf looked at the photograph, then at his grandmother, and said: \"You were little!\" She laughed until her eyes watered.",
+        "At the bottom of the box there was a folded paper. Yusuf opened it slowly and found beautiful Arabic handwriting in it. Grandmother read: \"O moon rising over our village, greet my mother for me.\" She said: \"My brother wrote it when he travelled away.\" Then she was quiet for a moment and looked at the window.",
+        "Then Yusuf took out something else: a small key, rusted. Grandmother said: \"That is the key to our old house. We do not use it any more, but I kept it.\" Yusuf put it in his palm and felt that it was heavy, though it was very small.",
+        "Yusuf put the things back in the box, one by one, in order. Then he closed the lid and sat on the floor beside his grandmother. He said: \"I want a box of my own too.\" Grandmother said: \"Take a shoebox and put something from today in it.\" And Yusuf thought for a little while.",
+        "And at night he took an old box and put in it: a smooth stone from the garden, a yellow leaf, and a small photograph of himself with his grandmother. He closed the box and wrote his name on it. Then he slept, the box under his bed, and in his head a bigger box, holding many things that had not happened yet."
+      ]
     },
     {
       "id": "s05",
@@ -244,7 +254,17 @@
       "theme": "courage",
       "moralAr": "من خرج ليرى العالم، عاد يعرف قيمة بيته.",
       "moralEn": "Whoever goes out to see the world comes home knowing its worth.",
-      "free": true
+      "free": true,
+      "pagesEn": [
+        "In a large garden, under a lemon tree, lived a small ant named Namla. She worked like the others: carry, come back, carry, come back. But every evening she looked at the horizon and asked: \"What is beyond the hill?\" And nobody answered her.",
+        "A big ant said to her: \"Beyond the hill there is another hill, then a road, then houses, then the sea.\" She asked: \"The sea?\" The big ant said: \"A lot of water, with no end to it.\" So Namla kept thinking about the great water, and could not sleep that evening.",
+        "In the morning Namla took a small grain of wheat and said: \"I am going to see the sea.\" Some of the ants laughed and said: \"You are small, and the road is long.\" But she walked. She walked along a leaf, came down the trunk of the tree, and left the garden.",
+        "On the road she saw a drop of dew and drank from it. She saw the shadow of a sparrow and hid under it until it passed. She saw a large stone and walked around it, and did not try to climb it. And at every step she said to herself: \"A little, then a little more.\"",
+        "At noon she was tired. She sat under a leaf, ate half the grain of wheat, and left the other half. A cloud passed and the ground turned a little cold. Namla slept for one minute, then woke and said: \"Not far now.\"",
+        "In the afternoon she heard a sound she had never heard before: a wide, quiet sound, repeating. She walked faster until she reached the sand. The sand was warm and the light shone on the water. Namla stood still and looked, and said nothing for a whole minute.",
+        "Then she said: \"It is big.\" She sat on a small pebble and watched a wave reach her feet and go back. She stretched out a leg and touched the water, and it was cold and salty. She laughed a small laugh, alone, on a big shore.",
+        "In the evening she went back. She walked the same road, but now she knew what was at the end of it. When she reached the tree they asked her: \"Did you see the sea?\" She said: \"I saw it.\" Then she gave half the grain of wheat to a small ant and said: \"Keep it for your own road.\""
+      ]
     },
     {
       "id": "s06",
