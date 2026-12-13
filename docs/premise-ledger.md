@@ -26,6 +26,8 @@ s45, s53 already carry them).
 - a child who thinks a small thing cannot matter: s23, s40
 - a plant or seed that must not be hurried: s27, s38, s44
 - a door that is closed until someone asks: s13, s18
+- giving that must not be seen or thanked: s57
+- a rule the child then applies to a case nobody mentioned: s58
 
 | id | title | theme | age | setting | protagonist | the wrong turn | moral shape |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -85,3 +87,4 @@ s45, s53 already carry them).
 | s54 | بيت نونو / Nunu's House | animals | 3-5 | autumn garden, mulberry tree | Nunu (hedgehog) | tries the sparrow's nest, the pond and the ants' door and fits none | The spines that kept him out of every house made him his own. |
 | s55 | المطر على السطح / Rain on the Roof | nature | 3-5 | bedroom, rainy night | Layla (girl, 5) | thinks someone is knocking on the roof | Whoever counts what they hear at night falls asleep before ten. |
 | s56 | ربطة الحذاء / The Shoelace Knot | sharing | 5-7 | first-year classroom | Zayd (boy, 6) | cannot tie his laces and hides his shoes | What you learn does not really become yours until you teach it to someone else. |
+| s58 | قسمة الماء / The Water Share | sharing | 7-9 | flat roof with a water tank, dry summer | Dima (girl, 8) | wants her own share first, then has to work out a case the rule never mentioned | need is not a competition: begin with whoever cannot come down |
