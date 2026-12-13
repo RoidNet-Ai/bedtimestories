@@ -3489,6 +3489,69 @@
           "none"
         ]
       }
+    },
+    {
+      "id": "s58",
+      "writingTargetMinutes": 5,
+      "titleAr": "قسمة الماء",
+      "titleEn": "The Water Share",
+      "pages": [
+        "في صيف جافّ، كان في بيتنا خزّان ماء على السطح، يأتي منه الماء مرّة في الأسبوع، حين تمرّ سيارة الماء في الحارة وتنادي على الناس.",
+        "وكان الخزّان يكفي سبعة أيام إن قسّمناه بالعقل، وينتهي في أربعة إن لم نقسّمه. قالت أمّي: «هذه السنة، كلّ قطرة لها صاحب.»",
+        "وفي صباح الاثنين، امتلأ الخزّان، وفتحت أمّي الصنبور، وملأت جرّة كبيرة، ثمّ قالت: «هذه أوّلًا لأمّ خليل، في البيت المجاور.»",
+        "فقلت: «ولماذا أوّلًا؟ نحن أيضًا عطشانون، ونحن الذين ملأنا الخزّان.» فقالت أمّي: «لأنّها لا تستطيع أن تنزل إلى الحوش، ونحن نستطيع.»",
+        "فقلت: «إذًا نعطيها أكثر منّا؟» قالت: «نعطيها ما تحتاجه، لا أكثر ولا أقلّ. الحاجة ليست مسابقة بيننا، بل ترتيب.»",
+        "ثمّ ملأت جرّة ثانية للبيت: للشرب والطبخ أوّلًا، ثمّ للغسل، ثمّ للنباتات في آخر النهار، لأنّ النبات يستطيع أن ينتظر.",
+        "وفي اليوم الثالث، جاءت أمّ خليل إلى بابنا تمشي ببطء، وفي يدها كأس صغيرة، وقالت: «أعطوني ماءً للنعنع، لا لنفسي.»",
+        "فنظرت إليها أمّي، ثمّ قالت لي: «اذهبي أنت، واملئي الكأس من الجرّة الكبيرة، ولا تسرعي في الطريق.»",
+        "فمشيت إلى البيت المجاور أحمل الكأس بيدين، وأنا أفكّر: كأس واحدة فقط؟ فتحت الباب، فرأيت على الشرفة أربعة أصص نعنع صغيرة، وأمّ خليل تجلس على كرسي وتنظر إليها.",
+        "فوضعت الكأس، وسكبت نصفها في الأصص، وبقّيت نصفها. فقالت: «لماذا بقّيتِ النصف؟» فقلت: «لأنّك ستشربين أنت أيضًا، أنت والنعنع.»",
+        "فضحكت أمّ خليل ضحكة صغيرة، وقالت: «أنتِ تحسبين مثل أمّك.» وسمعتُ في صوتها شيئًا يشبه الرضا، لا الشكر.",
+        "وفي المساء، وقفت أمّي على السطح تنظر إلى الخزّان، وقالت: «بقي فيه ماء إلى الأحد، لأنّنا بدأنا بمن لا يستطيع أن ينزل.»"
+      ],
+      "pagesEn": [
+        "In a dry summer our house had a water tank on the roof. Water came once a week, when the water truck passed through the neighbourhood and called out to the people.",
+        "The tank held seven days if we divided it sensibly, and four if we did not. My mother said, \"This year every drop has an owner.\"",
+        "On Monday morning the tank was full. My mother opened the tap, filled a big jar, and said, \"This one first is for Umm Khalil, in the house next door.\"",
+        "I said, \"Why first? We are thirsty too, and we are the ones who filled the tank.\" My mother said, \"Because she cannot come down to the yard, and we can.\"",
+        "I said, \"So we give her more than us?\" She said, \"We give her what she needs, no more and no less. Need is not a competition between us; it is an order.\"",
+        "Then she filled a second jar for the house: drinking and cooking first, then washing, then the plants at the end of the day, because a plant can wait.",
+        "On the third day Umm Khalil came to our door walking slowly, a small cup in her hand, and said, \"Give me water for the mint, not for myself.\"",
+        "My mother looked at her, then said to me, \"You go. Fill the cup from the big jar, and do not hurry on the way.\"",
+        "I walked to the next house carrying the cup in both hands, thinking: only one cup? I opened the door and saw four small mint pots on the balcony, and Umm Khalil sitting on a chair looking at them.",
+        "I set the cup down and poured half into the pots, and kept half. She said, \"Why did you keep half?\" I said, \"Because you will drink too, you and the mint.\"",
+        "Umm Khalil gave a small laugh and said, \"You count the way your mother counts.\" And in her voice I heard something like satisfaction, not thanks.",
+        "In the evening my mother stood on the roof looking at the tank and said, \"There is water in it until Sunday, because we began with whoever cannot come down.\""
+      ],
+      "promptsAr": [
+        "اسأل طفلك: لمن أعطت الأمّ الماء أوّلًا، ولماذا؟",
+        "اسأل طفلك: لماذا سكبت ديمة نصف الكأس في النعنع وأبقَت النصف؟",
+        "اسأل طفلك: إذا كان عندكم شيء قليل، كيف تقسّمونه؟"
+      ],
+      "promptsEn": [
+        "Ask your child: who got the water first, and why?",
+        "Ask your child: why did Dima pour half the cup on the mint and keep half?",
+        "Ask your child: when you have only a little of something, how do you divide it?"
+      ],
+      "ageBand": "7-9",
+      "theme": "sharing",
+      "moralAr": "من فهم «لماذا نعطي»، عرف «كيف» في حالة لم يذكرها أحد.",
+      "moralEn": "Whoever understands why we give knows how, in a case nobody mentioned.",
+      "free": false,
+      "art": {
+        "cover": "assets/stories/covers/s58.webp",
+        "scenes": [
+          "assets/stories/scenes/s58_1.webp",
+          "assets/stories/scenes/s58_2.webp",
+          "assets/stories/scenes/s58_3.webp"
+        ],
+        "moon": [
+          "none",
+          "none",
+          "none",
+          "none"
+        ]
+      }
     }
   ]
 }
