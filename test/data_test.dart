@@ -124,4 +124,48 @@ void main() {
     }
   });
 
+
+  test('one moon per night: no story shows two shapes of moon', () {
+    // A scene's moon phase is recorded by whoever is looking at that image,
+    // at the moment they look. Never filled in from the story text.
+    const allowed = {'full', 'crescent', 'none', 'no-sky'};
+    // Stories whose art has not been through the moon pass yet. This list only
+    // shrinks; a new story that skips the pass fails here.
+    const unrecorded = {
+      's01', 's02', 's03', 's04', 's05', 's06', 's07', 's08',
+      's09', 's10', 's11', 's12', 's13', 's14', 's15', 's16',
+      's17', 's18', 's19', 's20', 's21', 's22', 's23', 's24',
+      's25', 's26', 's27', 's28', 's29', 's30', 's31', 's32',
+      's33', 's34', 's35', 's36',
+    };
+    final raw = (j['stories'] as List).cast<Map<String, dynamic>>();
+    final ids = raw.map((s) => s['id'] as String).toSet();
+    for (final id in unrecorded) {
+      expect(ids, contains(id), reason: '$id left the bank; drop it from unrecorded');
+    }
+    for (final s in raw) {
+      final id = s['id'] as String;
+      final art = s['art'] as Map<String, dynamic>;
+      final scenes = (art['scenes'] as List).length;
+      final moon = art['moon'];
+      if (moon == null) {
+        expect(unrecorded, contains(id),
+            reason: '$id has no moon phase recorded. Look at its cover and '
+                'every scene, then record what the sky actually shows.');
+        continue;
+      }
+      expect(unrecorded, isNot(contains(id)),
+          reason: '$id now has a phase; take it off the unrecorded list');
+      expect(moon, isA<List>(), reason: id);
+      final phases = (moon as List).cast<String>();
+      expect(phases.length, scenes + 1,
+          reason: '$id: one entry for the cover and one for each of its $scenes scenes');
+      for (final p in phases) {
+        expect(allowed, contains(p), reason: '$id: "$p" is not a phase');
+      }
+      final seen = phases.where((p) => p != 'none' && p != 'no-sky').toSet();
+      expect(seen.length, lessThanOrEqualTo(1),
+          reason: '$id: the moon changes shape inside one night ($seen)');
+    }
+  });
 }
