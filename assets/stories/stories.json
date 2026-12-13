@@ -2464,6 +2464,61 @@
           "none"
         ]
       }
+    },
+    {
+      "id": "s41",
+      "writingTargetMinutes": 5,
+      "titleAr": "شجرة الشارع",
+      "titleEn": "The Street's Tree",
+      "pages": [
+        "في وسط شارعنا شجرة واحدة، في مربّع تراب صغير بين الحجارة، وظلّها صغير أيضًا، لا يكفي إلا قطة. وكان رجل عجوز اسمه أبو سليم يأتي كل مساء بكوب ماء أزرق، ويسقيها، ويقف ينتظر قليلًا، ثم يمشي.",
+        "وكانت ليلى تنظر إليه من الشبّاك، وتقول لأمها: «كوب واحد؟ لن يكفي». وفي يوم نزلت، ووقفت بجانبه، وقالت: «أعطني الكوب، أسقي أنا».",
+        "فأعطاها إيّاه، وقال: «اسقي عند الجذر، لا عند الورق». فسقت عند الجذر، وابتلّت قدميها، وضحكت.",
+        "فقالت ليلى: «لماذا تسقيها كلّ يوم؟» فقال: «لأنّها وحدها». فقالت: «هل تحبّها؟» فقال: «أحبّ الظلّ الذي ستكونه».",
+        "وفي الصيف، جفّت الأرض، وتشقّق التراب حول الجذر، وصارت الشجرة تحتاج أكثر من كوب. فحملت ليلى دلوًا صغيرًا، وجاءت به كلّ مساء، وملأته من صنبور الحيّ، وسكبته قليلًا قليلًا حتى لا يهرب الماء.",
+        "ورآها جارها سامي، فجاء بدلو آخر. ثم جاءت أمّ سامي بصحن ماء للعصافير. ثم وضع أحدهم حجرًا كبيرًا بجانب الشجرة، ليجلس عليه من يتعب.",
+        "وفي الخريف، جاءت ريح قوية، فكسرت غصنًا صغيرًا. فحزن أبو سليم، وقال: «هذا الغصن كان سيصير ظلًّا». فقالت ليلى: «سنسنده، ولا نكسره أكثر». فأحضرت خيطًا، وربطت الغصن إلى عصا صغيرة، وشدّته بلطف، ثم سقت الجذر.",
+        "وفي الصيف التالي، صار ظلّ الشجرة يكفي رجلًا وطفلة. فجلس أبو سليم على الحجر، وقال: «هذا الظلّ ليس لي». فقالت ليلى: «ولا لي». فقال: «هو للشارع». فجلسا، ومرّ الناس، فجلس بعضهم."
+      ],
+      "pagesEn": [
+        "In the middle of our street there is one tree, in a small square of earth between the stones, and its shade is small too, barely enough for a cat. And an old man named Abu Salim came every evening with a blue cup of water, watered it, stood and waited a little, then walked on.",
+        "And Leila watched him from the window and said to her mother: \"One cup? It will not be enough.\" And one day she went down, stood beside him, and said: \"Give me the cup, I will water it.\"",
+        "So he gave it to her and said: \"Water at the root, not at the leaves.\" So she watered at the root, and her feet got wet, and she laughed.",
+        "Leila said: \"Why do you water it every day?\" He said: \"Because it is alone.\" She said: \"Do you love it?\" He said: \"I love the shade it will be.\"",
+        "And in the summer the earth dried, the soil cracked around the root, and the tree needed more than a cup. So Leila carried a small bucket, brought it every evening, filled it from the tap in the neighbourhood, and poured it little by little so the water would not run away.",
+        "Her neighbour Sami saw her, and came with another bucket. Then Sami's mother came with a dish of water for the birds. Then someone put a big stone beside the tree, for whoever was tired to sit on.",
+        "And in the autumn a strong wind came and broke a small branch. Abu Salim was sad, and said: \"That branch would have become shade.\" Leila said: \"We will prop it up, and not break it further.\" So she brought a piece of cloth, tied the branch to a small stick, pulled it gently, and then watered the root.",
+        "And the next summer the tree's shade was enough for a man and a child. Abu Salim sat on the stone and said: \"This shade is not mine.\" Leila said: \"Nor mine.\" He said: \"It is the street's.\" So they sat, and people passed, and some of them sat down too."
+      ],
+      "promptsAr": [
+        "اسأل طفلك: لماذا كانت الشجرة تحتاج أكثر من كوب ماء؟",
+        "اطلب منه أن يسمّي شيئًا في الشارع يستعمله الجميع.",
+        "اسألاه: ماذا فعلت ليلى حين كسرت الريح الغصن؟"
+      ],
+      "promptsEn": [
+        "Ask your child: why did the tree need more than one cup of water?",
+        "Ask them to name something in the street that everyone uses.",
+        "Ask them: what did Leila do when the wind broke the branch?"
+      ],
+      "ageBand": "3-5",
+      "theme": "kindness",
+      "moralAr": "ما نزرعه وحدنا، يظلّلنا جميعًا.",
+      "moralEn": "What we plant alone gives shade to all of us.",
+      "free": false,
+      "art": {
+        "cover": "assets/stories/covers/s41.webp",
+        "scenes": [
+          "assets/stories/scenes/s41_1.webp",
+          "assets/stories/scenes/s41_2.webp",
+          "assets/stories/scenes/s41_3.webp"
+        ],
+        "moon": [
+          "none",
+          "none",
+          "none",
+          "none"
+        ]
+      }
     }
   ]
 }
