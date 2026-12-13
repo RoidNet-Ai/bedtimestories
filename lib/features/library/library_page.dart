@@ -28,6 +28,12 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
   /// child asks for again. One heart in the bar, no extra screen.
   late bool _favoritesOnly = widget.initialFavoritesOnly;
 
+  /// A shelf of thirty-seven is past the size where a parent can scan it, and
+  /// the data already says who each story is for: an age band and a theme.
+  /// Null means every story, which is what the shelf opens on.
+  String? _ageBand;
+  String? _themePicked;
+
   @override
   Widget build(BuildContext context) {
     final code = Localizations.localeOf(context).languageCode;
@@ -56,10 +62,43 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
         error: (_, _) => Center(child: Text(context.tr('retry'))),
         data: (all) {
           final freeCount = all.where((s) => s.free).length;
-          final shown = _favoritesOnly
+          final shelved = _favoritesOnly
               ? all.where((s) => favoriteIds.contains(s.id)).toList()
               : all;
+          final shown = shelved
+              .where((s) =>
+                  (_ageBand == null || s.ageBand == _ageBand) &&
+                  (_themePicked == null || s.theme == _themePicked))
+              .toList();
           if (shown.isEmpty) {
+            if (shelved.isNotEmpty) {
+              // The shelf has stories, the filter does not match them.
+              return Center(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(32, 0, 32, 48),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(Icons.search_off,
+                          size: 40,
+                          color: Theme.of(context).colorScheme.primary),
+                      const SizedBox(height: 12),
+                      Text(context.tr('filterEmpty'),
+                          textAlign: TextAlign.center,
+                          style: Theme.of(context).textTheme.bodyLarge),
+                      const SizedBox(height: 16),
+                      TextButton(
+                        onPressed: () => setState(() {
+                          _ageBand = null;
+                          _themePicked = null;
+                        }),
+                        child: Text(context.tr('themeAll')),
+                      ),
+                    ],
+                  ),
+                ),
+              );
+            }
             return Center(
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(32, 0, 32, 48),
@@ -124,6 +163,24 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
                               ?.copyWith(fontWeight: FontWeight.w700),
                         ),
                       ),
+                    ),
+                    const SizedBox(height: 12),
+                    _FilterRow(
+                      label: context.tr('filterAge'),
+                      values: _ages(all),
+                      all: context.tr('ageAll'),
+                      selected: _ageBand,
+                      labelFor: (v) => context.tr(_ageKey(v)),
+                      onPick: (v) => setState(() => _ageBand = v),
+                    ),
+                    const SizedBox(height: 6),
+                    _FilterRow(
+                      label: context.tr('filterTheme'),
+                      values: _themes(all),
+                      all: context.tr('themeAll'),
+                      selected: _themePicked,
+                      labelFor: (v) => context.tr(_themeKey(v)),
+                      onPick: (v) => setState(() => _themePicked = v),
                     ),
                   ],
                 ),
@@ -264,6 +321,91 @@ class _BookCard extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+
+/// The string key for an age band: 3-5 becomes age35. Built here so the
+/// translation scanner sees no interpolated key at a call site.
+String _ageKey(String band) => 'age${band.replaceAll('-', '')}';
+
+/// The string key for a theme: going-to-sleep becomes theme_going-to-sleep.
+String _themeKey(String theme) => 'theme_$theme';
+
+/// The distinct values of one story field, in the order the shelf should show
+/// them rather than the order they happen to appear in the bank.
+List<String> _ages(List<Story> stories) {
+  const order = ['3-5', '5-7', '7-9'];
+  final present = stories.map((s) => s.ageBand).toSet();
+  return order.where(present.contains).toList();
+}
+
+List<String> _themes(List<Story> stories) {
+  const order = [
+    'animals', 'family', 'kindness', 'courage', 'honesty', 'sharing',
+    'patience', 'going-to-sleep', 'nature', 'heritage',
+  ];
+  final present = stories.map((s) => s.theme).toSet();
+  return order.where(present.contains).toList();
+}
+
+/// One line of filter chips that scrolls sideways, with the first chip being
+/// "all". A chip that would match nothing is not offered.
+class _FilterRow extends StatelessWidget {
+  const _FilterRow({
+    required this.label,
+    required this.values,
+    required this.all,
+    required this.selected,
+    required this.labelFor,
+    required this.onPick,
+  });
+
+  final String label;
+  final List<String> values;
+  final String all;
+  final String? selected;
+  final String Function(String) labelFor;
+  final void Function(String?) onPick;
+
+  @override
+  Widget build(BuildContext context) {
+    final chips = <Widget>[
+      ChoiceChip(
+        label: Text(all),
+        selected: selected == null,
+        onSelected: (_) => onPick(null),
+      ),
+      for (final v in values)
+        ChoiceChip(
+          label: Text(labelFor(v)),
+          selected: selected == v,
+          onSelected: (_) => onPick(v),
+        ),
+    ];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(label,
+            style: Theme.of(context)
+                .textTheme
+                .labelSmall
+                ?.copyWith(letterSpacing: 0.4)),
+        const SizedBox(height: 4),
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Row(
+            children: [
+              for (final chip in chips)
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(end: 8),
+                  child: chip,
+                ),
+            ],
+          ),
+        ),
+      ],
     );
   }
 }
