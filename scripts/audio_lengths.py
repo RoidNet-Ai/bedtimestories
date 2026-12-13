@@ -14,7 +14,6 @@ something that does not play.
 """
 import json
 import os
-import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -25,12 +24,49 @@ DIRS = [
 ]
 
 
+def _boxes(buf, start, end):
+    """Every ISO base-media box between start and end, as (type, body_start,
+    box_end). An m4a is a tree of these, and the duration lives in one."""
+    i = start
+    while i + 8 <= end:
+        size = int.from_bytes(buf[i:i + 4], "big")
+        kind = buf[i + 4:i + 8]
+        header = 8
+        if size == 1:  # 64-bit size follows the type
+            size = int.from_bytes(buf[i + 8:i + 16], "big")
+            header = 16
+        elif size == 0:  # box runs to the end of the file
+            size = end - i
+        if size < header or i + size > end:
+            return
+        yield kind, i + header, i + size
+        i += size
+
+
 def duration(path):
-    out = subprocess.run(
-        ["ffprobe", "-v", "error", "-show_entries", "format=duration",
-         "-of", "csv=p=0", path],
-        capture_output=True, text=True, check=True).stdout.strip()
-    return int(round(float(out)))
+    """Length in whole seconds, read from the file's own header.
+
+    Deliberately no ffprobe: the CI runner does not have it, and a check that
+    cannot run where it matters is worse than no check.
+    """
+    with open(path, "rb") as f:
+        data = f.read()
+    for kind, body, end in _boxes(data, 0, len(data)):
+        if kind != b"moov":
+            continue
+        for inner, body2, _ in _boxes(data, body, end):
+            if inner != b"mvhd":
+                continue
+            if data[body2] == 1:  # version 1: 64-bit times
+                timescale = int.from_bytes(data[body2 + 20:body2 + 24], "big")
+                length = int.from_bytes(data[body2 + 24:body2 + 32], "big")
+            else:  # version 0: 32-bit times
+                timescale = int.from_bytes(data[body2 + 12:body2 + 16], "big")
+                length = int.from_bytes(data[body2 + 16:body2 + 20], "big")
+            if timescale == 0:
+                raise ValueError(f"{path}: zero timescale")
+            return int(round(length / timescale))
+    raise ValueError(f"{path}: no mvhd box")
 
 
 def collect():
