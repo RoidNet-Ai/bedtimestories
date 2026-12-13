@@ -2757,6 +2757,65 @@
           "none"
         ]
       }
+    },
+    {
+      "id": "s46",
+      "writingTargetMinutes": 5,
+      "titleAr": "تصبح على خير يا قمر",
+      "titleEn": "Goodnight, Moon",
+      "pages": [
+        "حان وقت النوم، فقالت جُنى لأمّها: «سأقول تصبح على خير لكلّ شيء في البيت». وبدأت بالحذاء عند الباب.",
+        "وقالت للحذاء: «تصبح على خير يا حذاء». فلم يجب الحذاء، لأنّه كان نائمًا، وقد وضع رأسه على رأسه.",
+        "ثمّ مرّت على الطاولة، وقالت للكوب الصغير: «تصبح على خير يا كوب». فلم يجب الكوب، لأنّه كان نائمًا، وفيه بقّية حليب من العشاء.",
+        "ثمّ ذهبت إلى المطبخ، وقالت للغلاية: «تصبح على خير يا غلاية». فلم تُجب الغلاية، لأنّها كانت نائمة، ولم يكن فيها ماء ساخن.",
+        "ثمّ رأت القطّة على الكرسي، فقالت: «تصبح على خير يا قطّة». ففتحت القطّة عينًا واحدة، ثمّ أغلقتها، ونامت أعمق.",
+        "ثمّ نظرت من النافذة، وقالت للعصفور على الشجرة: «تصبح على خير يا عصفور». فسكت العصفور، ووضع رأسه تحت جناحه.",
+        "ثمّ رفعت رأسها إلى السماء، وقالت للقمر: «تصبح على خير يا قمر». فبقي القمر في مكانه، ينظر إليها، ولا ينام.",
+        "فقالت جُنى: «أنت لا تنام؟» فسكت القمر. فقالت: «لأنّك تنظر إلى كلّ الأطفال؟» فسكت القمر أيضًا، وأضاء أكثر قليلًا.",
+        "ثمّ عادت إلى غرفتها، وقالت لدميتها: «تصبح على خير يا دبدوبة». وكانت الدمية جالسة، فأنامتها جُنى على الوسادة، وغطّتها بغطاء صغير.",
+        "فقالت أمّها: «تعالي يا جُنى، القمر يسهر علينا». فدخلت جُنى إلى سريرها، وقالت لأمّها: «تصبحين على خير يا أمّي». فقالت أمّها: «وأنتِ، يا نور عيني». وأغلقت الباب بهدوء."
+      ],
+      "pagesEn": [
+        "It was time to sleep, so Juna said to her mother: \"I will say goodnight to everything in the house.\" She started with the shoes at the door.",
+        "She said to the shoes: \"Goodnight, shoes.\" The shoes did not answer, because they were asleep, with one on top of the other.",
+        "Then she passed the table and said to the little cup: \"Goodnight, cup.\" The cup did not answer, because it was asleep, with a little milk left in it from supper.",
+        "Then she went to the kitchen and said to the kettle: \"Goodnight, kettle.\" The kettle did not answer, because it was asleep, and there was no hot water in it.",
+        "Then she saw the cat on the chair and said: \"Goodnight, cat.\" The cat opened one eye, then closed it, and slept more deeply.",
+        "Then she looked out of the window and said to the bird in the tree: \"Goodnight, bird.\" The bird said nothing and put its head under its wing.",
+        "Then she lifted her head to the sky and said to the moon: \"Goodnight, moon.\" The moon stayed where it was, looking at her, and did not sleep.",
+        "Juna said: \"You don't sleep?\" The moon said nothing. She said: \"Because you are looking at all the children?\" The moon said nothing again, and shone a little more.",
+        "Then she went back to her room and said to her doll: \"Goodnight, Dabduba.\" The doll was sitting up, so Juna laid her down on the pillow and covered her with a small blanket.",
+        "Her mother said: \"Come, Juna, the moon is keeping watch over us.\" Juna went into her bed and said to her mother: \"Goodnight, Mama.\" Her mother said: \"And you, light of my eyes.\" And she closed the door quietly."
+      ],
+      "promptsAr": [
+        "اسأل طفلك: لمن قالت جُنى تصبح على خير؟",
+        "اسأل طفلك: لماذا لم يجب الحذاء والغلاية؟",
+        "اسأل طفلك: ماذا يقول القمر لنا في الليل؟"
+      ],
+      "promptsEn": [
+        "Ask your child: who did Juna say goodnight to?",
+        "Ask your child: why did the shoes and the kettle not answer?",
+        "Ask your child: what does the moon do for us at night?"
+      ],
+      "ageBand": "3-5",
+      "theme": "going-to-sleep",
+      "moralAr": "في البيت من يسهر علينا، وفي السماء من ينظر إلينا.",
+      "moralEn": "In the house someone watches over us, and in the sky someone looks at us.",
+      "free": false,
+      "art": {
+        "cover": "assets/stories/covers/s46.webp",
+        "scenes": [
+          "assets/stories/scenes/s46_1.webp",
+          "assets/stories/scenes/s46_2.webp",
+          "assets/stories/scenes/s46_3.webp"
+        ],
+        "moon": [
+          "full",
+          "none",
+          "none",
+          "full"
+        ]
+      }
     }
   ]
 }
