@@ -1492,6 +1492,12 @@
           "assets/stories/scenes/s35_1.webp",
           "assets/stories/scenes/s35_2.webp",
           "assets/stories/scenes/s35_3.webp"
+        ],
+        "moon": [
+          "none",
+          "full",
+          "full",
+          "none"
         ]
       }
     },
@@ -1531,6 +1537,12 @@
           "assets/stories/scenes/s36_1.webp",
           "assets/stories/scenes/s36_2.webp",
           "assets/stories/scenes/s36_3.webp"
+        ],
+        "moon": [
+          "no-sky",
+          "no-sky",
+          "no-sky",
+          "no-sky"
         ]
       }
     },
