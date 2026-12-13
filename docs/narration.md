@@ -1,53 +1,56 @@
 # Narration
 
-## Scope
-
-This instruction governs new stories **from s60 on**. s51 to s59 keep the audio
-they shipped with; they are not re-rendered. A library that changes voice once,
-deliberately, and then never again is consistent; one that keeps being re-cut
-is never consistent.
-
 ## The delivery instruction (fixed, library-wide)
 
-Verbatim, the same for every story, with no per-story direction:
+Verbatim, the same for every story, with no per-story direction. The canonical
+copy is `narration/instruction.txt`, and this is it:
 
-> Warm Arabic storyteller for children aged five to nine. One narrator for the
-> whole library: unhurried, close, a slight smile, never theatrical, no
-> character voices. Clear Modern Standard Arabic.
+> Warm Arabic storyteller reading a bedtime story to a small child, Modern
+> Standard Arabic, slow and calm, soft smile in the voice, gentle pauses
+> between sentences, soothing rather than dramatic.
 
-**What produced the audio, measured, not assumed.** This file used to say
-that s01 to s50 are Sulafat, and that sentence was a belief nobody had checked
-against the clips. It was wrong for part of the library. On 2026-12-13 the
-clips were measured, and `narration/provenance.json` now carries the numbers for
-every one of them:
+**This sentence was agreed with the owner and it is the narrator.** Change it
+and the library sounds like a different person reading, even with the same
+voice, even at the same pitch. That is not a theory: it happened on 2026-12-13,
+and the record of it is below.
 
-- **s01 to s50 and s60 to s66** sit in one voice range: median fundamental
-  205 to 242 Hz, 93 to 100 per cent of voiced frames above 165 Hz, and no
-  measurable energy below 150 Hz. Timbre distance between the two groups is
-  1.40 against a within-group spread of about 1.2, so they do not separate.
-- **s51 to s59** are a different voice, and a much lower one: median
-  fundamental 114 to 143 Hz, 12 to 34 per cent of frames above 165 Hz, and 8 to
-  45 per cent of spectral energy below 150 Hz. Nine clips, and they are the only
-  nine in the library that measure that way.
+## What happened on 2026-12-13, because it will happen again otherwise
 
-Those nine are a defect against the one-narrator rule, and they are the repair
-being made, not the clips after them. What voice to use is the user's call and
-has not been made yet; until it is, nothing in `narration/` is re-rendered.
+The library was measured because the owner heard two narrators in it. The
+measurement found the low voice in s51 to s59 and nothing else: s01 to s50 and
+s60 to s66 measured as one voice. That was true and it was not the whole truth.
+The owner then picked a voice by ear, sending a thirty-second note, and none of
+nine candidate renders of that voice came within the library's own spread of the
+note. The candidates were the same voice as the note; what differed was the
+instruction. s01 to s50 had been rendered with the sentence above. From s60 on,
+a different sentence had been used, written without checking what had been
+agreed, and the narrator changed under it.
+
+The proof is a render, not an opinion: the owner's own text, rendered with the
+agreed sentence, measures 1.66 from his note on the 24-band log-spectrum
+distance, where two clips of one voice in this library sit a median of 2.09
+apart. Same voice, same instruction, and it lands where a same-voice pair lands.
+
+So: s51 to s59 were wrong twice, the wrong voice and the wrong instruction, and
+s60 to s66 were the right voice with the wrong delivery. Both sets are
+re-rendered with the agreed sentence, and the instruction is now recorded on
+every clip so the next question is answered by reading a file.
 
 **Every clip records what produced it.** `narration/provenance.json` holds one
-entry per clip with the engine, the voice, the date, and the measured numbers
-above. `scripts/ingest_renders.sh` refuses to place a clip without `--voice`,
-and `scripts/clip_provenance.py --add <id> --voice <name>` writes the entry and
-measures the clip at the same time. The point is that the next time somebody
-asks which voice a clip is, the answer is read out of a file instead of being
-measured across the library.
+entry per clip with the engine, the voice, the delivery instruction and its
+hash, the date, and the measured pitch numbers. `scripts/ingest_renders.sh`
+refuses to place a clip without `--voice`, `scripts/clip_provenance.py` refuses
+to record one without `narration/instruction.txt`, and it prints a warning when
+the instruction differs from the one the last clip was rendered with. The test
+pins the instruction file to the agreed sentence word for word, so an edit is
+caught rather than absorbed.
 
-The reason: the voice belongs to the library, not to the story. A parent who
-buys twenty stories is buying one person reading to their child. Per-story
-delivery direction, however good it reads on the page, changes the timbre of
-the narrator, and the library stops sounding like one voice. Character register
-comes from the words, not from the narrator's throat: if the old man is gentle,
-it is because his sentence is gentle.
+The reason the instruction is fixed: the voice belongs to the library, not to
+the story. A parent who buys twenty stories is buying one person reading to
+their child. Per-story delivery direction, however good it reads on the page,
+changes the timbre of the narrator, and the library stops sounding like one
+voice. Character register comes from the words, not from the narrator's throat:
+if the old man is gentle, it is because his sentence is gentle.
 
 A narration script therefore carries the page text, the pause after each page,
 and the pronunciation notes. It does not carry mood, register, pace or

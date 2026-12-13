@@ -14,12 +14,26 @@ A clip with no voice recorded is a defect, not an unknown: ingest refuses to
 place a clip without a voice, and the test fails if one appears without an
 entry.
 """
-import argparse, json, subprocess, os, sys, datetime
+import argparse, hashlib, json, subprocess, os, sys, datetime
 import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PROV = os.path.join(ROOT, 'narration', 'provenance.json')
 LENGTHS = os.path.join(ROOT, 'assets', 'stories', 'audio_lengths.json')
+# The delivery instruction is what makes sixty-five clips one narrator. On
+# 2026-12-13 the voice was blamed for what the instruction had done, so the
+# instruction is now a file, recorded on every clip, and changing it is loud.
+INSTRUCTION = os.path.join(ROOT, 'narration', 'instruction.txt')
+
+
+def instruction():
+    if not os.path.exists(INSTRUCTION):
+        sys.exit('refusing: narration/instruction.txt is missing. A clip with '
+                 'no instruction recorded is a defect, not an unknown.')
+    text = open(INSTRUCTION, encoding='utf-8').read().strip()
+    if not text:
+        sys.exit('refusing: narration/instruction.txt is empty.')
+    return text
 
 def decode(path, sr):
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-f', 'f32le',
@@ -112,10 +126,21 @@ def main():
         if not a.voice:
             sys.exit('refusing: --add needs --voice. A clip with no voice recorded is a defect.')
         path = a.file or os.path.join(ROOT, 'narration', '%s.m4a' % a.add)
+        ins = instruction()
+        sha = hashlib.sha256(ins.encode('utf-8')).hexdigest()
+        previous = sorted(((sid, e['instruction_sha256']) for sid, e in d['clips'].items()
+                           if e.get('instruction_sha256')))
+        if previous and previous[-1][1] != sha:
+            print('WARNING: this instruction differs from the one %s was rendered '
+                  'with. A different instruction is a different narrator; if that '
+                  'is deliberate, the whole library moves, not one clip.'
+                  % previous[-1][0])
         d['clips'][a.add] = {'voice': a.voice, 'engine': a.engine,
+                             'instruction': ins, 'instruction_sha256': sha,
                              'measured': measure(path), 'measured_on': today}
         save(d)
-        print('%s recorded: voice %s, engine %s' % (a.add, a.voice, a.engine))
+        print('%s recorded: voice %s, engine %s, instruction %s'
+              % (a.add, a.voice, a.engine, sha[:12]))
         return
     ap.print_help()
 

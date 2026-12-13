@@ -5,8 +5,9 @@
 #
 # The renders arrive as m4a (or wav/ogg/mp3) named s21.m4a, s22.m4a and so on.
 # This does the whole handover in one step: normalise to -16 LUFS with a
-# -1.5 dBTP ceiling at 128 kbps, put each file where the app expects it, rewrite
-# the length manifest from the files, and prove every clip sits on the target.
+# -1.5 dBTP ceiling at 128 kbps, put each file where the app expects it, record
+# the voice and the delivery instruction on it, rewrite the length manifest from
+# the files, and prove every clip sits on the target.
 #
 # Nothing is guessed: a file with no story id, or a story with no clip, is
 # reported rather than skipped quietly.
@@ -28,6 +29,10 @@ done
 # A clip with no voice recorded is a defect, not an unknown: the question "which
 # voice is this?" came up once and the library could not answer it.
 [ -n "$voice" ] || { echo "refusing: pass --voice=<name>, the voice that rendered these clips"; exit 1; }
+# The delivery instruction is recorded on every clip, because on 2026-12-13 the
+# voice was blamed for what the instruction had done. Fail before touching
+# anything, not halfway through a batch.
+[ -s "$here/narration/instruction.txt" ] || { echo "refusing: narration/instruction.txt is missing or empty"; exit 1; }
 
 shopt -s nullglob
 # s40.wav is a whole story in one clip; s40_1.wav and s40_2.wav are the parts of

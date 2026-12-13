@@ -55,4 +55,51 @@ void main() {
     expect(low, ['s51', 's52', 's53', 's54', 's55', 's56', 's57', 's58', 's59'],
         reason: 'the low-voice set changed: $low');
   });
+
+  test('the delivery instruction is the agreed sentence, word for word', () {
+    final file = File('narration/instruction.txt');
+    expect(file.existsSync(), isTrue,
+        reason: 'narration/instruction.txt is the one narrator; it cannot be '
+            'missing');
+    const agreed = 'Warm Arabic storyteller reading a bedtime story to a small '
+        'child, Modern Standard Arabic, slow and calm, soft smile in the voice, '
+        'gentle pauses between sentences, soothing rather than dramatic.';
+    expect(file.readAsStringSync().trim(), agreed,
+        reason: 'the instruction changed. A different instruction is a '
+            'different narrator: if this is deliberate the whole library moves, '
+            'not one clip.');
+  });
+
+  test('an instruction recorded on a clip is well formed', () {
+    final hex = RegExp(r'^[0-9a-f]{64}$');
+    for (final id in clips.keys) {
+      final e = clips[id] as Map<String, dynamic>;
+      final ins = e['instruction'] as String?;
+      final sha = e['instruction_sha256'] as String?;
+      if (ins == null && sha == null) continue;
+      expect(ins, isNotNull, reason: '$id has a hash but no instruction');
+      expect(sha, isNotNull, reason: '$id has an instruction but no hash');
+      expect(hex.hasMatch(sha!), isTrue,
+          reason: '$id records a hash that is not a sha256: $sha');
+      expect(ins!.trim(), isNotEmpty, reason: '$id records an empty instruction');
+    }
+  });
+
+  test('the newest clip carrying an instruction agrees with the file', () {
+    // The defect this catches: the instruction file is edited and the library
+    // is not re-rendered. When the library is re-rendered, the newest clip is
+    // ingested under the new file and the two agree again.
+    final carrying = clips.keys
+        .where((id) =>
+            (clips[id] as Map<String, dynamic>)['instruction'] != null)
+        .toList()
+      ..sort();
+    if (carrying.isEmpty) return;
+    final newest = clips[carrying.last] as Map<String, dynamic>;
+    final file = File('narration/instruction.txt').readAsStringSync().trim();
+    expect(newest['instruction'], file,
+        reason: 'narration/instruction.txt no longer matches the instruction '
+            '${carrying.last} was rendered with. Either the file was edited '
+            'without re-rendering, or the render used a different sentence.');
+  });
 }
