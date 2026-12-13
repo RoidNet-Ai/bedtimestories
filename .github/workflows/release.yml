@@ -128,11 +128,35 @@ jobs:
             echo "certificate fingerprint matches the expected upload key"
           fi
 
+      - name: Build the arm64 APK with the same key
+        # The bundle is what a store takes; this is what a person can install.
+        # Same keystore, same job, and the same refusal: if the certificate on
+        # this APK is the debug one, the step fails and nothing is handed back.
+        run: |
+          flutter build apk --release --target-platform android-arm64 \
+            --dart-define=RC_ANDROID_KEY="$RC_ANDROID" \
+            --dart-define=RC_IOS_KEY=""
+          apk=build/app/outputs/flutter-apk/app-release.apk
+          test -f "$apk" || { echo "::error::no APK at $apk"; exit 1; }
+          "$ANDROID_HOME"/build-tools/*/apksigner verify --print-certs "$apk" \
+            > "$RUNNER_TEMP/apk-cert.txt" || keytool -printcert -jarfile "$apk" > "$RUNNER_TEMP/apk-cert.txt"
+          cat "$RUNNER_TEMP/apk-cert.txt"
+          if grep -qi "Android Debug" "$RUNNER_TEMP/apk-cert.txt"; then
+            echo "::error::The APK is signed with the debug key. Refusing to hand it back."
+            exit 1
+          fi
+          ls -la "$apk"
+          sha256sum "$apk" | tee "$RUNNER_TEMP/apk-sha256.txt"
+        env:
+          RC_ANDROID: ${{ secrets.RC_ANDROID_KEY }}
+
       - name: Hand the bundle back
         uses: actions/upload-artifact@v4
         with:
           name: app-release-bundle
-          path: build/app/outputs/bundle/release/app-release.aab
+          path: |
+            build/app/outputs/bundle/release/app-release.aab
+            build/app/outputs/flutter-apk/app-release.apk
           retention-days: 7
           if-no-files-found: error
 
@@ -142,6 +166,7 @@ jobs:
             echo "### Signed bundle built, not published"
             echo ""
             echo "- Signed with the upload key from repository secrets, verified after the build."
+            echo "- An arm64 APK built with the same key and checked against the debug certificate, for a person to install by hand."
             echo "- Nothing was uploaded to Play and nothing was submitted."
             echo "- Take the artifact, upload it to the Play Console yourself, and submit when you decide to."
           } >> "$GITHUB_STEP_SUMMARY"
