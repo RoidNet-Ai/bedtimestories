@@ -3426,6 +3426,69 @@
           "none"
         ]
       }
+    },
+    {
+      "id": "s57",
+      "writingTargetMinutes": 5,
+      "titleAr": "السمكة الكبيرة",
+      "titleEn": "The Big Fish",
+      "pages": [
+        "قبل طلوع الشمس، أيقظني جدّي وقال: «قم يا مروان، السوق يفتح قبل الشمس، والسمك الطازج لا ينتظر أحدًا.» فقمت وأنا أفرك عينيّ.",
+        "مشينا في الشارع الفارغ، وأنا أجرّ رجليّ، وفي يدي سلّة خضراء فارغة. كان الهواء باردًا، وكان في الشارع صوت ماء يُسكب على الرصيف.",
+        "في السوق، كان البحر قريبًا: صناديق خشب، وثلج مكسور، ورجال ينادون على أسعارهم، ودخان شاي من كشك صغير في الزاوية.",
+        "اختار جدّي سمكة كبيرة، فضّية، ملساء، ووضعها في السلّة. فقلت: «هذه لنا؟» فقال: «هذه لجارتنا أم سعيد، التي تسكن فوقنا.»",
+        "سكتُّ قليلًا، ثمّ قلت: «ولماذا نأخذ لها أحسن سمكة في السوق؟» فقال: «لأنّها لا تستطيع أن تأتي قبل الشمس، ونحن نستطيع.»",
+        "فقلت: «ونحن نستطيع دائمًا؟» فربت على كتفي وقال: «ما تستطيع أن تفعله، تستطيع أن تفعله اليوم، لا غدًا.»",
+        "ثمّ اشترى لنا سمكة أصغر، ولفّها في ورق، وقال: «هذه أيضًا طيّبة، لكنّها لا تحتاج أن تكون الأفضل، لأنّها لنا.»",
+        "وفي الطريق، أعطاني السلّة، فثقلت يدي بعد خطوات، فحملها هو، ولم يقل شيئًا عن يدي الصغيرة.",
+        "وقبل أن نصعد الدرج، وقف جدّي عند باب الجارة، ووضع السمكة على الدرجة، وقرع الباب قرعتين، ثمّ مشى مسرعًا نحو السلّم.",
+        "فقلت وأنا أجرّ خطوي خلفه: «لماذا لا تنتظر حتى تفتح؟» فقال: «لأنّها لو شكرتني، صارت السمكة دَينًا. أنا أريدها هديّة.»",
+        "وفي البيت، سألتني أمّي: «ماذا جلبتم من السوق؟» فقلت: «سمكة صغيرة لنا، وسمكة كبيرة ذهبت إلى فوق.» فضحكت وقالت: «إذًا أكلنا نحن السمكتين.»",
+        "ونمت بعد الظهر وأنا أفكّر في جدّي، وفي السمكة الكبيرة التي لم نأكلها، وفي أنّه لم ينتظر حتى يُشكَر."
+      ],
+      "pagesEn": [
+        "Before sunrise my grandfather woke me and said, \"Get up, Marwan. The market opens before the sun, and fresh fish waits for nobody.\" I got up rubbing my eyes.",
+        "We walked down the empty street, me dragging my feet, a green basket empty in my hand. The air was cold, and somewhere in the street there was the sound of water poured over the pavement.",
+        "At the market the sea was close: wooden crates, broken ice, men calling their prices, and tea smoke rising from a small kiosk in the corner.",
+        "My grandfather chose a big silver fish, smooth and shining, and put it in the basket. I said, \"Is this for us?\" He said, \"This is for our neighbour Umm Saeed, who lives above us.\"",
+        "I was quiet a moment, then said, \"Why do we take her the best fish in the market?\" He said, \"Because she cannot come before the sun, and we can.\"",
+        "I said, \"And can we always?\" He put his hand on my shoulder and said, \"What you can do, you do today, not tomorrow.\"",
+        "Then he bought a smaller fish for us, wrapped it in paper, and said, \"This one is good too, but it does not need to be the best, because it is ours.\"",
+        "On the way home he gave me the basket, and after a few steps my hand grew heavy, so he carried it, and said nothing about my small hand.",
+        "Before we went up, my grandfather stopped at the neighbour's door, put the fish on the step, knocked twice, and walked quickly towards the stairs.",
+        "I followed him, dragging my feet, and said, \"Why don't you wait until she opens?\" He said, \"Because if she thanked me, the fish would become a debt. I want it to be a gift.\"",
+        "At home my mother asked, \"What did you bring from the market?\" I said, \"A small fish for us, and a big fish that went upstairs.\" She laughed and said, \"Then we have eaten both fish.\"",
+        "I slept in the afternoon thinking about my grandfather, and the big fish we did not eat, and that he did not wait to be thanked."
+      ],
+      "promptsAr": [
+        "اسأل طفلك: لمن اشترى الجدّ السمكة الكبيرة؟",
+        "اسأل طفلك: لماذا لم ينتظر الجدّ حتى تفتح الجارة الباب؟",
+        "اسأل طفلك: ما الشيء الذي تستطيع أن تفعله اليوم لأحد؟"
+      ],
+      "promptsEn": [
+        "Ask your child: who was the big fish for?",
+        "Ask your child: why did the grandfather not wait for the neighbour to open the door?",
+        "Ask your child: what is something you can do today for someone?"
+      ],
+      "ageBand": "7-9",
+      "theme": "kindness",
+      "moralAr": "ما تستطيع أن تفعله، تفعله اليوم، لا غدًا.",
+      "moralEn": "What you can do, you do today, not tomorrow.",
+      "free": false,
+      "art": {
+        "cover": "assets/stories/covers/s57.webp",
+        "scenes": [
+          "assets/stories/scenes/s57_1.webp",
+          "assets/stories/scenes/s57_2.webp",
+          "assets/stories/scenes/s57_3.webp"
+        ],
+        "moon": [
+          "none",
+          "none",
+          "none",
+          "none"
+        ]
+      }
     }
   ]
 }
