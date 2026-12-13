@@ -1,0 +1,63 @@
+{
+  "id": "s64",
+  "writingTargetMinutes": 5,
+  "titleAr": "إصبع صغير في يدي",
+  "titleEn": "A Small Finger in My Hand",
+  "pages": [
+    "في الصباح أخذتني أمّي إلى غرفة فيها سرير أبيض صغير جدًّا، وفيه شيء يتحرّك تحت البطانية ببطء.",
+    "قالت أمّي: «هذا أخوك.» فرفعت البطانية قليلًا، فرأيت وجهًا صغيرًا، وعينين مغمضتين، ويدًا صغيرة مفتوحة على الوسادة.",
+    "اليد كانت أصغر من يدي بكثير. أصابعها خمسة مثل أصابعي، ولكنّها رقيقة مثل عود شجر صغير.",
+    "مددت إصبعي، فلمست كفّه. فقبض على إصبعي بقوّة، وضمّه إلى صدره، ولم يتركه أبدًا، كأنّه يعرفني.",
+    "ضحكت. ففتح عينيه قليلًا، ثمّ أغلقهما، وظلّ ممسكًا بإصبعي وهو نائم، وأنا واقفة بجانبه بلا حركة.",
+    "أردت أن أسحب إصبعي، فلم أفعل. وقفت بلا حركة حتى تعب ذراعي، ولم أقل شيئًا لأحد.",
+    "جاءت أمّي ووقفت قربي، وقالت: «يبدو أنّه اختارك.» فسألتها: «ولماذا أنا؟» فقالت: «لأنّك أكبر منه.»",
+    "جلست على الكرسي وإصبعي في يده، ونظرت إلى الغرفة: الحفاضات، والزجاجة، والبطانية الصغيرة، وحذاء لا يتحرّك.",
+    "في الليل سمعت صوتًا من غرفته، صوتًا صغيرًا مثل صوت قطّة صغيرة وراء الباب. فقمت قبل أمّي ووقفت عند الباب.",
+    "قالت أمّي: «هو جائع، سأرضعه الآن.» فقلت: «أنا أهزّ البطانية حتى تجيء.» فوضعت يدي وهززتها ببطء.",
+    "سكت، ونام، وأنا واقفة عند السرير في العتمة، ويدي على البطانية. ثمّ رجعت إلى سريري ونمت.",
+    "في الصباح أخذت إصبعي إليه من جديد، فقبض عليه. فقلت له: «أنا ريما، أختك الكبيرة.» ثمّ ذهبت ألعب."
+  ],
+  "pagesEn": [
+    "In the morning my mother took me to a room with a very small white bed, and something moving slowly under the blanket.",
+    "My mother said, \"This is your brother.\" I lifted the blanket a little and saw a small face, two closed eyes, and a small hand open on the pillow.",
+    "The hand was much smaller than mine. It had five fingers like mine, but they were thin like a small twig.",
+    "I held out my finger and touched his palm. He gripped my finger hard and pulled it to his chest and did not let go, as if he knew me.",
+    "I laughed. He opened his eyes a little, then closed them, and stayed holding my finger while he slept, and I stood beside him without moving.",
+    "I wanted to pull my finger away, and I did not. I stood without moving until my arm was tired, and I said nothing to anyone.",
+    "My mother came and stood beside me and said, \"It seems he has chosen you.\" I asked her, \"Why me?\" She said, \"Because you are bigger than he is.\"",
+    "I sat on the chair with my finger in his hand and looked around the room: the nappies, the bottle, the small blanket, and one shoe that does not move.",
+    "At night I heard a sound from his room, a small sound like a small cat behind the door. I got up before my mother and stood at the door.",
+    "My mother said, \"He is hungry, I will feed him now.\" I said, \"I will rock the blanket until you come.\" I put my hand on it and rocked it slowly.",
+    "He went quiet and slept, and I stood by the bed in the dark with my hand on the blanket. Then I went back to my bed and slept.",
+    "In the morning I took my finger to him again and he gripped it. I said to him, \"I am Rima, your big sister.\" Then I went to play."
+  ],
+  "promptsAr": [
+    "اسأل طفلك: ماذا فعل أخو ريما الصغير بإصبعها؟",
+    "اسأل طفلك: لماذا قامت ريما قبل أمّي في الليل؟",
+    "اسأل طفلك: ما الشيء الذي يجعل الطفل كبيرًا في نظر أخيه؟"
+  ],
+  "promptsEn": [
+    "Ask your child: what did Rima's baby brother do with her finger?",
+    "Ask your child: why did Rima get up before her mother at night?",
+    "Ask your child: what makes a child big in a sibling's eyes?"
+  ],
+  "ageBand": "3-5",
+  "theme": "family",
+  "moralAr": "لم أكن كبيرة، حتى احتاجني أحد.",
+  "moralEn": "I was not big until someone needed me.",
+  "free": false,
+  "art": {
+    "cover": "assets/stories/covers/s64.webp",
+    "scenes": [
+      "assets/stories/scenes/s64_1.webp",
+      "assets/stories/scenes/s64_2.webp",
+      "assets/stories/scenes/s64_3.webp"
+    ],
+    "moon": [
+      "none",
+      "none",
+      "none",
+      "none"
+    ]
+  }
+}
