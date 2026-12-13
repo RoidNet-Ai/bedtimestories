@@ -12,7 +12,46 @@ Posting the owner's own app into a group as him is a different act from handing
 it to him, so which of the two runs is his decision, expressed as a repository
 variable, not a default.
 """
-import argparse, io, os, sys
+import argparse, io, json, os, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+_AR = str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩')
+
+
+def arabic_digits(value):
+    """A number the owner reads in Arabic, the way the app itself prints them."""
+    return str(value).translate(_AR)
+
+
+def story_count():
+    """How many stories are in the bank, read from the bank rather than typed."""
+    try:
+        with open(os.path.join(ROOT, 'assets', 'stories', 'stories.json'),
+                  encoding='utf-8') as f:
+            return len(json.load(f).get('stories', []))
+    except Exception:
+        return 0
+
+
+def caption(path):
+    """The caption the group reads. Arabic, the story count, the commit.
+
+    A mechanical caption ("bedtimestories, 172454244 bytes") makes the app read
+    as though it fell out of a pipeline rather than came from him, and the
+    group is his own. This is the voice the owner used for the same file.
+    """
+    count = story_count()
+    sha = (os.environ.get('GITHUB_SHA') or '')[:7]
+    size_mb = os.path.getsize(path) / (1024 * 1024)
+    parts = ['قصص ما قبل النوم — %s قصة' % arabic_digits(count) if count else
+             'قصص ما قبل النوم']
+    parts.append('نسخة تجريبية أندرويد فقط (arm64)')
+    if sha:
+        parts.append('مبنية من الإصدار %s' % sha)
+    parts.append('حجمها %s ميغابايت' % arabic_digits('%.1f' % size_mb))
+    parts.append('ليست نسخة متجر ولا منشورة في أي متجر')
+    return '، '.join(parts) + '.'
 
 def classify(chat):
     if not chat:
@@ -29,8 +68,14 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--file', required=True)
     ap.add_argument('--private-only', action='store_true')
+    ap.add_argument('--print-caption', action='store_true',
+                    help='print the caption and exit; sends nothing')
     ap.add_argument('--allow-group', action='store_true')
     a = ap.parse_args()
+
+    if a.print_caption:
+        print(caption(a.file))
+        return
 
     chat = os.environ.get('CHAT', '')
     kind = classify(chat)
@@ -50,7 +95,7 @@ def main():
             sys.exit('refusing: the session is not authorised')
         entity = client.get_entity(int(chat))
         print('destination entity: %s' % type(entity).__name__)
-        msg = client.send_file(entity, a.file, caption='bedtimestories, %d bytes' % size)
+        msg = client.send_file(entity, a.file, caption=caption(a.file))
         print('message id: %s' % msg.id)
         print('bytes sent: %d' % size)
     finally:
