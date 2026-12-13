@@ -29,6 +29,38 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: What this repository can actually see
+        # The owner says the org secrets are open to all repositories; this job
+        # says all five are missing. Both cannot be true, and the usual reason
+        # is that a name differs by a word. This prints one line per candidate
+        # name with set or empty, and never a value, a length, a prefix or a
+        # hash of one: whether a name exists is the whole question.
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          RC_ANDROID_KEY: ${{ secrets.RC_ANDROID_KEY }}
+          ANDROID_KEYSTORE: ${{ secrets.ANDROID_KEYSTORE }}
+          ANDROID_STORE_PASSWORD: ${{ secrets.ANDROID_STORE_PASSWORD }}
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          RC_ANDROID_API_KEY: ${{ secrets.RC_ANDROID_API_KEY }}
+          TELEGRAM_API_ID: ${{ secrets.TELEGRAM_API_ID }}
+          TELEGRAM_API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
+          TELEGRAM_SESSION: ${{ secrets.TELEGRAM_SESSION }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          for n in ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS \
+                   ANDROID_KEY_PASSWORD RC_ANDROID_KEY ANDROID_KEYSTORE \
+                   ANDROID_STORE_PASSWORD KEYSTORE_BASE64 KEYSTORE_PASSWORD KEY_ALIAS \
+                   KEY_PASSWORD RC_ANDROID_API_KEY TELEGRAM_API_ID TELEGRAM_API_HASH \
+                   TELEGRAM_SESSION TELEGRAM_CHAT_ID; do
+            printf '%s=%s\n' "$n" "$([ -n "${!n}" ] && echo set || echo empty)"
+          done
+
       - name: Every signing secret must be present
         env:
           KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
