@@ -46,13 +46,16 @@ class HomePage extends ConsumerWidget {
                 kicker: context.tr('homeKicker'),
               ),
             ),
-            for (final minutes in const [5, 10])
+            // The shelves are the real lengths in the bank, shortest first, so
+            // the question above them is answered by the clips themselves.
+            for (final minutes in (all.map((s) => s.lengthMinutes).toSet()
+                  .toList()
+                ..sort()))
               SliverToBoxAdapter(
                 child: _Shelf(
-                  label: minutes == 5
-                      ? context.tr('pickFive')
-                      : context.tr('pickTen'),
-                  stories: all.where((s) => s.minutes == minutes).toList(),
+                  label: context.tr('minutesShort', {'n': '$minutes'}),
+                  stories:
+                      all.where((s) => s.lengthMinutes == minutes).toList(),
                   code: code,
                   readIds: readIds,
                   dark: dark,
@@ -297,7 +300,7 @@ class _CoverCard extends StatelessWidget {
                   ?.copyWith(fontWeight: FontWeight.w700, height: 1.3),
             ),
             Text(
-              context.tr('minutesShort', {'n': '${story.minutes}'}),
+              context.tr('minutesShort', {'n': '${story.lengthMinutes}'}),
               style: theme.textTheme.labelSmall,
             ),
           ],

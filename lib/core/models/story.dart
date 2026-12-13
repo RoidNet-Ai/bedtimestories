@@ -16,10 +16,14 @@ class Story {
     this.moralAr = '',
     this.moralEn = '',
     this.free = false,
+    this.audioSeconds,
   });
 
   final String id;
-  final int minutes; // 5 or 10
+
+  /// The read-aloud band the story was written for: 5 or 10 minutes. The shelf
+  /// no longer states this, because it is not what the play button does.
+  final int minutes;
   final String titleAr;
   final String titleEn;
   final List<String> pages; // Arabic, one page per screen
@@ -44,6 +48,33 @@ class Story {
   /// Part of the free set: open to everyone, forever, and the stories a parent
   /// judges the app by. Everything else needs the one purchase.
   final bool free;
+
+  /// The real length of this story's narration, in seconds, read from the clip
+  /// by scripts/audio_lengths.py. Null only if a story has no clip at all.
+  final int? audioSeconds;
+
+  /// What the shelf says: the length of the thing that plays when you tap it,
+  /// to the nearest minute. The band is a fallback for a story with no clip.
+  int get lengthMinutes =>
+      audioSeconds == null ? minutes : ((audioSeconds! + 30) ~/ 60);
+
+  Story withAudio(int? seconds) => Story(
+        id: id,
+        minutes: minutes,
+        titleAr: titleAr,
+        titleEn: titleEn,
+        pages: pages,
+        promptsAr: promptsAr,
+        promptsEn: promptsEn,
+        cover: cover,
+        scenes: scenes,
+        ageBand: ageBand,
+        theme: theme,
+        moralAr: moralAr,
+        moralEn: moralEn,
+        free: free,
+        audioSeconds: seconds,
+      );
 
   String moral(String code) => code == 'en' ? moralEn : moralAr;
 

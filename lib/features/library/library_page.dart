@@ -256,7 +256,7 @@ class _BookCard extends StatelessWidget {
             ),
           ),
           Text(
-            context.tr('minutesShort', {'n': '${story.minutes}'}),
+            context.tr('minutesShort', {'n': '${story.lengthMinutes}'}),
             style: theme.textTheme.bodySmall,
           ),
         ],
