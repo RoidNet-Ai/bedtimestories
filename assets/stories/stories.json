@@ -3365,6 +3365,67 @@
           "none"
         ]
       }
+    },
+    {
+      "id": "s56",
+      "writingTargetMinutes": 5,
+      "titleAr": "ربطة الحذاء",
+      "titleEn": "The Shoelace Knot",
+      "pages": [
+        "في الصفّ الأوّل، كان كلّ الأطفال يعرفون ربط أحذيتهم، إلا زيدًا. وكان زيد يخفي حذاءه تحت المقعد كلّ صباح، حتى لا يرى أحد الشرّيطين المفكوكين.",
+        "وفي يوم الاثنين، انفكّ حذاء زيد في الطابور، فوقف على قدم واحدة، وحاول أن يربطه، فصارت العقدة كرة صغيرة لا تشبه ربطة أحد.",
+        "رأته المعلّمة، فجلست على الأرض بجانبه، وقالت: «أعطني الشرّيطين. الأرنب يدخل الجحر، ثمّ يلتفّ حول الشجرة، ثمّ يخرج من الجهة الأخرى.»",
+        "فعل زيد مثلها مرّة، فانفكّت. ومرّة ثانية، فمالت. ومرّة ثالثة، فثبتت. ثمّ ربط حذاءه وحده أمام الصفّ، فصفّق له الأطفال، واحمرّ وجهه من الفرح.",
+        "وفي الغد، رأى سلمى تجرّ حذاءها المفكوك على الأرض، فجلس بجانبها على الأرض، وقال: «الأرنب يدخل الجحر، ثمّ يلتفّ حول الشجرة، ثمّ يخرج.»",
+        "جرّبت سلمى، فانفكّت العقدة، فضحكا معًا. ثمّ جرّبت ثانية، فثبتت. فقالت سلمى: «الأرنب دخل الجحر وبقي فيه.»",
+        "وفي الأسبوع التالي، صارت في زاوية الصفّ حلقة صغيرة على الأرض: ثلاثة أطفال، كلّ واحد يعلّم الآخر، وأحذية بين أيديهم.",
+        "جاءت المعلّمة، ونظرت إليهم طويلًا، ولم تقل شيئًا، وابتسمت، ثمّ مشت إلى السبّورة وكتبت درسًا جديدًا.",
+        "وفي آخر الأسبوع، جلس زيد على مقعده، ونظر إلى حذائه، فوجده مربوطًا منذ الصباح، ولم يحتج إلى أحد، ولا إلى المعلّمة.",
+        "فابتسم، ثمّ نظر إلى الحذاء الذي بجانبه: حذاء طفل جديد في الصفّ، شرّيطاه على الأرض، وصاحبه ينظر إليه ولا يعرف من أين يبدأ.",
+        "فجلس زيد على الأرض بجانبه، وقال بصوت هادئ: «الأرنب يدخل الجحر، ثمّ يلتفّ حول الشجرة، ثمّ يخرج. أعطني شرّيطك، وانظر إلى يدي.»"
+      ],
+      "pagesEn": [
+        "In the first class, every child knew how to tie their shoes except Zayd. Every morning Zayd hid his shoes under the desk so that nobody would see the two loose laces.",
+        "On Monday his shoe came undone in the line, so he stood on one foot and tried to tie it, and the knot turned into a small ball that looked like nobody's laces.",
+        "The teacher saw him, sat down on the floor beside him, and said, \"Give me the two laces. The rabbit goes into the hole, then goes round the tree, then comes out the other side.\"",
+        "Zayd did what she did once and it came undone. A second time and it leaned. A third time and it held. Then he tied his shoe alone in front of the class, and the children clapped, and his face went red with joy.",
+        "The next day he saw Salma dragging her untied shoe along the floor, so he sat down beside her and said, \"The rabbit goes into the hole, then round the tree, then out.\"",
+        "Salma tried and the knot came undone, and they laughed together. Then she tried again and it held. Salma said, \"The rabbit went into the hole and stayed in it.\"",
+        "The following week there was a small circle on the floor in the corner of the class: three children, each teaching the next, shoes in their hands.",
+        "The teacher came, looked at them a long while, said nothing, smiled, and walked to the board and wrote a new lesson.",
+        "At the end of the week Zayd sat at his desk and looked at his shoes and found them tied since the morning, and he had needed nobody, not even the teacher.",
+        "He smiled, then looked at the shoes beside him: the shoes of a new boy in the class, both laces on the floor, their owner looking at them and not knowing where to begin.",
+        "So Zayd sat down on the floor beside him and said in a quiet voice, \"The rabbit goes into the hole, then round the tree, then out. Give me your lace and watch my hands.\""
+      ],
+      "promptsAr": [
+        "اسأل طفلك: ماذا قالت المعلّمة عن الأرنب والجحر؟",
+        "اسأل طفلك: ماذا فعل زيد حين رأى سلمى لا تعرف ربط حذائها؟",
+        "اسأل طفلك: ما الشيء الذي تعلّمته وتستطيع أن تعلّمه لغيرك؟"
+      ],
+      "promptsEn": [
+        "Ask your child: what did the teacher say about the rabbit and the hole?",
+        "Ask your child: what did Zayd do when he saw Salma could not tie her shoe?",
+        "Ask your child: what is something you have learned that you could teach someone else?"
+      ],
+      "ageBand": "5-7",
+      "theme": "sharing",
+      "moralAr": "ما تعلّمته لا يصير لك حقًّا حتى تعلّمه لغيرك.",
+      "moralEn": "What you learn does not really become yours until you teach it to someone else.",
+      "free": false,
+      "art": {
+        "cover": "assets/stories/covers/s56.webp",
+        "scenes": [
+          "assets/stories/scenes/s56_1.webp",
+          "assets/stories/scenes/s56_2.webp",
+          "assets/stories/scenes/s56_3.webp"
+        ],
+        "moon": [
+          "none",
+          "none",
+          "none",
+          "none"
+        ]
+      }
     }
   ]
 }
