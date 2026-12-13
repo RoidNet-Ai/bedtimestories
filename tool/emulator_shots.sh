@@ -114,6 +114,11 @@ shot 04-reader
 # something real to show.
 tap_text 'أضف إلى المفضلة|Add to favorites' 100 150 3
 shot 04b-reader-favorite
+# Press play, so the label is the elapsed / total pair rather than the length,
+# and prove the pair on a device. Then pause it again for the page turn.
+tap 1040 2055 4
+shot 04c-reader-playing
+tap 1040 2055 2
 tap_text 'التالي|Next' 900 2250 4
 shot 05-reader-page2
 adb shell input keyevent 4 || true
