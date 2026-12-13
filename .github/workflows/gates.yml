@@ -35,5 +35,11 @@ jobs:
       - run: flutter pub get
       - name: Locale content gate
         run: python3 tools/l10n_content_gate.py
+      - name: Staging content gate
+        # A staged story is finished work waiting for its pictures, so it meets
+        # the bank's content rules here, while it is still only text. The night
+        # s70 banked, a page met the word floor for the first time and the fix
+        # cost a re-render; this is that lesson in the gate rather than in a note.
+        run: python3 scripts/staging_gate.py
       - run: flutter analyze
       - run: flutter test
