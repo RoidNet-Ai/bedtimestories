@@ -1332,6 +1332,12 @@
           "assets/stories/scenes/s31_1.webp",
           "assets/stories/scenes/s31_2.webp",
           "assets/stories/scenes/s31_3.webp"
+        ],
+        "moon": [
+          "full",
+          "full",
+          "full",
+          "none"
         ]
       }
     },
@@ -1375,6 +1381,12 @@
           "assets/stories/scenes/s32_1.webp",
           "assets/stories/scenes/s32_2.webp",
           "assets/stories/scenes/s32_3.webp"
+        ],
+        "moon": [
+          "no-sky",
+          "no-sky",
+          "no-sky",
+          "full"
         ]
       }
     },
@@ -1414,6 +1426,12 @@
           "assets/stories/scenes/s33_1.webp",
           "assets/stories/scenes/s33_2.webp",
           "assets/stories/scenes/s33_3.webp"
+        ],
+        "moon": [
+          "no-sky",
+          "no-sky",
+          "no-sky",
+          "no-sky"
         ]
       }
     },
@@ -1453,6 +1471,12 @@
           "assets/stories/scenes/s34_1.webp",
           "assets/stories/scenes/s34_2.webp",
           "assets/stories/scenes/s34_3.webp"
+        ],
+        "moon": [
+          "no-sky",
+          "no-sky",
+          "no-sky",
+          "no-sky"
         ]
       }
     },
