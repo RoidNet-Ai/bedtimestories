@@ -131,9 +131,7 @@ void main() {
     const allowed = {'full', 'crescent', 'none', 'no-sky'};
     // Stories whose art has not been through the moon pass yet. This list only
     // shrinks; a new story that skips the pass fails here.
-    const unrecorded = {
-      's01',
-    };
+    const unrecorded = <String>{};
     final raw = (j['stories'] as List).cast<Map<String, dynamic>>();
     final ids = raw.map((s) => s['id'] as String).toSet();
     for (final id in unrecorded) {
