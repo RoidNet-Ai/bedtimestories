@@ -312,16 +312,15 @@ class _CoverCard extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 6),
+            // The shelf above already says how long these are, so the card
+            // spends its second line on nothing. In the library, where there
+            // are no headings, the card still states the length itself.
             Text(
               story.title(code),
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
               style: theme.textTheme.bodySmall
                   ?.copyWith(fontWeight: FontWeight.w700, height: 1.3),
-            ),
-            Text(
-              context.tr('minutesShort', {'n': '${story.lengthMinutes}'}),
-              style: theme.textTheme.labelSmall,
             ),
           ],
         ),
