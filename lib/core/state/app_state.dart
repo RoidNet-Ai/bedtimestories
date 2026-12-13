@@ -15,6 +15,7 @@ class StoriesProgress {
     this.disclaimerAccepted = false,
     this.textScale = 1.0,
     this.readIds = const <String>[],
+    this.favoriteIds = const <String>[],
   });
 
   final String themeCode; // system | light | dark
@@ -23,6 +24,7 @@ class StoriesProgress {
   final bool disclaimerAccepted;
   final double textScale; // 1.0 | 1.2 | 1.4
   final List<String> readIds;
+  final List<String> favoriteIds;
 
   StoriesProgress copyWith({
     String? themeCode,
@@ -31,6 +33,7 @@ class StoriesProgress {
     bool? disclaimerAccepted,
     double? textScale,
     List<String>? readIds,
+    List<String>? favoriteIds,
   }) =>
       StoriesProgress(
         themeCode: themeCode ?? this.themeCode,
@@ -39,6 +42,7 @@ class StoriesProgress {
         disclaimerAccepted: disclaimerAccepted ?? this.disclaimerAccepted,
         textScale: textScale ?? this.textScale,
         readIds: readIds ?? this.readIds,
+        favoriteIds: favoriteIds ?? this.favoriteIds,
       );
 
   Map<String, dynamic> toJson() => {
@@ -48,6 +52,7 @@ class StoriesProgress {
         'disclaimerAccepted': disclaimerAccepted,
         'textScale': textScale,
         'readIds': readIds,
+        'favoriteIds': favoriteIds,
       };
 
   static StoriesProgress fromJson(Map<String, dynamic> j) => StoriesProgress(
@@ -57,6 +62,8 @@ class StoriesProgress {
         disclaimerAccepted: j['disclaimerAccepted'] as bool? ?? false,
         textScale: (j['textScale'] as num?)?.toDouble() ?? 1.0,
         readIds: (j['readIds'] as List? ?? const []).cast<String>(),
+        favoriteIds:
+            (j['favoriteIds'] as List? ?? const []).cast<String>(),
       );
 }
 
@@ -107,6 +114,15 @@ class StoriesNotifier extends Notifier<StoriesProgress> {
   Future<void> markRead(String id) async {
     if (state.readIds.contains(id)) return;
     state = state.copyWith(readIds: [...state.readIds, id]);
+    await _save();
+  }
+
+  /// A parent keeps the two or three stories their child asks for again at
+  /// arm's reach, so the shelf can show only those.
+  Future<void> toggleFavorite(String id) async {
+    final next = [...state.favoriteIds];
+    if (!next.remove(id)) next.add(id);
+    state = state.copyWith(favoriteIds: next);
     await _save();
   }
 

@@ -68,6 +68,8 @@ class _ReaderPageState extends ConsumerState<ReaderPage> {
     final code = Localizations.localeOf(context).languageCode;
     final story = widget.args.story;
     final scale = ref.watch(storiesProvider).textScale;
+    final favorite =
+        ref.watch(storiesProvider).favoriteIds.contains(story.id);
     final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(
@@ -76,6 +78,18 @@ class _ReaderPageState extends ConsumerState<ReaderPage> {
           icon: const Icon(Icons.close),
           onPressed: () => context.go('/home'),
         ),
+        actions: [
+          // The story a child asks for every night should not need hunting
+          // for in the shelf tomorrow.
+          IconButton(
+            tooltip:
+                context.tr(favorite ? 'favoriteRemove' : 'favoriteAdd'),
+            icon: Icon(favorite ? Icons.favorite : Icons.favorite_border),
+            onPressed: () => ref
+                .read(storiesProvider.notifier)
+                .toggleFavorite(story.id),
+          ),
+        ],
       ),
       body: SafeArea(
         child: GestureDetector(

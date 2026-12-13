@@ -67,6 +67,12 @@ class Strings {
       'librarySub': 'اختر حكاية بنفسك. الحكايات التي قرأتها سابقًا معلّمة.',
       'libraryFree': '{n} حكاية مجانية من {m}، وتبقى مجانية.',
       'readTag': 'قُرئت',
+      'favoritesOnly': 'المفضلة فقط',
+      'favoritesShowAll': 'كل الحكايات',
+      'favoritesEmpty':
+          'لا حكاية في المفضلة بعد. اضغط القلب داخل أي حكاية لتعود إليها بسرعة.',
+      'favoriteAdd': 'أضف إلى المفضلة',
+      'favoriteRemove': 'أزل من المفضلة',
       // disclaimer
       'disclaimerTitle': 'قبل أن نبدأ',
       'disclaimerBody': 'حكايات هذا التطبيق مكتوبة خصيصًا له، ولا تعتمد على قصص منشورة أو شخصيات لأحد آخر.\n\nالتطبيق أداة قراءة للوالدين: يقرأ الوالد الحكاية بصوت عالٍ لطفله. لا يحتوي التطبيق على إعلانات، ولا يجمع أي بيانات، ولا يفتح أي رابط خارجي دون سؤال حسابي بسيط يمنع الأطفال من الضغط عليه.\n\nالأسئلة في نهاية كل حكاية ليست اختبارًا، بل بداية حديث.\n\nإن كان طفلك يخاف من شيء في حكاية، تخطَّ تلك الحكاية واختر غيرها؛ كل الحكايات هادئة، لكن الأطفال يختلفون.',
@@ -162,6 +168,12 @@ class Strings {
       'librarySub': 'Pick one yourself. Stories you have opened are marked.',
       'libraryFree': '{n} of {m} stories are free, forever.',
       'readTag': 'Read',
+      'favoritesOnly': 'Favorites only',
+      'favoritesShowAll': 'All stories',
+      'favoritesEmpty':
+          'No favorites yet. Tap the heart inside any story to keep it close.',
+      'favoriteAdd': 'Add to favorites',
+      'favoriteRemove': 'Remove from favorites',
       'disclaimerTitle': 'Before we start',
       'disclaimerBody': 'The stories in this app were written for it. They do not adapt any published story and do not use anyone else\'s characters.\n\nThe app is a reading tool for parents: the adult reads the story aloud to the child. There are no ads, the app collects no data, and no external link opens without a simple arithmetic question that a child cannot pass.\n\nThe questions at the end of each story are not a test, they are a way to start talking.\n\nIf your child finds something in a story frightening, skip that story and pick another. Every story here is gentle, but children differ.',
       'disclaimerAccept': 'I understand',

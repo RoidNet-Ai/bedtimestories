@@ -13,21 +13,77 @@ import '../reader/reader_page.dart';
 
 /// The whole shelf: picture-book covers in a grid, the Arabic title and the
 /// length under each one.
-class LibraryPage extends ConsumerWidget {
+class LibraryPage extends ConsumerStatefulWidget {
   const LibraryPage({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<LibraryPage> createState() => _LibraryPageState();
+}
+
+class _LibraryPageState extends ConsumerState<LibraryPage> {
+  /// The shelf shows everything until a parent asks for the stories their
+  /// child asks for again. One heart in the bar, no extra screen.
+  bool _favoritesOnly = false;
+
+  @override
+  Widget build(BuildContext context) {
     final code = Localizations.localeOf(context).languageCode;
     final bank = ref.watch(storyBankProvider);
     final readIds = ref.watch(storiesProvider).readIds;
+    final favoriteIds = ref.watch(storiesProvider).favoriteIds;
     final billing = ref.watch(billingProvider);
     return Scaffold(
-      appBar: AppBar(title: Text(context.tr('libraryTitle'))),
+      appBar: AppBar(
+        title: Text(
+            context.tr(_favoritesOnly ? 'favoritesOnly' : 'libraryTitle')),
+        actions: [
+          IconButton(
+            tooltip: context.tr(
+                _favoritesOnly ? 'favoritesShowAll' : 'favoritesOnly'),
+            icon: Icon(_favoritesOnly
+                ? Icons.favorite
+                : Icons.favorite_border),
+            onPressed: () =>
+                setState(() => _favoritesOnly = !_favoritesOnly),
+          ),
+        ],
+      ),
       body: bank.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (_, _) => Center(child: Text(context.tr('retry'))),
-        data: (all) => CustomScrollView(
+        data: (all) {
+          final shown = _favoritesOnly
+              ? all.where((s) => favoriteIds.contains(s.id)).toList()
+              : all;
+          if (shown.isEmpty) {
+            return Center(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(32, 0, 32, 48),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      Icons.favorite_border,
+                      size: 40,
+                      color: Theme.of(context).colorScheme.primary,
+                    ),
+                    const SizedBox(height: 12),
+                    Text(
+                      context.tr('favoritesEmpty'),
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.bodyLarge,
+                    ),
+                    const SizedBox(height: 16),
+                    TextButton(
+                      onPressed: () => setState(() => _favoritesOnly = false),
+                      child: Text(context.tr('favoritesShowAll')),
+                    ),
+                  ],
+                ),
+              ),
+            );
+          }
+          return CustomScrollView(
           slivers: [
             SliverToBoxAdapter(
               child: Padding(
@@ -78,12 +134,13 @@ class LibraryPage extends ConsumerWidget {
                   childAspectRatio: 0.62,
                 ),
                 delegate: SliverChildBuilderDelegate((context, i) {
-                  final story = all[i];
+                  final story = shown[i];
                   final locked = storyLocked(billing, story);
                   return _BookCard(
                     story: story,
                     code: code,
                     read: readIds.contains(story.id),
+                    favorite: favoriteIds.contains(story.id),
                     locked: locked,
                     onTap: () {
                       if (locked) {
@@ -96,11 +153,12 @@ class LibraryPage extends ConsumerWidget {
                       context.push('/reader', extra: ReaderArgs(story: story));
                     },
                   );
-                }, childCount: all.length),
+                }, childCount: shown.length),
               ),
             ),
           ],
-        ),
+        );
+        },
       ),
     );
   }
@@ -111,6 +169,7 @@ class _BookCard extends StatelessWidget {
     required this.story,
     required this.code,
     required this.read,
+    required this.favorite,
     required this.locked,
     required this.onTap,
   });
@@ -118,6 +177,7 @@ class _BookCard extends StatelessWidget {
   final Story story;
   final String code;
   final bool read;
+  final bool favorite;
   final bool locked;
   final VoidCallback onTap;
 
@@ -135,6 +195,20 @@ class _BookCard extends StatelessWidget {
               fit: StackFit.expand,
               children: [
                 CoverArt(cover: story.cover, radius: 24, dimmed: locked),
+                if (favorite)
+                  PositionedDirectional(
+                    top: 10,
+                    start: 10,
+                    child: CircleAvatar(
+                      radius: 14,
+                      backgroundColor: Colors.black.withValues(alpha: 0.4),
+                      child: const Icon(
+                        Icons.favorite,
+                        size: 14,
+                        color: Colors.white,
+                      ),
+                    ),
+                  ),
                 if (locked)
                   PositionedDirectional(
                     top: 10,
