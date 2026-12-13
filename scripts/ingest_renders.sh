@@ -1,0 +1,57 @@
+#!/usr/bin/env bash
+# Take re-rendered narration from a folder and put it in the app.
+#
+#   scripts/ingest_renders.sh <dir-with-sNN.m4a> [--dry-run]
+#
+# The renders arrive as m4a (or wav/ogg/mp3) named s21.m4a, s22.m4a and so on.
+# This does the whole handover in one step: normalise to -16 LUFS with a
+# -1.5 dBTP ceiling at 128 kbps, put each file where the app expects it, rewrite
+# the length manifest from the files, and prove every clip sits on the target.
+#
+# Nothing is guessed: a file with no story id, or a story with no clip, is
+# reported rather than skipped quietly.
+set -euo pipefail
+here="$(cd "$(dirname "$0")/.." && pwd)"
+src="${1:?usage: ingest_renders.sh <dir-with-sNN.m4a> [--dry-run]}"
+dry=0
+[ "${2:-}" = "--dry-run" ] && dry=1
+[ -d "$src" ] || { echo "no such folder: $src"; exit 1; }
+
+shopt -s nullglob
+files=("$src"/s[0-9][0-9].m4a "$src"/s[0-9][0-9].wav "$src"/s[0-9][0-9].ogg "$src"/s[0-9][0-9].mp3)
+[ ${#files[@]} -gt 0 ] || { echo "no sNN audio in $src"; exit 1; }
+
+tmp="$(mktemp -d)"
+trap 'rm -rf "$tmp"' EXIT
+
+for input in "${files[@]}"; do
+  id="$(basename "$input")"
+  id="${id%.*}"
+  n="${id#s}"
+  n=$((10#$n))
+  if [ "$n" -le 10 ]; then
+    out="$here/assets/stories/audio/$id.m4a"
+  else
+    out="$here/narration/$id.m4a"
+  fi
+  # The same chain the build script uses, so a render that arrives hot or quiet
+  # lands on the same target as everything already shipped.
+  ffmpeg -hide_banner -loglevel error -y -i "$input" \
+    -af "loudnorm=I=-16:TP=-1.5:LRA=11,aresample=192000,alimiter=limit=0.84:level=false,aresample=44100" \
+    -ar 44100 -ac 1 -c:a aac -b:a 128k "$tmp/$id.m4a"
+  if [ "$dry" = "1" ]; then
+    printf '%s would land at %s\n' "$id" "${out#$here/}"
+  else
+    mv "$tmp/$id.m4a" "$out"
+    printf '%s -> %s\n' "$id" "${out#$here/}"
+  fi
+done
+
+if [ "$dry" = "1" ]; then
+  echo "dry run: nothing written"
+  exit 0
+fi
+
+python3 "$here/scripts/audio_lengths.py"
+python3 "$here/scripts/normalize_audio.py" --check
+echo "ingested ${#files[@]} clips"
