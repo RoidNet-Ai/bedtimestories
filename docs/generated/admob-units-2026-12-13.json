@@ -1,0 +1,1330 @@
+{
+ "generated": "2026-12-13",
+ "generated_by": "read from the AdMob API, accounts/pub-1953373847953177/apps and accounts/pub-1953373847953177/adUnits",
+ "account": "pub-1953373847953177",
+ "matched_by": "exact name shared by the GitHub repo in RoidNet-Ai and the AdMob app record",
+ "credentials": "none in this file; the read used an OAuth token that is not stored here",
+ "note": "packageId is null where the AdMob record carries no package id. Nothing was inferred.",
+ "apps": [
+  {
+   "name": "awscloudpractitioner",
+   "platform": "ANDROID",
+   "appId": "ca-app-pub-1953373847953177~8927798369",
+   "packageId": null,
+   "units": [
+    {
+     "id": "ca-app-pub-1953373847953177/2725672892",
+     "format": "NATIVE",
+     "name": "Native advanced"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/3629184316",
+     "format": "APP_OPEN",
+     "name": "App open"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/4116269477",
+     "format": "INTERSTITIAL",
+     "name": "Interstitial"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/6255347651",
+     "format": "REWARDED",
+     "name": "Rewarded"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/6301635023",
+     "format": "BANNER",
+     "name": "Banner"
+    }
+   ]
+  },
+  {
+   "name": "awscloudpractitioner",
+   "platform": "IOS",
+   "appId": "ca-app-pub-1953373847953177~3483899991",
+   "packageId": null,
+   "units": [
+    {
+     "id": "ca-app-pub-1953373847953177/1979246630",
+     "format": "APP_OPEN",
+     "name": "App open"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/5264206322",
+     "format": "BANNER",
+     "name": "Banner"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/5918491641",
+     "format": "NATIVE",
+     "name": "Native advanced"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/7786427889",
+     "format": "INTERSTITIAL",
+     "name": "Interstitial"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/8544654980",
+     "format": "REWARDED",
+     "name": "Rewarded"
+    }
+   ]
+  },
+  {
+   "name": "bedtimestories",
+   "platform": "ANDROID",
+   "appId": "ca-app-pub-1953373847953177~9249176651",
+   "packageId": null,
+   "units": [
+    {
+     "id": "ca-app-pub-1953373847953177/1861641227",
+     "format": "NATIVE",
+     "name": "Native advanced"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/3180968465",
+     "format": "REWARDED",
+     "name": "Rewarded"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/3721517800",
+     "format": "INTERSTITIAL",
+     "name": "Interstitial"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/6347681145",
+     "format": "BANNER",
+     "name": "Banner"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/8782272793",
+     "format": "APP_OPEN",
+     "name": "App open"
+    }
+   ]
+  },
+  {
+   "name": "bedtimestories",
+   "platform": "IOS",
+   "appId": "ca-app-pub-1953373847953177~4843027781",
+   "packageId": null,
+   "units": [
+    {
+     "id": "ca-app-pub-1953373847953177/1422657524",
+     "format": "BANNER",
+     "name": "Banner"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/2630304127",
+     "format": "REWARDED",
+     "name": "Rewarded"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/5613183975",
+     "format": "APP_OPEN",
+     "name": "App open"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/5964537767",
+     "format": "INTERSTITIAL",
+     "name": "Interstitial"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/8239347314",
+     "format": "NATIVE",
+     "name": "Native advanced"
+    }
+   ]
+  },
+  {
+   "name": "budgetplanner",
+   "platform": "ANDROID",
+   "appId": "ca-app-pub-1953373847953177~5160264547",
+   "packageId": null,
+   "units": [
+    {
+     "id": "ca-app-pub-1953373847953177/3847182875",
+     "format": "APP_OPEN",
+     "name": "App open"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/4750694296",
+     "format": "REWARDED",
+     "name": "Rewarded"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/5237779458",
+     "format": "NATIVE",
+     "name": "Native advanced"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/5675269865",
+     "format": "BANNER",
+     "name": "Banner"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/6550861120",
+     "format": "INTERSTITIAL",
+     "name": "Interstitial"
+    }
+   ]
+  },
+  {
+   "name": "budgetplanner",
+   "platform": "IOS",
+   "appId": "ca-app-pub-1953373847953177~1787674949",
+   "packageId": null,
+   "units": [
+    {
+     "id": "ca-app-pub-1953373847953177/3655611187",
+     "format": "APP_OPEN",
+     "name": "App open"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/3759552965",
+     "format": "INTERSTITIAL",
+     "name": "Interstitial"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/7969939913",
+     "format": "NATIVE",
+     "name": "Native advanced"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/8907937863",
+     "format": "BANNER",
+     "name": "Banner"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/9811449285",
+     "format": "REWARDED",
+     "name": "Rewarded"
+    }
+   ]
+  },
+  {
+   "name": "dgsprep",
+   "platform": "ANDROID",
+   "appId": "ca-app-pub-1953373847953177~2903367955",
+   "packageId": null,
+   "units": [
+    {
+     "id": "ca-app-pub-1953373847953177/1238932493",
+     "format": "INTERSTITIAL",
+     "name": "Interstitial"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/2488047949",
+     "format": "NATIVE",
+     "name": "Native advanced"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/5361623295",
+     "format": "REWARDED",
+     "name": "Rewarded"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/7987786639",
+     "format": "BANNER",
+     "name": "Banner"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/9524616624",
+     "format": "APP_OPEN",
+     "name": "App open"
+    }
+   ]
+  },
+  {
+   "name": "dgsprep",
+   "platform": "IOS",
+   "appId": "ca-app-pub-1953373847953177~3829436819",
+   "packageId": null,
+   "units": [
+    {
+     "id": "ca-app-pub-1953373847953177/1207142901",
+     "format": "BANNER",
+     "name": "Banner"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/2824631859",
+     "format": "REWARDED",
+     "name": "Rewarded"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/2959208276",
+     "format": "INTERSTITIAL",
+     "name": "Interstitial"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/5102155885",
+     "format": "APP_OPEN",
+     "name": "App open"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/6415237556",
+     "format": "NATIVE",
+     "name": "Native advanced"
+    }
+   ]
+  },
+  {
+   "name": "ehliyetsinav",
+   "platform": "ANDROID",
+   "appId": "ca-app-pub-1953373847953177~9306279720",
+   "packageId": null,
+   "units": [
+    {
+     "id": "ca-app-pub-1953373847953177/1231193639",
+     "format": "APP_OPEN",
+     "name": "App open"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/2544275302",
+     "format": "NATIVE",
+     "name": "Native advanced"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/4647694468",
+     "format": "BANNER",
+     "name": "Banner"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/4675614629",
+     "format": "INTERSTITIAL",
+     "name": "Interstitial"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/5367034719",
+     "format": "REWARDED",
+     "name": "Rewarded"
+    }
+   ]
+  },
+  {
+   "name": "ehliyetsinav",
+   "platform": "IOS",
+   "appId": "ca-app-pub-1953373847953177~5797124601",
+   "packageId": null,
+   "units": [
+    {
+     "id": "ca-app-pub-1953373847953177/1427789704",
+     "format": "REWARDED",
+     "name": "Rewarded"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/1438690157",
+     "format": "INTERSTITIAL",
+     "name": "Interstitial"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/4484042933",
+     "format": "NATIVE",
+     "name": "Native advanced"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/5769204446",
+     "format": "BANNER",
+     "name": "Banner"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/9516877763",
+     "format": "APP_OPEN",
+     "name": "App open"
+    }
+   ]
+  },
+  {
+   "name": "ekpssprep",
+   "platform": "ANDROID",
+   "appId": "ca-app-pub-1953373847953177~3661915850",
+   "packageId": null,
+   "units": [
+    {
+     "id": "ca-app-pub-1953373847953177/1035752510",
+     "format": "NATIVE",
+     "name": "Native advanced"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/4124950283",
+     "format": "INTERSTITIAL",
+     "name": "Interstitial"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/8718801411",
+     "format": "REWARDED",
+     "name": "Rewarded"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/9393909630",
+     "format": "BANNER",
+     "name": "Banner"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/9504882430",
+     "format": "APP_OPEN",
+     "name": "App open"
+    }
+   ]
+  },
+  {
+   "name": "ekpssprep",
+   "platform": "IOS",
+   "appId": "ca-app-pub-1953373847953177~8722670844",
+   "packageId": null,
+   "units": [
+    {
+     "id": "ca-app-pub-1953373847953177/2939474085",
+     "format": "APP_OPEN",
+     "name": "App open"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/3470344168",
+     "format": "INTERSTITIAL",
+     "name": "Interstitial"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/6878719097",
+     "format": "REWARDED",
+     "name": "Rewarded"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/8531099157",
+     "format": "NATIVE",
+     "name": "Native advanced"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/9185705278",
+     "format": "BANNER",
+     "name": "Banner"
+    }
+   ]
+  },
+  {
+   "name": "home.cleaning.rotation",
+   "platform": "ANDROID",
+   "appId": "ca-app-pub-1953373847953177~4763136739",
+   "packageId": null,
+   "units": [
+    {
+     "id": "ca-app-pub-1953373847953177/2442601864",
+     "format": "BANNER",
+     "name": "Banner"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/3011071366",
+     "format": "INTERSTITIAL",
+     "name": "Interstitial"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/7611168064",
+     "format": "APP_OPEN",
+     "name": "App open"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/9576479715",
+     "format": "REWARDED",
+     "name": "Rewarded"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/9770427547",
+     "format": "NATIVE",
+     "name": "Native advanced"
+    }
+   ]
+  },
+  {
+   "name": "home.cleaning.rotation",
+   "platform": "IOS",
+   "appId": "ca-app-pub-1953373847953177~3941009655",
+   "packageId": null,
+   "units": [
+    {
+     "id": "ca-app-pub-1953373847953177/2627927986",
+     "format": "BANNER",
+     "name": "Banner"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/5693075026",
+     "format": "NATIVE",
+     "name": "Native advanced"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/6379470734",
+     "format": "REWARDED",
+     "name": "Rewarded"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/7688682970",
+     "format": "APP_OPEN",
+     "name": "App open"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/8319238367",
+     "format": "INTERSTITIAL",
+     "name": "Interstitial"
+    }
+   ]
+  },
+  {
+   "name": "islamicquiz",
+   "platform": "ANDROID",
+   "appId": "ca-app-pub-1953373847953177~2150957824",
+   "packageId": null,
+   "units": [
+    {
+     "id": "ca-app-pub-1953373847953177/1349012041",
+     "format": "APP_OPEN",
+     "name": "App open"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/1680184531",
+     "format": "REWARDED",
+     "name": "Rewarded"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/3647872324",
+     "format": "BANNER",
+     "name": "Banner"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/5898631146",
+     "format": "NATIVE",
+     "name": "Native advanced"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/8410737707",
+     "format": "INTERSTITIAL",
+     "name": "Interstitial"
+    }
+   ]
+  },
+  {
+   "name": "islamicquiz",
+   "platform": "IOS",
+   "appId": "ca-app-pub-1953373847953177~8708627319",
+   "packageId": null,
+   "units": [
+    {
+     "id": "ca-app-pub-1953373847953177/4279921000",
+     "format": "APP_OPEN",
+     "name": "App open"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/4849273357",
+     "format": "NATIVE",
+     "name": "Native advanced"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/6082463979",
+     "format": "INTERSTITIAL",
+     "name": "Interstitial"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/7395545647",
+     "format": "BANNER",
+     "name": "Banner"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/7722848703",
+     "format": "REWARDED",
+     "name": "Rewarded"
+    }
+   ]
+  },
+  {
+   "name": "kpssales",
+   "platform": "ANDROID",
+   "appId": "ca-app-pub-1953373847953177~8203796093",
+   "packageId": null,
+   "units": [
+    {
+     "id": "ca-app-pub-1953373847953177/1236218011",
+     "format": "NATIVE",
+     "name": "Native advanced"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/1638387745",
+     "format": "INTERSTITIAL",
+     "name": "Interstitial"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/2549299681",
+     "format": "REWARDED",
+     "name": "Rewarded"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/3786359735",
+     "format": "APP_OPEN",
+     "name": "App open"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/7812526810",
+     "format": "BANNER",
+     "name": "Banner"
+    }
+   ]
+  },
+  {
+   "name": "kpssales",
+   "platform": "IOS",
+   "appId": "ca-app-pub-1953373847953177~6157372202",
+   "packageId": null,
+   "units": [
+    {
+     "id": "ca-app-pub-1953373847953177/1913719916",
+     "format": "REWARDED",
+     "name": "Rewarded"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/2357727995",
+     "format": "BANNER",
+     "name": "Banner"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/3531208865",
+     "format": "INTERSTITIAL",
+     "name": "Interstitial"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/4787295264",
+     "format": "APP_OPEN",
+     "name": "App open"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/8287556577",
+     "format": "NATIVE",
+     "name": "Native advanced"
+    }
+   ]
+  },
+  {
+   "name": "learnarabic",
+   "platform": "ANDROID",
+   "appId": "ca-app-pub-1953373847953177~2979389575",
+   "packageId": null,
+   "units": [
+    {
+     "id": "ca-app-pub-1953373847953177/4994791789",
+     "format": "REWARDED",
+     "name": "Rewarded"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/6727062898",
+     "format": "APP_OPEN",
+     "name": "App open"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/6910508688",
+     "format": "INTERSTITIAL",
+     "name": "Interstitial"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/7620955121",
+     "format": "BANNER",
+     "name": "Banner"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/8847114724",
+     "format": "NATIVE",
+     "name": "Native advanced"
+    }
+   ]
+  },
+  {
+   "name": "learnarabic",
+   "platform": "IOS",
+   "appId": "ca-app-pub-1953373847953177~6718936994",
+   "packageId": null,
+   "units": [
+    {
+     "id": "ca-app-pub-1953373847953177/1474736218",
+     "format": "BANNER",
+     "name": "Banner"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/2166156305",
+     "format": "REWARDED",
+     "name": "Rewarded"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/4092773652",
+     "format": "APP_OPEN",
+     "name": "App open"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/4156739872",
+     "format": "NATIVE",
+     "name": "Native advanced"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/5469821545",
+     "format": "INTERSTITIAL",
+     "name": "Interstitial"
+    }
+   ]
+  },
+  {
+   "name": "mealplangrocerylist",
+   "platform": "ANDROID",
+   "appId": "ca-app-pub-1953373847953177~5236286168",
+   "packageId": null,
+   "units": [
+    {
+     "id": "ca-app-pub-1953373847953177/4354449338",
+     "format": "REWARDED",
+     "name": "Rewarded"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/6215819205",
+     "format": "APP_OPEN",
+     "name": "App open"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/6980612672",
+     "format": "BANNER",
+     "name": "Banner"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/7255944841",
+     "format": "INTERSTITIAL",
+     "name": "Interstitial"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/9802217139",
+     "format": "NATIVE",
+     "name": "Native advanced"
+    }
+   ]
+  },
+  {
+   "name": "mealplangrocerylist",
+   "platform": "IOS",
+   "appId": "ca-app-pub-1953373847953177~9690536496",
+   "packageId": null,
+   "units": [
+    {
+     "id": "ca-app-pub-1953373847953177/2276574196",
+     "format": "INTERSTITIAL",
+     "name": "Interstitial"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/6984482107",
+     "format": "APP_OPEN",
+     "name": "App open"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/7225648548",
+     "format": "REWARDED",
+     "name": "Rewarded"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/9415204323",
+     "format": "BANNER",
+     "name": "Banner"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/9468668502",
+     "format": "NATIVE",
+     "name": "Native advanced"
+    }
+   ]
+  },
+  {
+   "name": "nooraniqaida.learnquran",
+   "platform": "ANDROID",
+   "appId": "ca-app-pub-1953373847953177~1063672675",
+   "packageId": null,
+   "units": [
+    {
+     "id": "ca-app-pub-1953373847953177/2281706378",
+     "format": "APP_OPEN",
+     "name": "App open"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/2652086510",
+     "format": "NATIVE",
+     "name": "Native advanced"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/3965168182",
+     "format": "REWARDED",
+     "name": "Rewarded"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/5278249850",
+     "format": "BANNER",
+     "name": "Banner"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/8970082857",
+     "format": "INTERSTITIAL",
+     "name": "Interstitial"
+    }
+   ]
+  },
+  {
+   "name": "nooraniqaida.learnquran",
+   "platform": "IOS",
+   "appId": "ca-app-pub-1953373847953177~1339004845",
+   "packageId": null,
+   "units": [
+    {
+     "id": "ca-app-pub-1953373847953177/1909850489",
+     "format": "APP_OPEN",
+     "name": "App open"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/2404674502",
+     "format": "BANNER",
+     "name": "Banner"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/4811345995",
+     "format": "NATIVE",
+     "name": "Native advanced"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/6124427666",
+     "format": "REWARDED",
+     "name": "Rewarded"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/9968624708",
+     "format": "INTERSTITIAL",
+     "name": "Interstitial"
+    }
+   ]
+  },
+  {
+   "name": "photo.pdf.scan",
+   "platform": "ANDROID",
+   "appId": "ca-app-pub-1953373847953177~9029684808",
+   "packageId": null,
+   "units": [
+    {
+     "id": "ca-app-pub-1953373847953177/1207035100",
+     "format": "REWARDED",
+     "name": "Rewarded"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/1512663570",
+     "format": "BANNER",
+     "name": "Banner"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/6403521460",
+     "format": "INTERSTITIAL",
+     "name": "Interstitial"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/7994311441",
+     "format": "NATIVE",
+     "name": "Native advanced"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/8893953437",
+     "format": "APP_OPEN",
+     "name": "App open"
+    }
+   ]
+  },
+  {
+   "name": "photo.pdf.scan",
+   "platform": "IOS",
+   "appId": "ca-app-pub-1953373847953177~4954708423",
+   "packageId": null,
+   "units": [
+    {
+     "id": "ca-app-pub-1953373847953177/3585786432",
+     "format": "NATIVE",
+     "name": "Native advanced"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/5368148108",
+     "format": "REWARDED",
+     "name": "Rewarded"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/6954185802",
+     "format": "BANNER",
+     "name": "Banner"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/8838113112",
+     "format": "INTERSTITIAL",
+     "name": "Interstitial"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/9959623091",
+     "format": "APP_OPEN",
+     "name": "App open"
+    }
+   ]
+  },
+  {
+   "name": "securityplusprep",
+   "platform": "ANDROID",
+   "appId": "ca-app-pub-1953373847953177~2526041548",
+   "packageId": null,
+   "units": [
+    {
+     "id": "ca-app-pub-1953373847953177/1029447842",
+     "format": "NATIVE",
+     "name": "Native advanced"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/2142898166",
+     "format": "BANNER",
+     "name": "Banner"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/6993714254",
+     "format": "REWARDED",
+     "name": "Rewarded"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/7012081463",
+     "format": "APP_OPEN",
+     "name": "App open"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/7203653153",
+     "format": "INTERSTITIAL",
+     "name": "Interstitial"
+    }
+   ]
+  },
+  {
+   "name": "securityplusprep",
+   "platform": "IOS",
+   "appId": "ca-app-pub-1953373847953177~5811001237",
+   "packageId": null,
+   "units": [
+    {
+     "id": "ca-app-pub-1953373847953177/2717934030",
+     "format": "REWARDED",
+     "name": "Rewarded"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/5489060898",
+     "format": "NATIVE",
+     "name": "Native advanced"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/7778689025",
+     "format": "APP_OPEN",
+     "name": "App open"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/8245592880",
+     "format": "INTERSTITIAL",
+     "name": "Interstitial"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/9558674554",
+     "format": "BANNER",
+     "name": "Banner"
+    }
+   ]
+  },
+  {
+   "name": "series7series63",
+   "platform": "ANDROID",
+   "appId": "ca-app-pub-1953373847953177~6152347825",
+   "packageId": null,
+   "units": [
+    {
+     "id": "ca-app-pub-1953373847953177/1845884260",
+     "format": "REWARDED",
+     "name": "Rewarded"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/4404151884",
+     "format": "INTERSTITIAL",
+     "name": "Interstitial"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/5733158382",
+     "format": "APP_OPEN",
+     "name": "App open"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/7342461360",
+     "format": "NATIVE",
+     "name": "Native advanced"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/8283687140",
+     "format": "BANNER",
+     "name": "Banner"
+    }
+   ]
+  },
+  {
+   "name": "series7series63",
+   "platform": "IOS",
+   "appId": "ca-app-pub-1953373847953177~1718278791",
+   "packageId": null,
+   "units": [
+    {
+     "id": "ca-app-pub-1953373847953177/2956493794",
+     "format": "NATIVE",
+     "name": "Native advanced"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/4269575462",
+     "format": "BANNER",
+     "name": "Banner"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/5465952116",
+     "format": "APP_OPEN",
+     "name": "App open"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/9405197129",
+     "format": "INTERSTITIAL",
+     "name": "Interstitial"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/9777053016",
+     "format": "REWARDED",
+     "name": "Rewarded"
+    }
+   ]
+  },
+  {
+   "name": "travel.packinglist",
+   "platform": "ANDROID",
+   "appId": "ca-app-pub-1953373847953177~5751291485",
+   "packageId": null,
+   "units": [
+    {
+     "id": "ca-app-pub-1953373847953177/1812046475",
+     "format": "APP_OPEN",
+     "name": "App open"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/3038991529",
+     "format": "INTERSTITIAL",
+     "name": "Interstitial"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/4216341822",
+     "format": "BANNER",
+     "name": "Banner"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/4711165840",
+     "format": "REWARDED",
+     "name": "Rewarded"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/9412828182",
+     "format": "NATIVE",
+     "name": "Native advanced"
+    }
+   ]
+  },
+  {
+   "name": "travel.packinglist",
+   "platform": "IOS",
+   "appId": "ca-app-pub-1953373847953177~6650933471",
+   "packageId": null,
+   "units": [
+    {
+     "id": "ca-app-pub-1953373847953177/1534338160",
+     "format": "BANNER",
+     "name": "Banner"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/4024770136",
+     "format": "NATIVE",
+     "name": "Native advanced"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/5337851805",
+     "format": "INTERSTITIAL",
+     "name": "Interstitial"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/7145757497",
+     "format": "REWARDED",
+     "name": "Rewarded"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/9032060942",
+     "format": "APP_OPEN",
+     "name": "App open"
+    }
+   ]
+  },
+  {
+   "name": "turkishforarabic",
+   "platform": "ANDROID",
+   "appId": "ca-app-pub-1953373847953177~8028149231",
+   "packageId": null,
+   "units": [
+    {
+     "id": "ca-app-pub-1953373847953177/1271169199",
+     "format": "NATIVE",
+     "name": "Native advanced"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/2839788776",
+     "format": "BANNER",
+     "name": "Banner"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/3106995040",
+     "format": "INTERSTITIAL",
+     "name": "Interstitial"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/3115120949",
+     "format": "REWARDED",
+     "name": "Rewarded"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/7700846177",
+     "format": "APP_OPEN",
+     "name": "App open"
+    }
+   ]
+  },
+  {
+   "name": "turkishforarabic",
+   "platform": "IOS",
+   "appId": "ca-app-pub-1953373847953177~6204318711",
+   "packageId": null,
+   "units": [
+    {
+     "id": "ca-app-pub-1953373847953177/2265073702",
+     "format": "APP_OPEN",
+     "name": "App open"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/2392679171",
+     "format": "REWARDED",
+     "name": "Rewarded"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/3578155372",
+     "format": "BANNER",
+     "name": "Banner"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/3705760840",
+     "format": "INTERSTITIAL",
+     "name": "Interstitial"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/4236630923",
+     "format": "NATIVE",
+     "name": "Native advanced"
+    }
+   ]
+  },
+  {
+   "name": "walkingplan",
+   "platform": "ANDROID",
+   "appId": "ca-app-pub-1953373847953177~1478497841",
+   "packageId": null,
+   "units": [
+    {
+     "id": "ca-app-pub-1953373847953177/1753830012",
+     "format": "REWARDED",
+     "name": "Rewarded"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/6539252832",
+     "format": "APP_OPEN",
+     "name": "App open"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/7497111288",
+     "format": "NATIVE",
+     "name": "Native advanced"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/8624866836",
+     "format": "BANNER",
+     "name": "Banner"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/9165416172",
+     "format": "INTERSTITIAL",
+     "name": "Interstitial"
+    }
+   ]
+  },
+  {
+   "name": "walkingplan",
+   "platform": "IOS",
+   "appId": "ca-app-pub-1953373847953177~4188421663",
+   "packageId": null,
+   "units": [
+    {
+     "id": "ca-app-pub-1953373847953177/1562258320",
+     "format": "APP_OPEN",
+     "name": "App open"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/2875339999",
+     "format": "BANNER",
+     "name": "Banner"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/3366294581",
+     "format": "NATIVE",
+     "name": "Native advanced"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/6952692511",
+     "format": "REWARDED",
+     "name": "Rewarded"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/7305539597",
+     "format": "INTERSTITIAL",
+     "name": "Interstitial"
+    }
+   ]
+  },
+  {
+   "name": "yds",
+   "platform": "ANDROID",
+   "appId": "ca-app-pub-1953373847953177~9293516483",
+   "packageId": null,
+   "units": [
+    {
+     "id": "ca-app-pub-1953373847953177/2256947804",
+     "format": "INTERSTITIAL",
+     "name": "Interstitial"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/4883111142",
+     "format": "BANNER",
+     "name": "Banner"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/7317702799",
+     "format": "APP_OPEN",
+     "name": "App open"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/9101944799",
+     "format": "REWARDED",
+     "name": "Rewarded"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/9943866139",
+     "format": "NATIVE",
+     "name": "Native advanced"
+    }
+   ]
+  },
+  {
+   "name": "yds",
+   "platform": "IOS",
+   "appId": "ca-app-pub-1953373847953177~1898562999",
+   "packageId": null,
+   "units": [
+    {
+     "id": "ca-app-pub-1953373847953177/1418895891",
+     "format": "INTERSTITIAL",
+     "name": "Interstitial"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/3378457784",
+     "format": "NATIVE",
+     "name": "Native advanced"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/4212580192",
+     "format": "APP_OPEN",
+     "name": "App open"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/5162699782",
+     "format": "BANNER",
+     "name": "Banner"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/7134257009",
+     "format": "REWARDED",
+     "name": "Rewarded"
+    }
+   ]
+  },
+  {
+   "name": "ykstytdeneme",
+   "platform": "ANDROID",
+   "appId": "ca-app-pub-1953373847953177~1410769993",
+   "packageId": null,
+   "units": [
+    {
+     "id": "ca-app-pub-1953373847953177/2540405873",
+     "format": "APP_OPEN",
+     "name": "App open"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/4333154646",
+     "format": "REWARDED",
+     "name": "Rewarded"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/4499967762",
+     "format": "NATIVE",
+     "name": "Native advanced"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/7792732555",
+     "format": "INTERSTITIAL",
+     "name": "Interstitial"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/9273335181",
+     "format": "BANNER",
+     "name": "Banner"
+    }
+   ]
+  },
+  {
+   "name": "ykstytdeneme",
+   "platform": "IOS",
+   "appId": "ca-app-pub-1953373847953177~8914242536",
+   "packageId": null,
+   "units": [
+    {
+     "id": "ca-app-pub-1953373847953177/3845361644",
+     "format": "INTERSTITIAL",
+     "name": "Interstitial"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/4444127446",
+     "format": "APP_OPEN",
+     "name": "App open"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/5334090171",
+     "format": "NATIVE",
+     "name": "Native advanced"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/6471524986",
+     "format": "BANNER",
+     "name": "Banner"
+    },
+    {
+     "id": "ca-app-pub-1953373847953177/7601160860",
+     "format": "REWARDED",
+     "name": "Rewarded"
+    }
+   ]
+  }
+ ]
+}
