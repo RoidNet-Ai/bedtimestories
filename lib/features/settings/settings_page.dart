@@ -56,9 +56,14 @@ class SettingsPage extends ConsumerWidget {
                 ListTile(
                   leading: const Icon(Icons.language),
                   title: Text(context.tr('settingsLanguage')),
-                  subtitle: DropdownButton<String>(
+                  // A stretched dropdown puts its chevron at the far edge of
+                  // the row, away from the value it belongs to. Compact and
+                  // beside the label, the way a control should sit.
+                  subtitle: Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: DropdownButton<String>(
                     value: progress.localeCode,
-                    isExpanded: true,
+                    isDense: true,
                     underline: const SizedBox.shrink(),
                     items: [
                       DropdownMenuItem(
@@ -74,6 +79,7 @@ class SettingsPage extends ConsumerWidget {
                         ref.read(storiesProvider.notifier).setLocale(v);
                       }
                     },
+                    ),
                   ),
                 ),
                 ListTile(
