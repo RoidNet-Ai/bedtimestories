@@ -1026,6 +1026,12 @@
           "assets/stories/scenes/s24_1.webp",
           "assets/stories/scenes/s24_2.webp",
           "assets/stories/scenes/s24_3.webp"
+        ],
+        "moon": [
+          "none",
+          "none",
+          "none",
+          "none"
         ]
       }
     },
