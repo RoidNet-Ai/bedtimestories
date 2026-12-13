@@ -53,18 +53,6 @@ android {
     }
 
 
-    // A phone downloads one architecture, not four. The engine is the largest
-    // thing in this APK after the audio, and shipping arm64, armv7 and x64 in
-    // one file triples it for no benefit to any single device.
-    splits {
-        abi {
-            isEnable = true
-            reset()
-            include("arm64-v8a", "armeabi-v7a", "x86_64")
-            isUniversalApk = false
-        }
-    }
-
     buildTypes {
         debug {
         }
