@@ -76,6 +76,63 @@ jobs:
             printf '%s=%s\n' "$n" "$([ -n "${!n}" ] && echo set || echo empty)"
           done
 
+      - name: What this repository can see for the ads lane
+        # The owner says an AdMob credential exists at organisation level, for
+        # reading the ad unit ids of the ten new apps. This prints one line per
+        # candidate name with set or empty, and never a value, a length, a
+        # prefix or a hash of one: whether a name exists is the whole question.
+        # A name that is set is the start of a question, not permission to use
+        # it. Reading ad unit ids reads the owner's ad account.
+        env:
+          ADMOB_CLIENT_ID: ${{ secrets.ADMOB_CLIENT_ID }}
+          ADMOB_CLIENT_SECRET: ${{ secrets.ADMOB_CLIENT_SECRET }}
+          ADMOB_REFRESH_TOKEN: ${{ secrets.ADMOB_REFRESH_TOKEN }}
+          ADMOB_PUBLISHER_ID: ${{ secrets.ADMOB_PUBLISHER_ID }}
+          ADMOB_ACCOUNT_ID: ${{ secrets.ADMOB_ACCOUNT_ID }}
+          ADMOB_API_KEY: ${{ secrets.ADMOB_API_KEY }}
+          ADMOB_TOKEN: ${{ secrets.ADMOB_TOKEN }}
+          ADMOB_CREDENTIALS: ${{ secrets.ADMOB_CREDENTIALS }}
+          GOOGLE_ADS_CLIENT_ID: ${{ secrets.GOOGLE_ADS_CLIENT_ID }}
+          GOOGLE_ADS_CLIENT_SECRET: ${{ secrets.GOOGLE_ADS_CLIENT_SECRET }}
+          GOOGLE_ADS_REFRESH_TOKEN: ${{ secrets.GOOGLE_ADS_REFRESH_TOKEN }}
+          GOOGLE_ADS_DEVELOPER_TOKEN: ${{ secrets.GOOGLE_ADS_DEVELOPER_TOKEN }}
+          ADS_CLIENT_ID: ${{ secrets.ADS_CLIENT_ID }}
+          ADS_CLIENT_SECRET: ${{ secrets.ADS_CLIENT_SECRET }}
+          ADS_REFRESH_TOKEN: ${{ secrets.ADS_REFRESH_TOKEN }}
+          GAM_CLIENT_ID: ${{ secrets.GAM_CLIENT_ID }}
+          GAM_CLIENT_SECRET: ${{ secrets.GAM_CLIENT_SECRET }}
+          GAM_REFRESH_TOKEN: ${{ secrets.GAM_REFRESH_TOKEN }}
+        run: |
+          found=""
+          for n in ADMOB_CLIENT_ID ADMOB_CLIENT_SECRET ADMOB_REFRESH_TOKEN ADMOB_PUBLISHER_ID ADMOB_ACCOUNT_ID ADMOB_API_KEY ADMOB_TOKEN ADMOB_CREDENTIALS GOOGLE_ADS_CLIENT_ID GOOGLE_ADS_CLIENT_SECRET GOOGLE_ADS_REFRESH_TOKEN GOOGLE_ADS_DEVELOPER_TOKEN ADS_CLIENT_ID ADS_CLIENT_SECRET ADS_REFRESH_TOKEN GAM_CLIENT_ID GAM_CLIENT_SECRET GAM_REFRESH_TOKEN; do
+            if [ -n "${!n}" ]; then
+              printf '%s=set\n' "$n"
+              found="$found $n"
+            else
+              printf '%s=empty\n' "$n"
+            fi
+          done
+          if [ -z "$found" ]; then
+            echo "no ad credential name is set in this repository"
+            exit 0
+          fi
+          echo "::warning::ad credential names set:$found"
+          for n in $found; do
+            case "$n" in
+              *_REFRESH_TOKEN) echo "$n: the shape of an OAuth refresh token" ;;
+              *_CLIENT_SECRET) echo "$n: the shape of an OAuth client secret" ;;
+              *_CLIENT_ID) echo "$n: the shape of an OAuth client id" ;;
+              *_DEVELOPER_TOKEN) echo "$n: the shape of a Google Ads developer token" ;;
+              *_PUBLISHER_ID) echo "$n: the shape of an ad publisher id" ;;
+              *_ACCOUNT_ID) echo "$n: the shape of an ad account id" ;;
+              *_API_KEY) echo "$n: the shape of an API key" ;;
+              ADMOB_CREDENTIALS) echo "$n: a bundle of credentials, shape unknown" ;;
+              ADMOB_TOKEN) echo "$n: a token, shape unknown" ;;
+              *) echo "$n: a credential of unknown shape" ;;
+            esac
+          done
+          echo "Stopping here: reading ad unit ids reads the owner's ad account, and the parent decides that."
+
       - name: What kind of Telegram destination is configured
         # The owner will not have the app land in the wrong chat, and the chat id
         # is a secret, so this prints the KIND of chat and nothing else: a
