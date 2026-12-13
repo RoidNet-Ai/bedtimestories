@@ -1157,6 +1157,12 @@
           "assets/stories/scenes/s28_1.webp",
           "assets/stories/scenes/s28_2.webp",
           "assets/stories/scenes/s28_3.webp"
+        ],
+        "moon": [
+          "none",
+          "none",
+          "none",
+          "full"
         ]
       }
     },
