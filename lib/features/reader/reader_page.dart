@@ -37,6 +37,11 @@ class _ReaderPageState extends ConsumerState<ReaderPage> {
   Duration _last = Duration.zero;
   Duration _total = Duration.zero;
 
+  /// Whether the reader has already put the player at the saved place. It
+  /// happens once per visit, the moment the clip is ready, so a parent who
+  /// seeks away afterwards is not dragged back.
+  bool _parked = false;
+
   @override
   void initState() {
     super.initState();
@@ -46,6 +51,9 @@ class _ReaderPageState extends ConsumerState<ReaderPage> {
     _stories = ref.read(storiesProvider.notifier);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _stories.markRead(widget.args.story.id);
+      // A clip that is already loaded (the page was reopened) needs no second
+      // load, but it still has to be put at the saved place.
+      _parkAtSavedPlace(ref.read(narrationProvider));
       _narration.load(widget.args.story.id,
           partSeconds: widget.args.story.audioPartSeconds);
     });
@@ -61,7 +69,20 @@ class _ReaderPageState extends ConsumerState<ReaderPage> {
       if (prev?.playing == true && !next.playing) {
         _stories.savePosition(widget.args.story.id, next.position);
       }
+      _parkAtSavedPlace(next);
     });
+  }
+
+  /// A story read over two nights opens where it stopped. The player is put at
+  /// the saved place before a finger touches it, so the clock on screen reads
+  /// the place and the length together instead of two numbers a parent has to
+  /// reconcile.
+  void _parkAtSavedPlace(NarrationState n) {
+    if (_parked || !n.available || n.duration <= Duration.zero) return;
+    _parked = true;
+    final saved = _stories.savedPosition(widget.args.story.id);
+    if (saved == null || saved >= n.duration - StoriesNotifier.keepFrom) return;
+    unawaited(_narration.seek(saved));
   }
 
   bool _heardToTheEnd(NarrationState n) =>
@@ -428,21 +449,23 @@ class _NarrationBar extends ConsumerWidget {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (_resumePoint(ref, story, narration) case final saved?)
+        if (_hasStartOverPoint(ref, story, narration))
           Align(
             alignment: AlignmentDirectional.centerStart,
             child: TextButton.icon(
-              // A parent who stopped halfway through last night should not have
-              // to find the place again: one tap takes them back to it. It sits
-              // above the player and only at rest, so it is never in the way of
-              // a reading that is already moving.
+              // The player is already at last night's place. This is the way
+              // back to the beginning for a parent starting the story again,
+              // and it sits above the player only at rest, never during a
+              // reading that is already moving.
               onPressed: () async {
                 final narration = ref.read(narrationProvider.notifier);
-                await narration.seek(saved);
-                await narration.toggle();
+                await narration.seek(Duration.zero);
+                await ref
+                    .read(storiesProvider.notifier)
+                    .clearPosition(story.id);
               },
-              icon: const Icon(Icons.history, size: 18),
-              label: Text(context.tr('resumeFrom', {'time': _clock(context, saved)})),
+              icon: const Icon(Icons.replay, size: 18),
+              label: Text(context.tr('fromStart')),
             ),
           ),
         Row(
@@ -486,17 +509,16 @@ class _NarrationBar extends ConsumerWidget {
     );
   }
 
-  /// The place a parent stopped at last time, or null when there is nothing to
-  /// come back to: never started, only just started, already at the end, or a
-  /// reading that is in motion right now.
-  static Duration? _resumePoint(
+  /// Whether there is a place to go back from: a saved place, the player
+  /// parked at it, and nothing moving. A story heard to the end has none.
+  static bool _hasStartOverPoint(
       WidgetRef ref, Story story, NarrationState narration) {
     final seconds = ref.watch(storiesProvider).positions[story.id];
-    if (seconds == null || seconds <= 0) return null;
-    if (!_atRest(narration) || narration.duration <= Duration.zero) return null;
-    final saved = Duration(seconds: seconds);
-    if (saved >= narration.duration - StoriesNotifier.keepFrom) return null;
-    return saved;
+    if (seconds == null || seconds <= 0) return false;
+    if (narration.playing || narration.position <= Duration.zero) return false;
+    if (narration.duration <= Duration.zero) return false;
+    return Duration(seconds: seconds) <
+        narration.duration - StoriesNotifier.keepFrom;
   }
 }
 

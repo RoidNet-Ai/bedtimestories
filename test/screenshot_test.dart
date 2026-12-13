@@ -170,9 +170,11 @@ void main() {
     await expectLater(find.byType(MaterialApp),
         matchesGoldenFile('screenshots/ar/reader_loading.png'));
 
-    // The place a parent stopped at last night, offered above the player. This
-    // is the frame that answers نوري's complaint: a parent should never have to
-    // find their way back into a story they were halfway through.
+    // The place a parent stopped at last night: the player is parked there, so
+    // the clock reads the place and the length together (١:٢٤ / ٤:٢٤) and the
+    // chip offers the way back to the beginning. This is the frame that answers
+    // نوري's complaint: a parent should never have to find their way back into a
+    // story they were halfway through.
     final resumePrefs = StoriesProgress(
       onboarded: true,
       disclaimerAccepted: true,
@@ -188,6 +190,7 @@ void main() {
       narrationProvider.overrideWith(() => _FakeNarration(const NarrationState(
             phase: NarrationPhase.ready,
             duration: Duration(minutes: 4, seconds: 24),
+            position: Duration(seconds: 84),
           ))),
     ]);
     addTearDown(resumeContainer.dispose);

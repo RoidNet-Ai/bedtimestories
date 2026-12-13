@@ -30,8 +30,14 @@ class _Recording extends NarrationController {
       {List<int> partSeconds = const <int>[]}) async {}
   @override
   Future<void> toggle() async => toggles++;
+  // A real player reports the new position back, and the reader draws the
+  // clock and the start-over chip from that report, so the fake has to do the
+  // same or it would be testing a screen no player can produce.
   @override
-  Future<void> seek(Duration position) async => seeks.add(position);
+  Future<void> seek(Duration position) async {
+    seeks.add(position);
+    state = state.copyWith(position: position);
+  }
   @override
   Future<void> stop() async {}
 }
@@ -152,27 +158,33 @@ void main() {
       duration: Duration(minutes: 4, seconds: 24),
     );
 
-    testWidgets('the chip names the minute the parent stopped at',
+    testWidgets('the reader parks at the saved place and offers the start',
         (t) async {
       final fake = await pump(t, ready, positions: {story.id: 84});
-      expect(find.text('أكمل من ١:٢٤'), findsOneWidget);
-      await t.tap(find.text('أكمل من ١:٢٤'));
-      await t.pump();
       expect(fake.seeks, [const Duration(seconds: 84)],
-          reason: 'the tap has to take the player back to the saved place');
-      expect(fake.toggles, 1,
-          reason: 'and then read on, rather than sit there waiting for play');
+          reason: 'opening the story has to put the player where it stopped, '
+              'not leave a parent to find the place again');
+      expect(fake.toggles, 0,
+          reason: 'parked, not playing: a bedtime story does not start itself');
+      expect(find.text('من البداية'), findsOneWidget);
+      await t.tap(find.text('من البداية'));
+      await t.pump();
+      expect(fake.seeks.last, Duration.zero,
+          reason: 'starting over is one tap from the parked place');
     });
 
-    testWidgets('nothing saved, no chip', (t) async {
-      await pump(t, ready);
-      expect(find.textContaining('أكمل من'), findsNothing);
+    testWidgets('a story with no saved place opens at the beginning',
+        (t) async {
+      final fake = await pump(t, ready);
+      expect(fake.seeks, isEmpty);
+      expect(find.text('من البداية'), findsNothing);
     });
 
     testWidgets('a story heard to the end offers no place', (t) async {
-      // 260s of a 264s story: five seconds left is not a place to return to.
-      await pump(t, ready, positions: {story.id: 260});
-      expect(find.textContaining('أكمل من'), findsNothing);
+      // 260s of a 264s story: four seconds left is not a place to return to.
+      final fake = await pump(t, ready, positions: {story.id: 260});
+      expect(fake.seeks, isEmpty);
+      expect(find.text('من البداية'), findsNothing);
     });
 
     testWidgets('a reading in motion does not offer to move itself',
@@ -187,7 +199,7 @@ void main() {
         ),
         positions: {story.id: 84},
       );
-      expect(find.textContaining('أكمل من'), findsNothing);
+      expect(find.text('من البداية'), findsNothing);
     });
   });
 }
