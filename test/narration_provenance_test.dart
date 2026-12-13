@@ -41,9 +41,10 @@ void main() {
     }
   });
 
-  test('no clip silently joins the low voice without being named', () {
-    // The nine low-voice clips are known and being repaired. A tenth would be
-    // a new mistake, not the old one.
+  test('no clip sits in the low voice', () {
+    // The nine low-voice clips were re-rendered with the agreed voice and the
+    // agreed instruction on 2026-12-13, so the set is empty. A clip appearing
+    // here is a new mistake, and the test names it.
     final low = <String>[];
     for (final id in lengths.keys) {
       final m = (clips[id] as Map<String, dynamic>)['measured']
@@ -52,8 +53,8 @@ void main() {
       if (f0 < 165) low.add(id);
     }
     low.sort();
-    expect(low, ['s51', 's52', 's53', 's54', 's55', 's56', 's57', 's58', 's59'],
-        reason: 'the low-voice set changed: $low');
+    expect(low, <String>[],
+        reason: 'a clip fell into the low voice: $low');
   });
 
   test('the delivery instruction is the agreed sentence, word for word', () {

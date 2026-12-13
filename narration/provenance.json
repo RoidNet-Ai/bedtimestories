@@ -551,169 +551,184 @@
    "voice": "unrecorded"
   },
   "s51": {
-   "engine": "unrecorded",
+   "engine": "tools speak, agreed instruction",
+   "instruction": "Warm Arabic storyteller reading a bedtime story to a small child, Modern Standard Arabic, slow and calm, soft smile in the voice, gentle pauses between sentences, soothing rather than dramatic.",
+   "instruction_sha256": "0e48618035f7132e33aa4ecfdfe32a11dbd30a6091cbade0bf9d0cccdddcfd20",
    "measured": {
-    "energy_below_150hz": 0.143,
-    "frames_above_165hz": 0.321,
-    "median_f0_hz": 140.4
+    "energy_below_150hz": 0.0,
+    "frames_above_165hz": 0.967,
+    "median_f0_hz": 235.3
    },
    "measured_on": "2026-12-13",
-   "note": "ingested before provenance existed; voice and engine never recorded",
-   "voice": "unrecorded"
+   "voice": "Sulafat"
   },
   "s52": {
-   "engine": "unrecorded",
-   "measured": {
-    "energy_below_150hz": 0.103,
-    "frames_above_165hz": 0.403,
-    "median_f0_hz": 148.1
-   },
-   "measured_on": "2026-12-13",
-   "note": "ingested before provenance existed; voice and engine never recorded",
-   "voice": "unrecorded"
-  },
-  "s53": {
-   "engine": "unrecorded",
-   "measured": {
-    "energy_below_150hz": 0.164,
-    "frames_above_165hz": 0.278,
-    "median_f0_hz": 128.0
-   },
-   "measured_on": "2026-12-13",
-   "note": "ingested before provenance existed; voice and engine never recorded",
-   "voice": "unrecorded"
-  },
-  "s54": {
-   "engine": "unrecorded",
-   "measured": {
-    "energy_below_150hz": 0.122,
-    "frames_above_165hz": 0.447,
-    "median_f0_hz": 156.9
-   },
-   "measured_on": "2026-12-13",
-   "note": "ingested before provenance existed; voice and engine never recorded",
-   "voice": "unrecorded"
-  },
-  "s55": {
-   "engine": "unrecorded",
-   "measured": {
-    "energy_below_150hz": 0.447,
-    "frames_above_165hz": 0.128,
-    "median_f0_hz": 114.3
-   },
-   "measured_on": "2026-12-13",
-   "note": "ingested before provenance existed; voice and engine never recorded",
-   "voice": "unrecorded"
-  },
-  "s56": {
-   "engine": "unrecorded",
-   "measured": {
-    "energy_below_150hz": 0.152,
-    "frames_above_165hz": 0.285,
-    "median_f0_hz": 121.2
-   },
-   "measured_on": "2026-12-13",
-   "note": "ingested before provenance existed; voice and engine never recorded",
-   "voice": "unrecorded"
-  },
-  "s57": {
-   "engine": "unrecorded",
-   "measured": {
-    "energy_below_150hz": 0.265,
-    "frames_above_165hz": 0.116,
-    "median_f0_hz": 115.9
-   },
-   "measured_on": "2026-12-13",
-   "note": "ingested before provenance existed; voice and engine never recorded",
-   "voice": "unrecorded"
-  },
-  "s58": {
-   "engine": "unrecorded",
-   "measured": {
-    "energy_below_150hz": 0.083,
-    "frames_above_165hz": 0.293,
-    "median_f0_hz": 131.1
-   },
-   "measured_on": "2026-12-13",
-   "note": "ingested before provenance existed; voice and engine never recorded",
-   "voice": "unrecorded"
-  },
-  "s59": {
-   "engine": "unrecorded",
-   "measured": {
-    "energy_below_150hz": 0.075,
-    "frames_above_165hz": 0.342,
-    "median_f0_hz": 142.9
-   },
-   "measured_on": "2026-12-13",
-   "note": "ingested before provenance existed; voice and engine never recorded",
-   "voice": "unrecorded"
-  },
-  "s60": {
-   "engine": "unrecorded",
-   "measured": {
-    "energy_below_150hz": 0.0,
-    "frames_above_165hz": 0.996,
-    "median_f0_hz": 242.4
-   },
-   "measured_on": "2026-12-13",
-   "note": "ingested before provenance existed; voice and engine never recorded",
-   "voice": "unrecorded"
-  },
-  "s61": {
-   "engine": "unrecorded",
-   "measured": {
-    "energy_below_150hz": 0.0,
-    "frames_above_165hz": 0.966,
-    "median_f0_hz": 222.2
-   },
-   "measured_on": "2026-12-13",
-   "note": "ingested before provenance existed; voice and engine never recorded",
-   "voice": "unrecorded"
-  },
-  "s62": {
-   "engine": "unrecorded",
-   "measured": {
-    "energy_below_150hz": 0.0,
-    "frames_above_165hz": 0.979,
-    "median_f0_hz": 228.6
-   },
-   "measured_on": "2026-12-13",
-   "note": "ingested before provenance existed; voice and engine never recorded",
-   "voice": "unrecorded"
-  },
-  "s63": {
-   "engine": "unrecorded",
+   "engine": "tools speak, agreed instruction",
+   "instruction": "Warm Arabic storyteller reading a bedtime story to a small child, Modern Standard Arabic, slow and calm, soft smile in the voice, gentle pauses between sentences, soothing rather than dramatic.",
+   "instruction_sha256": "0e48618035f7132e33aa4ecfdfe32a11dbd30a6091cbade0bf9d0cccdddcfd20",
    "measured": {
     "energy_below_150hz": 0.001,
-    "frames_above_165hz": 0.966,
-    "median_f0_hz": 222.2
+    "frames_above_165hz": 0.949,
+    "median_f0_hz": 219.2
    },
    "measured_on": "2026-12-13",
-   "note": "ingested before provenance existed; voice and engine never recorded",
-   "voice": "unrecorded"
+   "voice": "Sulafat"
   },
-  "s64": {
-   "engine": "unrecorded",
+  "s53": {
+   "engine": "tools speak, agreed instruction",
+   "instruction": "Warm Arabic storyteller reading a bedtime story to a small child, Modern Standard Arabic, slow and calm, soft smile in the voice, gentle pauses between sentences, soothing rather than dramatic.",
+   "instruction_sha256": "0e48618035f7132e33aa4ecfdfe32a11dbd30a6091cbade0bf9d0cccdddcfd20",
    "measured": {
-    "energy_below_150hz": 0.0,
-    "frames_above_165hz": 0.983,
-    "median_f0_hz": 228.6
-   },
-   "measured_on": "2026-12-13",
-   "note": "ingested before provenance existed; voice and engine never recorded",
-   "voice": "unrecorded"
-  },
-  "s65": {
-   "engine": "unrecorded",
-   "measured": {
-    "energy_below_150hz": 0.0,
-    "frames_above_165hz": 0.951,
+    "energy_below_150hz": 0.001,
+    "frames_above_165hz": 0.959,
     "median_f0_hz": 216.2
    },
    "measured_on": "2026-12-13",
-   "note": "ingested before provenance existed; voice and engine never recorded",
-   "voice": "unrecorded"
+   "voice": "Sulafat"
+  },
+  "s54": {
+   "engine": "tools speak, agreed instruction",
+   "instruction": "Warm Arabic storyteller reading a bedtime story to a small child, Modern Standard Arabic, slow and calm, soft smile in the voice, gentle pauses between sentences, soothing rather than dramatic.",
+   "instruction_sha256": "0e48618035f7132e33aa4ecfdfe32a11dbd30a6091cbade0bf9d0cccdddcfd20",
+   "measured": {
+    "energy_below_150hz": 0.001,
+    "frames_above_165hz": 0.98,
+    "median_f0_hz": 216.2
+   },
+   "measured_on": "2026-12-13",
+   "voice": "Sulafat"
+  },
+  "s55": {
+   "engine": "tools speak, agreed instruction",
+   "instruction": "Warm Arabic storyteller reading a bedtime story to a small child, Modern Standard Arabic, slow and calm, soft smile in the voice, gentle pauses between sentences, soothing rather than dramatic.",
+   "instruction_sha256": "0e48618035f7132e33aa4ecfdfe32a11dbd30a6091cbade0bf9d0cccdddcfd20",
+   "measured": {
+    "energy_below_150hz": 0.001,
+    "frames_above_165hz": 0.965,
+    "median_f0_hz": 222.2
+   },
+   "measured_on": "2026-12-13",
+   "voice": "Sulafat"
+  },
+  "s56": {
+   "engine": "tools speak, agreed instruction",
+   "instruction": "Warm Arabic storyteller reading a bedtime story to a small child, Modern Standard Arabic, slow and calm, soft smile in the voice, gentle pauses between sentences, soothing rather than dramatic.",
+   "instruction_sha256": "0e48618035f7132e33aa4ecfdfe32a11dbd30a6091cbade0bf9d0cccdddcfd20",
+   "measured": {
+    "energy_below_150hz": 0.0,
+    "frames_above_165hz": 0.988,
+    "median_f0_hz": 235.3
+   },
+   "measured_on": "2026-12-13",
+   "voice": "Sulafat"
+  },
+  "s57": {
+   "engine": "tools speak, agreed instruction",
+   "instruction": "Warm Arabic storyteller reading a bedtime story to a small child, Modern Standard Arabic, slow and calm, soft smile in the voice, gentle pauses between sentences, soothing rather than dramatic.",
+   "instruction_sha256": "0e48618035f7132e33aa4ecfdfe32a11dbd30a6091cbade0bf9d0cccdddcfd20",
+   "measured": {
+    "energy_below_150hz": 0.001,
+    "frames_above_165hz": 0.967,
+    "median_f0_hz": 216.2
+   },
+   "measured_on": "2026-12-13",
+   "voice": "Sulafat"
+  },
+  "s58": {
+   "engine": "tools speak, agreed instruction",
+   "instruction": "Warm Arabic storyteller reading a bedtime story to a small child, Modern Standard Arabic, slow and calm, soft smile in the voice, gentle pauses between sentences, soothing rather than dramatic.",
+   "instruction_sha256": "0e48618035f7132e33aa4ecfdfe32a11dbd30a6091cbade0bf9d0cccdddcfd20",
+   "measured": {
+    "energy_below_150hz": 0.001,
+    "frames_above_165hz": 0.92,
+    "median_f0_hz": 210.5
+   },
+   "measured_on": "2026-12-13",
+   "voice": "Sulafat"
+  },
+  "s59": {
+   "engine": "tools speak, agreed instruction",
+   "instruction": "Warm Arabic storyteller reading a bedtime story to a small child, Modern Standard Arabic, slow and calm, soft smile in the voice, gentle pauses between sentences, soothing rather than dramatic.",
+   "instruction_sha256": "0e48618035f7132e33aa4ecfdfe32a11dbd30a6091cbade0bf9d0cccdddcfd20",
+   "measured": {
+    "energy_below_150hz": 0.001,
+    "frames_above_165hz": 0.985,
+    "median_f0_hz": 210.5
+   },
+   "measured_on": "2026-12-13",
+   "voice": "Sulafat"
+  },
+  "s60": {
+   "engine": "tools speak, agreed instruction",
+   "instruction": "Warm Arabic storyteller reading a bedtime story to a small child, Modern Standard Arabic, slow and calm, soft smile in the voice, gentle pauses between sentences, soothing rather than dramatic.",
+   "instruction_sha256": "0e48618035f7132e33aa4ecfdfe32a11dbd30a6091cbade0bf9d0cccdddcfd20",
+   "measured": {
+    "energy_below_150hz": 0.001,
+    "frames_above_165hz": 0.978,
+    "median_f0_hz": 216.2
+   },
+   "measured_on": "2026-12-13",
+   "voice": "Sulafat"
+  },
+  "s61": {
+   "engine": "tools speak, agreed instruction",
+   "instruction": "Warm Arabic storyteller reading a bedtime story to a small child, Modern Standard Arabic, slow and calm, soft smile in the voice, gentle pauses between sentences, soothing rather than dramatic.",
+   "instruction_sha256": "0e48618035f7132e33aa4ecfdfe32a11dbd30a6091cbade0bf9d0cccdddcfd20",
+   "measured": {
+    "energy_below_150hz": 0.001,
+    "frames_above_165hz": 0.966,
+    "median_f0_hz": 216.2
+   },
+   "measured_on": "2026-12-13",
+   "voice": "Sulafat"
+  },
+  "s62": {
+   "engine": "tools speak, agreed instruction",
+   "instruction": "Warm Arabic storyteller reading a bedtime story to a small child, Modern Standard Arabic, slow and calm, soft smile in the voice, gentle pauses between sentences, soothing rather than dramatic.",
+   "instruction_sha256": "0e48618035f7132e33aa4ecfdfe32a11dbd30a6091cbade0bf9d0cccdddcfd20",
+   "measured": {
+    "energy_below_150hz": 0.001,
+    "frames_above_165hz": 0.957,
+    "median_f0_hz": 228.6
+   },
+   "measured_on": "2026-12-13",
+   "voice": "Sulafat"
+  },
+  "s63": {
+   "engine": "tools speak, agreed instruction",
+   "instruction": "Warm Arabic storyteller reading a bedtime story to a small child, Modern Standard Arabic, slow and calm, soft smile in the voice, gentle pauses between sentences, soothing rather than dramatic.",
+   "instruction_sha256": "0e48618035f7132e33aa4ecfdfe32a11dbd30a6091cbade0bf9d0cccdddcfd20",
+   "measured": {
+    "energy_below_150hz": 0.001,
+    "frames_above_165hz": 0.938,
+    "median_f0_hz": 210.5
+   },
+   "measured_on": "2026-12-13",
+   "voice": "Sulafat"
+  },
+  "s64": {
+   "engine": "tools speak, agreed instruction",
+   "instruction": "Warm Arabic storyteller reading a bedtime story to a small child, Modern Standard Arabic, slow and calm, soft smile in the voice, gentle pauses between sentences, soothing rather than dramatic.",
+   "instruction_sha256": "0e48618035f7132e33aa4ecfdfe32a11dbd30a6091cbade0bf9d0cccdddcfd20",
+   "measured": {
+    "energy_below_150hz": 0.001,
+    "frames_above_165hz": 0.978,
+    "median_f0_hz": 228.6
+   },
+   "measured_on": "2026-12-13",
+   "voice": "Sulafat"
+  },
+  "s65": {
+   "engine": "tools speak, agreed instruction",
+   "instruction": "Warm Arabic storyteller reading a bedtime story to a small child, Modern Standard Arabic, slow and calm, soft smile in the voice, gentle pauses between sentences, soothing rather than dramatic.",
+   "instruction_sha256": "0e48618035f7132e33aa4ecfdfe32a11dbd30a6091cbade0bf9d0cccdddcfd20",
+   "measured": {
+    "energy_below_150hz": 0.001,
+    "frames_above_165hz": 0.894,
+    "median_f0_hz": 222.2
+   },
+   "measured_on": "2026-12-13",
+   "voice": "Sulafat"
   }
  },
  "schema": 1
