@@ -260,3 +260,93 @@ jobs:
             echo "- No APK is uploaded: the release APK here is debug-signed, and a debug-signed artifact must never leave a build."
             echo "- Nothing was submitted or published."
           } >> "$GITHUB_STEP_SUMMARY"
+
+  size:
+    # What the app weighs, measured from the artifacts rather than counted from
+    # the repo. Nothing is uploaded: the release APKs here are debug-signed,
+    # because no keystore is present, and a debug-signed artifact must never
+    # leave a build. Only the numbers are handed back.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - run: flutter pub get
+
+      - name: Build per-ABI release APKs
+        run: |
+          mkdir -p size
+          flutter build apk --release --split-per-abi --dart-define=RC_ANDROID_KEY="" --dart-define=RC_IOS_KEY="" | tee size/build-split.log
+
+      - name: Build the universal release APK for comparison
+        run: |
+          flutter build apk --release --dart-define=RC_ANDROID_KEY="" --dart-define=RC_IOS_KEY="" | tee size/build-universal.log || echo "::warning::the universal APK did not build"
+
+      - name: Weigh every APK by what is inside it
+        run: |
+          python3 - <<'PY' | tee size/apk-size.txt
+          import glob, os, zipfile, collections
+
+          groups = [
+              ('bundled narration', lambda n: n.startswith('assets/flutter_assets/assets/stories/audio/')),
+              ('story covers',      lambda n: n.startswith('assets/flutter_assets/assets/stories/covers/')),
+              ('story scenes',      lambda n: n.startswith('assets/flutter_assets/assets/stories/scenes/')),
+              ('fonts',             lambda n: n.startswith('assets/flutter_assets/assets/fonts/')),
+              ('other assets',      lambda n: n.startswith('assets/flutter_assets/')),
+              ('engine and code',   lambda n: n.startswith('lib/')),
+              ('dex',               lambda n: n.endswith('.dex')),
+              ('resources',         lambda n: n.startswith('res/')),
+          ]
+          apks = sorted(glob.glob('build/app/outputs/apk/release/*.apk'))
+          if not apks:
+              raise SystemExit('no release APK was produced')
+          for apk in apks:
+              total = os.path.getsize(apk)
+              print('=== %s  %.1f MB' % (os.path.basename(apk), total / 1048576))
+              sums = collections.Counter()
+              sizes = {}
+              with zipfile.ZipFile(apk) as z:
+                  for i in z.infolist():
+                      sums[i.filename] = i.compress_size
+                  for name, size in sums.items():
+                      for label, test in groups:
+                          if test(name):
+                              sizes[label] = sizes.get(label, 0) + size
+                              break
+                      else:
+                          sizes['everything else'] = sizes.get('everything else', 0) + size
+              for label in [g[0] for g in groups] + ['everything else']:
+                  if label in sizes:
+                      print('  %-20s %7.1f MB' % (label, sizes[label] / 1048576))
+              print('  %-20s %7.1f MB  (sum of parts)' % ('total', sum(sizes.values()) / 1048576))
+              print('')
+          PY
+
+      - name: Hand back the numbers
+        uses: actions/upload-artifact@v4
+        with:
+          name: apk-size
+          path: |
+            size/apk-size.txt
+            size/build-split.log
+            size/build-universal.log
+          retention-days: 7
+
+      - name: Say what this job did
+        run: |
+          {
+            echo "### APK size, measured"
+            echo ""
+            cat size/apk-size.txt
+            echo ""
+            echo "No APK is uploaded: these are debug-signed test builds."
+          } >> "$GITHUB_STEP_SUMMARY"
