@@ -2287,6 +2287,61 @@
         "In the morning I asked my grandmother: \"How does Sukkar know which window needs him?\" She said, as she poured the tea: \"Cats do not know everything, but they notice. We notice too, but we close the window ourselves, and turn off the light, and leave the story unfinished.\"",
         "Since that night I look at the lit windows before I sleep, and count them the way Sukkar counts them, and say to myself: \"Sleep, owner of the window, I am awake.\" Then I turn off my own window, knowing that someone in the street is still counting."
       ]
+    },
+    {
+      "id": "s38",
+      "minutes": 5,
+      "titleAr": "الطماطم لا تستعجل",
+      "titleEn": "Tomatoes Do Not Hurry",
+      "pages": [
+        "في حديقة صغيرة خلف البيت، كان لنور حوض تراب فيه شتلة طماطم صغيرة. وكانت نور في الخامسة، تخرج كل صباح، وتسقيها بكأس ماء، وتقول: «متى نأكل منها؟»",
+        "فتقول أمها: «بعد وقت». فتنظر نور إلى الشتلة، فلا ترى شيئًا جديدًا، وتقول: «هي لا تكبر». فتقول أمها: «هي تكبر، لكنها لا تكبر بسرعة العين».",
+        "وفي يوم، رأت نور جارتها أم سامي تسقي حديقتها، فقالت لها: «أنا أسقي شتلتي ثلاث مرات في اليوم، فتكبر أسرع». فسقت نور شتلتها ثلاث مرات، ثم أربعًا، ثم خمسًا.",
+        "وفي الصباح، وجدت أوراقها مائلة إلى الأرض، والتراب غارقًا في الماء. فخافت، ونادت أمها. فجاءت أمها، ونظرت، وقالت: «كثرة الماء تغرق الجذر. والجذر يتنفّس تحت التراب».",
+        "فتركت نور الحوض يومين بلا ماء، حتى جفّ التراب قليلًا. وكانت تخرج في كل يوم، وتنظر، ولا تلمس شيئًا. وفي اليوم الثاني، رفعت ورقة بأصبعها، فوجدتها ثقيلة، فقالت: «عادت».",
+        "ثم ظهرت زهرة صفراء صغيرة، وفي وسطها حبة خضراء. فقالت نور: «هذه؟» فقالت أمها: «هذه بداية الطماطم. تحتاج شمسًا، ونومًا، ولا تحتاج يدًا تفتحها كل يوم».",
+        "ومرّ أسبوع، فصارت الحبة حمراء، حتى صارت ثلاث حبات. فقطعت نور أول واحدة، ووضعتها في كفّها، وقالت: «هي صغيرة». فقالت أمها: «لكنها كانت شتلة».",
+        "ثم أعطت نور نصف الحبة لأم سامي، وقالت: «هذه من الشتلة التي أوشكت أن تموت». ثم أكلت النصف الآخر، وقالت: «الطماطم لا تستعجل». فضحكت أمها، وقالت: «ولا نور»."
+      ],
+      "pagesEn": [
+        "In a small garden behind the house, Nour had a pot of earth with a small tomato plant in it. Nour was five, and every morning she went out, watered it with a cup of water, and said: \"When will we eat from it?\"",
+        "Her mother said: \"After a while.\" Nour looked at the plant and saw nothing new, and said: \"It is not growing.\" Her mother said: \"It is growing, but it does not grow as fast as your eye.\"",
+        "And one day Nour saw her neighbour Umm Sami watering her garden, and said to her: \"I water my plant three times a day, so it grows faster.\" So Nour watered her plant three times, then four, then five.",
+        "And in the morning she found its leaves leaning to the ground and the earth drowned in water. She was frightened and called her mother. Her mother came, looked, and said: \"Too much water drowns the root. And the root breathes under the earth.\"",
+        "So Nour left the pot two days without water, until the earth dried a little. Every day she went out and looked, and touched nothing. And on the second day she lifted a leaf with her finger, found it heavy, and said: \"It is back.\"",
+        "Then a small yellow flower appeared, with a green bead in its middle. Nour said: \"This?\" Her mother said: \"This is the beginning of the tomato. It needs sun, and sleep, and it does not need a hand to open it every day.\"",
+        "And a week passed, and the bead turned red, until there were three of them. Nour cut the first one, put it in her palm, and said: \"It is small.\" Her mother said: \"But it was a plant.\"",
+        "Then Nour gave half of it to Umm Sami and said: \"This is from the plant that almost died.\" Then she ate the other half and said: \"Tomatoes do not hurry.\" Her mother laughed and said: \"And neither does Nour.\""
+      ],
+      "promptsAr": [
+        "اسأل طفلك: ماذا حدث للشتلة حين سُقيت كثيرًا؟",
+        "اطلب منه أن يسمّي شيئًا ينتظره ولا يستطيع تعجيله.",
+        "اسألاه: لماذا أعطت نور نصف الحبة لجارتها؟"
+      ],
+      "promptsEn": [
+        "Ask your child: what happened to the plant when it was watered too much?",
+        "Ask them to name something they wait for and cannot hurry.",
+        "Ask them: why did Nour give half the tomato to her neighbour?"
+      ],
+      "ageBand": "3-5",
+      "theme": "patience",
+      "moralAr": "ما ينمو لا يستعجل، والصبر جزء من العناية.",
+      "moralEn": "What grows cannot be hurried, and patience is part of care.",
+      "free": false,
+      "art": {
+        "cover": "assets/stories/covers/s38.webp",
+        "scenes": [
+          "assets/stories/scenes/s38_1.webp",
+          "assets/stories/scenes/s38_2.webp",
+          "assets/stories/scenes/s38_3.webp"
+        ],
+        "moon": [
+          "none",
+          "none",
+          "none",
+          "none"
+        ]
+      }
     }
   ]
 }
