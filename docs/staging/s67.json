@@ -1,0 +1,45 @@
+{
+ "id": "s67",
+ "writingTargetMinutes": 5,
+ "titleAr": "الساعة التي تعبت",
+ "titleEn": "The Clock That Got Tired",
+ "pages": [
+  "في ممرّ بيتنا ساعة خشبية قديمة، معلّقة على الحائط قريبًا من الباب. كلّ ليلة أسمع دقّاتها وأنا في سريري: تِك... تِك... تِك. أعدّها حتى يثقل رأسي على الوسادة.",
+  "وفي ليلة من الليالي، صار الصوت أبعد: تِك... ثمّ صمت طويل... ثمّ تِك. فجاء أخي سامي من غرفته يجرّ بطانيته، وقال بصوت صغير: «نور، البيت يموت.»",
+  "فسكتُّ لأسمع. كانت الدقّات تتباعد، كأنّ أحدًا يمشي في الطريق ثمّ يتوقّف ليستريح. فقلتُ لسامي: «الساعة تعبانة، لا البيت.»",
+  "فقمتُ ووقفتُ على الكرسي، ووضعتُ أذني على خشبها. سمعتُ في داخلها صوتًا خفيفًا، مثل نَفَس بعيد. فقلتُ: «ما زال فيها شيء.»",
+  "فنزلتُ وأخذتُ أدفع البندول بيدي، فتحرّك ثمّ عاد إلى مكانه وتوقّف. دفعته ثانية، فتحرّك وتوقّف. فقال سامي: «كسّرتها.» فقلتُ: «لا. لكنّي لا أعرف كيف أُصلحها.»",
+  "وجلستُ على الأرض أمامها، ونظرتُ إلى الخشب، فرأيتُ في جانبه ثقبًا صغيرًا مستديرًا، وإلى جانبه مفتاحًا نحاسيًّا صغيرًا معلّقًا بخيط. لم أكن قد رأيتُهما من قبل، لأنّي لم أنظر إلى الساعة إلا من الأسفل.",
+  "فأخذتُ المفتاح، وأدخلته في الثقب، وأدرتُه دورة واحدة. فتحرّكت الدقّات بسرعة، ثمّ عادت كما كانت أوّل مرّة: تِك... تِك... تِك.",
+  "فأدرتُه دورة ثانية، وأعدتُ المفتاح إلى مكانه، ونزلتُ عن الكرسي. فجاء سامي ووقف عند الباب، وسمع الدقّات، وقال: «رجع البيت.» فقلتُ: «لم يكن ميّتًا، كان تعبانًا فقط.»",
+  "وفي الصباح، رأى أبي أنّ المفتاح قد تحرّك، فوقف ينظر إليه، ثمّ قال: «من أدار المفتاح؟» فقلتُ: «أنا. كانت تتوقّف، فأدرتُه دورة، ثمّ أخرى.» فجلس على الأرض بجانبي، وقال: «الساعة لا تتوقّف يا نور، بل تنفد. كلّ أسبوع ينفد صبرها، فيأتي أحد ويُعيدها.»",
+  "ومن ذلك اليوم، صرتُ أنا الذي يُعيدها كلّ جمعة. وفي الليل أسمع دقّاتها وأنا في سريري، وأعرف أنّ الشيء التعبان ليس شيئًا مكسورًا، وأنّ اليد الصغيرة تكفي إذا عرفت أين تضع المفتاح."
+ ],
+ "pagesEn": [
+  "In the corridor of our house there is an old wooden clock, hanging on the wall near the door. Every night I hear its ticks from my bed: tick... tick... tick. I count them until my head grows heavy on the pillow.",
+  "And one night the sound grew further apart: tick... then a long silence... then tick. So my brother Sami came from his room dragging his blanket, and said in a small voice: \"Nour, the house is dying.\"",
+  "I went quiet to listen. The ticks were spreading out, as if someone were walking down the road and then stopping to rest. I said to Sami: \"The clock is tired, not the house.\"",
+  "So I got up and stood on the chair, and put my ear against its wood. Inside I heard a light sound, like a distant breath. I said: \"There is still something in it.\"",
+  "I climbed down and pushed the pendulum with my hand; it moved, then went back to its place and stopped. I pushed it again, and it moved and stopped. Sami said: \"You broke it.\" I said: \"No. But I do not know how to mend it.\"",
+  "I sat on the floor in front of it and looked at the wood, and saw in its side a small round hole, and beside it a little brass key hanging on a thread. I had never seen them before, because I had only ever looked at the clock from below.",
+  "I took the key, put it into the hole, and turned it once. The ticks hurried, then came back as they were at first: tick... tick... tick.",
+  "So I turned it a second time, put the key back where it hung, and climbed down from the chair. Sami came and stood at the door, heard the ticks, and said: \"The house came back.\" I said: \"It was not dead. It was only tired.\"",
+  "In the morning my father saw that the key had moved. He stood looking at it, then said: \"Who turned the key?\" I said: \"I did. It was stopping, so I turned it once, then again.\" He sat on the floor beside me and said: \"The clock does not stop, Nour. It runs out. Every week its patience runs out, and someone comes and sets it going again.\"",
+  "From that day I am the one who sets it going every Friday. And at night I hear its ticks from my bed, and I know that a thing which is tired is not a thing which is broken, and that a small hand is enough if it knows where to put the key."
+ ],
+ "promptsAr": [
+  "اسأل طفلك: لماذا ظنّ سامي أنّ البيت يموت؟",
+  "اسأل طفلك: ما الشيء الذي رأته نور ولم يره أحد قبلها؟",
+  "اسأل طفلك: ما الفرق بين شيء تعبان وشيء مكسور؟"
+ ],
+ "promptsEn": [
+  "Ask your child: why did Sami think the house was dying?",
+  "Ask your child: what did Nour see that nobody had seen before her?",
+  "Ask your child: what is the difference between something tired and something broken?"
+ ],
+ "ageBand": "5-7",
+ "theme": "family",
+ "moralAr": "لم تكن مكسورة، كانت تعبانة. والشيء التعبان يحتاج يدًا صغيرة تعرف أين تضع المفتاح.",
+ "moralEn": "It was not broken, it was tired. And a tired thing needs a small hand that knows where the key goes.",
+ "free": false
+}
