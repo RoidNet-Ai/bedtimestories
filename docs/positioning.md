@@ -52,8 +52,27 @@ free set is large enough to judge the app by and the paid set is bought once.
 ## 4. Stories a child can be read again, and enough of them
 
 C's other helpful review (18 people): the stories are few and could be more. We
-have forty-three, each with narration, and the shelf states the length of the
+have forty-eight, each with narration, and the shelf states the length of the
 clip that actually plays rather than the band it was written to.
+
+## 5. The one complaint every competitor has: the audio needs a connection
+
+Three separate listings, three separate users, the same failure:
+
+- قصص الأنبياء (`com.mohameedsalah.childstoryweb`), one star, 11 July 2026: the
+  narration is AI-voiced with wrong pronunciation, "it does not work except with
+  the internet", and browsing is hard for a child.
+- نوري (`co.noory.books`), one star, 23 November 2026: a hundred stories
+  downloaded for a flight, then a sign-out and a new device, and every download
+  and every place in every book was gone. The developer's reply confirms
+  downloads and reading position are device-bound.
+- Booktime (`org.booktime`, Hindawi, 15.4k reviews), 12 December 2026: the
+  microphone and audio should work with no connection, "in any place".
+
+So the answer is two things, not one claim: the twenty shortest stories ship
+inside the app, and one button in the library downloads the rest with visible
+progress and a mark on every story that is ready. A parent prepares the device
+before travelling instead of finding the gap at 30,000 feet.
 
 ## What we do not claim
 
@@ -70,8 +89,10 @@ clip that actually plays rather than the band it was written to.
 
 ## The line the listing leads with
 
-No ads. Plays with no network. One purchase. Thirteen stories free, forty-three
-in all, in Arabic with large type for reading aloud.
+No ads. Twenty stories play with no network before anything is downloaded, and
+one button in the library prepares the rest for a flight. One purchase. Thirty-
+one stories free, forty-eight in all, in Arabic with large type for reading
+aloud.
 
 Each sentence above is the answer to a complaint in the sources named at the top
 of this file. That is the difference between a claim and a slogan, and it is why
