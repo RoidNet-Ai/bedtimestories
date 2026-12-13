@@ -351,6 +351,10 @@ class _NarrationBar extends ConsumerWidget {
     return Row(
       children: [
         IconButton.filledTonal(
+          // Named, so a screen reader says what it does and a walk script can
+          // find it without guessing at pixels.
+          tooltip: context.tr(
+              narration.playing ? 'pauseNarration' : 'playNarration'),
           onPressed: () => ref.read(narrationProvider.notifier).toggle(),
           icon: Icon(narration.playing ? Icons.pause : Icons.play_arrow),
         ),
