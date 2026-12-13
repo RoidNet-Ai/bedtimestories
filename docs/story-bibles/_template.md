@@ -45,3 +45,9 @@ The list a page-by-page look misses: the same door, the same number of steps,
 the marking on the same side, the clothing unchanged, the palette unchanged.
 One montage of every image in the story, looked at once, before the story is
 accepted.
+
+## Narration
+
+The delivery instruction is fixed for the whole library and is not written
+per story: see `docs/narration.md`. What this bible records is the page breaks,
+the pause after each page, and any word a narrator could mispronounce.

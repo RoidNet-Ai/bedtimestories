@@ -1,0 +1,48 @@
+# Narration
+
+## The delivery instruction (fixed, library-wide)
+
+Verbatim, the same for every story, with no per-story direction:
+
+> Warm Arabic storyteller for children aged five to nine. One narrator for the
+> whole library: unhurried, close, a slight smile, never theatrical, no
+> character voices. Clear Modern Standard Arabic.
+
+The reason: the voice belongs to the library, not to the story. A parent who
+buys twenty stories is buying one person reading to their child. Per-story
+delivery direction, however good it reads on the page, changes the timbre of
+the narrator, and the library stops sounding like one voice. Character register
+comes from the words, not from the narrator's throat: if the old man is gentle,
+it is because his sentence is gentle.
+
+A narration script therefore carries the page text, the pause after each page,
+and the pronunciation notes. It does not carry mood, register, pace or
+character notes.
+
+## Where a clip lives
+
+There is no clip path in `stories.json`. The path is derived from the story id:
+
+- **bundled** (the twenty shortest, enforced by
+  `test/offline_bank_test.dart`): `assets/stories/audio/<id>.m4a`, shipped in
+  the app.
+- **not bundled**: `narration/<id>.m4a`, fetched from the narration host and
+  cached under `NarrationConfig.cacheFolder`.
+
+A re-rendered clip must replace the file at that path, never sit beside it. A
+story is in exactly one of the two places; a second copy is a stale duplicate
+and is deleted when the replacement lands.
+
+## Ingest
+
+```
+scripts/ingest_renders.sh <dir-with-sNN.wav>   # normalise, place, rewrite lengths
+python3 scripts/normalize_audio.py --check     # every clip at -16 LUFS / -1.5 dBTP
+```
+
+Give the ingest a **fresh empty directory**. The script ingests every `sNN`
+file it finds in the directory it is given, so a directory with last week's
+renders still in it silently re-encodes last week's stories.
+
+After ingest, move the clip into `assets/stories/audio/` if the story is
+bundled, and delete any duplicate in the other place.
