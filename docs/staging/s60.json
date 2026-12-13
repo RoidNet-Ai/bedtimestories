@@ -1,0 +1,63 @@
+{
+  "id": "s60",
+  "writingTargetMinutes": 5,
+  "titleAr": "شيء يخربش في الحائط",
+  "titleEn": "Something Scratches in the Wall",
+  "pages": [
+    "في الليل، بعد أن يُطفئ أبي النور ويغلق الباب، أسمع صوتًا خلف الحائط: خَشّ... خَشّ... خَشّ، مثل أظافر صغيرة تمشي.",
+    "أضع أذني على الحائط، فيصير الصوت أقرب. كأنّ شيئًا يمشي داخل الجدار ببطء، ويجرّ أظافره على الطوب.",
+    "أقول في نفسي: هو وحش صغير يسكن في الجدار، ويخرج إذا نمت، ويأخذ حذائي. فأسحب الغطاء على رأسي.",
+    "في الصباح أخبر أبي. فيضع أذنه على الحائط ويصمت طويلًا، ثمّ يقول: «نعم، في الجدار شيء.»",
+    "نُزيح الخزانة قليلًا، فنجد في الحائط فتحة صغيرة مربّعة، مغطّاة بشبك معدنيّ قديم، وقد صدأ من أسفله.",
+    "يفتح أبي الشبك ببطء بمفكّ، ويضع يده أمام الفتحة، وينتظر. أنا أقف خلفه وأمسك طرف قميصه بيدين.",
+    "يخرج من الفتحة طائر صغير بنّيّ، ويهزّ جناحيه مرّتين، ويقف على حافة النافذة، وينظر إلينا بعينين صغيرتين.",
+    "«كان محبوسًا بين الجدارين منذ أمس،» يقول أبي. «سمعتَ الخربشة لأنّه كان يطلب المساعدة، لا ليخيفك.»",
+    "يفتح أبي النافذة، فيطير الطائر إلى الشجرة، ويبقى على غصنها ينظّف ريشه في ضوء الصباح، ويصدر صوتًا قصيرًا.",
+    "في الليل، لا أسمع الخربشة. أستلقي في سريري، وأترك الغطاء عند قدميّ، ويبدو البيت أهدأ من كلّ ليلة.",
+    "ثمّ أسمع طَقّ... طَقّ... على زجاج النافذة. أرفع رأسي ببطء، فأراه على الحافة، ينقر بمنقاره الصغير.",
+    "أبتسم وأغمض عيني. وفي الصباح أفتح النافذة على اتساعها، وأضع على الحافة صحنًا صغيرًا فيه ماء، وأنتظر."
+  ],
+  "pagesEn": [
+    "At night, after my father turns off the light and closes the door, I hear a sound behind the wall: khash... khash... khash, like little nails walking.",
+    "I put my ear to the wall and the sound comes closer. As if something were walking inside the wall, slowly, dragging its nails on the brick.",
+    "I say to myself: it is a small monster that lives in the wall and comes out when I sleep and takes my shoe. So I pull the blanket over my head.",
+    "In the morning I tell my father. He puts his ear to the wall and stays quiet a long while, then says, \"Yes. There is something in the wall.\"",
+    "We push the wardrobe aside a little and find a small square opening in the wall, covered by an old metal grille, rusted along the bottom.",
+    "My father opens the grille slowly with a screwdriver and puts his hand in front of the opening and waits. I stand behind him holding the edge of his shirt with both hands.",
+    "Out of the opening comes a small brown bird. It shakes its wings twice, stands on the window ledge and looks at us with two small eyes.",
+    "\"It was shut in between the walls since yesterday,\" my father says. \"You heard the scratching because it was asking for help, not to frighten you.\"",
+    "My father opens the window and the bird flies to the tree and stays on a branch, cleaning its feathers in the morning light and making a short sound.",
+    "At night I do not hear the scratching. I lie in my bed with the blanket off my feet, and the house seems quieter than on any other night.",
+    "Then I hear tak... tak... on the window glass. I raise my head slowly and there it is on the ledge, tapping with its small beak.",
+    "I smile and close my eyes. In the morning I open the window wide, put a small dish of water on the ledge, and wait."
+  ],
+  "promptsAr": [
+    "اسأل طفلك: ما الشيء الذي ظنّ ياسين أنّه في الحائط؟",
+    "اسأل طفلك: ماذا وجدا خلف الشبك؟",
+    "اسأل طفلك: هل سمعت صوتًا في الليل أخافك من قبل؟"
+  ],
+  "promptsEn": [
+    "Ask your child: what did Yaseen think was in the wall?",
+    "Ask your child: what did they find behind the grille?",
+    "Ask your child: have you ever heard a night sound that frightened you?"
+  ],
+  "ageBand": "5-7",
+  "theme": "courage",
+  "moralAr": "لم يكن وحشًا؛ كان طائرًا يطلب المساعدة.",
+  "moralEn": "It was not a monster. It was a bird asking for help.",
+  "free": false,
+  "art": {
+    "cover": "assets/stories/covers/s60.webp",
+    "scenes": [
+      "assets/stories/scenes/s60_1.webp",
+      "assets/stories/scenes/s60_2.webp",
+      "assets/stories/scenes/s60_3.webp"
+    ],
+    "moon": [
+      "none",
+      "none",
+      "none",
+      "none"
+    ]
+  }
+}
