@@ -283,6 +283,10 @@ class Strings {
 /// string with an interpolated number gets four of them wrong if it only has
 /// a singular and a plural: one حكاية, two حكايتان, three to ten حكايات,
 /// eleven and above back to حكاية.
+///
+/// Only the number one itself counts as one. A modulo-a-hundred shortcut
+/// ("n % 100 == 1") turns every hundred-and-one into one and prints واحدة
+/// where the noun should stand alone: 101 is قرأت ١٠١ حكاية, not واحدة.
 String arCountForm(int n) {
   if (n == 0) return 'zero';
   if (n == 1) return 'one';
