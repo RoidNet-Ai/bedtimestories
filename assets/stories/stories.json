@@ -44,7 +44,17 @@
       "theme": "going-to-sleep",
       "moralAr": "بعض الأسئلة أحلى من جوابها، والنوم يأتي حين نسأل بهدوء.",
       "moralEn": "Some questions are sweeter than their answers.",
-      "free": false
+      "free": false,
+      "pagesEn": [
+        "In a small house at the end of the street, Nour sat on her bed before sleep and looked from the window at the sky. The moon that night was very small, like a thin silver bow hung in the air, and the stars were few, as if they were disappearing one by one. Nour heard a distant sound, then silence, then the sound of a car passing in the big street.",
+        "Nour said to the moon: \"You are small tonight. Are you all right?\" The moon did not answer in words, but it shone faintly, like a half-closed eye. She sat looking at it and forgot that time was passing, and forgot that she had to sleep. The bed was warm, the pillow soft, and the room quiet except for the sound of the fridge in the kitchen.",
+        "She opened the window a little, and cold air came in with the smell of jasmine from the garden. She said: \"I will stay with you until you sleep.\" She took her small pillow, put it by the window, and sat looking at the sky without moving, the way cats watch something we cannot see. A minute passed, then two, and the moon did not move.",
+        "A small cloud passed and covered the moon for a moment, then moved away quietly. Nour laughed and said: \"You were hiding!\" And she saw it shine again, a little bigger than before, or so it seemed to her. She clapped her small hands, then put them over her mouth so as not to wake anyone in the house.",
+        "In the kitchen, Nour's mother was making a glass of warm milk. She heard her daughter whispering at the window and smiled, and put the glass on the little table beside the bed. She said: \"Drink it, and I will turn off the big light.\" Nour drank, the milk warm in her chest, and she watched the steam rise from the glass and disappear.",
+        "With every sip she looked at the moon and found it a little higher. She said: \"Every time I drink, you grow.\" And that is what she truly believed that night, and she went on believing it for years afterwards, whenever she remembered that window and that small glass. Then she put the glass aside and wiped her lips with the cuff of her pyjamas.",
+        "Then Nour yawned a long yawn, until her eyes watered. She said to the moon: \"I am going to sleep now. Do not go far.\" She closed her eyes and heard her mother say quietly as she pulled the blanket up to her shoulders: \"Goodnight, my little moon.\" The voice was close, as if it were inside the pillow, and Nour felt the room grow warmer.",
+        "In the morning the sun filled the room, and there was a sparrow on the window grille. Nour looked out and did not find the moon, but she found a wide blue sky and a white cloud passing slowly. She smiled and said: \"He slept too.\" Then she went down to the kitchen to ask her mother about breakfast, and forgot the moon until the next night."
+      ]
     },
     {
       "id": "s02",
@@ -364,7 +374,17 @@
       "theme": "patience",
       "moralAr": "البطيء يصل أيضًا، ويرى الطريق أكثر من غيره.",
       "moralEn": "The slow one arrives too, and sees more of the road.",
-      "free": false
+      "free": false,
+      "pagesEn": [
+        "There was a tortoise named Sabr, who lived near a small field. She walked slowly, and did not apologise for it. The wind passed over her quickly and said: \"How slow you are!\" And Sabr would raise her head and say: \"I see everything.\"",
+        "One day the wind said: \"I will race you. Who reaches the big rock first?\" Sabr looked at the far rock and said: \"All right.\" The wind set off, moved the grass, sent a leaf flying, and arrived in an instant. Then it came back and circled the tortoise.",
+        "Sabr walked. She walked along the dirt road, stopped at a stone, then went on. And the wind passed every little while and said: \"Are you still here?\" And Sabr said: \"I am still here.\" And the wind laughed, and went, and came back.",
+        "Halfway there, Sabr found a small tortoise turned over on its back, moving its legs in the air. She stopped and said: \"I will help you.\" She pushed it gently until it was back on the ground. The little one said: \"Thank you.\" Sabr said: \"The road is long, but it is not a wheel.\"",
+        "Sabr reached the rock in the afternoon, very late. The wind was sitting there, waiting, and blowing on the grass without patience. It said: \"At last!\" Sabr said: \"Yes. And what did you see on the way?\" The wind was quiet.",
+        "Sabr said: \"I saw ants building, and I found a tortoise turned over and put it back, and I saw the shadow of a tree moving on the ground. And you?\" The wind said: \"I... arrived quickly.\" Sabr said: \"That is something too.\" And they sat together, looking at the field.",
+        "After a while the wind said: \"Teach me how to walk slowly.\" Sabr laughed and said: \"I do not know how to teach you, but you can walk with me tomorrow.\" They agreed. And the next day the wind walked beside Sabr, stopped at the same stone, and looked at the same ants.",
+        "And in the evening the wind said: \"That was very slow.\" Sabr said: \"Yes, and it was beautiful.\" Then Sabr went into her little house, closed the door, and slept. As for the wind, it kept circling the field, trying to be slow, succeeding for a minute, then forgetting."
+      ]
     },
     {
       "id": "s08",
