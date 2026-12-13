@@ -1,5 +1,12 @@
 # Narration
 
+## Scope
+
+This instruction governs new stories **from s60 on**. s51 to s59 keep the audio
+they shipped with; they are not re-rendered. A library that changes voice once,
+deliberately, and then never again is consistent; one that keeps being re-cut
+is never consistent.
+
 ## The delivery instruction (fixed, library-wide)
 
 Verbatim, the same for every story, with no per-story direction:
