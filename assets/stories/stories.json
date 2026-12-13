@@ -979,6 +979,12 @@
           "assets/stories/scenes/s23_1.webp",
           "assets/stories/scenes/s23_2.webp",
           "assets/stories/scenes/s23_3.webp"
+        ],
+        "moon": [
+          "none",
+          "no-sky",
+          "no-sky",
+          "no-sky"
         ]
       }
     },
