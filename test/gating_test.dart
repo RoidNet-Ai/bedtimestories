@@ -77,7 +77,14 @@ void main() {
   testWidgets('a free story opens straight into the reader', (t) async {
     await pumpApp(t, pro: false);
     await openLibrary(t);
-    final freeTitle = find.text('The Elephant Who Loved Rain');
+    // The shelf shows the Arabic title now that the app is Arabic only.
+    final bank = jsonDecode(File('assets/stories/stories.json').readAsStringSync())
+        as Map<String, dynamic>;
+    final story = (bank['stories'] as List).firstWhere(
+        (e) =>
+            (e as Map<String, dynamic>)['titleEn'] == 'The Elephant Who Loved Rain')
+        as Map<String, dynamic>;
+    final freeTitle = find.text(story['titleAr'] as String);
     expect(freeTitle, findsOneWidget);
     await t.tap(freeTitle);
     await t.pump(const Duration(seconds: 1));

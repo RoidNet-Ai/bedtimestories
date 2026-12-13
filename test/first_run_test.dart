@@ -1,4 +1,5 @@
 import 'package:bedtimestories/app.dart';
+import 'package:bedtimestories/core/l10n/strings.dart';
 import 'package:bedtimestories/core/state/app_state.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -22,6 +23,8 @@ void main() {
     await t.pump(const Duration(seconds: 1));
     await t.pump(const Duration(seconds: 1));
     expect(t.takeException(), isNull);
-    expect(find.text('Start'), findsOneWidget);
+    // Arabic only since 2026-12-13, so the button reads Arabic. The text comes
+    // from the table rather than being typed here, so a copy change moves both.
+    expect(find.text(Strings('ar').t('onboardingDone')), findsOneWidget);
   });
 }

@@ -7,11 +7,11 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
+// The listing is Arabic only, like the app, so these are the files a buyer
+// and a reviewer actually read.
 const _copy = [
   'fastlane/metadata/android/ar/full_description.txt',
   'fastlane/metadata/android/ar/short_description.txt',
-  'fastlane/metadata/android/en-US/full_description.txt',
-  'fastlane/metadata/android/en-US/short_description.txt',
 ];
 
 void main() {
