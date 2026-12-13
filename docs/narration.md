@@ -15,6 +15,16 @@ Verbatim, the same for every story, with no per-story direction:
 > whole library: unhurried, close, a slight smile, never theatrical, no
 > character voices. Clear Modern Standard Arabic.
 
+**Voice: Sulafat** (`tools speak --voice Sulafat`). The narrator is Sulafat
+because that is the voice of s01 to s50, the fifty clips the user already heard
+and chose. One narrator for the library, and the narrator is Sulafat.
+
+The engine is the same one throughout, so the voice is the only variable that
+matters: the same engine with a different voice is a different narrator, and the
+library stops sounding like one person. s51 to s59 were rendered with a
+different voice (Sadaltager); they keep the audio they shipped with and are not
+re-recorded.
+
 The reason: the voice belongs to the library, not to the story. A parent who
 buys twenty stories is buying one person reading to their child. Per-story
 delivery direction, however good it reads on the page, changes the timbre of
