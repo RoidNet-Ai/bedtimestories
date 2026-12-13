@@ -55,6 +55,24 @@ wait_node() {
   return 1
 }
 
+# The shelf is a grid and the story wanted here is not on the first screen, so
+# swipe up until its title is on screen. Every swipe is a real gesture on the
+# list, not a jump, because a lazy grid has to be scrolled to build its cells.
+scroll_to() {
+  local pattern="$1" tries="${2:-10}" i=0
+  while [ "$i" -lt "$tries" ]; do
+    if [ -n "$(find_node "$pattern")" ]; then
+      echo "'$pattern' found after $i swipes"
+      return 0
+    fi
+    adb shell input swipe 540 1900 540 700 400 || true
+    sleep 2
+    i=$((i + 1))
+  done
+  echo "'$pattern' not found after $tries swipes"
+  return 1
+}
+
 tap_text() {
   local pattern="$1" fallback_x="$2" fallback_y="$3" wait="${4:-3}" coords
   coords=$(find_node "$pattern")
@@ -143,5 +161,22 @@ echo "gating is off without store keys; the purchase sheet is rendered by the go
 
 tap_text '^الإعدادات$|^Settings$' 180 2300 5
 shot 08-settings
+
+# s40 is read in two clips: s40_1.m4a then s40_2.m4a, held by the player as one
+# playlist. That the files are two and the reading is one is a claim about what
+# a listener hears, and the only way to prove it is to let it play past the
+# boundary and photograph the bar either side of it. The boundary is at 2:05.
+tap_text '^الحكايات$|^Library$' 540 2300 5
+scroll_to 'الصوت الصغير|Small Voice' 14
+tap_text 'الصوت الصغير|Small Voice' 540 1200 6
+wait_node 'تشغيل الحكاية|Play the story' 90
+shot 09-s40-reader
+tap_text 'تشغيل الحكاية|Play the story' 985 2045 4
+sleep 105
+shot 10-s40-before-boundary
+sleep 40
+shot 11-s40-after-boundary
+tap_text 'إيقاف الحكاية مؤقتًا|Pause the story' 985 2045 2
+shot 12-s40-paused-after
 
 ls -la "$out"
