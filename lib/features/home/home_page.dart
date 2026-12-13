@@ -73,7 +73,7 @@ class HomePage extends ConsumerWidget {
                 ..sort()))
               SliverToBoxAdapter(
                 child: _Shelf(
-                  label: context.tr('minutesShort', {'n': '$minutes'}),
+                  label: context.trn('minutesShort', minutes),
                   stories:
                       all.where((s) => s.lengthMinutes == minutes).toList(),
                   code: code,

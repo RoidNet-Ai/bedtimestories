@@ -86,11 +86,31 @@ void main() {
         reason: 'a card repeats the heading: $labels');
   });
 
+  testWidgets('the library grid builds to its last story', (t) async {
+    final container = await _app(t);
+    await t.tap(find.text('الحكايات'));
+    await t.pump(const Duration(seconds: 1));
+    await t.pump(const Duration(seconds: 1));
+    expect(find.text('كل الحكايات'), findsOneWidget);
+    final stories = container.read(storyBankProvider).requireValue;
+    final last = stories.last.titleAr;
+    // The grid is lazy: a card below the fold is not built, so a test that
+    // only reads the top of it proves nothing about the rest.
+    await t.scrollUntilVisible(find.text(last), 400,
+        scrollable: find.byType(Scrollable).first);
+    expect(find.text(last), findsOneWidget,
+        reason: 'the last story never built in the grid');
+  });
+
   testWidgets('the library states the length on every card', (t) async {
     await _app(t);
     await t.tap(find.text('الحكايات'));
     await t.pump(const Duration(seconds: 1));
     await t.pump(const Duration(seconds: 1));
+    // Assert the destination before asserting anything about it, or a failed
+    // tap leaves the test reading tonight's screen and passing anyway.
+    expect(find.text('كل الحكايات'), findsOneWidget,
+        reason: 'the library did not open, so the labels below are not its');
     final labels = _labels(t);
     expect(labels.length, greaterThan(1),
         reason: 'library cards lost their length: $labels');

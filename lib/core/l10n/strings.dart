@@ -16,6 +16,17 @@ class Strings {
     return d(value);
   }
 
+  /// A string that carries a count, in the form this language needs for that
+  /// number. Falls back to the plain key when a form has not been written.
+  String tn(String key, int n, [Map<String, String> args = const {}]) {
+    final form = code == 'ar' ? arCountForm(n) : (n == 1 ? 'one' : 'other');
+    final formed = '${key}_$form';
+    return t(has(formed) ? formed : key, {...args, 'n': '$n'});
+  }
+
+  /// True when the table has [key], in this locale.
+  bool has(String key) => (_table[code] ?? _table['ar']!).containsKey(key);
+
   /// A numeral the user will read. Arabic UI shows Arabic-Indic digits.
   String d(String value) => code == 'ar' ? arabicDigits(value) : value;
 
@@ -108,6 +119,22 @@ class Strings {
       'contactWhatsapp': 'تواصل معنا عبر واتساب',
       'share': 'شارك التطبيق',
       'rate': 'قيّم التطبيق',
+      'readCount_zero': 'لم تقرأ حكاية بعد',
+      'readCount_one': 'قرأت حكاية واحدة',
+      'readCount_two': 'قرأت حكايتين',
+      'readCount_few': 'قرأت {n} حكايات',
+      'readCount_many': 'قرأت {n} حكاية',
+      'readCount_other': 'قرأت {n} حكاية',
+      'minutesShort_one': 'دقيقة',
+      'minutesShort_two': 'دقيقتان',
+      'minutesShort_few': '{n} دقائق',
+      'minutesShort_many': '{n} دقيقة',
+      'minutesShort_other': '{n} دقيقة',
+      'libraryFree_one': 'حكاية مجانية واحدة من {m}، وتبقى مجانية.',
+      'libraryFree_two': 'حكايتان مجانيتان من {m}، وتبقى مجانية.',
+      'libraryFree_few': '{n} حكايات مجانية من {m}، وتبقى مجانية.',
+      'libraryFree_many': '{n} حكاية مجانية من {m}، وتبقى مجانية.',
+      'libraryFree_other': '{n} حكاية مجانية من {m}، وتبقى مجانية.',
       'readCount': 'قرأت {n} حكاية',
       // parental gate
       'gateTitle': 'للآباء فقط',
@@ -211,6 +238,22 @@ class Strings {
       'contactWhatsapp': 'Contact us on WhatsApp',
       'share': 'Share the app',
       'rate': 'Rate the app',
+      'readCount_zero': 'No stories read yet',
+      'readCount_one': 'One story read',
+      'readCount_two': 'Two stories read',
+      'readCount_few': '{n} stories read',
+      'readCount_many': '{n} stories read',
+      'readCount_other': '{n} stories read',
+      'minutesShort_one': '1 min',
+      'minutesShort_two': '2 min',
+      'minutesShort_few': '{n} min',
+      'minutesShort_many': '{n} min',
+      'minutesShort_other': '{n} min',
+      'libraryFree_one': 'One story of {m} is free, forever.',
+      'libraryFree_two': 'Two stories of {m} are free, forever.',
+      'libraryFree_few': '{n} of {m} stories are free, forever.',
+      'libraryFree_many': '{n} of {m} stories are free, forever.',
+      'libraryFree_other': '{n} of {m} stories are free, forever.',
       'readCount': '{n} stories read',
       'gateTitle': 'For parents',
       'gateBody': 'This link leaves the app. Answer the question to continue.',
@@ -236,7 +279,29 @@ class Strings {
   };
 }
 
+/// The Arabic count form for [n]. Arabic counts a noun in six ways, and a
+/// string with an interpolated number gets four of them wrong if it only has
+/// a singular and a plural: one حكاية, two حكايتان, three to ten حكايات,
+/// eleven and above back to حكاية.
+String arCountForm(int n) {
+  if (n == 0) return 'zero';
+  if (n == 1) return 'one';
+  if (n == 2) return 'two';
+  final tens = n % 100;
+  if (tens == 1) return 'one';
+  if (tens == 2) return 'two';
+  if (tens >= 3 && tens <= 10) return 'few';
+  if (tens >= 11 && tens <= 99) return 'many';
+  return 'other';
+}
+
 extension Tr on BuildContext {
   String tr(String key, [Map<String, String> args = const {}]) =>
       Strings.of(this).t(key, args);
+
+  /// A string that carries a count, in the form Arabic needs for that number.
+  /// Falls back to the plain key when a form has not been written, so a new
+  /// count string is never a crash.
+  String trn(String key, int n, [Map<String, String> args = const {}]) =>
+      Strings.of(this).tn(key, n, args);
 }

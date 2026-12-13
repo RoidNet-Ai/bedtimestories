@@ -109,7 +109,7 @@ class SettingsPage extends ConsumerWidget {
                 ListTile(
                   leading: const Icon(Icons.auto_stories_outlined),
                   title: Text(
-                      context.tr('readCount', {'n': '${progress.readIds.length}'})),
+                      context.trn('readCount', progress.readIds.length)),
                 ),
                 ListTile(
                   leading: const Icon(Icons.person_off_outlined),

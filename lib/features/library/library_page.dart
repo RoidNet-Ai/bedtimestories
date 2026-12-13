@@ -55,6 +55,7 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (_, _) => Center(child: Text(context.tr('retry'))),
         data: (all) {
+          final freeCount = all.where((s) => s.free).length;
           final shown = _favoritesOnly
               ? all.where((s) => favoriteIds.contains(s.id)).toList()
               : all;
@@ -116,8 +117,7 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
                           borderRadius: BorderRadius.circular(999),
                         ),
                         child: Text(
-                          context.tr('libraryFree', {
-                            'n': '${all.where((s) => s.free).length}',
+                          context.trn('libraryFree', freeCount, {
                             'm': '${all.length}',
                           }),
                           style: Theme.of(context).textTheme.labelMedium
@@ -259,7 +259,7 @@ class _BookCard extends StatelessWidget {
             ),
           ),
           Text(
-            context.tr('minutesShort', {'n': '${story.lengthMinutes}'}),
+            context.trn('minutesShort', story.lengthMinutes),
             style: theme.textTheme.bodySmall,
           ),
         ],
