@@ -1,0 +1,15 @@
+{
+  "locales": ["ar", "en"],
+  "min_coverage": 1.0,
+  "known_gaps": {"en": "todo-01M9Q98DEKQZHZ80YERFF3WX82: story pages are Arabic only"},
+  "sources": [
+    {"kind": "json", "path": "assets/stories/stories.json",
+     "neutral": ["id", "minutes", "ageBand", "theme", "art", "free"],
+     "fields": [
+       {"name": "title", "style": "suffix", "suffix": {"en": "En", "ar": "Ar"}},
+       {"name": "moral", "style": "suffix", "suffix": {"en": "En", "ar": "Ar"}},
+       {"name": "prompts", "style": "suffix", "suffix": {"en": "En", "ar": "Ar"}},
+       {"name": "pages", "style": "single", "language": "ar"}
+     ]}
+  ]
+}
