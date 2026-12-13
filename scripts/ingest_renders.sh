@@ -13,8 +13,15 @@
 set -euo pipefail
 here="$(cd "$(dirname "$0")/.." && pwd)"
 src="${1:?usage: ingest_renders.sh <dir-with-sNN.m4a> [--dry-run]}"
-dry=0
-[ "${2:-}" = "--dry-run" ] && dry=1
+dry=0; normalise=1
+for arg in "${@:2}"; do
+  case "$arg" in
+    --dry-run) dry=1 ;;
+    # A render that arrives already normalised is copied, not re-encoded: a
+    # second lossy generation buys nothing and costs quality.
+    --no-normalise) normalise=0 ;;
+  esac
+done
 [ -d "$src" ] || { echo "no such folder: $src"; exit 1; }
 
 shopt -s nullglob
@@ -34,11 +41,15 @@ for input in "${files[@]}"; do
   else
     out="$here/narration/$id.m4a"
   fi
-  # The same chain the build script uses, so a render that arrives hot or quiet
-  # lands on the same target as everything already shipped.
-  ffmpeg -hide_banner -loglevel error -y -i "$input" \
-    -af "loudnorm=I=-16:TP=-1.5:LRA=11,aresample=192000,alimiter=limit=0.84:level=false,aresample=44100" \
-    -ar 44100 -ac 1 -c:a aac -b:a 128k "$tmp/$id.m4a"
+  if [ "$normalise" = "1" ]; then
+    # The same chain the build script uses, so a render that arrives hot or
+    # quiet lands on the same target as everything already shipped.
+    ffmpeg -hide_banner -loglevel error -y -i "$input" \
+      -af "loudnorm=I=-16:TP=-1.5:LRA=11,aresample=192000,alimiter=limit=0.84:level=false,aresample=44100" \
+      -ar 44100 -ac 1 -c:a aac -b:a 128k "$tmp/$id.m4a"
+  else
+    cp "$input" "$tmp/$id.m4a"
+  fi
   if [ "$dry" = "1" ]; then
     printf '%s would land at %s\n' "$id" "${out#$here/}"
   else
