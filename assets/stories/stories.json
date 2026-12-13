@@ -3678,6 +3678,69 @@
           "none"
         ]
       }
+    },
+    {
+      "id": "s61",
+      "writingTargetMinutes": 5,
+      "titleAr": "من ينظّف الشارع قبلنا",
+      "titleEn": "Who Cleans the Street Before Us",
+      "pages": [
+        "كلّ صباح أفتح باب البيت، فأجد الشارع نظيفًا: لا ورق، ولا غبار، ولا زجاج مكسور. وأنا لم أرَ أحدًا ينظّفه في حياتي.",
+        "أسأل أمّي: «من ينظّف الشارع كلّ يوم؟» فترفع كتفها وتقول: «الله يوفّق من قام.» ثمّ تعود إلى المطبخ.",
+        "فأقرّر أن أعرف. في الليل أضع المنبّه الصغير تحت وسادتي، وأستلقي بلا نوم، وأعدّ في رأسي حتى يرنّ.",
+        "الساعة قبل الفجر. أفتح الباب ببطء، والهواء بارد، والشارع فارغ تمامًا، والمصابيح صفراء وحدها، ولا أسمع إلا خطواتي.",
+        "في آخر الشارع أرى ظلّ رجل يمشي ببطء، ويمسك عصا طويلة، ويجرّ خلفه شيئًا صغيرًا على الحجر.",
+        "أقترب. رجل عجوز، ظهره منحنٍ قليلًا، يدفع عربة صغيرة فيها مكنسة من قصب. يمسح خطوة، ويقف، ثمّ يمسح.",
+        "أقول: «أنت الذي ينظّف الشارع كلّ يوم؟» فيرفع رأسه، ويبتسم ابتسامة قصيرة، ويقول: «كلّ يوم، قبل أن تستيقظوا.»",
+        "أسأله: «ولماذا لا تنتظر حتى يستيقظ الناس ليروك؟» فيقول: «الشارع لا ينتظر. لو تأخّرت، خرج الأطفال على الزجاج والورق.»",
+        "ثمّ يقول: «وأنا لا أريد أن يراني أحد. أريد أن يمشي الناس على شيء نظيف وهم لا يعرفون من نظّفه.»",
+        "أطلب منه أن يعلّمني. فيعطيني مكنسة صغيرة، ونمسح معًا من أوّل الشارع إلى آخره، حتى يصفرّ الضوء في أعلاه.",
+        "عند الفجر يجلس على درجة، ويأخذ قربة ماء، ويشرب طويلًا، ثمّ يعطيني القربة فأشرب. أسأله: «وما اسمك؟» فيقول: «عمّو رشيد.» ونجلس بلا كلام.",
+        "أعود إلى البيت قبل أن يستيقظ أحد، وأضع المكنسة الصغيرة عند الباب. وفي الغد أستيقظ قبل المنبّه."
+      ],
+      "pagesEn": [
+        "Every morning I open the door of the house and find the street clean: no paper, no dust, no broken glass. And I have never once seen anyone cleaning it.",
+        "I ask my mother, \"Who cleans the street every day?\" She lifts her shoulder and says, \"God helps whoever got up.\" Then she goes back to the kitchen.",
+        "So I decide to find out. At night I put the small alarm clock under my pillow and lie awake, counting in my head until it rings.",
+        "It is the hour before dawn. I open the door slowly. The air is cold, the street is completely empty, the lamps are yellow and alone, and I hear nothing but my own steps.",
+        "At the end of the street I see the shape of a man walking slowly, holding a long stick and dragging something small behind him on the stone.",
+        "I come closer. An old man, his back a little bent, pushing a small cart with a cane broom in it. He sweeps a step, stops, then sweeps again.",
+        "I say, \"Are you the one who cleans the street every day?\" He raises his head, gives a short smile and says, \"Every day, before you wake.\"",
+        "I ask him, \"Then why do you not wait until people are awake so they can see you?\" He says, \"The street does not wait. If I were late, the children would come out onto glass and paper.\"",
+        "Then he says, \"And I do not want anyone to see me. I want people to walk on something clean without knowing who cleaned it.\"",
+        "I ask him to teach me. He gives me a small broom, and we sweep together from the top of the street to its end, until the light goes yellow above it.",
+        "At dawn he sits on a step, takes a water skin, drinks for a long time, then hands me the skin and I drink. I ask him, \"What is your name?\" He says, \"Uncle Rasheed.\" And we sit without talking.",
+        "I go home before anyone wakes and put the small broom by the door. And the next day I wake before the alarm."
+      ],
+      "promptsAr": [
+        "اسأل طفلك: من كان ينظّف الشارع كلّ صباح؟",
+        "اسأل طفلك: ماذا أراد الرجل أكثر من الشكر؟",
+        "اسأل طفلك: ما الشيء الذي يحدث في بيتكم قبل أن تستيقظ؟"
+      ],
+      "promptsEn": [
+        "Ask your child: who was cleaning the street every morning?",
+        "Ask your child: what did the man want more than thanks?",
+        "Ask your child: what happens in your home before you wake up?"
+      ],
+      "ageBand": "7-9",
+      "theme": "kindness",
+      "moralAr": "ما نراه في الصباح بدأ قبل الصباح.",
+      "moralEn": "What we see in the morning began before the morning.",
+      "free": false,
+      "art": {
+        "cover": "assets/stories/covers/s61.webp",
+        "scenes": [
+          "assets/stories/scenes/s61_1.webp",
+          "assets/stories/scenes/s61_2.webp",
+          "assets/stories/scenes/s61_3.webp"
+        ],
+        "moon": [
+          "none",
+          "none",
+          "none",
+          "none"
+        ]
+      }
     }
   ]
 }
