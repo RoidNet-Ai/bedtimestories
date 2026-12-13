@@ -215,6 +215,39 @@ jobs:
         env:
           RC_ANDROID: ${{ secrets.RC_ANDROID_KEY }}
 
+      - name: Send the APK to the owner, private chat only
+        # A user session, not a bot: a bot cannot post a file into a person's own
+        # chat and caps at 50 MB. The session and the api credentials arrive as
+        # environment variables and are never echoed. The destination is
+        # classified and printed before anything is sent, and the script refuses
+        # anything that is not a private chat.
+        if: ${{ vars.TELEGRAM_SEND == 'true' && vars.TELEGRAM_ALLOW_GROUP != 'true' }}
+        env:
+          API_ID: ${{ secrets.TELEGRAM_API_ID }}
+          API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
+          SESSION: ${{ secrets.TELEGRAM_SESSION }}
+          CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          apk=build/app/outputs/flutter-apk/app-release.apk
+          test -f "$apk" || { echo "::error::no APK to send"; exit 1; }
+          python3 -m pip install --quiet telethon
+          python3 scripts/telegram_send.py --file "$apk" --private-only
+
+      - name: Send the APK to a group, only if the owner allowed it
+        # The same script with the other guard. It runs only when the repository
+        # variable TELEGRAM_ALLOW_GROUP is true, which is the owner's decision.
+        if: ${{ vars.TELEGRAM_SEND == 'true' && vars.TELEGRAM_ALLOW_GROUP == 'true' }}
+        env:
+          API_ID: ${{ secrets.TELEGRAM_API_ID }}
+          API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
+          SESSION: ${{ secrets.TELEGRAM_SESSION }}
+          CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          apk=build/app/outputs/flutter-apk/app-release.apk
+          test -f "$apk" || { echo "::error::no APK to send"; exit 1; }
+          python3 -m pip install --quiet telethon
+          python3 scripts/telegram_send.py --file "$apk" --allow-group
+
       - name: Hand the bundle back
         uses: actions/upload-artifact@v4
         with:
