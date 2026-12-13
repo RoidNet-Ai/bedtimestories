@@ -65,7 +65,10 @@ and asserts the resolved style is Almarai.
 
 ## Technical
 - Flutter, Riverpod, GoRouter, shared_preferences. Offline, no account.
-- Arabic and English UI strings; stories are Arabic only.
+- Arabic and English UI strings. Every story carries its pages in both
+  languages, one English page per Arabic page, and the reader falls back to
+  the Arabic when a story has no English pages. `tools/l10n_content_gate.py`
+  fails the build if a declared language stops delivering content.
 - Text size control (normal / large / largest) applied to the reading page.
 - iOS privacy manifest (`ios/Runner/PrivacyInfo.xcprivacy`): no tracking, no
   collected data types, UserDefaults access (CA92.1).
