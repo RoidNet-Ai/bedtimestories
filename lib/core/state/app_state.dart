@@ -16,6 +16,7 @@ class StoriesProgress {
     this.textScale = 1.0,
     this.readIds = const <String>[],
     this.favoriteIds = const <String>[],
+    this.positions = const <String, int>{},
   });
 
   final String themeCode; // system | light | dark
@@ -26,6 +27,10 @@ class StoriesProgress {
   final List<String> readIds;
   final List<String> favoriteIds;
 
+  /// Where the parent stopped in each story, in seconds, so a story read over
+  /// two nights opens where it left off instead of at the first page.
+  final Map<String, int> positions;
+
   StoriesProgress copyWith({
     String? themeCode,
     String? localeCode,
@@ -34,6 +39,7 @@ class StoriesProgress {
     double? textScale,
     List<String>? readIds,
     List<String>? favoriteIds,
+    Map<String, int>? positions,
   }) =>
       StoriesProgress(
         themeCode: themeCode ?? this.themeCode,
@@ -43,6 +49,7 @@ class StoriesProgress {
         textScale: textScale ?? this.textScale,
         readIds: readIds ?? this.readIds,
         favoriteIds: favoriteIds ?? this.favoriteIds,
+        positions: positions ?? this.positions,
       );
 
   Map<String, dynamic> toJson() => {
@@ -53,6 +60,7 @@ class StoriesProgress {
         'textScale': textScale,
         'readIds': readIds,
         'favoriteIds': favoriteIds,
+        'positions': positions,
       };
 
   static StoriesProgress fromJson(Map<String, dynamic> j) => StoriesProgress(
@@ -64,6 +72,12 @@ class StoriesProgress {
         readIds: (j['readIds'] as List? ?? const []).cast<String>(),
         favoriteIds:
             (j['favoriteIds'] as List? ?? const []).cast<String>(),
+        // A progress file written before this key existed simply has no
+        // saved places, which is what an empty map means.
+        positions: {
+          for (final e in (j['positions'] as Map? ?? const {}).entries)
+            if (e.value is num) e.key as String: (e.value as num).toInt(),
+        },
       );
 }
 
@@ -124,6 +138,29 @@ class StoriesNotifier extends Notifier<StoriesProgress> {
     if (!next.remove(id)) next.add(id);
     state = state.copyWith(favoriteIds: next);
     await _save();
+  }
+
+  /// Under this, a position is not a place to come back to: it is a tap that
+  /// was corrected, or a clip that had only just started.
+  static const Duration keepFrom = Duration(seconds: 10);
+
+  Future<void> savePosition(String id, Duration position) async {
+    if (position < keepFrom) return;
+    state = state.copyWith(
+        positions: {...state.positions, id: position.inSeconds});
+    await _save();
+  }
+
+  Future<void> clearPosition(String id) async {
+    if (!state.positions.containsKey(id)) return;
+    state = state.copyWith(positions: {...state.positions}..remove(id));
+    await _save();
+  }
+
+  /// The saved place, or null when there is nothing to return to.
+  Duration? savedPosition(String id) {
+    final seconds = state.positions[id];
+    return seconds == null || seconds <= 0 ? null : Duration(seconds: seconds);
   }
 
   Future<void> resetAll() async {

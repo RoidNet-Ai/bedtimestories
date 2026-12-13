@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -28,21 +30,52 @@ class _ReaderPageState extends ConsumerState<ReaderPage> {
   bool _ended = false;
   late final NarrationController _narration;
 
+  /// Held for the same reason as [_narration]: leaving the page must be able to
+  /// write down where the reading stopped, and the page is already gone by then.
+  late final StoriesNotifier _stories;
+  ProviderSubscription<NarrationState>? _clock;
+  Duration _last = Duration.zero;
+  Duration _total = Duration.zero;
+
   @override
   void initState() {
     super.initState();
     // Held so the reader can stop the narration after it is unmounted: reading
     // a provider from dispose() is unsafe.
     _narration = ref.read(narrationProvider.notifier);
+    _stories = ref.read(storiesProvider.notifier);
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      ref.read(storiesProvider.notifier).markRead(widget.args.story.id);
+      _stories.markRead(widget.args.story.id);
       _narration.load(widget.args.story.id,
           partSeconds: widget.args.story.audioPartSeconds);
     });
+    // Every second of the reading passes through here, so the saved place is
+    // always the one the parent last heard, not the one a screen was showing.
+    _clock = ref.listenManual<NarrationState>(narrationProvider, (prev, next) {
+      _last = next.position;
+      _total = next.duration;
+      if (_heardToTheEnd(next)) {
+        _stories.clearPosition(widget.args.story.id);
+        return;
+      }
+      if (prev?.playing == true && !next.playing) {
+        _stories.savePosition(widget.args.story.id, next.position);
+      }
+    });
   }
+
+  bool _heardToTheEnd(NarrationState n) =>
+      n.duration > Duration.zero &&
+      n.position >= n.duration - StoriesNotifier.keepFrom;
 
   @override
   void dispose() {
+    _clock?.close();
+    // Near the end there is nothing to return to; savePosition itself drops
+    // anything under ten seconds, which is a corrected tap rather than a place.
+    if (_total == Duration.zero || _last < _total - StoriesNotifier.keepFrom) {
+      unawaited(_stories.savePosition(widget.args.story.id, _last));
+    }
     _narration.stop();
     super.dispose();
   }
@@ -391,43 +424,79 @@ class _NarrationBar extends ConsumerWidget {
         ],
       );
     }
-    return Row(
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        IconButton.filledTonal(
-          // Named, so a screen reader says what it does and a walk script can
-          // find it without guessing at pixels.
-          tooltip: context.tr(
-              narration.playing ? 'pauseNarration' : 'playNarration'),
-          onPressed: () => ref.read(narrationProvider.notifier).toggle(),
-          icon: Icon(narration.playing ? Icons.pause : Icons.play_arrow),
-        ),
-        Expanded(
-          child: Slider(
-            value: narration.progress,
-            onChanged: (v) => ref.read(narrationProvider.notifier).seek(
-                  Duration(
-                      milliseconds:
-                          (v * narration.duration.inMilliseconds).round()),
-                ),
+        if (_resumePoint(ref, story, narration) case final saved?)
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: TextButton.icon(
+              // A parent who stopped halfway through last night should not have
+              // to find the place again: one tap takes them back to it. It sits
+              // above the player and only at rest, so it is never in the way of
+              // a reading that is already moving.
+              onPressed: () async {
+                final narration = ref.read(narrationProvider.notifier);
+                await narration.seek(saved);
+                await narration.toggle();
+              },
+              icon: const Icon(Icons.history, size: 18),
+              label: Text(context.tr('resumeFrom', {'time': _clock(context, saved)})),
+            ),
           ),
+        Row(
+          children: [
+            IconButton.filledTonal(
+              // Named, so a screen reader says what it does and a walk script can
+              // find it without guessing at pixels.
+              tooltip: context.tr(
+                  narration.playing ? 'pauseNarration' : 'playNarration'),
+              onPressed: () => ref.read(narrationProvider.notifier).toggle(),
+              icon: Icon(narration.playing ? Icons.pause : Icons.play_arrow),
+            ),
+            Expanded(
+              child: Slider(
+                value: narration.progress,
+                onChanged: (v) => ref.read(narrationProvider.notifier).seek(
+                      Duration(
+                          milliseconds:
+                              (v * narration.duration.inMilliseconds).round()),
+                    ),
+              ),
+            ),
+            // Almarai draws the Arabic-Indic zero as a diamond dot, so an elapsed
+            // "٠٠:٠٠" at rest reads as punctuation rather than a time. Before the
+            // narration starts the label shows the story's length instead, which
+            // has real digits in it and answers the question a parent has then.
+            // Once it has started the label is a pair, elapsed / total, so a
+            // glance can never mistake one number for the other.
+            Text(
+                _label(context, narration),
+                semanticsLabel: _atRest(narration)
+                    ? context.tr('audioLength')
+                    : null,
+                style: theme.textTheme.labelLarge?.copyWith(
+                  fontFeatures: const [FontFeature.tabularFigures()],
+                  color: theme.colorScheme.onSurfaceVariant,
+                )),
+          ],
         ),
-        // Almarai draws the Arabic-Indic zero as a diamond dot, so an elapsed
-        // "٠٠:٠٠" at rest reads as punctuation rather than a time. Before the
-        // narration starts the label shows the story's length instead, which
-        // has real digits in it and answers the question a parent has then.
-        // Once it has started the label is a pair, elapsed / total, so a
-        // glance can never mistake one number for the other.
-        Text(
-            _label(context, narration),
-            semanticsLabel: _atRest(narration)
-                ? context.tr('audioLength')
-                : null,
-            style: theme.textTheme.labelLarge?.copyWith(
-              fontFeatures: const [FontFeature.tabularFigures()],
-              color: theme.colorScheme.onSurfaceVariant,
-            )),
       ],
     );
+  }
+
+  /// The place a parent stopped at last time, or null when there is nothing to
+  /// come back to: never started, only just started, already at the end, or a
+  /// reading that is in motion right now.
+  static Duration? _resumePoint(
+      WidgetRef ref, Story story, NarrationState narration) {
+    final seconds = ref.watch(storiesProvider).positions[story.id];
+    if (seconds == null || seconds <= 0) return null;
+    if (!_atRest(narration) || narration.duration <= Duration.zero) return null;
+    final saved = Duration(seconds: seconds);
+    if (saved >= narration.duration - StoriesNotifier.keepFrom) return null;
+    return saved;
   }
 }
 
