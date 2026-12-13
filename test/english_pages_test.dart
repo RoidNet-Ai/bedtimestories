@@ -39,13 +39,25 @@ void main() {
   test('the reader falls back to Arabic where there is no English', () {
     final bank = _bank();
     final translated = bank.firstWhere((s) => s.pagesEn.isNotEmpty);
-    final untranslated = bank.where((s) => s.pagesEn.isEmpty).toList();
 
     expect(translated.pagesIn('en'), translated.pagesEn);
     expect(translated.pagesIn('ar'), translated.pages);
-    if (untranslated.isNotEmpty) {
-      expect(untranslated.first.pagesIn('en'), untranslated.first.pages,
-          reason: 'an untranslated story must fall back to its Arabic pages');
-    }
+
+    // The whole bank is translated now, so no story in the data can exercise
+    // the fallback. Build one here instead: the control has to stay proven, and
+    // a story added later without English pages must not show an English title
+    // over Arabic text.
+    const untranslated = Story(
+      id: 's99',
+      minutes: 5,
+      titleAr: 'عنوان',
+      titleEn: 'A title',
+      pages: ['صفحة'],
+      promptsAr: ['سؤال'],
+      promptsEn: ['A question'],
+    );
+    expect(untranslated.pagesIn('en'), untranslated.pages,
+        reason: 'an untranslated story must fall back to its Arabic pages');
+    expect(untranslated.pagesIn('ar'), untranslated.pages);
   });
 }
