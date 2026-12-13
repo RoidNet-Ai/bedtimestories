@@ -6,6 +6,7 @@ WHAT IS INSIDE
 - Original Arabic stories written for this app: no published story retold, no borrowed characters.
 - Each story is split into short pages that fit one screen at large text, and ends with questions for conversation, not a quiz.
 - Text size can be enlarged in settings, for comfortable reading in dim light.
+- Every story is narrated in one calm voice, in Modern Standard Arabic read as written. Press play and listen, or read it yourself: each story states its length on its card. The first stories ship with the app; the rest download once and stay on your device.
 - Works offline. No account. No ads.
 
 MADE FOR CHILDREN, CAREFULLY

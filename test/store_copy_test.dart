@@ -15,12 +15,10 @@ const _copy = [
 ];
 
 void main() {
-  final seconds =
+  final clipSeconds =
       ((jsonDecode(File('assets/stories/audio_lengths.json').readAsStringSync())
-                  as Map<String, dynamic>)['seconds'] as Map<String, dynamic>)
-          .values
-          .map((v) => (v as num).toInt())
-          .toList();
+                  as Map<String, dynamic>)['seconds'] as Map<String, dynamic>);
+  final seconds = clipSeconds.values.map((v) => (v as num).toInt()).toList();
   final shortest = (seconds.reduce((a, b) => a < b ? a : b) + 30) ~/ 60;
   final longest = (seconds.reduce((a, b) => a > b ? a : b) + 30) ~/ 60;
 
@@ -38,6 +36,24 @@ void main() {
         expect(text.contains(phrase), isFalse,
             reason: '$path still says "$phrase"');
       }
+    }
+  });
+
+  test('a narration claim in the copy is backed by a clip per story', () {
+    final stories = (jsonDecode(
+                File('assets/stories/stories.json').readAsStringSync())
+            as Map<String, dynamic>)['stories'] as List;
+    for (final path in _copy) {
+      final text = File(path).readAsStringSync();
+      final claims = text.contains('مسجّلة') || text.contains('narrated');
+      if (!claims) continue;
+      final missing = stories
+          .map((s) => (s as Map<String, dynamic>)['id'] as String)
+          .where((id) => !clipSeconds.containsKey(id))
+          .toList();
+      expect(missing, isEmpty,
+          reason: '$path promises narration but these stories have no clip: '
+              '$missing');
     }
   });
 
