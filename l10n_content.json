@@ -10,7 +10,7 @@
    "path": "assets/stories/stories.json",
    "neutral": [
     "id",
-    "minutes",
+    "writingTargetMinutes",
     "ageBand",
     "theme",
     "art",

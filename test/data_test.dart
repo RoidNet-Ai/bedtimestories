@@ -13,14 +13,14 @@ void main() {
 
   test('bank has both lengths and no duplicates', () {
     expect(stories.length, greaterThanOrEqualTo(12));
-    expect(stories.where((s) => s.minutes == 5), isNotEmpty);
-    expect(stories.where((s) => s.minutes == 10), isNotEmpty);
+    expect(stories.where((s) => s.writingTargetMinutes == 5), isNotEmpty);
+    expect(stories.where((s) => s.writingTargetMinutes == 10), isNotEmpty);
     final ids = <String>{};
     final titles = <String>{};
     for (final s in stories) {
       expect(ids.add(s.id), isTrue, reason: s.id);
       expect(titles.add(s.titleAr), isTrue, reason: s.id);
-      expect([5, 10], contains(s.minutes));
+      expect([5, 10], contains(s.writingTargetMinutes));
     }
   });
 
@@ -39,9 +39,9 @@ void main() {
     }
   });
 
-  test('length matches the label', () {
+  test('the writing target matches the word count', () {
     for (final s in stories) {
-      if (s.minutes == 5) {
+      if (s.writingTargetMinutes == 5) {
         expect(s.wordCount, inInclusiveRange(200, 480), reason: s.id);
       } else {
         expect(s.wordCount, inInclusiveRange(400, 800), reason: s.id);
@@ -84,8 +84,8 @@ void main() {
           reason: band);
     }
     expect(free.map((s) => s.theme).toSet().length, greaterThanOrEqualTo(6));
-    expect(free.where((s) => s.minutes == 5), isNotEmpty);
-    expect(free.where((s) => s.minutes == 10), isNotEmpty);
+    expect(free.where((s) => s.writingTargetMinutes == 5), isNotEmpty);
+    expect(free.where((s) => s.writingTargetMinutes == 10), isNotEmpty);
     // The free set is spread through the bank, not parked at the front.
     expect(stories.take(10).where((s) => s.free).length,
         greaterThanOrEqualTo(3));

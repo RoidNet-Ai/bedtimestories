@@ -178,7 +178,7 @@ void main() {
     // a box trimmed to whole lines, so no line is sliced at the player.
     final longStory = Story(
       id: 'long',
-      minutes: 10,
+      writingTargetMinutes: 10,
       titleAr: story.titleAr,
       titleEn: story.titleEn,
       pages: [List.filled(3, story.pages.first).join(' ')],

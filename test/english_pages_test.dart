@@ -49,7 +49,7 @@ void main() {
     // over Arabic text.
     const untranslated = Story(
       id: 's99',
-      minutes: 5,
+      writingTargetMinutes: 5,
       titleAr: 'عنوان',
       titleEn: 'A title',
       pages: ['صفحة'],

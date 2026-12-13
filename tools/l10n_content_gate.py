@@ -22,7 +22,7 @@ Manifest shape (l10n_content.json):
     "known_gaps": {"en": {"todo": "todo-01ABC...", "note": "English pages not written yet"}},
     "sources": [
       {"kind": "json", "path": "assets/stories/stories.json",
-       "neutral": ["id", "minutes"],
+       "neutral": ["id", "writingTargetMinutes"],
        "fields": [
          {"name": "title", "style": "suffix", "suffix": {"en": "En", "ar": "Ar"}},
          {"name": "pages", "style": "single", "language": "ar"}]},

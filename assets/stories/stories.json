@@ -3,7 +3,6 @@
   "stories": [
     {
       "id": "s01",
-      "minutes": 5,
       "titleAr": "نور والقمر الصغير",
       "titleEn": "Nour and the Little Moon",
       "pages": [
@@ -54,11 +53,11 @@
         "With every sip she looked at the moon and found it a little higher. She said: \"Every time I drink, you grow.\" And that is what she truly believed that night, and she went on believing it for years afterwards, whenever she remembered that window and that small glass. Then she put the glass aside and wiped her lips with the cuff of her pyjamas.",
         "Then Nour yawned a long yawn, until her eyes watered. She said to the moon: \"I am going to sleep now. Do not go far.\" She closed her eyes and heard her mother say quietly as she pulled the blanket up to her shoulders: \"Goodnight, my little moon.\" The voice was close, as if it were inside the pillow, and Nour felt the room grow warmer.",
         "In the morning the sun filled the room, and there was a sparrow on the window grille. Nour looked out and did not find the moon, but she found a wide blue sky and a white cloud passing slowly. She smiled and said: \"He slept too.\" Then she went down to the kitchen to ask her mother about breakfast, and forgot the moon until the next night."
-      ]
+      ],
+      "writingTargetMinutes": 5
     },
     {
       "id": "s02",
-      "minutes": 5,
       "titleAr": "الفيل الذي يحب المطر",
       "titleEn": "The Elephant Who Loved Rain",
       "pages": [
@@ -109,11 +108,11 @@
         "A little later the rain stopped and the sun came out. The pool in front of them grew large and the frogs began to jump. Tamtam looked into the water and saw himself in it: a big wet elephant with a long shadow. He laughed and moved his trunk, and his shadow moved with him.",
         "The giraffe came once more, looked at the pool, then at Tamtam. She said: \"Now I understand. The rain changes the shape of everything.\" Tamtam said: \"And the smell of everything too.\" Then he drank a long drink from the pool, lifted his head, and looked at the clear sky.",
         "And at night, when the animals were asleep, Tamtam heard a soft sound on the leaves: a drop, then another. He opened one eye, smiled in the dark, and lifted his trunk a little. He said to himself: \"Tomorrow as well.\" Then he slept, and the rain whispered above the tree."
-      ]
+      ],
+      "writingTargetMinutes": 5
     },
     {
       "id": "s03",
-      "minutes": 5,
       "titleAr": "القطة التي بحثت عن وسادة",
       "titleEn": "The Cat Who Wanted a Pillow",
       "pages": [
@@ -164,11 +163,11 @@
         "A neighbour passed in the street, looked up at the balcony, and said to the child: \"Your cat is sleeping on the cushion.\" Samer said: \"She loves it.\" The neighbour said: \"Take her inside before she gets cold.\" But Zughb was already asleep and heard nothing.",
         "At night the rain began to whisper on the iron. Zughb opened one eye, looked at the sky, then at the cushion. She got up, took the cushion in her mouth, and dragged it inside step by step until she reached the red rug. Then she lay down on it and slept.",
         "In the morning Samer found her asleep on her little cushion, the cushion on the rug, and the rain stopped. He laughed, sat down beside her, and stroked her back. Zughb said in a small voice: \"I found it.\" Then she closed her eyes again, because the morning is long and sleep matters more."
-      ]
+      ],
+      "writingTargetMinutes": 5
     },
     {
       "id": "s04",
-      "minutes": 5,
       "titleAr": "صندوق الجدة",
       "titleEn": "Grandmother's Box",
       "pages": [
@@ -219,11 +218,11 @@
         "Then Yusuf took out something else: a small key, rusted. Grandmother said: \"That is the key to our old house. We do not use it any more, but I kept it.\" Yusuf put it in his palm and felt that it was heavy, though it was very small.",
         "Yusuf put the things back in the box, one by one, in order. Then he closed the lid and sat on the floor beside his grandmother. He said: \"I want a box of my own too.\" Grandmother said: \"Take a shoebox and put something from today in it.\" And Yusuf thought for a little while.",
         "And at night he took an old box and put in it: a smooth stone from the garden, a yellow leaf, and a small photograph of himself with his grandmother. He closed the box and wrote his name on it. Then he slept, the box under his bed, and in his head a bigger box, holding many things that had not happened yet."
-      ]
+      ],
+      "writingTargetMinutes": 5
     },
     {
       "id": "s05",
-      "minutes": 5,
       "titleAr": "النملة التي أرادت أن ترى البحر",
       "titleEn": "The Ant Who Wanted to See the Sea",
       "pages": [
@@ -274,11 +273,11 @@
         "In the afternoon she heard a sound she had never heard before: a wide, quiet sound, repeating. She walked faster until she reached the sand. The sand was warm and the light shone on the water. Namla stood still and looked, and said nothing for a whole minute.",
         "Then she said: \"It is big.\" She sat on a small pebble and watched a wave reach her feet and go back. She stretched out a leg and touched the water, and it was cold and salty. She laughed a small laugh, alone, on a big shore.",
         "In the evening she went back. She walked the same road, but now she knew what was at the end of it. When she reached the tree they asked her: \"Did you see the sea?\" She said: \"I saw it.\" Then she gave half the grain of wheat to a small ant and said: \"Keep it for your own road.\""
-      ]
+      ],
+      "writingTargetMinutes": 5
     },
     {
       "id": "s06",
-      "minutes": 5,
       "titleAr": "نجمة في جيب سامي",
       "titleEn": "A Star in Sami's Pocket",
       "pages": [
@@ -329,11 +328,11 @@
         "In the evening their mother came to turn off the light and saw the box on the table. She opened it, looked, and said: \"Where is this from?\" Sami said: \"I found it in my pocket.\" She said: \"All right, keep it, but do not put it in your mouth, and do not give it to your little brother.\"",
         "That night Sami put the box on the shelf, beside a pebble, a button and a pen cap. He looked at all the small things and felt that they were a collection, and that his collection was better by one piece whose name he did not know.",
         "Then he turned off the light and slept. In the morning he found something else in his pocket: a small folded paper with his sister's writing in it: \"This is for you.\" He smiled, and put it in the box, beside the star that was not a star, and was not a button either."
-      ]
+      ],
+      "writingTargetMinutes": 5
     },
     {
       "id": "s07",
-      "minutes": 5,
       "titleAr": "السلحفاة والريح",
       "titleEn": "The Tortoise and the Wind",
       "pages": [
@@ -384,11 +383,11 @@
         "Sabr said: \"I saw ants building, and I found a tortoise turned over and put it back, and I saw the shadow of a tree moving on the ground. And you?\" The wind said: \"I... arrived quickly.\" Sabr said: \"That is something too.\" And they sat together, looking at the field.",
         "After a while the wind said: \"Teach me how to walk slowly.\" Sabr laughed and said: \"I do not know how to teach you, but you can walk with me tomorrow.\" They agreed. And the next day the wind walked beside Sabr, stopped at the same stone, and looked at the same ants.",
         "And in the evening the wind said: \"That was very slow.\" Sabr said: \"Yes, and it was beautiful.\" Then Sabr went into her little house, closed the door, and slept. As for the wind, it kept circling the field, trying to be slow, succeeding for a minute, then forgetting."
-      ]
+      ],
+      "writingTargetMinutes": 5
     },
     {
       "id": "s08",
-      "minutes": 5,
       "titleAr": "البطة التي تعلّمت العوم",
       "titleEn": "The Duckling Who Learned to Swim",
       "pages": [
@@ -439,11 +438,11 @@
         "She climbed onto the leaf, breathing a little hard, and looked at the turtle. The turtle said: \"Tell me, was it cold?\" Kwak said: \"A little.\" The turtle said: \"And did you drown?\" Kwak said: \"No.\" The turtle laughed a small laugh and came down off the stone.",
         "After that Kwak went in every day. On some days she was a little afraid, and she stood on the edge for a minute, then went in. Her mother watched from far away and said nothing, because she knew that fear does not leave through words.",
         "And at night Kwak slept on the grass beside the pond. She heard the sound of the water, opened one eye, then closed it. She said to herself: \"Now I know.\" Then she slept, and the water whispered, and the stars were reflected in it, small, like points of light."
-      ]
+      ],
+      "writingTargetMinutes": 5
     },
     {
       "id": "s17",
-      "minutes": 5,
       "titleAr": "الخروف الذي لا ينام",
       "titleEn": "The Sheep Who Could Not Sleep",
       "pages": [
@@ -502,11 +501,11 @@
         "And Souf slept too. He did not count the stars, and he did not wait for the rooster. He closed his eyes, heard the cat breathing close by, and felt that the night had become a place, not a time. He woke in the morning to the sound of the farm, rested, and the cat had gone.",
         "The ewe asked him: \"Did you sleep all night?\" He said: \"Yes.\" She said: \"How?\" He said: \"I do not know. But I do not count the stars any more.\" She said: \"And why not?\" He said: \"Because there is something better than counting.\"",
         "And in the evening he left the door open a little, sat on the grass, and waited. The cat came, sat beside him, and put her ball on the ground. They looked at the sky together, and neither of them counted anything. And the stars were many, and did not need counting."
-      ]
+      ],
+      "writingTargetMinutes": 5
     },
     {
       "id": "s18",
-      "minutes": 5,
       "titleAr": "مفتاح الباب الأزرق",
       "titleEn": "The Key to the Blue Door",
       "pages": [
@@ -565,11 +564,11 @@
         "Grandmother opened the door, turned on the light, and they sat on the floor. She took out the letters and read one aloud. The letter was about rain in a far city, and about a tree, and about a little sister named Salma, and Grandmother was laughing as she read.",
         "Then Grandmother said: \"This room is yours.\" Salma said: \"Mine?\" She said: \"Yes. Read what you like, and write too.\" So Salma took an empty notebook and wrote on the first page: \"Today I opened the blue door.\" Then she closed the notebook and put it on the shelf.",
         "And at night Salma slept, the blue door a little open, and the light inside it soft. And Grandmother passed in the corridor, looked at the light, smiled, and went on her way to the kitchen."
-      ]
+      ],
+      "writingTargetMinutes": 5
     },
     {
       "id": "s19",
-      "minutes": 5,
       "titleAr": "الدراجة الحمراء",
       "titleEn": "The Red Bicycle",
       "pages": [
@@ -628,11 +627,11 @@
         "The next day they wrote a new schedule, with one extra line: \"Whoever rides, wipes.\" They hung it on the door in big letters. And in the evening the rain came again, and Karim went in quickly, took the bicycle, brought it into the passage, and wiped it with a cloth.",
         "Huda looked from the window, smiled, and said nothing. In the morning she found the bicycle in its place, ready. She rode it to school, came back, put it away, and wiped it. Nobody needed the schedule that day, but it stayed hanging on the door.",
         "And in the summer the bicycle grew too small for Karim, and he began to ride a bigger one. He gave the red one to Huda and said: \"It is yours.\" She said: \"But it is ours.\" He said: \"Now it is yours.\" She took it, wiped the seat, and put the schedule in a drawer, because it was not needed any more."
-      ]
+      ],
+      "writingTargetMinutes": 5
     },
     {
       "id": "s20",
-      "minutes": 5,
       "titleAr": "ظلّ الشجرة",
       "titleEn": "The Shadow of the Tree",
       "pages": [
@@ -691,11 +690,11 @@
         "In the summer a storm came and broke a big branch off the tree. The children were sad. The next day a man from the municipality came and said: \"We will cut it down.\" The children objected and said: \"This is our tree.\" He said: \"The branch is broken, and it may fall.\" Maha said: \"We know its shadow every day, and we know which branch is safe.\"",
         "The man looked at her, then at the lines on the ground, then at the small notebooks. He said: \"All right. I will cut only the broken branch.\" In the evening he cut the branch and they carried it away. The tree stayed, its shadow stayed, and the lines stayed on the ground until the winter rain washed them away.",
         "And in the spring Maha drew a new line, under a tree that was a little taller and had a little less shadow. She said to her friend: \"The shadow is different now.\" Her friend said: \"Because the tree changed.\" Maha said: \"Yes. But it still walks at the same time.\" Then she sat in the shadow and opened her notebook."
-      ]
+      ],
+      "writingTargetMinutes": 5
     },
     {
       "id": "s09",
-      "minutes": 10,
       "titleAr": "رحلة إلى جزيرة الغيوم",
       "titleEn": "The Journey to Cloud Island",
       "pages": [
@@ -760,11 +759,11 @@
         "On the way Layan saw her house from far off, the window open, and her mother looking at the sky with a hand over her eyes. The cloud came down quietly by the mulberry tree and said: \"Step down slowly.\" Layan got down, stood on the ground, and felt a little heavier than before.",
         "Her mother called: \"Layan! Where were you?\" Layan said: \"I was on Cloud Island.\" Her mother laughed and said: \"All right, but supper is ready.\" And during supper Layan kept looking out of the window and telling her mother about the girl who collected rain, and the house with a teapot that never empties.",
         "And at night, before she slept, she opened the window and whispered: \"Thank you for the journey.\" The window curtain moved a little, though the air was still. Layan smiled, closed her eyes, and slept imagining a white road opening in front of her, step by step."
-      ]
+      ],
+      "writingTargetMinutes": 10
     },
     {
       "id": "s10",
-      "minutes": 10,
       "titleAr": "ساعة الجد العجيبة",
       "titleEn": "Grandfather's Strange Clock",
       "pages": [
@@ -829,11 +828,11 @@
         "Grandfather said: \"Every minute in this clock was an ordinary minute at the time. Nobody knew it would matter. That is why we cannot know in advance.\" Karim said: \"Then we cannot choose them.\" Grandfather said: \"No. But we can notice.\"",
         "In the winter Grandfather died quietly in his sleep. The clock stayed in the sitting room, its hand stopping at strange moments and moving on. And Karim became the one who opened it every month, read a paper, and wrote a paper. He wrote very small things: a glass of tea, a laugh, a shadow on the wall.",
         "And one day his small nephew came, sat on the rug, looked at the clock, and said: \"What is this?\" Karim said: \"This is a clock that does not give the time, but gives what you need.\" The little boy said: \"I do not understand.\" Karim laughed and said: \"Sit down and I will tell you.\" And the clock was ticking, and the hand was moving, slowly."
-      ]
+      ],
+      "writingTargetMinutes": 10
     },
     {
       "id": "s11",
-      "minutes": 10,
       "titleAr": "الحديقة التي تنمو ليلًا",
       "titleEn": "The Garden That Grows at Night",
       "pages": [
@@ -898,11 +897,11 @@
         "In the morning she went to the garden and looked between the trunks. She found no door, but she found a small white flower that was not there the day before. She smiled and did not pick it. She said to her brother: \"Did you sleep well?\" He said: \"Yes.\" She said: \"Me too.\"",
         "In the days that followed Maryam did not go back to the door. But she watered the garden, lifted the dead leaves, and let the insects pass. She said to her mother: \"The garden needs quiet.\" Her mother said: \"Everything needs quiet.\" Maryam agreed, and went on with her work.",
         "And one night, while she was drinking milk before bed, she heard a soft sound from the window: the sound of a small watering can. She smiled, closed her eyes, and slept, and let the garden grow, the way things we cannot see grow, in the quiet."
-      ]
+      ],
+      "writingTargetMinutes": 10
     },
     {
       "id": "s12",
-      "minutes": 10,
       "titleAr": "الطائر الذي جمع الأصوات",
       "titleEn": "The Bird Who Collected Sounds",
       "pages": [
@@ -967,11 +966,11 @@
         "In the winter Zaqzaq travelled with his family to a warmer place, as birds do. And when he came back in the spring, the girl was a little bigger, and was reading a book on the steps. She looked at him and said: \"Where were you?\" He said in his own voice: \"Zaq zaq.\" She laughed and said: \"That is your voice, not a sound you collected.\"",
         "And in the evening he sat on the wire, opened his beak, and gave her all the old sounds, one by one: the water, the bicycle, Sami's mother's voice, the cat, and the rain on the metal roof. She closed her eyes at each sound, then opened them and smiled, as if she knew where each one came from.",
         "Then he was silent. The girl said: \"One sound is left.\" Zaqzaq said: \"Zaq zaq.\" She said: \"No, that one is yours.\" Then she went into the house. And he stayed on the wire, looking at the lit window, keeping the sound of the door as it closed, quietly, like the sound at the end of a story."
-      ]
+      ],
+      "writingTargetMinutes": 10
     },
     {
       "id": "s13",
-      "minutes": 10,
       "titleAr": "المكتبة الصغيرة في آخر الشارع",
       "titleEn": "The Little Library at the End of the Street",
       "pages": [
@@ -1038,11 +1037,11 @@
         "In the summer the street had a new name on the little sign: Library Street. And the municipality put a lamp near the blue door, so the light fell on the threshold in the evening. And Abu al-Kutub sat, looked at the children, read, and waited for whoever came in.",
         "And one night Rahaf came late and said: \"I am travelling in a week.\" He said: \"Where to?\" She said: \"Far away.\" He said: \"Take a book.\" She said: \"I cannot, my bag is small.\" So he got up, took a very thin book, and said: \"This one is small. Take it, and bring it back if you return.\"",
         "Rahaf took the book, put it in her pocket, and went out. Abu al-Kutub stood at the door and watched her walk down the street, then went in, turned off the light, sat in the dark for a little while, then turned the light on again, because someone might come in."
-      ]
+      ],
+      "writingTargetMinutes": 10
     },
     {
       "id": "s14",
-      "minutes": 10,
       "titleAr": "الدب الذي فتح نافذته",
       "titleEn": "The Bear Who Opened His Window",
       "pages": [
@@ -1107,11 +1106,11 @@
         "Bunduq laughed and said: \"No. It came because the earth turned.\" The squirrel said: \"Both.\" They agreed, because agreeing is easier than arguing in the morning. Then each went to its work: the bird to its new nest, the squirrel to her nuts, and the rabbit to a burrow under the tree.",
         "And Bunduq stayed in the hut. He wiped the table, swept the floor, and lit the fire again, though it was needed less. Then he opened the window all the way, sat in front of it, drank something warm, looked at the garden, and waited for whoever would knock.",
         "And in the afternoon he heard another tap. He got up and said: \"Come in.\" And something very small came in, which he did not know. He said: \"Who are you?\" The small thing said: \"I do not know yet.\" Bunduq laughed and said: \"Sit down. I will light the fire.\""
-      ]
+      ],
+      "writingTargetMinutes": 10
     },
     {
       "id": "s15",
-      "minutes": 10,
       "titleAr": "الغيمة التي أرادت أن تمطر",
       "titleEn": "The Cloud Who Wanted to Rain",
       "pages": [
@@ -1176,11 +1175,11 @@
         "In the evening Ramadi stopped. She was very light, and small, and a little transparent. She looked at the orchard: the earth dark, the leaves lifted, the seedlings standing. And Hadia, passing beside her, said: \"Like that.\" Ramadi said: \"Like that, what?\" She said: \"That is how you become a cloud.\"",
         "In the days that followed Ramadi did not rain. She gathered again, slowly. And she knew now that it takes weeks, and that she would rain once, then rest, then begin again. And she liked that better than raining every day.",
         "And one night Omar sat on the roof of his house, looked at the sky, and said to his mother: \"Mother, there is a small cloud over our orchard every evening.\" His mother said: \"That is a cloud that loves a particular place.\" Omar said: \"So do I.\" Then he went in and slept, and the sky gathered its water quietly."
-      ]
+      ],
+      "writingTargetMinutes": 10
     },
     {
       "id": "s16",
-      "minutes": 10,
       "titleAr": "القطار الليلي",
       "titleEn": "The Night Train",
       "pages": [
@@ -1245,11 +1244,11 @@
         "And the man said: \"Do you know what this train is?\" She said: \"No.\" He said: \"It is the train that carries sleepers home when they lose their way in a dream.\" Reem said: \"And I was lost?\" He said: \"A little. Everyone gets a little lost before sleep.\"",
         "They reached the house, and the man opened the door, and Reem went in and looked at her room, and saw her bed, and her pillow, and a glass of water on the table. She took off her shoes, sat on the bed, and said: \"Will I ride the train again?\" He said: \"If you lose the way.\"",
         "In the morning she asked her mother: \"Who was the man waiting for me at the station?\" Her mother said: \"Which station?\" Reem was quiet, looked at the window, and saw the street crowded, people walking, cars passing, and the track far away. She smiled and said: \"Nothing.\" Then she drank her milk and began her day."
-      ]
+      ],
+      "writingTargetMinutes": 10
     },
     {
       "id": "s21",
-      "minutes": 5,
       "titleAr": "البطة والقمر في الماء",
       "titleEn": "The Duckling and the Moon in the Water",
       "pages": [
@@ -1298,11 +1297,11 @@
         "Then a thin cloud passed in front of the moon, and the moon disappeared from the water, and disappeared from the sky too. Batbut was frightened and said: \"Where has it gone?\" The frog said: \"Wait.\" So she waited and counted to ten, and the moon came back. The frog said: \"The moon does not fall, and does not drown, and we cannot lock it up. It is there, and the water only shows us its picture.\" Then he jumped into the pond, and the moon broke again, and he laughed.",
         "Batbut's mother came, sat beside her, and said: \"Look up.\" Batbut looked up and saw the moon in the sky, big and clear, alone among the stars. She said: \"It is there too!\" Her mother said: \"It is always there.\" So Batbut sat on the grass and looked at the moon in the sky, then at the moon in the water, and did not reach her beak in. She said: \"It is beautiful in both places, and it does not need to be in my pocket.\"",
         "And the next night the moon came back. Batbut looked at it from far off and said: \"Hello.\" Then she closed her eyes and slept on the grass, the moon in the water shining beside her and the moon in the sky above her. In the morning the moon disappeared and the sun came up. Batbut was sad for a little while, then saw the sun in the water and said: \"Another one has come.\" She laughed, went down into the pond, and swam, the water cold and fresh, saying to herself: \"It is there, and I am here, and that is enough.\""
-      ]
+      ],
+      "writingTargetMinutes": 5
     },
     {
       "id": "s22",
-      "minutes": 5,
       "titleAr": "أرنوب يعدّ النجوم",
       "titleEn": "Arnoub Counts the Stars",
       "pages": [
@@ -1357,11 +1356,11 @@
         "He heard the wind in the mulberry leaves, the sound of a little stream far off, and the sound of his mother's heart close by. He asked her: \"Does this not end either?\" She said: \"This calms.\"",
         "So Arnoub closed his eyes and listened, and did not count. And he heard another sound: his little brother asleep inside, breathing slowly. He smiled and said: \"Is he counting too?\" His mother said: \"No. He is listening, like you.\" In the morning Arnoub woke late, came out of the burrow, and looked at the sky, and found no stars.",
         "He was sad for a little while, then the sun came up, and he said: \"That is one big star, and it is enough.\" Then he jumped in the grass and began his day. In the morning his little brother asked him: \"Did you count the stars?\" Arnoub said: \"No. But I heard them.\" His brother did not understand, so Arnoub smiled and said: \"You will understand when you are a little older, or when you try.\" And he said: \"Tomorrow I will listen more, and sleep faster.\" And early in the morning the cricket was still on its blade of grass, counting again: \"One, two.\" Arnoub passed by, said nothing, and went to have breakfast."
-      ]
+      ],
+      "writingTargetMinutes": 5
     },
     {
       "id": "s23",
-      "minutes": 5,
       "titleAr": "كفّان صغيران",
       "titleEn": "Two Small Hands",
       "pages": [
@@ -1416,11 +1415,11 @@
         "In the evening her little brother was building a tower of blocks, the tower fell, and he sat crying. Layan held out her hand, put one block on another, and said: \"We build together.\" They built a tower higher than the first, and laughed.",
         "At night Layan looked at her two hands and said: \"They are still small.\" Her mother said: \"Yes. But they touched many things today.\" So Layan counted on her fingers: the glass, the leaf, the ball, the bag, the cat. Five. Then she said: \"Tomorrow I will do something else.\" Her mother turned off the light and said: \"Tomorrow it grows a little.\"",
         "So Layan slept, her two hands open on the blanket, like something small and ready. Then she saw a butterfly inside the house, fluttering at the window and finding no way out. She held out her hand slowly, opened the window, and moved away. The butterfly found the air and went out. Layan said: \"Now it is where it belongs.\" Then the neighbour's cat came, stood at the door, and looked at her empty plate. Layan held out her hand, put a little food on the plate, stepped back two steps, and sat watching from far off, so as not to frighten her."
-      ]
+      ],
+      "writingTargetMinutes": 5
     },
     {
       "id": "s24",
-      "minutes": 10,
       "titleAr": "مظلة سمير",
       "titleEn": "Samir's Umbrella",
       "pages": [
@@ -1485,11 +1484,11 @@
         "And at break a strong wind blew across the yard, the umbrella flew out of the corner, rolled like a wheel, and the children laughed. Samir ran after it, it got there first, and it stopped at a wall, where a girl with no umbrella caught it. She said: \"Is this yours?\" He said: \"Yes.\" She said: \"It is beautiful.\" He said: \"Take it today.\"",
         "On the way home Samir passed the wooden crate and found the cat asleep in her place, dry. He sat beside her a little and did not reach out his hand, because she does not like that. Then he got up and walked, and heard small steps behind him, and turned, and found her walking two steps behind him, then sitting.",
         "And at the end of the day the teacher gave him a dry shirt from the class cupboard and said: \"This is yours today, give it back tomorrow.\" He put it on, thanked her, and went home, the umbrella under his arm, wet, and a little heavy. At night, before he slept, his mother asked him: \"Will you give your umbrella away again tomorrow?\" He said: \"Yes, if someone needs it.\" She said: \"It will get wetter.\" He said: \"And I will dry.\" She laughed and turned off the light."
-      ]
+      ],
+      "writingTargetMinutes": 10
     },
     {
       "id": "s25",
-      "minutes": 10,
       "titleAr": "الحقيبة المنسيّة",
       "titleEn": "The Forgotten Bag",
       "pages": [
@@ -1552,11 +1551,11 @@
         "And at the door Salma's mother said: \"Wait, I will give you something.\" She went inside and came back with a small paper in her hand. Majed said quickly: \"No, I do not want anything.\" She said: \"It is not money. This is my phone number. If you ever need anything, call.\"",
         "On the way he met his friend Karim, who said to him: \"You found a bag with money in it? And you gave it back?\" Majed said: \"Yes.\" Karim said: \"You could have taken some, and nobody would know.\" Majed said: \"I would know. And that is enough.\"",
         "And at night, before he slept, he imagined himself saying to his mother: \"I found a bag, and I did not find its owner.\" And he felt the room grow narrower and the blanket heavy. Then he imagined that he had told the truth, and felt the room wide, and sleep near. The next week Salma's mother came to the school and told the teacher. And the teacher said to the class: \"Majed returned a bag with money in it, and took nothing from it.\" The children turned round, and Majed looked at his desk, and felt his ears hot."
-      ]
+      ],
+      "writingTargetMinutes": 10
     },
     {
       "id": "s27",
-      "minutes": 5,
       "titleAr": "بذرة في الشرفة",
       "titleEn": "A Seed on the Balcony",
       "pages": [
@@ -1611,11 +1610,11 @@
         "Then she brought a red thread, put it beside the pot, and said: \"This is the seed's height today.\" The thread was very short, the length of her finger. She looked at it every day and said: \"It has not changed.\" Her mother said: \"The thread cannot see what is under the soil.\"",
         "And on a rainy night Reem heard the rain on the balcony, got up, carried the pot inside, put it by the window, and said: \"The rain is too much for you.\" Then she went back to her bed and slept, her hands a little wet.",
         "Ten days later something small and green appeared above the soil, like the tip of a finger. Reem came, sat, looked, and did not touch it. She said: \"Hello.\" Then she went to school and told nobody, because she wanted to see it alone once more. And in the summer there was a big yellow sunflower on the balcony, turning to the sun every morning. Reem said to her mother: \"It is bigger than me.\" Her mother said: \"And what did you learn?\" She said: \"To wait, and not to pour too much water.\""
-      ]
+      ],
+      "writingTargetMinutes": 5
     },
     {
       "id": "s28",
-      "minutes": 10,
       "titleAr": "المصباح الصغير",
       "titleEn": "The Little Lamp",
       "pages": [
@@ -1678,11 +1677,11 @@
         "In the morning the cousin said: \"There was a coat in the corridor.\" Samer said: \"Yes. The coat is always there.\" The boy said: \"And I was not afraid.\" Samer said: \"Because you could see, and because someone was behind you.\" Then they sat on the step and each ate half an apple.",
         "And Samer said to himself: \"The night did not get shorter, but the corridor became a corridor.\" Then they got up and went down to the kitchen, where their mothers were making breakfast, and the sun came in at the window. Then the cousin said: \"Shall we take the lamp to our house?\" Samer said: \"Take it. I do not need it any more.\"",
         "The cousin looked at him and said: \"But you need it at night.\" He said: \"I need it a little. You need it more.\" And the cousin said: \"I want to be like you when I grow up.\" Samer said: \"You will be better. You walked when you were younger than me.\" The boy smiled, ate his apple, and said nothing."
-      ]
+      ],
+      "writingTargetMinutes": 10
     },
     {
       "id": "s29",
-      "minutes": 10,
       "titleAr": "البريد البطيء",
       "titleEn": "Slow Mail",
       "pages": [
@@ -1751,11 +1750,11 @@
         "She put the sheet in an envelope, wrote on it her grandfather's name and the distant city, then looked at her mother and said: \"Where do we send it?\" Her mother said: \"We do not send it. We will keep it in the box, beside his letter.\" So Mariam took the brass box, put her letter in it, closed it, and said: \"Then someone will read it, after a long time.\" Her mother said: \"Yes.",
         "And that is slow mail.\" And at night Mariam thought about her grandfather, and about watches, and about the rose her mother had given him. Then she said to herself: \"Time is a sound, not a number.\" Then she closed her eyes and heard the stairs cry out once, at two in the morning. Then she wrote in her notebook: \"Letters are not late.",
         "They wait for us to be ready.\" And she looked at the brass box and said: \"I will write to him every year, even if he does not read.\" Then she turned off the light, and heard the stairs cry out, and was not afraid."
-      ]
+      ],
+      "writingTargetMinutes": 10
     },
     {
       "id": "s30",
-      "minutes": 5,
       "titleAr": "القنفذ الذي لا يحبّ العناق",
       "titleEn": "The Hedgehog Who Did Not Like Hugs",
       "pages": [
@@ -1808,11 +1807,11 @@
         "So they all sat in a small circle, a space between each one and the next, and they talked about rain, and about apples, and about the sounds at night. And nobody came close to anybody, and nobody went far from anybody. In the evening Shawki's mother came and said: \"They say you have become sociable.\" He said: \"No. I have begun to say what I need.\"",
         "She said: \"That is better.\" Then they walked home, and under his spines his heart was calm. And at night Shawki thought about it: he had believed friendship was a long hug, and he found it was a right distance, and a lot of talking. Then he slept, his back in the open air, without fear, because nobody would come closer than they should.",
         "And Nono had brought an apple, divided it in two, and given half to Shawki. Shawki ate it and said: \"This is the sweetest apple.\" Nono said: \"Every apple we divide becomes sweeter.\" They laughed, and the space stayed between them, and the apple was still enough."
-      ]
+      ],
+      "writingTargetMinutes": 5
     },
     {
       "id": "s26",
-      "minutes": 10,
       "titleAr": "علامة النجّار",
       "titleEn": "The Carpenter’s Mark",
       "pages": [
@@ -1879,11 +1878,11 @@
         "In the evening Samer sat on the step of the house and looked at the neighbourhood: stone houses, doors of different colours, small windows, and children playing in the alley. He said: \"Do all these houses have marks?\" She said: \"All of them. But we do not know their makers. That is why we keep our own house.\"",
         "And at night, before he slept, Samer opened his notebook, drew three small dots at the bottom of the page, then closed the notebook and put it under his pillow. He said: \"This is my mark. I will make something, then put it there.\" Then he got up, went into the house, brought paper and a pen, drew the green door and the three dots, and wrote under it: \"Our door.\" Then he hung the paper in his room above his bed, so that he would see it every morning.",
         "And the next Friday Samer came with his friend Yusuf. He said: \"Come, I will show you something.\" He took him to the green door, showed him the three dots, and said: \"This is my great-great-grandfather's mark. He made this door to last.\" Yusuf said: \"And where is my mark?\" Samer said: \"You will make something, then make your mark.\" Grandmother heard, smiled, and said: \"That is right. The mark is not in the wood. The mark is in the thing you make for someone else, to last after you.\" So Samer looked at the green door, then at his small hands, and said: \"I will make something.\" She said: \"Make it, and do not hurry.\""
-      ]
+      ],
+      "writingTargetMinutes": 10
     },
     {
       "id": "s31",
-      "minutes": 5,
       "titleAr": "الضفدع الذي فقد نقيقته",
       "titleEn": "The Frog Who Lost His Croak",
       "pages": [
@@ -1936,11 +1935,11 @@
         "And at night the frogs came, sat around him, and did not ask him to croak. So he sat with them and listened. The frogs looked at him from time to time, as if waiting, and were silent with him. Then, in the middle of the night, as he listened, a sound came out of him: croak. Small, then bigger, then a short laugh. The whole pond was silent for a moment, then the frogs laughed and said: \"It is back.\"",
         "And the small frogs came, sat close, and asked: \"Are you ill?\" Naqq said: \"No. I am listening.\" One of them said: \"But you are not croaking.\" He said: \"Not today.\" The frogs were quiet, sat with him, and did not ask again.",
         "Naqq said: \"It was in its place, but it needed quiet.\" The tortoise said: \"Every voice needs quiet before it.\" Then they all sat, and heard the pond, and Naqq did not croak again that night. In the morning a small frog asked him: \"How did your voice come back?\" He said: \"I stopped looking for it.\" The little one did not understand, so Naqq smiled and said: \"You will understand when your voice goes quiet one day.\""
-      ]
+      ],
+      "writingTargetMinutes": 5
     },
     {
       "id": "s32",
-      "minutes": 10,
       "titleAr": "بيت السلحفاة",
       "titleEn": "The Tortoise and Her House",
       "pages": [
@@ -1999,11 +1998,11 @@
         "In the afternoon they reached a small stream and drank. Bateeta was the last to arrive, and everyone waited for her. The rabbit said: \"You made it.\" She said: \"I made it.\" Then they all sat on the grass, and nobody spoke, and the water went past, and that was enough.",
         "So she walked in front of them, and said whenever she saw something: \"Here is a broken stone,\" \"here is a leaning tree,\" \"here is the sound of water.\" And the rabbits heard, and walked, and were reassured. At night they reached the new field. It had water, and grass, and a big tree. Everyone sat down and breathed, and the rabbit said: \"We arrived because Bateeta knew the way.\"",
         "Bateeta said: \"No. Because we walked together, and nobody left me behind.\" The rabbit said: \"But you were the slowest.\" She said: \"Yes. And that is why I saw the road.\" In the morning the rabbit built a house of grass, sat in it, then came out, looked at his house, and said: \"My house is light.\" Bateeta said: \"Lovely. My house is heavy, but it never gets lost.\" He asked her: \"Would you not like to be fast?\" She said: \"Sometimes. But if I were fast, I would not have seen the broken stone, or the leaning tree.\" Then she went into her house, closed the door, and slept. Then the rabbit said: \"I will teach my children the road.\" Bateeta said: \"Teach them the marks, not the road. The road changes, and the marks stay.\""
-      ]
+      ],
+      "writingTargetMinutes": 10
     },
     {
       "id": "s33",
-      "minutes": 5,
       "titleAr": "رغيف دافئ",
       "titleEn": "A Warm Loaf",
       "ageBand": "3-5",
@@ -2054,11 +2053,11 @@
         "Salma laughed and said: \"They ate everything.\" Then she looked at the loaf in her hand, and half of it was left. She thought for a moment, then broke it in two, gave her brother half, and said: \"Take it, you are hungry too.\"",
         "They sat together on the step, eating quietly and drinking milk. Their mother came, looked at them for a long time, and said: \"A loaf is enough when we share it.\" She said nothing more, and went into the kitchen.",
         "At night, before sleep, Salma asked her mother: \"Will the bird come back tomorrow?\" Her mother said: \"It will come, because nobody chased it away.\" And Salma slept with a small piece of bread in her hand for tomorrow."
-      ]
+      ],
+      "writingTargetMinutes": 5
     },
     {
       "id": "s34",
-      "minutes": 10,
       "titleAr": "الصندوق الذي كسر",
       "titleEn": "The Box That Broke",
       "ageBand": "5-7",
@@ -2109,11 +2108,11 @@
         "Grandmother was quiet for a moment, looked at the tree drawn on the lid, and said: \"This was your father's box when he was small, and in it are letters your grandfather wrote by hand.\" Louay looked at the box and felt his stomach heavy as a stone. He said: \"I did not mean to.\" She said: \"I know. But you told the truth, and that matters more than the box.\"",
         "Grandmother opened the drawer and took out a small tin with glue and sticky tape in it. She gave the tape to Louay, opened the glue slowly, and said: \"Press here, gently.\" They sat together on the tiles and repaired the broken corner. The repair was not complete, and a thin line remained, but the box sat straight on the shelf again. Louay put his finger on the thin line and said: \"There is still a mark.\" Grandmother said: \"A mark reminds us, it does not stop us.\"",
         "In the evening Grandmother put the box back on the same shelf, and the sun fell on it from the window so that Louay saw the small dust moving in the light. She said: \"Everything can be repaired, except a lie, which leaves a longer mark.\" Then she opened the box, took out the first letter, and read him one line before bed. Louay slept that night with the letter on the table, and in the morning he asked his grandmother to read him a second letter."
-      ]
+      ],
+      "writingTargetMinutes": 10
     },
     {
       "id": "s35",
-      "minutes": 10,
       "titleAr": "مذياع الجدّ",
       "titleEn": "Grandfather's Radio",
       "ageBand": "7-9",
@@ -2164,11 +2163,11 @@
         "She said: \"A story that is told again is not the same story. Each time he says something I have not heard: the sound of the market, or the name of a man he had forgotten, or how his mother used to pray for him. He is not repeating the story, he is opening it.\" Then she drank her tea and left me thinking.",
         "On the fourth night I sat in front of him before he turned the radio on and said: \"Grandfather, what was the city like the first time?\" He looked at me in a way he usually did not, then turned the radio off and said: \"You have never asked me to tell you before today.\" And he talked until the dawn call: about the train, about a man who gave him bread, about a room with an iron bed.",
         "At the end of the summer my grandfather gave me the radio and said: \"Take it, you know how to listen to it.\" I carried it to the city and put it on a shelf in my room, and it works on only one station. Whenever I pass it I turn the dial slowly and tell its story again in my head, and then add something new. And each time I feel the little room in the village come back and open its window, and with it the whispering sound of the radio, and the smell of bread, and my grandfather's voice saying: \"Sit down, I have something to tell you.\""
-      ]
+      ],
+      "writingTargetMinutes": 10
     },
     {
       "id": "s36",
-      "minutes": 5,
       "titleAr": "حلزون على الدرج",
       "titleEn": "A Snail on the Step",
       "ageBand": "3-5",
@@ -2219,11 +2218,11 @@
         "More rain fell, and the snail disappeared inside its house and became like a small pebble on the stone. Layla's brother said: \"He has gone.\" Layla said: \"No, he is waiting.\"",
         "The rain stopped, the sun came out, and the snail came out again and left a new line longer than the first. It walked on the stone, then on the ground, then disappeared among the mint leaves. Layla stood watching, her mouth a little open, and said nothing.",
         "At night Layla said to her mother: \"Will he come back?\" Her mother said: \"He will be here in the morning, on the same step.\" And Layla slept, her hands under her cheek, the silver thread in her mind."
-      ]
+      ],
+      "writingTargetMinutes": 5
     },
     {
       "id": "s37",
-      "minutes": 10,
       "titleAr": "القط الذي يعدّ النوافذ",
       "titleEn": "The Cat Who Counts Windows",
       "ageBand": "5-7",
@@ -2286,11 +2285,11 @@
         "I saw Sukkar get up, cross the street back, climb to the roof, and sit in his usual place. Then he counted the lit windows: nothing. Not one window was left lit in the whole street, so he shook his tail once, folded his feet, and slept.",
         "In the morning I asked my grandmother: \"How does Sukkar know which window needs him?\" She said, as she poured the tea: \"Cats do not know everything, but they notice. We notice too, but we close the window ourselves, and turn off the light, and leave the story unfinished.\"",
         "Since that night I look at the lit windows before I sleep, and count them the way Sukkar counts them, and say to myself: \"Sleep, owner of the window, I am awake.\" Then I turn off my own window, knowing that someone in the street is still counting."
-      ]
+      ],
+      "writingTargetMinutes": 10
     },
     {
       "id": "s38",
-      "minutes": 5,
       "titleAr": "الطماطم لا تستعجل",
       "titleEn": "Tomatoes Do Not Hurry",
       "pages": [
@@ -2341,7 +2340,8 @@
           "none",
           "none"
         ]
-      }
+      },
+      "writingTargetMinutes": 5
     }
   ]
 }

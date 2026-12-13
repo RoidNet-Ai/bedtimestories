@@ -3,7 +3,7 @@
 class Story {
   const Story({
     required this.id,
-    required this.minutes,
+    required this.writingTargetMinutes,
     required this.titleAr,
     required this.titleEn,
     required this.pages,
@@ -22,9 +22,12 @@ class Story {
 
   final String id;
 
-  /// The read-aloud band the story was written for: 5 or 10 minutes. The shelf
-  /// no longer states this, because it is not what the play button does.
-  final int minutes;
+  /// The writing target the story was drafted to: 5 or 10 minutes of read-aloud
+  /// text. This is not a promise to the reader. The number a parent sees is
+  /// [lengthMinutes], which is derived from the clip that actually plays, and
+  /// the two disagree on most of the bank by design: one describes the writing,
+  /// the other describes what they get.
+  final int writingTargetMinutes;
   final String titleAr;
   final String titleEn;
   final List<String> pages; // Arabic, one page per screen
@@ -66,11 +69,13 @@ class Story {
   /// What the shelf says: the length of the thing that plays when you tap it,
   /// to the nearest minute. The band is a fallback for a story with no clip.
   int get lengthMinutes =>
-      audioSeconds == null ? minutes : ((audioSeconds! + 30) ~/ 60);
+      audioSeconds == null
+          ? writingTargetMinutes
+          : ((audioSeconds! + 30) ~/ 60);
 
   Story withAudio(int? seconds) => Story(
         id: id,
-        minutes: minutes,
+        writingTargetMinutes: writingTargetMinutes,
         titleAr: titleAr,
         titleEn: titleEn,
         pages: pages,
@@ -106,7 +111,7 @@ class Story {
 
   factory Story.fromJson(Map<String, dynamic> j) => Story(
         id: j['id'] as String,
-        minutes: j['minutes'] as int,
+        writingTargetMinutes: j['writingTargetMinutes'] as int,
         titleAr: j['titleAr'] as String,
         titleEn: j['titleEn'] as String,
         pages: (j['pages'] as List).cast<String>(),
