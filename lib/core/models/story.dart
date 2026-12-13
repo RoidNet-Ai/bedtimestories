@@ -19,6 +19,7 @@ class Story {
     this.free = false,
     this.audioSeconds,
     this.audioParts = 1,
+    this.audioPartSeconds = const <int>[],
   });
 
   final String id;
@@ -72,6 +73,12 @@ class Story {
   /// output over 10 MB, and the reader plays the parts in order as one reading.
   final int audioParts;
 
+  /// How long each of those clips is, in play order, from the same manifest.
+  /// Empty for a story with no clip. The reader sums these to show one story
+  /// clock instead of the current clip's own, which is what the player reports
+  /// and what a parent must not be shown halfway through a story.
+  final List<int> audioPartSeconds;
+
   /// What the shelf says: the length of the thing that plays when you tap it,
   /// to the nearest minute. The band is a fallback for a story with no clip.
   int get lengthMinutes =>
@@ -79,7 +86,9 @@ class Story {
           ? writingTargetMinutes
           : ((audioSeconds! + 30) ~/ 60);
 
-  Story withAudio(int? seconds, {int parts = 1}) => Story(
+  Story withAudio(int? seconds,
+          {int parts = 1, List<int> partSeconds = const <int>[]}) =>
+      Story(
         id: id,
         writingTargetMinutes: writingTargetMinutes,
         titleAr: titleAr,
@@ -97,6 +106,7 @@ class Story {
         free: free,
         audioSeconds: seconds,
         audioParts: parts,
+        audioPartSeconds: partSeconds,
       );
 
   String moral(String code) => code == 'en' ? moralEn : moralAr;

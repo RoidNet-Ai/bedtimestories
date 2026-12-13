@@ -23,7 +23,8 @@ class _FakeNarration extends NarrationController {
         position: Duration.zero,
       );
   @override
-  Future<void> load(String storyId, {int parts = 1}) async {}
+  Future<void> load(String storyId,
+      {List<int> partSeconds = const <int>[]}) async {}
   @override
   Future<void> toggle() async {}
   @override

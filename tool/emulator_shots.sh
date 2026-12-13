@@ -171,6 +171,10 @@ scroll_to 'الصوت الصغير|Small Voice' 14
 tap_text 'الصوت الصغير|Small Voice' 540 1200 6
 wait_node 'تشغيل الحكاية|Play the story' 90
 shot 09-s40-reader
+# The pair under the scrubber is read from the app, not from the screenshot.
+# Twenty-five-pixel Arabic-Indic digits are not evidence; the debug build prints
+# the position and duration it is showing, and this log is the record.
+adb logcat -c || true
 tap_text 'تشغيل الحكاية|Play the story' 985 2045 4
 sleep 105
 shot 10-s40-before-boundary
@@ -178,5 +182,14 @@ sleep 40
 shot 11-s40-after-boundary
 tap_text 'إيقاف الحكاية مؤقتًا|Pause the story' 985 2045 2
 shot 12-s40-paused-after
+
+echo "the narration clock, as the app printed it"
+adb logcat -d -s flutter:I > "$out/s40-narration.log" 2>/dev/null || true
+grep -a NARRATION "$out/s40-narration.log" | tail -40 || true
+# Two numbers settle the boundary: the position just before it and just after,
+# and the total on both sides. Printed, so the check is arithmetic.
+grep -a NARRATION "$out/s40-narration.log" \
+  | sed -n 's/.*position=\([0-9]*\)s duration=\([0-9]*\)s.*/\1 \2/p' \
+  | awk 'NR==1{min=$1;max=$1} {if($1<prev && started){print "POSITION WENT BACKWARDS: " prev " -> " $1; bad=1} prev=$1; started=1; if($1<min)min=$1; if($1>max)max=$1; tot[$2]=1} END{printf "positions %d..%d s, totals seen: ", min, max; for(t in tot) printf "%s ", t; print ""; exit bad?1:0}'
 
 ls -la "$out"

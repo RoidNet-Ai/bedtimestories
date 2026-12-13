@@ -1,10 +1,12 @@
 import 'dart:async';
 
 import 'package:audio_session/audio_session.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:just_audio/just_audio.dart';
 
 import 'narration_source.dart';
+import 'story_timeline.dart';
 
 /// Where a story's narration is in its life cycle.
 enum NarrationPhase {
@@ -75,13 +77,24 @@ class NarrationController extends Notifier<NarrationState> {
   StreamSubscription<PlayerState>? _stateSub;
   int _loadToken = 0;
 
+  /// The story clock, built from the parts' lengths. Empty when they are not
+  /// known, in which case the player's own position and duration are used.
+  StoryTimeline _timeline = StoryTimeline(const <Duration>[]);
+
+  /// Story time for a position inside the clip at [index].
+  Duration _storyPosition(int index, Duration within) =>
+      _timeline.isEmpty ? within : _timeline.at(index, within);
+
   @override
   NarrationState build() => const NarrationState();
 
-  Future<void> load(String storyId, {int parts = 1}) async {
+  Future<void> load(String storyId, {List<int> partSeconds = const <int>[]}) async {
     final token = ++_loadToken;
     await _disposePlayer();
     state = const NarrationState(phase: NarrationPhase.loading);
+    _timeline = StoryTimeline(
+        [for (final seconds in partSeconds) Duration(seconds: seconds)]);
+    final parts = partSeconds.isEmpty ? 1 : partSeconds.length;
 
     List<NarrationSource> sources;
     try {
@@ -130,20 +143,30 @@ class NarrationController extends Notifier<NarrationState> {
         await player.dispose();
         return;
       }
-      _posSub =
-          player.positionStream.listen((p) => state = state.copyWith(position: p));
-      _durSub = player.durationStream.listen(
-          (d) => state = state.copyWith(duration: d ?? Duration.zero));
+      // The player reports the clip that is playing now. The reader reports the
+      // story: one position from the first clip's start, one total summed over
+      // every clip, so neither number moves at a part boundary.
+      _posSub = player.positionStream.listen((p) {
+        state = state.copyWith(
+          position: _storyPosition(player.currentIndex ?? 0, p),
+          duration: _timeline.isEmpty ? state.duration : _timeline.total,
+        );
+        _logClock('position');
+      });
+      _durSub = player.durationStream.listen((d) => state = state.copyWith(
+            duration: _timeline.isEmpty ? (d ?? Duration.zero) : _timeline.total,
+          ));
       _stateSub = player.playerStateStream.listen((s) {
         state = state.copyWith(
           playing: s.playing && s.processingState != ProcessingState.completed,
-          position: player.position,
+          position: _storyPosition(player.currentIndex ?? 0, player.position),
         );
       });
       state = NarrationState(
         phase: NarrationPhase.ready,
-        duration: loaded ?? Duration.zero,
+        duration: _timeline.isEmpty ? (loaded ?? Duration.zero) : _timeline.total,
       );
+      _logClock('loaded');
     } catch (_) {
       state = const NarrationState(phase: NarrationPhase.unavailable);
     }
@@ -186,8 +209,39 @@ class NarrationController extends Notifier<NarrationState> {
     }
   }
 
+  /// Seek in story time: the position is measured from the start of the first
+  /// clip, and is translated into the clip it lands in and the offset inside it.
   Future<void> seek(Duration position) async {
-    await _player?.seek(position);
+    final player = _player;
+    if (player == null) return;
+    if (_timeline.isEmpty) {
+      await player.seek(position);
+      return;
+    }
+    final at = _timeline.locate(position);
+    await player.seek(at.within, index: at.index);
+  }
+
+  /// Print the pair the label shows, so a device run can be checked from its
+  /// log instead of by reading twenty-five-pixel digits off a screenshot.
+  int _loggedSecond = -1;
+
+  void _logClock(String when) {
+    if (!kDebugMode) return;
+    final s = state;
+    // Once a second is enough to read a clock by, and a line per position tick
+    // would bury the two lines that matter at the boundary.
+    if (when == 'position' && s.position.inSeconds == _loggedSecond) return;
+    _loggedSecond = s.position.inSeconds;
+    debugPrint('NARRATION $when '
+        'position=${s.position.inSeconds}s duration=${s.duration.inSeconds}s '
+        'label=${_clockText(s.position)} / ${_clockText(s.duration)}');
+  }
+
+  static String _clockText(Duration d) {
+    final m = d.inMinutes;
+    final sec = (d.inSeconds % 60).toString().padLeft(2, '0');
+    return '$m:$sec';
   }
 
   Future<void> stop() async {
@@ -200,6 +254,7 @@ class NarrationController extends Notifier<NarrationState> {
     await _stateSub?.cancel();
     await _player?.dispose();
     _player = null;
+    _timeline = StoryTimeline(const <Duration>[]);
     _posSub = null;
     _durSub = null;
     _stateSub = null;
