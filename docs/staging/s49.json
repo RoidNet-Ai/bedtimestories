@@ -37,5 +37,19 @@
   "theme": "kindness",
   "moralAr": "أحيانًا لا نحتاج أن نفتح الباب ولا أن نطرد أحدًا، بل أن نُزيل ما يجعله يقاتل نفسه.",
   "moralEn": "Sometimes the help someone needs is not an open door or a push away, but taking down the thing that makes them fight themselves.",
-  "free": false
+  "free": false,
+  "art": {
+    "cover": "assets/stories/covers/s49.webp",
+    "scenes": [
+      "assets/stories/scenes/s49_1.webp",
+      "assets/stories/scenes/s49_2.webp",
+      "assets/stories/scenes/s49_3.webp"
+    ],
+    "moon": [
+      "none",
+      "none",
+      "none",
+      "none"
+    ]
+  }
 }
