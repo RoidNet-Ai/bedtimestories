@@ -107,4 +107,50 @@ void main() {
           reason: 'the clock label is too small for Arabic-Indic digits');
     }
   });
+
+  testWidgets('the audio label at rest shows the length, never a dot cluster',
+      (t) async {
+    final bank =
+        jsonDecode(File('assets/stories/stories.json').readAsStringSync())
+            as Map<String, dynamic>;
+    final stories = (bank['stories'] as List)
+        .map((e) => Story.fromJson(e as Map<String, dynamic>))
+        .toList();
+    SharedPreferences.setMockInitialValues({
+      'bedtimestories_progress_v1':
+          '{"onboarded":true,"disclaimerAccepted":true,"localeCode":"ar"}',
+    });
+    final prefs = await SharedPreferences.getInstance();
+    final container = ProviderContainer(overrides: [
+      prefsProvider.overrideWithValue(prefs),
+      storyBankProvider.overrideWith((ref) async => stories),
+      billingProvider.overrideWith(
+          () => _FakeBilling(const BillingState(configured: true))),
+      narrationProvider.overrideWith(() => _FakeNarration(const NarrationState(
+            phase: NarrationPhase.ready,
+            playing: false,
+            duration: Duration(minutes: 4, seconds: 24),
+            position: Duration.zero,
+          ))),
+    ]);
+    addTearDown(container.dispose);
+    t.view.physicalSize = const Size(1500, 2600);
+    t.view.devicePixelRatio = 3;
+    addTearDown(t.view.reset);
+    await t.pumpWidget(UncontrolledProviderScope(
+        container: container, child: const BedtimeStoriesApp()));
+    await t.pump(const Duration(seconds: 1));
+    await t.pump(const Duration(seconds: 1));
+    await t.tap(find.textContaining('دقائق').first);
+    await t.pump(const Duration(seconds: 1));
+    await t.pump(const Duration(seconds: 1));
+
+    final texts = _renderedText(t);
+    // Almarai's Arabic-Indic zero is a diamond dot, so "٠٠:٠٠" reads as
+    // punctuation. Before playback the label must carry the story's length.
+    final dots = texts.where((s) => RegExp(r'^[٠\s:]+$').hasMatch(s)).toList();
+    expect(dots, isEmpty, reason: 'the audio label is a dot cluster: $dots');
+    expect(texts.any((s) => s.contains('٢٤')), isTrue,
+        reason: 'the audio label does not show the length at rest: $texts');
+  });
 }

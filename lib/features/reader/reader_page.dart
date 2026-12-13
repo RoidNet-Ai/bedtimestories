@@ -337,10 +337,16 @@ class _NarrationBar extends ConsumerWidget {
                 ),
           ),
         ),
-        // The elapsed time is read at arm's length, so it gets label size and
-        // tabular figures: at labelMedium the Arabic-Indic digits collapse
-        // into dots and the label reads as decoration.
-        Text(_clock(context, narration.position),
+        // Almarai draws the Arabic-Indic zero as a diamond dot, so an elapsed
+        // "٠٠:٠٠" at rest reads as punctuation rather than a time. Before the
+        // narration starts the label shows the story's length instead, which
+        // has real digits in it and answers the question a parent has then.
+        Text(
+            _clock(
+                context,
+                narration.position.inSeconds == 0 && !narration.playing
+                    ? narration.duration
+                    : narration.position),
             style: theme.textTheme.labelLarge?.copyWith(
               fontFeatures: const [FontFeature.tabularFigures()],
               color: theme.colorScheme.onSurfaceVariant,
