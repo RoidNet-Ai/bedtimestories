@@ -121,6 +121,11 @@ void main() {
         reason: 'the kept story is missing from the favorites shelf');
     expect(find.text(other.titleAr), findsNothing,
         reason: 'the favorites shelf shows stories that are not kept');
+    // The shelf has to say what it is, not repeat the all-stories instructions.
+    expect(find.textContaining('الحكايات التي وضعت قلبًا عليها'), findsOneWidget,
+        reason: 'the favorites shelf still shows the all-stories subtitle');
+    expect(find.textContaining('اختر حكاية بنفسك'), findsNothing,
+        reason: 'the all-stories subtitle is still on the favorites shelf');
   });
 
   testWidgets('an empty favorites shelf explains itself', (t) async {

@@ -299,6 +299,16 @@ class _NarrationBar extends ConsumerWidget {
   /// Almarai draws the Arabic-Indic zero as a diamond dot, so a padded
   /// "٠٤:٢٤" still opens with what looks like punctuation. Minutes are left
   /// unpadded: a four-minute story reads "٤:٢٤" and never starts with a dot.
+  /// Before the clip has moved, the label is the length alone.
+  static bool _atRest(NarrationState n) =>
+      n.position.inSeconds == 0 && !n.playing;
+
+  /// After that it is "elapsed / total", so nobody has to guess which number
+  /// the bar is showing.
+  static String _label(BuildContext context, NarrationState n) => _atRest(n)
+      ? _clock(context, n.duration)
+      : '${_clock(context, n.position)} / ${_clock(context, n.duration)}';
+
   static String _clock(BuildContext context, Duration d) {
     final m = d.inMinutes;
     final s = (d.inSeconds % 60).toString().padLeft(2, '0');
@@ -358,12 +368,13 @@ class _NarrationBar extends ConsumerWidget {
         // "٠٠:٠٠" at rest reads as punctuation rather than a time. Before the
         // narration starts the label shows the story's length instead, which
         // has real digits in it and answers the question a parent has then.
+        // Once it has started the label is a pair, elapsed / total, so a
+        // glance can never mistake one number for the other.
         Text(
-            _clock(
-                context,
-                narration.position.inSeconds == 0 && !narration.playing
-                    ? narration.duration
-                    : narration.position),
+            _label(context, narration),
+            semanticsLabel: _atRest(narration)
+                ? context.tr('audioLength')
+                : null,
             style: theme.textTheme.labelLarge?.copyWith(
               fontFeatures: const [FontFeature.tabularFigures()],
               color: theme.colorScheme.onSurfaceVariant,

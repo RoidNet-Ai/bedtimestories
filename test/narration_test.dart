@@ -191,7 +191,8 @@ void main() {
       );
       expect(find.text('جارٍ تحميل الصوت'), findsNothing);
       expect(find.byType(Slider), findsOneWidget);
-      expect(find.text('١:١٢'), findsOneWidget);
+      expect(find.text('١:١٢ / ٤:٢٤'), findsOneWidget,
+          reason: 'a started clip shows elapsed / total, never one bare number');
       expect(find.byIcon(Icons.play_arrow), findsOneWidget);
     });
 

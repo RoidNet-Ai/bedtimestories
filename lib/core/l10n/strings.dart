@@ -68,6 +68,9 @@ class Strings {
       'libraryFree': '{n} حكاية مجانية من {m}، وتبقى مجانية.',
       'readTag': 'قُرئت',
       'favoritesOnly': 'المفضلة فقط',
+      'favoritesSub':
+          'الحكايات التي وضعت قلبًا عليها. اضغط القلب داخل الحكاية لإزالتها من هنا.',
+      'audioLength': 'مدة الحكاية',
       'favoritesShowAll': 'كل الحكايات',
       'favoritesEmpty':
           'لا حكاية في المفضلة بعد. اضغط القلب داخل أي حكاية لتعود إليها بسرعة.',
@@ -169,6 +172,9 @@ class Strings {
       'libraryFree': '{n} of {m} stories are free, forever.',
       'readTag': 'Read',
       'favoritesOnly': 'Favorites only',
+      'favoritesSub':
+          'The stories you have hearted. Tap the heart inside a story to take it off this shelf.',
+      'audioLength': 'Story length',
       'favoritesShowAll': 'All stories',
       'favoritesEmpty':
           'No favorites yet. Tap the heart inside any story to keep it close.',

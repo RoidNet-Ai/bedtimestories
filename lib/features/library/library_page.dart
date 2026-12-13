@@ -92,7 +92,9 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      context.tr('librarySub'),
+                      // A favorites shelf is not the place for the all-stories
+                      // instructions, so it says what it is instead.
+                      context.tr(_favoritesOnly ? 'favoritesSub' : 'librarySub'),
                       style: Theme.of(context).textTheme.bodyMedium,
                     ),
                     const SizedBox(height: 8),
