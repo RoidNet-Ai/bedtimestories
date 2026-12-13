@@ -21,6 +21,7 @@ void main() {
   test('no Arabic string in the table renders a Latin digit', () {
     final strings = Strings('ar');
     final offenders = <String>[];
+    expect(Strings.arabicTable.keys, isNotEmpty, reason: 'the subject of this test must not be empty, or it passes over nothing');
     for (final key in Strings.arabicTable.keys) {
       final rendered = strings.t(key, {'i': '1', 'n': '8', 'v': '01:12'});
       if (_latinDigit.hasMatch(rendered)) offenders.add('$key = $rendered');
@@ -33,6 +34,7 @@ void main() {
         jsonDecode(File('assets/stories/stories.json').readAsStringSync())
             as Map<String, dynamic>;
     final offenders = <String>[];
+    expect(bank['stories'] as List, isNotEmpty, reason: 'the subject of this test must not be empty, or it passes over nothing');
     for (final raw in bank['stories'] as List) {
       final s = raw as Map<String, dynamic>;
       final fields = <String>[

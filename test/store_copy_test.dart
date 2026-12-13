@@ -23,6 +23,7 @@ void main() {
   final longest = (seconds.reduce((a, b) => a > b ? a : b) + 30) ~/ 60;
 
   test('the store copy does not promise five and ten minute stories', () {
+    expect(_copy, isNotEmpty, reason: 'the subject of this test must not be empty, or it passes over nothing');
     for (final path in _copy) {
       final text = File(path).readAsStringSync();
       for (final phrase in [
@@ -43,6 +44,7 @@ void main() {
     final stories = (jsonDecode(
                 File('assets/stories/stories.json').readAsStringSync())
             as Map<String, dynamic>)['stories'] as List;
+    expect(_copy, isNotEmpty, reason: 'the subject of this test must not be empty, or it passes over nothing');
     for (final path in _copy) {
       final text = File(path).readAsStringSync();
       final claims = text.contains('مسجّلة') || text.contains('narrated');
