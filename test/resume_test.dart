@@ -144,7 +144,7 @@ void main() {
         container: container,
         child: MaterialApp(
           locale: const Locale('ar'),
-          supportedLocales: const [Locale('ar'), Locale('en')],
+          supportedLocales: const [Locale('ar')],
           localizationsDelegates: GlobalMaterialLocalizations.delegates,
           home: ReaderPage(args: ReaderArgs(story: story)),
         ),

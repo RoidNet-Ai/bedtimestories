@@ -10,7 +10,6 @@ final prefsProvider = Provider<SharedPreferences>(
 class StoriesProgress {
   const StoriesProgress({
     this.themeCode = 'system',
-    this.localeCode = 'system',
     this.onboarded = false,
     this.disclaimerAccepted = false,
     this.textScale = 1.0,
@@ -20,7 +19,6 @@ class StoriesProgress {
   });
 
   final String themeCode; // system | light | dark
-  final String localeCode; // system | ar | en
   final bool onboarded;
   final bool disclaimerAccepted;
   final double textScale; // 1.0 | 1.2 | 1.4
@@ -33,7 +31,6 @@ class StoriesProgress {
 
   StoriesProgress copyWith({
     String? themeCode,
-    String? localeCode,
     bool? onboarded,
     bool? disclaimerAccepted,
     double? textScale,
@@ -43,7 +40,6 @@ class StoriesProgress {
   }) =>
       StoriesProgress(
         themeCode: themeCode ?? this.themeCode,
-        localeCode: localeCode ?? this.localeCode,
         onboarded: onboarded ?? this.onboarded,
         disclaimerAccepted: disclaimerAccepted ?? this.disclaimerAccepted,
         textScale: textScale ?? this.textScale,
@@ -54,7 +50,6 @@ class StoriesProgress {
 
   Map<String, dynamic> toJson() => {
         'themeCode': themeCode,
-        'localeCode': localeCode,
         'onboarded': onboarded,
         'disclaimerAccepted': disclaimerAccepted,
         'textScale': textScale,
@@ -65,7 +60,6 @@ class StoriesProgress {
 
   static StoriesProgress fromJson(Map<String, dynamic> j) => StoriesProgress(
         themeCode: j['themeCode'] as String? ?? 'system',
-        localeCode: j['localeCode'] as String? ?? 'system',
         onboarded: j['onboarded'] as bool? ?? false,
         disclaimerAccepted: j['disclaimerAccepted'] as bool? ?? false,
         textScale: (j['textScale'] as num?)?.toDouble() ?? 1.0,
@@ -102,11 +96,6 @@ class StoriesNotifier extends Notifier<StoriesProgress> {
 
   Future<void> setTheme(String code) async {
     state = state.copyWith(themeCode: code);
-    await _save();
-  }
-
-  Future<void> setLocale(String code) async {
-    state = state.copyWith(localeCode: code);
     await _save();
   }
 

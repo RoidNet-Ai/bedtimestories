@@ -55,20 +55,16 @@ Future<void> _openLibrary(WidgetTester t) async {
 }
 
 void main() {
-  test('every theme and age band in the bank has a label in both languages',
-      () {
+  test('every theme and age band in the bank has an Arabic label', () {
     final bank = _bank();
     final ar = Strings('ar');
-    final en = Strings('en');
     for (final band in bank.map((s) => s.ageBand).toSet()) {
       final key = 'age${band.replaceAll('-', '')}';
       expect(ar.t(key), isNot(key), reason: 'no Arabic label for $band');
-      expect(en.t(key), isNot(key), reason: 'no English label for $band');
     }
     for (final theme in bank.map((s) => s.theme).toSet()) {
       final key = 'theme_$theme';
       expect(ar.t(key), isNot(key), reason: 'no Arabic label for $theme');
-      expect(en.t(key), isNot(key), reason: 'no English label for $theme');
     }
   });
 

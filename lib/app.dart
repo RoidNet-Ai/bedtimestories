@@ -65,11 +65,6 @@ class _BedtimeStoriesAppState extends ConsumerState<BedtimeStoriesApp> {
   Widget build(BuildContext context) {
     final progress = ref.watch(storiesProvider);
     ref.watch(billingProvider); // starts billing; limits follow it
-    final systemLang =
-        WidgetsBinding.instance.platformDispatcher.locale.languageCode;
-    final lang =
-        progress.localeCode == 'system' ? systemLang : progress.localeCode;
-    final arabic = lang == 'ar';
     final mode = switch (progress.themeCode) {
       'light' => ThemeMode.light,
       'dark' => ThemeMode.dark,
@@ -79,11 +74,14 @@ class _BedtimeStoriesAppState extends ConsumerState<BedtimeStoriesApp> {
       routerConfig: _router,
       onGenerateTitle: (ctx) => ctx.tr('appName'),
       debugShowCheckedModeBanner: false,
-      theme: AppTheme.build(Brightness.light, arabic: arabic),
-      darkTheme: AppTheme.build(Brightness.dark, arabic: arabic),
+      theme: AppTheme.build(Brightness.light, arabic: true),
+      darkTheme: AppTheme.build(Brightness.dark, arabic: true),
       themeMode: mode,
-      locale: progress.localeCode == 'system' ? null : Locale(progress.localeCode),
-      supportedLocales: const [Locale('ar'), Locale('en')],
+      // One locale. The owner's decision on 2026-12-13: this app is Arabic
+      // only, because the stories are read in Arabic and an English shell
+      // around an Arabic story made no sense to him.
+      locale: const Locale('ar'),
+      supportedLocales: const [Locale('ar')],
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
       builder: (context, child) {
         // The system bars take the app's own surface, so the page does not

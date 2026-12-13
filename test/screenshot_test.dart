@@ -148,7 +148,7 @@ void main() {
           child: MaterialApp(
             debugShowCheckedModeBanner: false,
             locale: const Locale('ar'),
-            supportedLocales: const [Locale('ar'), Locale('en')],
+            supportedLocales: const [Locale('ar')],
             localizationsDelegates: GlobalMaterialLocalizations.delegates,
             theme: AppTheme.build(Brightness.dark, arabic: true),
             home: child,
@@ -206,7 +206,7 @@ void main() {
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
         locale: const Locale('ar'),
-        supportedLocales: const [Locale('ar'), Locale('en')],
+        supportedLocales: const [Locale('ar')],
         localizationsDelegates: GlobalMaterialLocalizations.delegates,
         theme: AppTheme.build(Brightness.dark, arabic: true),
         home: ReaderPage(args: ReaderArgs(story: story)),
@@ -245,7 +245,7 @@ void main() {
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
         locale: const Locale('ar'),
-        supportedLocales: const [Locale('ar'), Locale('en')],
+        supportedLocales: const [Locale('ar')],
         localizationsDelegates: GlobalMaterialLocalizations.delegates,
         theme: AppTheme.build(Brightness.dark, arabic: true),
         home: ReaderPage(args: ReaderArgs(story: story)),
@@ -294,7 +294,7 @@ void main() {
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
         locale: const Locale('ar'),
-        supportedLocales: const [Locale('ar'), Locale('en')],
+        supportedLocales: const [Locale('ar')],
         localizationsDelegates: GlobalMaterialLocalizations.delegates,
         theme: AppTheme.build(Brightness.light, arabic: true),
         home: const PaywallPage(),

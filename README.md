@@ -29,12 +29,11 @@ This app is designed for children, so:
 no ads wired, no IAP wired.
 
 ## Typography
-Arabic is always drawn in **Almarai**, bundled in `assets/fonts/almarai`
-(Regular/Bold/ExtraBold plus the SIL OFL 1.1 licence). In Arabic the whole theme
-switches to Almarai so digits inside Arabic sentences match; in any other locale
-it stays as the fallback that picks up Arabic glyphs. Latin keeps the platform
-font. `test/screenshot_test.dart` renders the Arabic screens with the real font
-and asserts the resolved style is Almarai.
+The app is **Arabic only**, so the whole theme is drawn in **Almarai**,
+bundled in `assets/fonts/almarai` (Regular/Bold/ExtraBold plus the SIL OFL 1.1
+licence), which also makes the digits inside Arabic sentences match.
+`test/screenshot_test.dart` renders the screens with the real font and asserts
+the resolved style is Almarai.
 
 ## Monetisation
 - One unlock: the whole story bank. Product ids `pro_yearly` and `pro_lifetime`
@@ -72,10 +71,17 @@ and asserts the resolved style is Almarai.
 
 ## Technical
 - Flutter, Riverpod, GoRouter, shared_preferences. Offline, no account.
-- Arabic and English UI strings. Every story carries its pages in both
-  languages, one English page per Arabic page, and the reader falls back to
-  the Arabic when a story has no English pages. `tools/l10n_content_gate.py`
-  fails the build if a declared language stops delivering content.
+- **One locale: Arabic.** One string table, `lib/core/l10n/strings.dart`, one
+  entry in `supportedLocales`, no language control anywhere in the app. The
+  owner decided this on 2026-12-13: the stories are read in Arabic, so an
+  English shell around them made no sense to him. `test/strings_test.dart`
+  fails if a second table comes back.
+- The stories themselves still carry their English pages in `stories.json`,
+  one per Arabic page, because that is story content rather than UI chrome and
+  deleting 67 translations is the owner's call, not a side effect of the
+  locale change. Nothing in the UI can reach them now.
+- `tools/l10n_content_gate.py` fails the build if a declared language stops
+  delivering content, and the declared language is Arabic alone.
 - Text size control (normal / large / largest) applied to the reading page.
 - iOS privacy manifest (`ios/Runner/PrivacyInfo.xcprivacy`): no tracking, no
   collected data types, UserDefaults access (CA92.1).

@@ -1,7 +1,6 @@
 {
  "locales": [
-  "ar",
-  "en"
+  "ar"
  ],
  "min_coverage": 1.0,
  "sources": [

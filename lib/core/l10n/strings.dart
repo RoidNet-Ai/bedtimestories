@@ -11,7 +11,7 @@ class Strings {
       Strings(Localizations.localeOf(context).languageCode);
 
   String t(String key, [Map<String, String> args = const {}]) {
-    var value = (_table[code] ?? _table['ar']!)[key] ?? _table['ar']![key] ?? key;
+    var value = _table['ar']![key] ?? key;
     args.forEach((k, v) => value = value.replaceAll('{$k}', v));
     return d(value);
   }
@@ -19,16 +19,15 @@ class Strings {
   /// A string that carries a count, in the form this language needs for that
   /// number. Falls back to the plain key when a form has not been written.
   String tn(String key, int n, [Map<String, String> args = const {}]) {
-    final form = code == 'ar' ? arCountForm(n) : (n == 1 ? 'one' : 'other');
-    final formed = '${key}_$form';
+    final formed = '${key}_${arCountForm(n)}';
     return t(has(formed) ? formed : key, {...args, 'n': '$n'});
   }
 
   /// True when the table has [key], in this locale.
-  bool has(String key) => (_table[code] ?? _table['ar']!).containsKey(key);
+  bool has(String key) => _table['ar']!.containsKey(key);
 
   /// A numeral the user will read. Arabic UI shows Arabic-Indic digits.
-  String d(String value) => code == 'ar' ? arabicDigits(value) : value;
+  String d(String value) => arabicDigits(value);
 
   /// The Arabic table, for the guard test that keeps Latin digits out of it.
   static Map<String, String> get arabicTable => _table['ar']!;
@@ -127,8 +126,6 @@ class Strings {
       'themeSystem': 'النظام',
       'themeLight': 'فاتح',
       'themeDark': 'داكن',
-      'settingsLanguage': 'اللغة',
-      'langSystem': 'لغة الجهاز',
       'settingsText': 'حجم الخط في الحكاية',
       'textNormal': 'عادي',
       'textLarge': 'كبير',
@@ -187,154 +184,6 @@ class Strings {
       'purchaseFailed': 'لم يكتمل الشراء. لم يُخصم أي مبلغ.',
       'lockedTag': 'مقفلة',
       'lockedBody': 'هذه الحكاية جزء من النسخة الكاملة، وفي التطبيق حكايات كثيرة مجانية.',
-    },
-    'en': {
-      'appName': 'Bedtime Stories',
-      'tabTonight': 'Tonight',
-      'tabLibrary': 'Stories',
-      'tabSettings': 'Settings',
-      'pressBackAgain': 'Press back again to exit',
-      'back': 'Back',
-      'next': 'Next',
-      'cancel': 'Cancel',
-      'ok': 'OK',
-      'close': 'Close',
-      'retry': 'Retry',
-      'welcomeTitle': 'One story, every night',
-      'welcomeSub': 'Pick a story for the time you have, and one story opens in large text for you to read aloud. Nothing else.',
-      'welcomeB1': 'Stories written for this app, with no borrowed characters',
-      'welcomeB2': 'Large text you can read in dim light',
-      'welcomeB3': 'At the end: questions to talk about together',
-      'onboardingDone': 'Start',
-      'homeKicker': 'Tonight\'s story',
-      'homeSub': 'How many minutes do you have?',
-      'pickHint': 'The story opens straight away, in large text.',
-      'libraryLink': 'All stories',
-      'storiesCount': '{n} stories',
-      'minutesShort': '{n} min',
-      'pageOf': '{i} of {n}',
-      'audioLoading': 'Loading the audio',
-      'audioUnavailable': 'The recording would not play',
-      'audioNone': 'This story has no recording yet',
-      'fromStart': 'From the start',
-      'endTitle': 'The end',
-      'promptsTitle': 'Talk about it together',
-      'moralTitle': 'The moral',
-      'filterAll': 'All',
-      'ageLabel': 'Ages {n}',
-      'anotherStory': 'Another story',
-      'readAgain': 'Read it again',
-      'doneHome': 'Done',
-      'libraryTitle': 'All stories',
-      'offlineTitle': 'Read with no connection',
-      'offlineBody': 'Download the rest once, to read on a plane or anywhere '
-          'without a signal.',
-      'offlineDownload': 'Download the rest',
-      'offlineDownloading': 'Downloading {n} of {m}',
-      'offlineReady': 'Every story is ready offline',
-      'offlineFailed': 'Some stories could not be downloaded. Try again when '
-          'the connection is back.',
-      'offlineReadyMark': 'Ready offline',
-      'filterAge': 'Age',
-      'ageAll': 'All ages',
-      'age35': 'Ages 3 to 5',
-      'age57': 'Ages 5 to 7',
-      'age79': 'Ages 7 to 9',
-      'filterTheme': 'Theme',
-      'themeAll': 'All themes',
-      'theme_courage': 'Courage',
-      'theme_kindness': 'Kindness',
-      'theme_going-to-sleep': 'Bedtime',
-      'theme_nature': 'Nature',
-      'theme_family': 'Family',
-      'theme_patience': 'Patience',
-      'theme_sharing': 'Sharing',
-      'theme_animals': 'Animals',
-      'theme_honesty': 'Honesty',
-      'theme_heritage': 'Heritage',
-      'filterEmpty': 'No story matches that filter. Try another age or theme.',
-      'librarySub': 'Pick one yourself. Stories you have opened are marked.',
-      'libraryFree': '{n} of {m} stories are free, forever.',
-      'readTag': 'Read',
-      'favoritesOnly': 'Favorites only',
-      'favoritesLink': 'Favorites ({n})',
-      'favoritesSub':
-          'The stories you have hearted. Tap the heart inside a story to take it off this shelf.',
-      'audioLength': 'Story length',
-      'playNarration': 'Play the story',
-      'pauseNarration': 'Pause the story',
-      'favoritesShowAll': 'All stories',
-      'favoritesEmpty':
-          'No favorites yet. Tap the heart inside any story to keep it close.',
-      'favoriteAdd': 'Add to favorites',
-      'favoriteRemove': 'Remove from favorites',
-      'disclaimerTitle': 'Before we start',
-      'disclaimerBody': 'The stories in this app were written for it. They do not adapt any published story and do not use anyone else\'s characters.\n\nThe app is a reading tool for parents: the adult reads the story aloud to the child. There are no ads, the app collects no data, and no external link opens without a simple arithmetic question that a child cannot pass.\n\nThe questions at the end of each story are not a test, they are a way to start talking.\n\nIf your child finds something in a story frightening, skip that story and pick another. Every story here is gentle, but children differ.',
-      'disclaimerAccept': 'I understand',
-      'settingsTitle': 'Settings',
-      'settingsTheme': 'Appearance',
-      'themeSystem': 'System',
-      'themeLight': 'Light',
-      'themeDark': 'Dark',
-      'settingsLanguage': 'Language',
-      'langSystem': 'Device language',
-      'settingsText': 'Story text size',
-      'textNormal': 'Normal',
-      'textLarge': 'Large',
-      'textLarger': 'Largest',
-      'settingsAbout': 'About',
-      'noAccount': 'No account, no subscription',
-      'noAccountBody': 'No sign-in and no email. The stories you unlock stay on this device.',
-      'noSubBody': 'One payment, no monthly plan, nothing to cancel.',
-      'restoreHint': 'Changed device? Restore your purchase from the unlock screen.',
-      'settingsPrivacy': 'Privacy',
-      'settingsPrivacyBody': 'The app collects nothing and sends nothing. No account, no ads, no tracking. What you read stays on this device.',
-      'settingsReset': 'Reset everything',
-      'settingsResetConfirm': 'This clears what you have read and your settings on this device. Continue?',
-      'settingsResetYes': 'Reset',
-      'developedBy': 'Developed by RoidNet',
-      'website': 'Website',
-      'contactWhatsapp': 'Contact us on WhatsApp',
-      'share': 'Share the app',
-      'rate': 'Rate the app',
-      'readCount_zero': 'No stories read yet',
-      'readCount_one': 'One story read',
-      'readCount_two': 'Two stories read',
-      'readCount_few': '{n} stories read',
-      'readCount_many': '{n} stories read',
-      'readCount_other': '{n} stories read',
-      'minutesShort_one': '1 min',
-      'minutesShort_two': '2 min',
-      'minutesShort_few': '{n} min',
-      'minutesShort_many': '{n} min',
-      'minutesShort_other': '{n} min',
-      'libraryFree_one': 'One story of {m} is free, forever.',
-      'libraryFree_two': 'Two stories of {m} are free, forever.',
-      'libraryFree_few': '{n} of {m} stories are free, forever.',
-      'libraryFree_many': '{n} of {m} stories are free, forever.',
-      'libraryFree_other': '{n} of {m} stories are free, forever.',
-      'readCount': '{n} stories read',
-      'gateTitle': 'For parents',
-      'gateBody': 'This link leaves the app. Answer the question to continue.',
-      'gatePrompt': 'What is {a} + {b}?',
-      'gateHint': 'Answer',
-      'gateWrong': 'That is not right. Try again.',
-      'gateContinue': 'Continue',
-      'paywallTitle': 'Every story',
-      'paywallSub': 'You have read the first stories. The full version opens the whole bank, and new stories are added to it, with no ads ever.',
-      'paywallB1': 'Every story, not only the free ones',
-      'paywallB2': 'Every story added later',
-      'paywallB3': 'No ads, no data collected',
-      'paywallCta': 'Unlock every story',
-      'paywallUnavailable': 'Plans are not available right now. Check your connection and try again.',
-      'paywallRestore': 'Restore purchase',
-      'paywallNotNow': 'Not now',
-      'paywallLegal': 'One payment, no renewal. The store charges once, and you can restore the purchase from this screen at any time.',
-      'paywallThanks': 'Unlocked. Thank you!',
-      'purchaseFailed': 'The purchase did not complete. You were not charged.',
-      'lockedTag': 'Locked',
-      'lockedBody': 'This story is part of the full version. Many stories in the app '
-          'are free.',
     },
   };
 }

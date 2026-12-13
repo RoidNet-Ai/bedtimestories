@@ -54,35 +54,6 @@ class SettingsPage extends ConsumerWidget {
                   ),
                 ),
                 ListTile(
-                  leading: const Icon(Icons.language),
-                  title: Text(context.tr('settingsLanguage')),
-                  // A stretched dropdown puts its chevron at the far edge of
-                  // the row, away from the value it belongs to. Compact and
-                  // beside the label, the way a control should sit.
-                  subtitle: Align(
-                    alignment: AlignmentDirectional.centerStart,
-                    child: DropdownButton<String>(
-                    value: progress.localeCode,
-                    isDense: true,
-                    underline: const SizedBox.shrink(),
-                    items: [
-                      DropdownMenuItem(
-                          value: 'system',
-                          child: Text(context.tr('langSystem'))),
-                      const DropdownMenuItem(
-                          value: 'ar', child: Text('العربية')),
-                      const DropdownMenuItem(
-                          value: 'en', child: Text('English')),
-                    ],
-                    onChanged: (v) {
-                      if (v != null) {
-                        ref.read(storiesProvider.notifier).setLocale(v);
-                      }
-                    },
-                    ),
-                  ),
-                ),
-                ListTile(
                   leading: const Icon(Icons.format_size),
                   title: Text(context.tr('settingsText')),
                   subtitle: SegmentedButton<double>(

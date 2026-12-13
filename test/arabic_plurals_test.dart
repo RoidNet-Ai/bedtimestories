@@ -51,10 +51,4 @@ void main() {
     expect(ctx.tn('libraryFree', 13, {'m': '٣٧'}), contains('حكاية مجانية'));
   });
 
-  test('English falls back to one and other', () {
-    final ctx = Strings('en');
-    expect(ctx.tn('readCount', 1), contains('One story'));
-    expect(ctx.tn('readCount', 3), contains('3 stories'));
-    expect(ctx.tn('minutesShort', 3), contains('min'));
-  });
 }
