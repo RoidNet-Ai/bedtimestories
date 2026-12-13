@@ -186,7 +186,7 @@ class Strings {
       'paywallThanks': 'تم الفتح. شكرًا لكم!',
       'purchaseFailed': 'لم يكتمل الشراء. لم يُخصم أي مبلغ.',
       'lockedTag': 'مقفلة',
-      'lockedBody': 'هذه الحكاية جزء من النسخة الكاملة. الحكايات الست الأولى تبقى مجانية.',
+      'lockedBody': 'هذه الحكاية جزء من النسخة الكاملة، وفي التطبيق حكايات كثيرة مجانية.',
     },
     'en': {
       'appName': 'Bedtime Stories',
@@ -333,7 +333,8 @@ class Strings {
       'paywallThanks': 'Unlocked. Thank you!',
       'purchaseFailed': 'The purchase did not complete. You were not charged.',
       'lockedTag': 'Locked',
-      'lockedBody': 'This story is part of the full version. The first six stories stay free.',
+      'lockedBody': 'This story is part of the full version. Many stories in the app '
+          'are free.',
     },
   };
 }

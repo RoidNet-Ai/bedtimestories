@@ -183,6 +183,18 @@ void main() {
         }
       }
       expect(find.text('نزّل الباقي'), findsOneWidget);
+      // A story already on the device carries the done mark, and the mark is
+      // not the paywall lock: two different reasons a story will not open must
+      // not look like the same thing.
+      expect(find.byIcon(Icons.download_done), findsWidgets);
+      final marked = find.ancestor(
+        of: find.byIcon(Icons.download_done).first,
+        matching: find.byType(Stack),
+      );
+      expect(
+        find.descendant(of: marked, matching: find.byIcon(Icons.lock_outline)),
+        findsNothing,
+      );
       await t.tap(find.byKey(const Key('offline-download')));
       for (var i = 0; i < 20; i++) {
         await t.runAsync(

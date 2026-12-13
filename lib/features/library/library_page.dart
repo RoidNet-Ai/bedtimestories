@@ -369,20 +369,24 @@ class _BookCard extends StatelessWidget {
               fit: StackFit.expand,
               children: [
                 CoverArt(cover: story.cover, radius: 24, dimmed: locked),
+                // Two states can stop a parent opening a story and they mean
+                // different things: the lock is the paywall, this is "already
+                // on the device". The lock is a dark badge; this is a bare
+                // check on the picture, so they never read as the same kind of
+                // thing.
                 if (offline && !locked)
                   PositionedDirectional(
-                    bottom: 10,
-                    start: 10,
+                    bottom: 8,
+                    start: 8,
                     child: Semantics(
-                      label: 'جاهزة بلا إنترنت',
-                      child: CircleAvatar(
-                        radius: 12,
-                        backgroundColor: Colors.black.withValues(alpha: 0.4),
-                        child: const Icon(
-                          Icons.download_done,
-                          size: 13,
-                          color: Colors.white,
-                        ),
+                      label: context.tr('offlineReadyMark'),
+                      child: Icon(
+                        Icons.download_done,
+                        size: 17,
+                        color: Colors.white,
+                        shadows: const [
+                          Shadow(color: Colors.black54, blurRadius: 6),
+                        ],
                       ),
                     ),
                   ),
@@ -405,7 +409,7 @@ class _BookCard extends StatelessWidget {
                     top: 10,
                     end: 10,
                     child: Semantics(
-                      label: 'مقفل',
+                      label: context.tr('lockedTag'),
                       child: CircleAvatar(
                         radius: 16,
                         backgroundColor: Colors.black.withValues(alpha: 0.45),

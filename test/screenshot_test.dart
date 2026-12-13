@@ -181,7 +181,10 @@ void main() {
     await expectLater(find.byType(MaterialApp),
         matchesGoldenFile('screenshots/ar/library.png'));
 
-    final story = stories.first;
+    // A story the shelf does not lock. Opening a premium story directly would
+    // produce a frame set that contradicts itself: locked on the shelf, being
+    // read in the reader.
+    final story = stories.firstWhere((s) => s.free);
     await t.pumpWidget(wrap(ReaderPage(args: ReaderArgs(story: story))));
     await _settle(t);
     await expectLater(find.byType(MaterialApp),
