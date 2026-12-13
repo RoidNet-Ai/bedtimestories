@@ -47,6 +47,25 @@ class HomePage extends ConsumerWidget {
                 kicker: context.tr('homeKicker'),
               ),
             ),
+            // A shelf nobody can find is a feature that does not exist, and
+            // one at the very bottom of six shelves is barely findable, so the
+            // kept stories get a way in at the top.
+            if (favoriteIds.isNotEmpty)
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(24, 0, 24, 4),
+                  child: Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: TextButton.icon(
+                      onPressed: () => context.go('/library?favorites=1'),
+                      icon: const Icon(Icons.favorite, size: 18),
+                      label: Text(context.tr('favoritesLink', {
+                        'n': '${favoriteIds.length}',
+                      })),
+                    ),
+                  ),
+                ),
+              ),
             // The shelves are the real lengths in the bank, shortest first, so
             // the question above them is answered by the clips themselves.
             for (final minutes in (all.map((s) => s.lengthMinutes).toSet()
@@ -71,24 +90,9 @@ class HomePage extends ConsumerWidget {
             SliverToBoxAdapter(
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(24, 4, 24, 32),
-                child: Column(
-                  children: [
-                    // A shelf nobody can find is a feature that does not exist,
-                    // so the kept stories get a way in from tonight's screen.
-                    if (favoriteIds.isNotEmpty)
-                      TextButton.icon(
-                        onPressed: () =>
-                            context.go('/library?favorites=1'),
-                        icon: const Icon(Icons.favorite, size: 18),
-                        label: Text(context.tr('favoritesLink', {
-                          'n': '${favoriteIds.length}',
-                        })),
-                      ),
-                    TextButton(
-                      onPressed: () => context.go('/library'),
-                      child: Text(context.tr('libraryLink')),
-                    ),
-                  ],
+                child: TextButton(
+                  onPressed: () => context.go('/library'),
+                  child: Text(context.tr('libraryLink')),
                 ),
               ),
             ),

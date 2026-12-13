@@ -137,8 +137,8 @@ void main() {
 
     // The way in is on tonight's screen, below the shelves.
     final link = find.textContaining('المفضلة (');
-    await t.scrollUntilVisible(link, 300,
-        scrollable: find.byType(Scrollable).first);
+    // Visible without scrolling: a link under six shelves is a link nobody
+    // finds.
     expect(link, findsOneWidget, reason: 'home offers no way to the shelf');
     await t.tap(link);
     await t.pump(const Duration(seconds: 1));
