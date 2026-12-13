@@ -43,17 +43,18 @@ void main() {
     }
   });
 
-  test('the bundled set is exactly the twenty shortest stories', () {
-    // The rule, not a number of files: a parent should have a real library
-    // before anything is downloaded, and the cheapest twenty to bundle are the
-    // twenty shortest. If a story is added or a clip is re-measured, this test
-    // says which way the starter set should move.
+  test('the bundled set is exactly the eight shortest stories', () {
+    // The rule, not a number of files: the bundled set is the N shortest by
+    // measured length, and N is eight because eight stories cover the offline
+    // case (a flight, a car, a night with no wifi) at a fifth of the download
+    // twenty cost. If a story is added or a clip is re-measured, this test says
+    // which way the set should move.
     final lengths = jsonDecode(
         File('assets/stories/audio_lengths.json').readAsStringSync()) as Map;
     final seconds = (lengths['seconds'] as Map).cast<String, num>();
     final shortest = (seconds.keys.toList()
           ..sort((a, b) => seconds[a]!.compareTo(seconds[b]!)))
-        .take(20)
+        .take(8)
         .toSet();
     final bundled = Directory('assets/stories/audio')
         .listSync()
@@ -63,7 +64,7 @@ void main() {
         .map((n) => n.split('.').first.split('_').first)
         .toSet();
     expect(bundled, shortest,
-        reason: 'bundled but not among the twenty shortest: '
+        reason: 'bundled but not among the eight shortest: '
             '${bundled.difference(shortest)}; among the shortest but not '
             'bundled: ${shortest.difference(bundled)}');
   });

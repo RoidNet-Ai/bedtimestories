@@ -4,11 +4,12 @@ One file per story, named after the story id: `s01.m4a`, `s02.m4a`, …
 
 - Voice and style are fixed in `lib/core/config/narration_config.dart`
   (voice: Sulafat, one warm storyteller for the whole catalogue).
-- Format: AAC, mono, 48 kbps, m4a container. It plays on both iOS and Android,
+- Format: AAC, mono, m4a container, byte-identical to the master in `narration/`.
+  Nothing here is re-encoded for size: audio quality is not traded. It plays on both iOS and Android,
   so one file serves both platforms and there is no Ogg twin to ship.
-- The **twenty shortest stories** are bundled here, so a parent has a real
+- The **eight shortest stories** are bundled here, so a parent has a real
   library before anything is downloaded. The rule is by measured length, not by
-  number: the twenty with the smallest `seconds` in `audio_lengths.json`. Every
+  number: the eight with the smallest `seconds` in `audio_lengths.json`. Every
   other story is fetched once, the first time it is opened, and kept in the
   app's cache; see `lib/core/audio/narration_source.dart`. Bundling all of them
   would add over 100 MB to the download, which is the wrong trade for the
