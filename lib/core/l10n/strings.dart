@@ -287,9 +287,9 @@ String arCountForm(int n) {
   if (n == 0) return 'zero';
   if (n == 1) return 'one';
   if (n == 2) return 'two';
+  // Only the number one itself is "one". 101 and 102 are in the last bucket,
+  // where the noun is a plain singular with no واحدة after it.
   final tens = n % 100;
-  if (tens == 1) return 'one';
-  if (tens == 2) return 'two';
   if (tens >= 3 && tens <= 10) return 'few';
   if (tens >= 11 && tens <= 99) return 'many';
   return 'other';

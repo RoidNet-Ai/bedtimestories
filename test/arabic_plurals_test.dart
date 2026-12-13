@@ -14,7 +14,9 @@ void main() {
     expect(arCountForm(11), 'many');
     expect(arCountForm(99), 'many');
     expect(arCountForm(100), 'other');
-    expect(arCountForm(101), 'one');
+    expect(arCountForm(100), 'other');
+    expect(arCountForm(101), 'other');
+    expect(arCountForm(102), 'other');
     expect(arCountForm(103), 'few');
     expect(arCountForm(111), 'many');
   });
@@ -30,6 +32,12 @@ void main() {
     expect(ctx.tn('readCount', 11), contains('حكاية'));
     expect(ctx.tn('readCount', 11), isNot(contains('حكايات')));
     expect(ctx.tn('readCount', 100), contains('حكاية'));
+    // 101 takes the last bucket: a plain singular, never واحدة.
+    expect(ctx.tn('readCount', 101), contains('حكاية'));
+    expect(ctx.tn('readCount', 101), isNot(contains('واحدة')));
+    expect(ctx.tn('readCount', 103), contains('حكايات'));
+    expect(ctx.tn('readCount', 111), contains('حكاية'));
+    expect(ctx.tn('readCount', 111), isNot(contains('حكايات')));
     expect(ctx.tn('readCount', 0), contains('بعد'));
 
     expect(ctx.tn('minutesShort', 1), contains('دقيقة'));
