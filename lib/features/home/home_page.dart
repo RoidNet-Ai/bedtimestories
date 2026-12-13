@@ -33,6 +33,7 @@ class HomePage extends ConsumerWidget {
     final bank = ref.watch(storyBankProvider);
     final dark = Theme.of(context).brightness == Brightness.dark;
     final readIds = ref.watch(storiesProvider).readIds;
+    final favoriteIds = ref.watch(storiesProvider).favoriteIds;
     final billing = ref.watch(billingProvider);
     return Scaffold(
       body: bank.when(
@@ -70,9 +71,24 @@ class HomePage extends ConsumerWidget {
             SliverToBoxAdapter(
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(24, 4, 24, 32),
-                child: TextButton(
-                  onPressed: () => context.go('/library'),
-                  child: Text(context.tr('libraryLink')),
+                child: Column(
+                  children: [
+                    // A shelf nobody can find is a feature that does not exist,
+                    // so the kept stories get a way in from tonight's screen.
+                    if (favoriteIds.isNotEmpty)
+                      TextButton.icon(
+                        onPressed: () =>
+                            context.go('/library?favorites=1'),
+                        icon: const Icon(Icons.favorite, size: 18),
+                        label: Text(context.tr('favoritesLink', {
+                          'n': '${favoriteIds.length}',
+                        })),
+                      ),
+                    TextButton(
+                      onPressed: () => context.go('/library'),
+                      child: Text(context.tr('libraryLink')),
+                    ),
+                  ],
                 ),
               ),
             ),

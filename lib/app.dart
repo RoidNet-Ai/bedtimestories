@@ -26,7 +26,11 @@ GoRouter createRouter() => GoRouter(
           GoRoute(path: '/home', builder: (_, _) => const HomePage()),
         ]),
         StatefulShellBranch(routes: [
-          GoRoute(path: '/library', builder: (_, _) => const LibraryPage()),
+          GoRoute(
+              path: '/library',
+              builder: (_, state) => LibraryPage(
+                  initialFavoritesOnly:
+                      state.uri.queryParameters['favorites'] == '1')),
         ]),
         StatefulShellBranch(routes: [
           GoRoute(path: '/settings', builder: (_, _) => const SettingsPage()),

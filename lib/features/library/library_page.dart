@@ -14,7 +14,10 @@ import '../reader/reader_page.dart';
 /// The whole shelf: picture-book covers in a grid, the Arabic title and the
 /// length under each one.
 class LibraryPage extends ConsumerStatefulWidget {
-  const LibraryPage({super.key});
+  const LibraryPage({super.key, this.initialFavoritesOnly = false});
+
+  /// Home can send a parent straight to the shelf of stories they kept.
+  final bool initialFavoritesOnly;
 
   @override
   ConsumerState<LibraryPage> createState() => _LibraryPageState();
@@ -23,7 +26,7 @@ class LibraryPage extends ConsumerStatefulWidget {
 class _LibraryPageState extends ConsumerState<LibraryPage> {
   /// The shelf shows everything until a parent asks for the stories their
   /// child asks for again. One heart in the bar, no extra screen.
-  bool _favoritesOnly = false;
+  late bool _favoritesOnly = widget.initialFavoritesOnly;
 
   @override
   Widget build(BuildContext context) {

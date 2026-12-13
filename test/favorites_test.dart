@@ -128,6 +128,28 @@ void main() {
         reason: 'the all-stories subtitle is still on the favorites shelf');
   });
 
+  testWidgets('home leads to the favorites shelf, so the heart is not a dead '
+      'promise', (t) async {
+    final container = await _app(t,
+        '{"onboarded":true,"disclaimerAccepted":true,"localeCode":"ar",'
+        '"favoriteIds":["s02"]}');
+    expect(container.read(storiesProvider).favoriteIds, ['s02']);
+
+    // The way in is on tonight's screen, below the shelves.
+    final link = find.textContaining('المفضلة (');
+    await t.scrollUntilVisible(link, 300,
+        scrollable: find.byType(Scrollable).first);
+    expect(link, findsOneWidget, reason: 'home offers no way to the shelf');
+    await t.tap(link);
+    await t.pump(const Duration(seconds: 1));
+    await t.pump(const Duration(seconds: 1));
+
+    expect(find.text('المفضلة فقط'), findsOneWidget,
+        reason: 'tapping the link did not land on the favorites shelf');
+    final kept = _bank().firstWhere((s) => s.id == 's02');
+    expect(find.text(kept.titleAr), findsOneWidget);
+  });
+
   testWidgets('an empty favorites shelf explains itself', (t) async {
     await _app(t,
         '{"onboarded":true,"disclaimerAccepted":true,"localeCode":"ar"}');

@@ -13,6 +13,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # The shelf states the length of each clip, and those numbers are read
+      # from the audio rather than typed. Regenerate here and fail if the
+      # committed manifest no longer matches the files: a clip swapped for a
+      # longer one would otherwise keep its old number forever.
+      - name: Check the narration length manifest
+        run: |
+          python3 scripts/audio_lengths.py
+          git diff --exit-code -- assets/stories/audio_lengths.json
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
