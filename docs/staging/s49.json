@@ -7,35 +7,41 @@
     "كلّ صباح، كان عصفور صغير يجيء إلى نافذة المطبخ، ويقف على الحافة، ويقرع الزجاج بمنقاره: طَقّ، طَقّ.",
     "قال آدم: «هو يريد أن يدخل». ففتح النافذة على آخِرِها. فطار العصفور، وذهب إلى شجرة التين، وبقي هناك.",
     "فأغلق آدم النافذة. فرجع العصفور، ووقف في المكان نفسه، وقرع الزجاج من جديد: طَقّ، طَقّ.",
-    "قال آدم: «إذًا هو يريدني أن أبتعد». فأرخى الستارة، وجلس في الظلّ، وانتظر.",
+    "قال آدم: «إذًا هو يريدني أن أبتعد». فأرخى الستارة، وجلس في الظلّ على الكرسي، وانتظر.",
     "وبقي الطَّقّ. فرفع آدم رأسه، ونظر إلى الزجاج، فرأى شيئًا لم يره قبل: عصفورًا آخر في الزجاج، يشبه عصفوره، ويقرع بدوره.",
     "نادى آدم جدّته. نظرت جدّته إلى الزجاج، وقالت: «هو يرى صورته، ويظنّها عصفورًا آخر يريد مكانه».",
     "فكّر آدم قليلًا. لم يفتح النافذة، ولم يطرد العصفور. أخذ قطعة قماش حمراء بمربّعات بيضاء، وألصقها على الزجاج من الداخل.",
-    "فاختفى العصفور الذي في الزجاج. ووقف عصفوره على الحافة، ونظر، فلم يجد أحدًا يقاتله. ثم قرع مرّة واحدة خفيفة، وطار. وقال آدم: «لم يكن يقاتلني. كان يقاتل نفسه»."
+    "فاختفى العصفور الذي في الزجاج. ووقف عصفوره على الحافة، ونظر، فلم يجد أحدًا يقاتله. ثم قرع مرّة واحدة خفيفة، وطار. وقال آدم: «لم يكن يقاتلني. كان يقاتل نفسه».",
+    "وفي صباح اليوم التالي، جاء العصفور مرّة أخرى، ووقف على الحافة، ونظر إلى القماش الأحمر، ثم قرع الزجاج قرعة واحدة خفيفة، كأنّه يقول: صباح الخير.",
+    "ففتح آدم النافذة قليلًا، ووضع على الحافة فتات خبز. فأكل العصفور، وبقي هناك حتى طلعت الشمس على السطح. وقالت جدّته: «هكذا. صديقك يحتاج مكانًا، لا معركة»."
   ],
   "pagesEn": [
     "Every morning a small bird came to the kitchen window, stood on the sill, and tapped the glass with its beak: tap, tap.",
     "Adam said, \"He wants to come in.\" So he opened the window wide. The bird flew off to the fig tree and stayed there.",
     "Adam closed the window. The bird came back, stood in the same place, and tapped the glass again: tap, tap.",
-    "Adam said, \"Then he wants me to go away.\" He drew the curtain and sat in the shade to wait.",
+    "Adam said, \"Then he wants me to go away.\" He drew the curtain and sat in the shade on the chair to wait.",
     "But the tapping went on. Adam looked up at the glass and saw something he had not seen before: another bird in the glass, just like his bird, tapping too.",
     "Adam called his grandmother. She looked at the glass and said, \"He is seeing his own reflection, and taking it for another bird who wants his place.\"",
     "Adam thought for a moment. He did not open the window and he did not shoo the bird away. He took a red cloth with white squares and taped it over the glass from the inside.",
-    "The bird in the glass disappeared. His bird stood on the sill, looked, and found no one fighting him. Then he tapped once, softly, and flew away. Adam said, \"He was not fighting me. He was fighting himself.\""
+    "The bird in the glass disappeared. His bird stood on the sill, looked, and found no one fighting him. Then he tapped once, softly, and flew away. Adam said, \"He was not fighting me. He was fighting himself.\"",
+    "The next morning the bird came again, stood on the sill, looked at the red cloth, and tapped the glass once, softly, as if to say good morning.",
+    "Adam opened the window a little and put bread crumbs on the sill. The bird ate, and stayed until the sun reached the roof. His grandmother said, \"There. Your friend needed a place, not a fight.\""
   ],
   "promptsAr": [
     "اسأل طفلك: ماذا كان العصفور يقرع، النافذة أم صورته؟",
     "اسأل طفلك: ما الشيء الذي ألصقه آدم على الزجاج؟",
-    "اسأل طفلك: هل رأيت يومًا طائرًا يردّد حركة طائر آخر على زجاج؟"
+    "اسأل طفلك: هل رأيت يومًا طائرًا يردّد حركة طائر آخر على زجاج؟",
+    "اسأل طفلك: ماذا وضع آدم على الحافة في الصباح؟"
   ],
   "promptsEn": [
     "Ask your child: what was the bird tapping, the window or its own picture?",
     "Ask your child: what did Adam tape over the glass?",
-    "Ask your child: have you ever seen a bird answering another bird on a window?"
+    "Ask your child: have you ever seen a bird answering another bird on a window?",
+    "Ask your child: what did Adam put on the sill in the morning?"
   ],
   "ageBand": "3-5",
   "theme": "kindness",
-  "moralAr": "أحيانًا لا نحتاج أن نفتح الباب ولا أن نطرد أحدًا، بل أن نُزيل ما يجعله يقاتل نفسه.",
+  "moralAr": "أحيانًا لا نحتاج أن نفتح الباب أو نطرد أحدًا، بل أن نُزيل ما يجعله يقاتل نفسه.",
   "moralEn": "Sometimes the help someone needs is not an open door or a push away, but taking down the thing that makes them fight themselves.",
   "free": false,
   "art": {
