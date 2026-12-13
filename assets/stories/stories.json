@@ -110,6 +110,12 @@
           "assets/stories/scenes/s03_1.webp",
           "assets/stories/scenes/s03_2.webp",
           "assets/stories/scenes/s03_3.webp"
+        ],
+        "moon": [
+          "crescent",
+          "none",
+          "crescent",
+          "crescent"
         ]
       },
       "ageBand": "3-5",
