@@ -1,0 +1,61 @@
+{
+  "id": "s56",
+  "writingTargetMinutes": 5,
+  "titleAr": "ظلّ الشجرة",
+  "titleEn": "The Shade of the Tree",
+  "pages": [
+    "في حوش المدرسة شجرة توت واحدة، تحتها ظلٌّ صغير، والشمس فوق الحوش من كلّ جهة. في الاستراحة، كان كلّ الأولاد يجرون إلى ذلك الظلّ.",
+    "جرى سامر أوّل واحد، وجلس على الحجر تحت الشجرة، ومدّ ساقيه، وقال: «هذا مكاني اليوم، أنا وصلتُ قبلكم.»",
+    "جاءت ليلى ووقفت في الشمس عند حافّة الظلّ، وقالت: «أعطني قليلًا من الظلّ، أرجوك.» فنظر سامر إلى الأرض وقال: «الظلّ صغير، ولا يكفي اثنين.»",
+    "فبقيت ليلى واقفة في الشمس، وسامر جالسًا وحده، يمسح العرق عن جبهته، ويقول في نفسه إنّ الظلّ لا يكفي.",
+    "ثمّ جاءت المعلّمة، ووقفت في الشمس أمامهم، وقالت: «الظلّ لا يقلّ إذا قسمته، لكنّه يبرد أكثر، وذاك أفضل له.»",
+    "فنظر سامر إليها، ثمّ نظر إلى ليلى واقفة في الشمس، فزحزح نفسه عن الحجر قليلًا، وقال: «اجلسي، هناك مكان.»",
+    "فجلست ليلى، وتلامس ظهرهما، ووجد سامر أنّ الظلّ ما زال باردًا كما كان، بل صار أحسن.",
+    "ثمّ جاء يوسف، فزحزح سامر نفسه أكثر، وجلس يوسف على طرف الحجر. ثمّ جاءت هند، فزحزح الثلاثة أنفسهم جميعًا.",
+    "فصار في الظلّ أربعة، وسامر في الوسط، والشمس في الخارج وحدها. فضحك سامر وقال: «الظلّ يكبر كلّما ضاق بنا.»",
+    "وفي البيت سألته أمّه: «لماذا أنت مسرور اليوم؟» فقال: «لأنّ ظلّي كان صغيرًا، ثمّ صار فيه أربعة، ولم ينقص منه شيء.»",
+    "ونام سامر وهو يفكّر في الحجر الصغير، وفي الأربعة الذين جلسوا عليه، وفي الشمس التي بقيت خارجًا وحدها."
+  ],
+  "pagesEn": [
+    "In the school yard there was one mulberry tree with a small patch of shade under it, and the sun over the whole yard on every side. At break time all the children ran to that shade.",
+    "Samir ran first, sat on the stone under the tree, stretched out his legs, and said, \"This is my place today. I got here before you.\"",
+    "Layla came and stood in the sun at the edge of the shade and said, \"Give me a little of the shade, please.\" Samir looked at the ground and said, \"The shade is small. It is not enough for two.\"",
+    "So Layla stayed standing in the sun, and Samir sat alone, wiping the sweat from his forehead and telling himself the shade was not enough.",
+    "Then the teacher came and stood in the sun in front of them and said, \"Shade does not get smaller when you divide it. It gets cooler, and that is better for it.\"",
+    "Samir looked at her, then at Layla standing in the sun, and he moved himself a little along the stone and said, \"Sit. There is room.\"",
+    "So Layla sat, their backs touched, and Samir found the shade as cool as before, or cooler.",
+    "Then Yusuf came, and Samir moved along further and Yusuf sat on the edge of the stone. Then Hind came, and all three of them moved together.",
+    "So there were four in the shade, Samir in the middle, and the sun outside on its own. Samir laughed and said, \"The shade grows every time it gets tight for us.\"",
+    "At home his mother asked him, \"Why are you happy today?\" He said, \"Because my shade was small, and then there were four in it, and nothing was missing from it.\"",
+    "Samir fell asleep thinking about the small stone, and the four who sat on it, and the sun that stayed outside on its own."
+  ],
+  "promptsAr": [
+    "اسأل طفلك: لماذا لم يرد سامر أن يجلس أحد معه في الظلّ؟",
+    "اسأل طفلك: ماذا قالت المعلّمة عن الظلّ حين يُقسم؟",
+    "اسأل طفلك: هل جرّبت يومًا أن تقسم شيئًا صغيرًا فأصبح أحسن؟"
+  ],
+  "promptsEn": [
+    "Ask your child: why did Samir not want anyone to sit in the shade with him?",
+    "Ask your child: what did the teacher say about shade when it is divided?",
+    "Ask your child: have you ever shared something small and found it better?"
+  ],
+  "ageBand": "5-7",
+  "theme": "sharing",
+  "moralAr": "الظلّ لا يقلّ إذا قسمته، لكنّه يبرد أكثر.",
+  "moralEn": "Shade does not get smaller when you divide it. It gets cooler.",
+  "free": false,
+  "art": {
+    "cover": "assets/stories/covers/s56.webp",
+    "scenes": [
+      "assets/stories/scenes/s56_1.webp",
+      "assets/stories/scenes/s56_2.webp",
+      "assets/stories/scenes/s56_3.webp"
+    ],
+    "moon": [
+      "none",
+      "none",
+      "none",
+      "none"
+    ]
+  }
+}
