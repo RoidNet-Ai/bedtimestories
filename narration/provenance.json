@@ -1,0 +1,720 @@
+{
+ "clips": {
+  "s01": {
+   "engine": "unrecorded",
+   "measured": {
+    "energy_below_150hz": 0.001,
+    "frames_above_165hz": 0.962,
+    "median_f0_hz": 216.2
+   },
+   "measured_on": "2026-12-13",
+   "note": "ingested before provenance existed; voice and engine never recorded",
+   "voice": "unrecorded"
+  },
+  "s02": {
+   "engine": "unrecorded",
+   "measured": {
+    "energy_below_150hz": 0.001,
+    "frames_above_165hz": 0.964,
+    "median_f0_hz": 205.1
+   },
+   "measured_on": "2026-12-13",
+   "note": "ingested before provenance existed; voice and engine never recorded",
+   "voice": "unrecorded"
+  },
+  "s03": {
+   "engine": "unrecorded",
+   "measured": {
+    "energy_below_150hz": 0.001,
+    "frames_above_165hz": 0.965,
+    "median_f0_hz": 210.5
+   },
+   "measured_on": "2026-12-13",
+   "note": "ingested before provenance existed; voice and engine never recorded",
+   "voice": "unrecorded"
+  },
+  "s04": {
+   "engine": "unrecorded",
+   "measured": {
+    "energy_below_150hz": 0.001,
+    "frames_above_165hz": 0.96,
+    "median_f0_hz": 210.5
+   },
+   "measured_on": "2026-12-13",
+   "note": "ingested before provenance existed; voice and engine never recorded",
+   "voice": "unrecorded"
+  },
+  "s05": {
+   "engine": "unrecorded",
+   "measured": {
+    "energy_below_150hz": 0.001,
+    "frames_above_165hz": 0.921,
+    "median_f0_hz": 216.2
+   },
+   "measured_on": "2026-12-13",
+   "note": "ingested before provenance existed; voice and engine never recorded",
+   "voice": "unrecorded"
+  },
+  "s06": {
+   "engine": "unrecorded",
+   "measured": {
+    "energy_below_150hz": 0.001,
+    "frames_above_165hz": 0.956,
+    "median_f0_hz": 216.2
+   },
+   "measured_on": "2026-12-13",
+   "note": "ingested before provenance existed; voice and engine never recorded",
+   "voice": "unrecorded"
+  },
+  "s07": {
+   "engine": "unrecorded",
+   "measured": {
+    "energy_below_150hz": 0.001,
+    "frames_above_165hz": 0.915,
+    "median_f0_hz": 210.5
+   },
+   "measured_on": "2026-12-13",
+   "note": "ingested before provenance existed; voice and engine never recorded",
+   "voice": "unrecorded"
+  },
+  "s08": {
+   "engine": "unrecorded",
+   "measured": {
+    "energy_below_150hz": 0.001,
+    "frames_above_165hz": 0.941,
+    "median_f0_hz": 216.2
+   },
+   "measured_on": "2026-12-13",
+   "note": "ingested before provenance existed; voice and engine never recorded",
+   "voice": "unrecorded"
+  },
+  "s09": {
+   "engine": "unrecorded",
+   "measured": {
+    "energy_below_150hz": 0.001,
+    "frames_above_165hz": 0.986,
+    "median_f0_hz": 222.2
+   },
+   "measured_on": "2026-12-13",
+   "note": "ingested before provenance existed; voice and engine never recorded",
+   "voice": "unrecorded"
+  },
+  "s10": {
+   "engine": "unrecorded",
+   "measured": {
+    "energy_below_150hz": 0.001,
+    "frames_above_165hz": 0.956,
+    "median_f0_hz": 222.2
+   },
+   "measured_on": "2026-12-13",
+   "note": "ingested before provenance existed; voice and engine never recorded",
+   "voice": "unrecorded"
+  },
+  "s11": {
+   "engine": "unrecorded",
+   "measured": {
+    "energy_below_150hz": 0.001,
+    "frames_above_165hz": 0.967,
+    "median_f0_hz": 222.2
+   },
+   "measured_on": "2026-12-13",
+   "note": "ingested before provenance existed; voice and engine never recorded",
+   "voice": "unrecorded"
+  },
+  "s12": {
+   "engine": "unrecorded",
+   "measured": {
+    "energy_below_150hz": 0.001,
+    "frames_above_165hz": 0.958,
+    "median_f0_hz": 216.2
+   },
+   "measured_on": "2026-12-13",
+   "note": "ingested before provenance existed; voice and engine never recorded",
+   "voice": "unrecorded"
+  },
+  "s13": {
+   "engine": "unrecorded",
+   "measured": {
+    "energy_below_150hz": 0.001,
+    "frames_above_165hz": 0.927,
+    "median_f0_hz": 222.2
+   },
+   "measured_on": "2026-12-13",
+   "note": "ingested before provenance existed; voice and engine never recorded",
+   "voice": "unrecorded"
+  },
+  "s14": {
+   "engine": "unrecorded",
+   "measured": {
+    "energy_below_150hz": 0.001,
+    "frames_above_165hz": 0.97,
+    "median_f0_hz": 222.2
+   },
+   "measured_on": "2026-12-13",
+   "note": "ingested before provenance existed; voice and engine never recorded",
+   "voice": "unrecorded"
+  },
+  "s15": {
+   "engine": "unrecorded",
+   "measured": {
+    "energy_below_150hz": 0.001,
+    "frames_above_165hz": 0.951,
+    "median_f0_hz": 210.5
+   },
+   "measured_on": "2026-12-13",
+   "note": "ingested before provenance existed; voice and engine never recorded",
+   "voice": "unrecorded"
+  },
+  "s16": {
+   "engine": "unrecorded",
+   "measured": {
+    "energy_below_150hz": 0.001,
+    "frames_above_165hz": 0.955,
+    "median_f0_hz": 216.2
+   },
+   "measured_on": "2026-12-13",
+   "note": "ingested before provenance existed; voice and engine never recorded",
+   "voice": "unrecorded"
+  },
+  "s17": {
+   "engine": "unrecorded",
+   "measured": {
+    "energy_below_150hz": 0.001,
+    "frames_above_165hz": 0.959,
+    "median_f0_hz": 205.1
+   },
+   "measured_on": "2026-12-13",
+   "note": "ingested before provenance existed; voice and engine never recorded",
+   "voice": "unrecorded"
+  },
+  "s18": {
+   "engine": "unrecorded",
+   "measured": {
+    "energy_below_150hz": 0.001,
+    "frames_above_165hz": 0.983,
+    "median_f0_hz": 222.2
+   },
+   "measured_on": "2026-12-13",
+   "note": "ingested before provenance existed; voice and engine never recorded",
+   "voice": "unrecorded"
+  },
+  "s19": {
+   "engine": "unrecorded",
+   "measured": {
+    "energy_below_150hz": 0.001,
+    "frames_above_165hz": 0.939,
+    "median_f0_hz": 210.5
+   },
+   "measured_on": "2026-12-13",
+   "note": "ingested before provenance existed; voice and engine never recorded",
+   "voice": "unrecorded"
+  },
+  "s20": {
+   "engine": "unrecorded",
+   "measured": {
+    "energy_below_150hz": 0.001,
+    "frames_above_165hz": 0.981,
+    "median_f0_hz": 228.6
+   },
+   "measured_on": "2026-12-13",
+   "note": "ingested before provenance existed; voice and engine never recorded",
+   "voice": "unrecorded"
+  },
+  "s21": {
+   "engine": "unrecorded",
+   "measured": {
+    "energy_below_150hz": 0.001,
+    "frames_above_165hz": 0.954,
+    "median_f0_hz": 216.2
+   },
+   "measured_on": "2026-12-13",
+   "note": "ingested before provenance existed; voice and engine never recorded",
+   "voice": "unrecorded"
+  },
+  "s22": {
+   "engine": "unrecorded",
+   "measured": {
+    "energy_below_150hz": 0.001,
+    "frames_above_165hz": 0.966,
+    "median_f0_hz": 228.6
+   },
+   "measured_on": "2026-12-13",
+   "note": "ingested before provenance existed; voice and engine never recorded",
+   "voice": "unrecorded"
+  },
+  "s23": {
+   "engine": "unrecorded",
+   "measured": {
+    "energy_below_150hz": 0.001,
+    "frames_above_165hz": 0.96,
+    "median_f0_hz": 228.6
+   },
+   "measured_on": "2026-12-13",
+   "note": "ingested before provenance existed; voice and engine never recorded",
+   "voice": "unrecorded"
+  },
+  "s24": {
+   "engine": "unrecorded",
+   "measured": {
+    "energy_below_150hz": 0.001,
+    "frames_above_165hz": 0.951,
+    "median_f0_hz": 216.2
+   },
+   "measured_on": "2026-12-13",
+   "note": "ingested before provenance existed; voice and engine never recorded",
+   "voice": "unrecorded"
+  },
+  "s25": {
+   "engine": "unrecorded",
+   "measured": {
+    "energy_below_150hz": 0.001,
+    "frames_above_165hz": 0.932,
+    "median_f0_hz": 210.5
+   },
+   "measured_on": "2026-12-13",
+   "note": "ingested before provenance existed; voice and engine never recorded",
+   "voice": "unrecorded"
+  },
+  "s26": {
+   "engine": "unrecorded",
+   "measured": {
+    "energy_below_150hz": 0.001,
+    "frames_above_165hz": 0.954,
+    "median_f0_hz": 216.2
+   },
+   "measured_on": "2026-12-13",
+   "note": "ingested before provenance existed; voice and engine never recorded",
+   "voice": "unrecorded"
+  },
+  "s27": {
+   "engine": "unrecorded",
+   "measured": {
+    "energy_below_150hz": 0.0,
+    "frames_above_165hz": 0.984,
+    "median_f0_hz": 235.3
+   },
+   "measured_on": "2026-12-13",
+   "note": "ingested before provenance existed; voice and engine never recorded",
+   "voice": "unrecorded"
+  },
+  "s28": {
+   "engine": "unrecorded",
+   "measured": {
+    "energy_below_150hz": 0.001,
+    "frames_above_165hz": 0.955,
+    "median_f0_hz": 216.2
+   },
+   "measured_on": "2026-12-13",
+   "note": "ingested before provenance existed; voice and engine never recorded",
+   "voice": "unrecorded"
+  },
+  "s29": {
+   "engine": "unrecorded",
+   "measured": {
+    "energy_below_150hz": 0.001,
+    "frames_above_165hz": 0.978,
+    "median_f0_hz": 216.2
+   },
+   "measured_on": "2026-12-13",
+   "note": "ingested before provenance existed; voice and engine never recorded",
+   "voice": "unrecorded"
+  },
+  "s30": {
+   "engine": "unrecorded",
+   "measured": {
+    "energy_below_150hz": 0.001,
+    "frames_above_165hz": 0.942,
+    "median_f0_hz": 222.2
+   },
+   "measured_on": "2026-12-13",
+   "note": "ingested before provenance existed; voice and engine never recorded",
+   "voice": "unrecorded"
+  },
+  "s31": {
+   "engine": "unrecorded",
+   "measured": {
+    "energy_below_150hz": 0.001,
+    "frames_above_165hz": 0.965,
+    "median_f0_hz": 222.2
+   },
+   "measured_on": "2026-12-13",
+   "note": "ingested before provenance existed; voice and engine never recorded",
+   "voice": "unrecorded"
+  },
+  "s32": {
+   "engine": "unrecorded",
+   "measured": {
+    "energy_below_150hz": 0.001,
+    "frames_above_165hz": 0.948,
+    "median_f0_hz": 210.5
+   },
+   "measured_on": "2026-12-13",
+   "note": "ingested before provenance existed; voice and engine never recorded",
+   "voice": "unrecorded"
+  },
+  "s33": {
+   "engine": "unrecorded",
+   "measured": {
+    "energy_below_150hz": 0.001,
+    "frames_above_165hz": 0.938,
+    "median_f0_hz": 210.5
+   },
+   "measured_on": "2026-12-13",
+   "note": "ingested before provenance existed; voice and engine never recorded",
+   "voice": "unrecorded"
+  },
+  "s34": {
+   "engine": "unrecorded",
+   "measured": {
+    "energy_below_150hz": 0.001,
+    "frames_above_165hz": 0.93,
+    "median_f0_hz": 210.5
+   },
+   "measured_on": "2026-12-13",
+   "note": "ingested before provenance existed; voice and engine never recorded",
+   "voice": "unrecorded"
+  },
+  "s35": {
+   "engine": "unrecorded",
+   "measured": {
+    "energy_below_150hz": 0.001,
+    "frames_above_165hz": 0.933,
+    "median_f0_hz": 210.5
+   },
+   "measured_on": "2026-12-13",
+   "note": "ingested before provenance existed; voice and engine never recorded",
+   "voice": "unrecorded"
+  },
+  "s36": {
+   "engine": "unrecorded",
+   "measured": {
+    "energy_below_150hz": 0.001,
+    "frames_above_165hz": 0.943,
+    "median_f0_hz": 235.3
+   },
+   "measured_on": "2026-12-13",
+   "note": "ingested before provenance existed; voice and engine never recorded",
+   "voice": "unrecorded"
+  },
+  "s37": {
+   "engine": "unrecorded",
+   "measured": {
+    "energy_below_150hz": 0.001,
+    "frames_above_165hz": 0.963,
+    "median_f0_hz": 228.6
+   },
+   "measured_on": "2026-12-13",
+   "note": "ingested before provenance existed; voice and engine never recorded",
+   "voice": "unrecorded"
+  },
+  "s38": {
+   "engine": "unrecorded",
+   "measured": {
+    "energy_below_150hz": 0.001,
+    "frames_above_165hz": 0.948,
+    "median_f0_hz": 242.4
+   },
+   "measured_on": "2026-12-13",
+   "note": "ingested before provenance existed; voice and engine never recorded",
+   "voice": "unrecorded"
+  },
+  "s39": {
+   "engine": "unrecorded",
+   "measured": {
+    "energy_below_150hz": 0.001,
+    "frames_above_165hz": 0.966,
+    "median_f0_hz": 228.6
+   },
+   "measured_on": "2026-12-13",
+   "note": "ingested before provenance existed; voice and engine never recorded",
+   "voice": "unrecorded"
+  },
+  "s40": {
+   "engine": "unrecorded",
+   "measured": {
+    "energy_below_150hz": 0.001,
+    "frames_above_165hz": 0.969,
+    "median_f0_hz": 205.1
+   },
+   "measured_on": "2026-12-13",
+   "note": "ingested before provenance existed; voice and engine never recorded ; measured on the longest part of a multi-part render",
+   "voice": "unrecorded"
+  },
+  "s41": {
+   "engine": "unrecorded",
+   "measured": {
+    "energy_below_150hz": 0.001,
+    "frames_above_165hz": 0.971,
+    "median_f0_hz": 216.2
+   },
+   "measured_on": "2026-12-13",
+   "note": "ingested before provenance existed; voice and engine never recorded",
+   "voice": "unrecorded"
+  },
+  "s42": {
+   "engine": "unrecorded",
+   "measured": {
+    "energy_below_150hz": 0.001,
+    "frames_above_165hz": 0.948,
+    "median_f0_hz": 216.2
+   },
+   "measured_on": "2026-12-13",
+   "note": "ingested before provenance existed; voice and engine never recorded ; measured on the longest part of a multi-part render",
+   "voice": "unrecorded"
+  },
+  "s43": {
+   "engine": "unrecorded",
+   "measured": {
+    "energy_below_150hz": 0.001,
+    "frames_above_165hz": 0.966,
+    "median_f0_hz": 222.2
+   },
+   "measured_on": "2026-12-13",
+   "note": "ingested before provenance existed; voice and engine never recorded",
+   "voice": "unrecorded"
+  },
+  "s44": {
+   "engine": "unrecorded",
+   "measured": {
+    "energy_below_150hz": 0.0,
+    "frames_above_165hz": 0.978,
+    "median_f0_hz": 228.6
+   },
+   "measured_on": "2026-12-13",
+   "note": "ingested before provenance existed; voice and engine never recorded",
+   "voice": "unrecorded"
+  },
+  "s45": {
+   "engine": "unrecorded",
+   "measured": {
+    "energy_below_150hz": 0.001,
+    "frames_above_165hz": 0.961,
+    "median_f0_hz": 200.0
+   },
+   "measured_on": "2026-12-13",
+   "note": "ingested before provenance existed; voice and engine never recorded ; measured on the longest part of a multi-part render",
+   "voice": "unrecorded"
+  },
+  "s46": {
+   "engine": "unrecorded",
+   "measured": {
+    "energy_below_150hz": 0.001,
+    "frames_above_165hz": 0.957,
+    "median_f0_hz": 235.3
+   },
+   "measured_on": "2026-12-13",
+   "note": "ingested before provenance existed; voice and engine never recorded",
+   "voice": "unrecorded"
+  },
+  "s47": {
+   "engine": "unrecorded",
+   "measured": {
+    "energy_below_150hz": 0.0,
+    "frames_above_165hz": 0.98,
+    "median_f0_hz": 228.6
+   },
+   "measured_on": "2026-12-13",
+   "note": "ingested before provenance existed; voice and engine never recorded ; measured on the longest part of a multi-part render",
+   "voice": "unrecorded"
+  },
+  "s48": {
+   "engine": "unrecorded",
+   "measured": {
+    "energy_below_150hz": 0.0,
+    "frames_above_165hz": 0.962,
+    "median_f0_hz": 222.2
+   },
+   "measured_on": "2026-12-13",
+   "note": "ingested before provenance existed; voice and engine never recorded",
+   "voice": "unrecorded"
+  },
+  "s49": {
+   "engine": "unrecorded",
+   "measured": {
+    "energy_below_150hz": 0.0,
+    "frames_above_165hz": 0.946,
+    "median_f0_hz": 216.2
+   },
+   "measured_on": "2026-12-13",
+   "note": "ingested before provenance existed; voice and engine never recorded",
+   "voice": "unrecorded"
+  },
+  "s50": {
+   "engine": "unrecorded",
+   "measured": {
+    "energy_below_150hz": 0.001,
+    "frames_above_165hz": 0.974,
+    "median_f0_hz": 205.1
+   },
+   "measured_on": "2026-12-13",
+   "note": "ingested before provenance existed; voice and engine never recorded",
+   "voice": "unrecorded"
+  },
+  "s51": {
+   "engine": "unrecorded",
+   "measured": {
+    "energy_below_150hz": 0.143,
+    "frames_above_165hz": 0.321,
+    "median_f0_hz": 140.4
+   },
+   "measured_on": "2026-12-13",
+   "note": "ingested before provenance existed; voice and engine never recorded",
+   "voice": "unrecorded"
+  },
+  "s52": {
+   "engine": "unrecorded",
+   "measured": {
+    "energy_below_150hz": 0.103,
+    "frames_above_165hz": 0.403,
+    "median_f0_hz": 148.1
+   },
+   "measured_on": "2026-12-13",
+   "note": "ingested before provenance existed; voice and engine never recorded",
+   "voice": "unrecorded"
+  },
+  "s53": {
+   "engine": "unrecorded",
+   "measured": {
+    "energy_below_150hz": 0.164,
+    "frames_above_165hz": 0.278,
+    "median_f0_hz": 128.0
+   },
+   "measured_on": "2026-12-13",
+   "note": "ingested before provenance existed; voice and engine never recorded",
+   "voice": "unrecorded"
+  },
+  "s54": {
+   "engine": "unrecorded",
+   "measured": {
+    "energy_below_150hz": 0.122,
+    "frames_above_165hz": 0.447,
+    "median_f0_hz": 156.9
+   },
+   "measured_on": "2026-12-13",
+   "note": "ingested before provenance existed; voice and engine never recorded",
+   "voice": "unrecorded"
+  },
+  "s55": {
+   "engine": "unrecorded",
+   "measured": {
+    "energy_below_150hz": 0.447,
+    "frames_above_165hz": 0.128,
+    "median_f0_hz": 114.3
+   },
+   "measured_on": "2026-12-13",
+   "note": "ingested before provenance existed; voice and engine never recorded",
+   "voice": "unrecorded"
+  },
+  "s56": {
+   "engine": "unrecorded",
+   "measured": {
+    "energy_below_150hz": 0.152,
+    "frames_above_165hz": 0.285,
+    "median_f0_hz": 121.2
+   },
+   "measured_on": "2026-12-13",
+   "note": "ingested before provenance existed; voice and engine never recorded",
+   "voice": "unrecorded"
+  },
+  "s57": {
+   "engine": "unrecorded",
+   "measured": {
+    "energy_below_150hz": 0.265,
+    "frames_above_165hz": 0.116,
+    "median_f0_hz": 115.9
+   },
+   "measured_on": "2026-12-13",
+   "note": "ingested before provenance existed; voice and engine never recorded",
+   "voice": "unrecorded"
+  },
+  "s58": {
+   "engine": "unrecorded",
+   "measured": {
+    "energy_below_150hz": 0.083,
+    "frames_above_165hz": 0.293,
+    "median_f0_hz": 131.1
+   },
+   "measured_on": "2026-12-13",
+   "note": "ingested before provenance existed; voice and engine never recorded",
+   "voice": "unrecorded"
+  },
+  "s59": {
+   "engine": "unrecorded",
+   "measured": {
+    "energy_below_150hz": 0.075,
+    "frames_above_165hz": 0.342,
+    "median_f0_hz": 142.9
+   },
+   "measured_on": "2026-12-13",
+   "note": "ingested before provenance existed; voice and engine never recorded",
+   "voice": "unrecorded"
+  },
+  "s60": {
+   "engine": "unrecorded",
+   "measured": {
+    "energy_below_150hz": 0.0,
+    "frames_above_165hz": 0.996,
+    "median_f0_hz": 242.4
+   },
+   "measured_on": "2026-12-13",
+   "note": "ingested before provenance existed; voice and engine never recorded",
+   "voice": "unrecorded"
+  },
+  "s61": {
+   "engine": "unrecorded",
+   "measured": {
+    "energy_below_150hz": 0.0,
+    "frames_above_165hz": 0.966,
+    "median_f0_hz": 222.2
+   },
+   "measured_on": "2026-12-13",
+   "note": "ingested before provenance existed; voice and engine never recorded",
+   "voice": "unrecorded"
+  },
+  "s62": {
+   "engine": "unrecorded",
+   "measured": {
+    "energy_below_150hz": 0.0,
+    "frames_above_165hz": 0.979,
+    "median_f0_hz": 228.6
+   },
+   "measured_on": "2026-12-13",
+   "note": "ingested before provenance existed; voice and engine never recorded",
+   "voice": "unrecorded"
+  },
+  "s63": {
+   "engine": "unrecorded",
+   "measured": {
+    "energy_below_150hz": 0.001,
+    "frames_above_165hz": 0.966,
+    "median_f0_hz": 222.2
+   },
+   "measured_on": "2026-12-13",
+   "note": "ingested before provenance existed; voice and engine never recorded",
+   "voice": "unrecorded"
+  },
+  "s64": {
+   "engine": "unrecorded",
+   "measured": {
+    "energy_below_150hz": 0.0,
+    "frames_above_165hz": 0.983,
+    "median_f0_hz": 228.6
+   },
+   "measured_on": "2026-12-13",
+   "note": "ingested before provenance existed; voice and engine never recorded",
+   "voice": "unrecorded"
+  },
+  "s65": {
+   "engine": "unrecorded",
+   "measured": {
+    "energy_below_150hz": 0.0,
+    "frames_above_165hz": 0.951,
+    "median_f0_hz": 216.2
+   },
+   "measured_on": "2026-12-13",
+   "note": "ingested before provenance existed; voice and engine never recorded",
+   "voice": "unrecorded"
+  }
+ },
+ "schema": 1
+}

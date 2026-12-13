@@ -15,15 +15,32 @@ Verbatim, the same for every story, with no per-story direction:
 > whole library: unhurried, close, a slight smile, never theatrical, no
 > character voices. Clear Modern Standard Arabic.
 
-**Voice: Sulafat** (`tools speak --voice Sulafat`). The narrator is Sulafat
-because that is the voice of s01 to s50, the fifty clips the user already heard
-and chose. One narrator for the library, and the narrator is Sulafat.
+**What produced the audio, measured, not assumed.** This file used to say
+that s01 to s50 are Sulafat, and that sentence was a belief nobody had checked
+against the clips. It was wrong for part of the library. On 2026-12-13 the
+clips were measured, and `narration/provenance.json` now carries the numbers for
+every one of them:
 
-The engine is the same one throughout, so the voice is the only variable that
-matters: the same engine with a different voice is a different narrator, and the
-library stops sounding like one person. s51 to s59 were rendered with a
-different voice (Sadaltager); they keep the audio they shipped with and are not
-re-recorded.
+- **s01 to s50 and s60 to s66** sit in one voice range: median fundamental
+  205 to 242 Hz, 93 to 100 per cent of voiced frames above 165 Hz, and no
+  measurable energy below 150 Hz. Timbre distance between the two groups is
+  1.40 against a within-group spread of about 1.2, so they do not separate.
+- **s51 to s59** are a different voice, and a much lower one: median
+  fundamental 114 to 143 Hz, 12 to 34 per cent of frames above 165 Hz, and 8 to
+  45 per cent of spectral energy below 150 Hz. Nine clips, and they are the only
+  nine in the library that measure that way.
+
+Those nine are a defect against the one-narrator rule, and they are the repair
+being made, not the clips after them. What voice to use is the user's call and
+has not been made yet; until it is, nothing in `narration/` is re-rendered.
+
+**Every clip records what produced it.** `narration/provenance.json` holds one
+entry per clip with the engine, the voice, the date, and the measured numbers
+above. `scripts/ingest_renders.sh` refuses to place a clip without `--voice`,
+and `scripts/clip_provenance.py --add <id> --voice <name>` writes the entry and
+measures the clip at the same time. The point is that the next time somebody
+asks which voice a clip is, the answer is read out of a file instead of being
+measured across the library.
 
 The reason: the voice belongs to the library, not to the story. A parent who
 buys twenty stories is buying one person reading to their child. Per-story

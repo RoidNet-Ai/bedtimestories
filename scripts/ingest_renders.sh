@@ -13,9 +13,11 @@
 set -euo pipefail
 here="$(cd "$(dirname "$0")/.." && pwd)"
 src="${1:?usage: ingest_renders.sh <dir-with-sNN.m4a> [--dry-run]}"
-dry=0; normalise=1
+dry=0; normalise=1; voice=""; engine="unrecorded"
 for arg in "${@:2}"; do
   case "$arg" in
+    --voice=*) voice="${arg#--voice=}" ;;
+    --engine=*) engine="${arg#--engine=}" ;;
     --dry-run) dry=1 ;;
     # A render that arrives already normalised is copied, not re-encoded: a
     # second lossy generation buys nothing and costs quality.
@@ -23,6 +25,9 @@ for arg in "${@:2}"; do
   esac
 done
 [ -d "$src" ] || { echo "no such folder: $src"; exit 1; }
+# A clip with no voice recorded is a defect, not an unknown: the question "which
+# voice is this?" came up once and the library could not answer it.
+[ -n "$voice" ] || { echo "refusing: pass --voice=<name>, the voice that rendered these clips"; exit 1; }
 
 shopt -s nullglob
 # s40.wav is a whole story in one clip; s40_1.wav and s40_2.wav are the parts of
@@ -60,7 +65,8 @@ for input in "${files[@]}"; do
     printf '%s would land at %s\n' "$id" "${out#$here/}"
   else
     mv "$tmp/$id.m4a" "$out"
-    printf '%s -> %s\n' "$id" "${out#$here/}"
+    python3 "$here/scripts/clip_provenance.py" --add "$id" --voice "$voice" --engine "$engine" --file "$out" >/dev/null
+    printf '%s -> %s  (voice %s)\n' "$id" "${out#$here/}" "$voice"
   fi
 done
 
