@@ -19,6 +19,10 @@ on:
         description: 'versionCode to stamp into pubspec.yaml. Leave empty to keep the repo value.'
         required: false
         type: string
+      chat_id:
+        description: 'Telegram chat id for this send, for example -5376832409. Leave empty to use the TELEGRAM_CHAT_ID secret. A chat id is not a secret; the token and the api hash are.'
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -139,9 +143,10 @@ jobs:
         # private chat, a basic group, a supergroup or a channel. No value, no
         # length, no prefix, no hash. A bot cannot post to a user's own saved
         # messages, and a user session posting into a group is a different act
-        # from handing someone their own file.
+        # from handing someone their own file. The destination is the run's
+        # chat_id input when it is given, so the log states where this run sends.
         env:
-          CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
+          CHAT: ${{ inputs.chat_id || secrets.TELEGRAM_CHAT_ID }}
         run: |
           case "$CHAT" in
             "") echo "telegram destination: no chat id set" ;;
@@ -285,13 +290,14 @@ jobs:
         # chat and caps at 50 MB. The session and the api credentials arrive as
         # environment variables and are never echoed. The destination is
         # classified and printed before anything is sent, and the script refuses
-        # anything that is not a private chat.
+        # anything that is not a private chat. The destination is the run's
+        # chat_id input when it is given, so a send carries its own record.
         if: ${{ vars.TELEGRAM_SEND == 'true' && vars.TELEGRAM_ALLOW_GROUP != 'true' }}
         env:
           API_ID: ${{ secrets.TELEGRAM_API_ID }}
           API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
           SESSION: ${{ secrets.TELEGRAM_SESSION }}
-          CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
+          CHAT: ${{ inputs.chat_id || secrets.TELEGRAM_CHAT_ID }}
         run: |
           apk=build/app/outputs/flutter-apk/app-release.apk
           test -f "$apk" || { echo "::error::no APK to send"; exit 1; }
@@ -301,12 +307,15 @@ jobs:
       - name: Send the APK to a group, only if the owner allowed it
         # The same script with the other guard. It runs only when the repository
         # variable TELEGRAM_ALLOW_GROUP is true, which is the owner's decision.
+        # The destination is the run's chat_id input when it is given, so the
+        # group that receives the file is written in the run, not guessed from
+        # a secret whose value nobody can read.
         if: ${{ vars.TELEGRAM_SEND == 'true' && vars.TELEGRAM_ALLOW_GROUP == 'true' }}
         env:
           API_ID: ${{ secrets.TELEGRAM_API_ID }}
           API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
           SESSION: ${{ secrets.TELEGRAM_SESSION }}
-          CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
+          CHAT: ${{ inputs.chat_id || secrets.TELEGRAM_CHAT_ID }}
         run: |
           apk=build/app/outputs/flutter-apk/app-release.apk
           test -f "$apk" || { echo "::error::no APK to send"; exit 1; }
