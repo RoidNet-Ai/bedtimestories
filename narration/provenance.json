@@ -1355,6 +1355,24 @@
    },
    "measured_on": "2026-12-14",
    "voice": "Sulafat"
+  },
+  "s70": {
+   "bundled": {
+    "bitrate": "64k",
+    "bytes": 1190711,
+    "codec": "aac",
+    "seconds": 143.6
+   },
+   "engine": "tools speak, agreed instruction",
+   "instruction": "Warm Arabic storyteller reading a bedtime story to a small child, Modern Standard Arabic, slow and calm, soft smile in the voice, gentle pauses between sentences, soothing rather than dramatic.",
+   "instruction_sha256": "0e48618035f7132e33aa4ecfdfe32a11dbd30a6091cbade0bf9d0cccdddcfd20",
+   "measured": {
+    "energy_below_150hz": 0.001,
+    "frames_above_165hz": 0.97,
+    "median_f0_hz": 228.6
+   },
+   "measured_on": "2026-12-14",
+   "voice": "Sulafat"
   }
  },
  "schema": 1

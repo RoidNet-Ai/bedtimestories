@@ -4217,6 +4217,67 @@
      "none"
     ]
    }
+  },
+  {
+   "id": "s70",
+   "writingTargetMinutes": 5,
+   "titleAr": "بابٌ بحجم لمى",
+   "titleEn": "A Door the Size of Lamis",
+   "pages": [
+    "في الحوش، بين شجرة التوت والحيط، بنيتُ بيتًا من أغصان. وضعتُ فوقها بطانية قديمة، وثبّتُها بحجرين.",
+    "ووضعتُ في أرضه حصيرًا قديمًا، وحجرًا كبيرًا في الزاوية أجلس عليه. وكانت رائحة الأغصان فيه مثل رائحة الشجر بعد المطر، والضوء يدخل من بين البطانية خفيفًا.",
+    "وكان للبيت باب واحد، بحجمي أنا. أدخل منه واقفًا، وأجلس فيه، ولا يراني أحد من الشارع.",
+    "فجاءت لمى، وهي أصغر منّي بسنتين، ووقفت عند الباب، وقالت: «أريد أن أدخل.» فقلتُ: «الباب بحجمي أنا.»",
+    "فحاولت، فدخل نصفها وبقي نصفها، ثمّ خرجت وقالت: «الباب صغير عليّ.» فقلتُ: «لا، هو بحجمي.» وجلستُ داخله وحدي.",
+    "فجلست هي خارج البيت على العشب، وأخذت تمرّر لي الأشياء من تحت البطانية: حجرًا، وريشة، وعلبة فارغة، وسلكًا أخضر. وكلّما مرّرت شيئًا ضحكت، وسمّيتهُ باسم، ثمّ سمّيته باسم آخر.",
+    "فكنتُ أسمع الشارع من خلف البطانية: خطوات، وبابًا يُفتح، وبائعًا ينادي. وكنتُ أسمع لمى أيضًا، وهي تحكي لنفسها على العشب، ولا أرى ما تحكي عنه.",
+    "فقلتُ في نفسي: البيت الذي فيه واحد ليس بيتًا، هو خزانة.",
+    "فأخذتُ غصنًا من الباب، ووسّعتُه بقدر كفّي. فدخلت لمى، وجلست بجانبي، ولم يبقَ في البيت مكان فارغ.",
+    "فنظرتُ إلى الباب الواسع، ثمّ إلى البيت، فوجدتُه لم يصغر. هو البيت نفسه، وفيه اثنان.",
+    "فقالت لمى: «هذا بيتنا.» فقلتُ: «نعم.» ولم أقل لها أنّي وسّعتُ الباب، لأنّها كانت تعرف."
+   ],
+   "pagesEn": [
+    "In the yard, between the mulberry tree and the wall, I built a house of branches. I put an old blanket over them and held it down with two stones.",
+    "And I laid an old mat on its floor, and put a big stone in the corner to sit on. It smelled of branches, like the trees after rain, and the light came in through the blanket, faint.",
+    "The house had one door, my size. I go in standing up, and sit inside, and nobody in the street can see me.",
+    "Then Lamis came, two years younger than me, and stood at the door and said: \"I want to come in.\" I said: \"The door is my size.\"",
+    "She tried, and half of her went in and half stayed out, and she came out and said: \"The door is too small for me.\" I said: \"No, it is my size.\" And I sat inside alone.",
+    "So she sat outside on the grass and passed things in to me under the blanket: a stone, a feather, an empty tin. And every time she passed something she laughed.",
+    "And I heard the street from behind the blanket: footsteps, a door opening, a man calling out what he had to sell. And I heard Lamis too, telling herself a story on the grass, and I could not see what it was about.",
+    "And I said to myself: a house with one person in it is not a house, it is a cupboard.",
+    "So I took one branch out of the door and widened it by the width of my hand. Lamis came in and sat beside me, and there was no empty space left in the house.",
+    "I looked at the wide door, then at the house, and found it had not grown smaller. It was the same house, with two in it.",
+    "Lamis said: \"This is our house.\" I said: \"Yes.\" And I did not tell her that I had widened the door, because she already knew."
+   ],
+   "promptsAr": [
+    "اسأل طفلك: لماذا لم تدخل لمى من الباب أوّل مرّة؟",
+    "اسأل طفلك: ماذا فعل أخوها في الباب؟",
+    "اسأل طفلك: هل صغر البيت عندما صار فيه اثنان؟"
+   ],
+   "promptsEn": [
+    "Ask your child: why could Lamis not come in the first time?",
+    "Ask your child: what did her brother do to the door?",
+    "Ask your child: did the house get smaller when there were two in it?"
+   ],
+   "ageBand": "5-7",
+   "theme": "sharing",
+   "moralAr": "بنيتُ الباب على مقاسي، فكان بيتًا لواحد. وغصنٌ واحد زائد جعله بيتنا.",
+   "moralEn": "I built the door to my own size, and it was a house for one. One branch more made it ours.",
+   "free": false,
+   "art": {
+    "cover": "assets/stories/covers/s70.webp",
+    "scenes": [
+     "assets/stories/scenes/s70_1.webp",
+     "assets/stories/scenes/s70_2.webp",
+     "assets/stories/scenes/s70_3.webp"
+    ],
+    "moon": [
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   }
   }
  ]
 }
