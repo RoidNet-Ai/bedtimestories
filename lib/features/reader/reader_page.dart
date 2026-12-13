@@ -337,8 +337,14 @@ class _NarrationBar extends ConsumerWidget {
                 ),
           ),
         ),
+        // The elapsed time is read at arm's length, so it gets label size and
+        // tabular figures: at labelMedium the Arabic-Indic digits collapse
+        // into dots and the label reads as decoration.
         Text(_clock(context, narration.position),
-            style: theme.textTheme.labelMedium),
+            style: theme.textTheme.labelLarge?.copyWith(
+              fontFeatures: const [FontFeature.tabularFigures()],
+              color: theme.colorScheme.onSurfaceVariant,
+            )),
       ],
     );
   }

@@ -91,5 +91,20 @@ void main() {
     final readerOffenders =
         _renderedText(t).where(_latinDigit.hasMatch).toList();
     expect(readerOffenders, isEmpty, reason: readerOffenders.join(' | '));
+
+    // The elapsed-time label must be big enough that Arabic-Indic digits read
+    // as digits. At labelMedium (12) the zero collapses into a dot and the
+    // whole label looks like decoration.
+    final clock = t
+        .widgetList<Text>(find.byType(Text))
+        .where((w) => (w.data ?? '').contains(':'))
+        .toList();
+    expect(clock, isNotEmpty, reason: 'the reader lost its elapsed-time label');
+    for (final w in clock) {
+      expect(w.style?.fontSize, isNotNull,
+          reason: 'the clock label inherits a size nobody set');
+      expect(w.style!.fontSize!, greaterThanOrEqualTo(13),
+          reason: 'the clock label is too small for Arabic-Indic digits');
+    }
   });
 }
