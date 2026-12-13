@@ -36,6 +36,18 @@ jobs:
         # name with set or empty, and never a value, a length, a prefix or a
         # hash of one: whether a name exists is the whole question.
         env:
+          ANDROID_KEYSTORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASS }}
+          ANDROID_KEYSTORE_STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_STORE_PASSWORD }}
+          ANDROID_STORE_PASS: ${{ secrets.ANDROID_STORE_PASS }}
+          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+          ALIAS: ${{ secrets.ALIAS }}
+          KEYSTORE_ALIAS: ${{ secrets.KEYSTORE_ALIAS }}
+          ANDROID_ALIAS: ${{ secrets.ANDROID_ALIAS }}
+          ANDROID_KEYSTORE_ALIAS: ${{ secrets.ANDROID_KEYSTORE_ALIAS }}
+          RC_KEY: ${{ secrets.RC_KEY }}
+          RC_ANDROID: ${{ secrets.RC_ANDROID }}
+          REVENUECAT_ANDROID_KEY: ${{ secrets.REVENUECAT_ANDROID_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
@@ -57,7 +69,10 @@ jobs:
                    ANDROID_KEY_PASSWORD RC_ANDROID_KEY ANDROID_KEYSTORE \
                    ANDROID_STORE_PASSWORD KEYSTORE_BASE64 KEYSTORE_PASSWORD KEY_ALIAS \
                    KEY_PASSWORD RC_ANDROID_API_KEY TELEGRAM_API_ID TELEGRAM_API_HASH \
-                   TELEGRAM_SESSION TELEGRAM_CHAT_ID; do
+                   TELEGRAM_SESSION TELEGRAM_CHAT_ID ANDROID_KEYSTORE_PASS \
+                   ANDROID_KEYSTORE_STORE_PASSWORD ANDROID_STORE_PASS STORE_PASSWORD \
+                   ALIAS KEYSTORE_ALIAS ANDROID_ALIAS ANDROID_KEYSTORE_ALIAS RC_KEY \
+                   RC_ANDROID REVENUECAT_ANDROID_KEY TELEGRAM_BOT_TOKEN; do
             printf '%s=%s\n' "$n" "$([ -n "${!n}" ] && echo set || echo empty)"
           done
 
