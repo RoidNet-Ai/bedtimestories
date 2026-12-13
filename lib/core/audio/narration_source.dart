@@ -132,6 +132,26 @@ class NarrationResolver {
     }
   }
 
+  /// Whether a story plays with no connection right now: every clip is either
+  /// inside the app or already in the cache. Stats files only; it never
+  /// downloads anything, so the library can ask about the whole bank cheaply.
+  Future<bool> isReadyOffline(String storyId, int parts) async {
+    for (var part = 1; part <= parts; part++) {
+      final single = parts == 1;
+      final asset = single
+          ? NarrationConfig.assetPath(storyId)
+          : NarrationConfig.partAssetPath(storyId, part);
+      if (await _isBundled(asset)) continue;
+      final name = single
+          ? NarrationConfig.fileName(storyId)
+          : NarrationConfig.partFileName(storyId, part);
+      final dir = await _cacheDirectory();
+      final file = File('${dir.path}/$name');
+      if (!await file.exists() || await file.length() == 0) return false;
+    }
+    return true;
+  }
+
   Future<bool> _isBundled(String asset) async {
     final bundled = _bundled ??= await _readBundledAssets();
     return bundled.contains(asset);

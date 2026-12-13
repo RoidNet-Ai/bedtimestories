@@ -76,6 +76,14 @@ class Strings {
       'doneHome': 'تم',
       // library
       'libraryTitle': 'كل الحكايات',
+      // offline pack
+      'offlineTitle': 'للقراءة بلا إنترنت',
+      'offlineBody': 'نزّل بقية الحكايات مرّة واحدة، لتقرأها في الطائرة أو حيث لا شبكة.',
+      'offlineDownload': 'نزّل الباقي',
+      'offlineDownloading': 'ينزل {n} من {m}',
+      'offlineReady': 'كل الحكايات جاهزة للقراءة بلا إنترنت',
+      'offlineFailed': 'تعذّر تنزيل بعض الحكايات. جرّب مرّة أخرى حين تعود الشبكة.',
+      'offlineReadyMark': 'جاهزة بلا إنترنت',
       'filterAge': 'العمر',
       'ageAll': 'كل الأعمار',
       'age35': '٣ إلى ٥ سنوات',
@@ -218,6 +226,15 @@ class Strings {
       'readAgain': 'Read it again',
       'doneHome': 'Done',
       'libraryTitle': 'All stories',
+      'offlineTitle': 'Read with no connection',
+      'offlineBody': 'Download the rest once, to read on a plane or anywhere '
+          'without a signal.',
+      'offlineDownload': 'Download the rest',
+      'offlineDownloading': 'Downloading {n} of {m}',
+      'offlineReady': 'Every story is ready offline',
+      'offlineFailed': 'Some stories could not be downloaded. Try again when '
+          'the connection is back.',
+      'offlineReadyMark': 'Ready offline',
       'filterAge': 'Age',
       'ageAll': 'All ages',
       'age35': 'Ages 3 to 5',

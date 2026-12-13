@@ -91,9 +91,41 @@ void main() {
     final bankJson =
         jsonDecode(File('assets/stories/stories.json').readAsStringSync())
             as Map<String, dynamic>;
-    final stories = (bankJson['stories'] as List)
-        .map((e) => Story.fromJson(e as Map<String, dynamic>))
-        .toList();
+    // The bank provider merges the measured clip lengths in; these frames are
+    // built by hand, so they do the same merge. Without it every card reads
+    // "٠ دقائق" and the offline line has nothing true to say.
+    final lengths = jsonDecode(
+        File('assets/stories/audio_lengths.json').readAsStringSync()) as Map;
+    final seconds = (lengths['seconds'] as Map).cast<String, num>();
+    final partLengths =
+        ((lengths['parts'] as Map?) ?? const {}).cast<String, List>();
+    final stories = (bankJson['stories'] as List).map((e) {
+      final json = e as Map<String, dynamic>;
+      final id = json['id'] as String;
+      return Story(
+        id: id,
+        writingTargetMinutes: json['writingTargetMinutes'] as int,
+        titleAr: json['titleAr'] as String,
+        titleEn: json['titleEn'] as String,
+        pages: (json['pages'] as List).cast<String>(),
+        pagesEn: (json['pagesEn'] as List?)?.cast<String>() ?? const [],
+        promptsAr: (json['promptsAr'] as List).cast<String>(),
+        promptsEn: (json['promptsEn'] as List).cast<String>(),
+        cover: json['art']?['cover'] as String?,
+        scenes: ((json['art']?['scenes'] as List?) ?? const []).cast<String>(),
+        ageBand: json['ageBand'] as String,
+        theme: json['theme'] as String,
+        moralAr: json['moralAr'] as String,
+        moralEn: json['moralEn'] as String,
+        free: json['free'] as bool? ?? false,
+        audioSeconds: seconds[id]?.toInt(),
+        audioParts: partLengths[id]?.length ?? 1,
+        audioPartSeconds:
+            (partLengths[id] ?? const <dynamic>[])
+                .map((n) => (n as num).toInt())
+                .toList(),
+      );
+    }).toList();
     final container = ProviderContainer(overrides: [
       prefsProvider.overrideWithValue(prefs),
       storyBankProvider.overrideWith((ref) async => stories),
@@ -135,6 +167,17 @@ void main() {
 
     await t.pumpWidget(wrap(const LibraryPage()));
     await _settle(t);
+    // The offline line asks the device what it already has, once, off the
+    // build. Wait for that answer instead of photographing the frame before
+    // the shelf knows whether it is ready.
+    for (var i = 0; i < 40; i++) {
+      if (find.textContaining('بلا إنترنت').evaluate().isNotEmpty) break;
+      await t.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 50)));
+      await t.pump(const Duration(milliseconds: 50));
+    }
+    expect(find.textContaining('بلا إنترنت'), findsWidgets,
+        reason: 'the shelf has to say what works with no connection');
     await expectLater(find.byType(MaterialApp),
         matchesGoldenFile('screenshots/ar/library.png'));
 

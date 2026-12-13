@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/billing/billing.dart';
+import '../../core/audio/offline_pack.dart';
 import '../../core/data/stories.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/models/story.dart';
@@ -41,6 +42,15 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
     final readIds = ref.watch(storiesProvider).readIds;
     final favoriteIds = ref.watch(storiesProvider).favoriteIds;
     final billing = ref.watch(billingProvider);
+    final offline = ref.watch(offlinePackProvider);
+    // A stat of every clip, once, when the shelf is first built. It reads the
+    // device only: nothing is fetched until a parent presses the button.
+    bank.whenData((stories) {
+      if (offline.scanning) {
+        Future<void>.microtask(
+            () => ref.read(offlinePackProvider.notifier).scan(stories));
+      }
+    });
     return Scaffold(
       appBar: AppBar(
         title: Text(
@@ -186,6 +196,18 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
                 ),
               ),
             ),
+            if (!_favoritesOnly)
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(24, 0, 24, 16),
+                  child: _OfflineRow(
+                    state: offline,
+                    onDownload: () => ref
+                        .read(offlinePackProvider.notifier)
+                        .downloadRest(all),
+                  ),
+                ),
+              ),
             SliverPadding(
               padding: const EdgeInsets.fromLTRB(16, 0, 16, 32),
               sliver: SliverGrid(
@@ -204,6 +226,7 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
                     read: readIds.contains(story.id),
                     favorite: favoriteIds.contains(story.id),
                     locked: locked,
+                    offline: offline.ready.contains(story.id),
                     onTap: () {
                       if (locked) {
                         context.push(
@@ -226,6 +249,91 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
   }
 }
 
+/// One line about reading with no connection, and one button to prepare the
+/// device. It sits above the shelf rather than in settings: a parent packing
+/// for a flight looks at their library, not at a settings screen.
+class _OfflineRow extends StatelessWidget {
+  const _OfflineRow({required this.state, required this.onDownload});
+
+  final OfflinePackState state;
+  final VoidCallback onDownload;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    if (state.scanning || state.withClips == 0) {
+      return const SizedBox.shrink();
+    }
+    if (state.complete) {
+      return Row(
+        children: [
+          Icon(Icons.download_done,
+              size: 18, color: theme.colorScheme.primary),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(context.tr('offlineReady'),
+                style: theme.textTheme.labelLarge
+                    ?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+          ),
+        ],
+      );
+    }
+    return Container(
+      padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+      decoration: BoxDecoration(
+        color: theme.colorScheme.primary.withValues(alpha: 0.08),
+        borderRadius: BorderRadius.circular(18),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(context.tr('offlineTitle'),
+              style: theme.textTheme.labelLarge
+                  ?.copyWith(fontWeight: FontWeight.w700)),
+          const SizedBox(height: 4),
+          Text(context.tr('offlineBody'), style: theme.textTheme.bodySmall),
+          const SizedBox(height: 10),
+          if (state.downloading) ...[
+            Text(
+              context.tr('offlineDownloading', {
+                'n': Strings.of(context).d('${state.done}'),
+                'm': Strings.of(context).d('${state.total}'),
+              }),
+              style: theme.textTheme.labelMedium,
+            ),
+            const SizedBox(height: 6),
+            LinearProgressIndicator(
+              value: state.total == 0 ? null : state.done / state.total,
+            ),
+          ] else
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              // A quiet button, not the app's full-width primary: preparing
+              // the device is a thing a parent does once, and the shelf's job
+              // is the stories below it.
+              child: TextButton.icon(
+                key: const Key('offline-download'),
+                onPressed: onDownload,
+                style: TextButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(horizontal: 10),
+                  visualDensity: VisualDensity.compact,
+                ),
+                icon: const Icon(Icons.download, size: 18),
+                label: Text(context.tr('offlineDownload')),
+              ),
+            ),
+          if (state.failed.isNotEmpty) ...[
+            const SizedBox(height: 8),
+            Text(context.tr('offlineFailed'),
+                style: theme.textTheme.bodySmall
+                    ?.copyWith(color: theme.colorScheme.error)),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
 class _BookCard extends StatelessWidget {
   const _BookCard({
     required this.story,
@@ -233,6 +341,7 @@ class _BookCard extends StatelessWidget {
     required this.read,
     required this.favorite,
     required this.locked,
+    required this.offline,
     required this.onTap,
   });
 
@@ -241,6 +350,9 @@ class _BookCard extends StatelessWidget {
   final bool read;
   final bool favorite;
   final bool locked;
+
+  /// This story will play with the radio off: bundled, or downloaded already.
+  final bool offline;
   final VoidCallback onTap;
 
   @override
@@ -257,6 +369,23 @@ class _BookCard extends StatelessWidget {
               fit: StackFit.expand,
               children: [
                 CoverArt(cover: story.cover, radius: 24, dimmed: locked),
+                if (offline && !locked)
+                  PositionedDirectional(
+                    bottom: 10,
+                    start: 10,
+                    child: Semantics(
+                      label: 'جاهزة بلا إنترنت',
+                      child: CircleAvatar(
+                        radius: 12,
+                        backgroundColor: Colors.black.withValues(alpha: 0.4),
+                        child: const Icon(
+                          Icons.download_done,
+                          size: 13,
+                          color: Colors.white,
+                        ),
+                      ),
+                    ),
+                  ),
                 if (favorite)
                   PositionedDirectional(
                     top: 10,
