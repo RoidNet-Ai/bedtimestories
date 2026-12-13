@@ -12,7 +12,10 @@ Posting the owner's own app into a group as him is a different act from handing
 it to him, so which of the two runs is his decision, expressed as a repository
 variable, not a default.
 """
-import argparse, io, json, os, sys
+import argparse, json, os, sys
+
+from telethon.sessions import StringSession
+from telethon.sync import TelegramClient
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -86,8 +89,10 @@ def main():
         sys.exit('refusing: this step sends to a private chat only and the destination is %s' % kind)
 
     size = os.path.getsize(a.file)
-    from telethon.sync import TelegramClient
-    client = TelegramClient(io.StringIO(os.environ['SESSION']),
+    # A StringSession, not a file-like object: current Telethon refuses anything
+    # that is not a str or a Session instance, and that refusal is what stopped
+    # the first send at the last step.
+    client = TelegramClient(StringSession(os.environ['SESSION']),
                             int(os.environ['API_ID']), os.environ['API_HASH'])
     client.connect()
     try:

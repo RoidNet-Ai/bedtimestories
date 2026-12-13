@@ -13,8 +13,9 @@ attached to it.
 The session, the api id and the api hash arrive in the environment and are never
 printed, written or passed on a command line.
 """
-import argparse, io, os, sys
+import argparse, os, sys
 
+from telethon.sessions import StringSession
 from telethon.sync import TelegramClient
 
 
@@ -24,7 +25,10 @@ def main():
     ap.add_argument('--message-id', required=True, type=int)
     a = ap.parse_args()
 
-    client = TelegramClient(io.StringIO(os.environ['SESSION']),
+    # A StringSession, not a file-like object: current Telethon refuses anything
+    # that is not a str or a Session instance, and that refusal is what stopped
+    # the first send at the last step.
+    client = TelegramClient(StringSession(os.environ['SESSION']),
                             int(os.environ['API_ID']), os.environ['API_HASH'])
     client.connect()
     try:
