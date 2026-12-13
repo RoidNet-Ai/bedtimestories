@@ -323,6 +323,9 @@ class _NarrationBar extends ConsumerWidget {
       return Row(
         children: [
           IconButton.filledTonal(
+            // Disabled while the clip is fetched, but still announced, so a
+            // screen reader says why there is nothing to press yet.
+            tooltip: context.tr('audioLoading'),
             onPressed: null,
             icon: const SizedBox(
               width: 18,
