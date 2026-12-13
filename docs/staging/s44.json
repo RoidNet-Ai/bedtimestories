@@ -1,0 +1,41 @@
+{
+  "id": "s44",
+  "writingTargetMinutes": 5,
+  "titleAr": "النبتة التي انتظرت",
+  "titleEn": "The Plant That Waited",
+  "pages": [
+    "في شرفة البيت، وضعت ليلى حبّة فاصولياء صغيرة في كفّها، وقالت لأمّها: «سأزرعها بنفسي». وأحضرت أصيصًا من الفخّار، وملأته بالتراب حتّى الحافّة، وغسلت يديها بعدها.",
+    "غرست ليلى الحبّة بإصبعها، وغطّتها بالتراب، وسقتها من إبريق صغير أزرق. ثمّ قالت: «غدًا ستكبر». ونامت ووجهها إلى الشرفة، ونامت الحبّة تحت التراب في الهدوء.",
+    "في الصباح، نظرت ليلى إلى الأصيص، فلم تجد شيئًا غير التراب. سألت أمّها: «أين النبتة؟» فقالت أمّها: «النبتة تحت التراب، تعمل، ولا نراها تعمل».",
+    "كلّ يوم كانت ليلى تسقي الأصيص، وتضع بجانبه عودًا خشبيًّا صغيرًا لتعرف إن كان قد طال. وكان العود لا يتحرّك، والتراب لا يتغيّر، والشمس تشرق ثمّ تغيب.",
+    "في اليوم الخامس، جلست ليلى على الشرفة، ووضعت ذقنها على ركبتها، وقالت: «أنا أسقي كلّ يوم، ولا شيء يحدث». فجلست أمّها قربها، وقالت: «بعض الأشياء تعمل ولا نسمعها».",
+    "وفي الليلة السابعة، هبّت ريح قويّة على الشرفة، فخافت ليلى على الأصيص، وحملته بيديها الصغيرتين، وأدخلته إلى غرفتها، ووضعته قرب النافذة، ونامت بجانبه.",
+    "وفي الصباح، رأت ليلى شيئًا أخضر صغيرًا يشقّ التراب، ورقة صغيرة مطويّة مثل يد مغلقة تفتح ببطء. فنادت أمّها بصوت عالٍ، وجاءت أمّها وجلست، وكلتاهما تنظر ولا تتكلّم.",
+    "قالت أمّها: «هذه نبتتك، يا ليلى». فوضعت ليلى إصبعها الصغير بجانب الورقة، وابتسمت، وقالت: «كنتِ هنا كلّ الوقت، لكنّك كنتِ تحت الأرض»."
+  ],
+  "pagesEn": [
+    "On the balcony of the house, Layla put a small bean seed in her palm and said to her mother: \"I will plant it myself.\" She brought a clay pot, filled it with soil to the brim, and washed her hands afterwards.",
+    "Layla pressed the seed in with her finger, covered it with soil, and watered it from a small blue can. Then she said: \"Tomorrow it will grow.\" She slept facing the balcony, and the seed slept under the soil in the quiet.",
+    "In the morning Layla looked into the pot and found nothing but soil. She asked her mother: \"Where is the plant?\" Her mother said: \"The plant is under the soil, working, and we do not see it work.\"",
+    "Every day Layla watered the pot and set a small wooden stick beside it so she would know if it had grown. The stick did not move, the soil did not change, and the sun rose and set.",
+    "On the fifth day Layla sat on the balcony, rested her chin on her knees, and said: \"I water it every day and nothing happens.\" Her mother sat beside her and said: \"Some things work and we do not hear them.\"",
+    "On the seventh night a strong wind blew across the balcony. Layla was afraid for the pot, so she carried it in her small hands, brought it into her room, set it by the window, and slept beside it.",
+    "In the morning Layla saw something small and green splitting the soil: a little folded leaf, like a closed hand opening slowly. She called her mother loudly, and her mother came and sat, and both of them looked and said nothing.",
+    "Her mother said: \"This is your plant, Layla.\" Layla put her small finger beside the leaf, smiled, and said: \"You were here all the time, but you were under the ground.\""
+  ],
+  "promptsAr": [
+    "اسأل طفلك: ماذا كانت ليلى تفعل كلّ يوم؟",
+    "اسأل طفلك: ماذا قالت أمّها عن النبتة وهي تحت التراب؟",
+    "اسأل طفلك: ما الشيء الذي ينتظر في بيتكم ويحتاج وقتًا؟"
+  ],
+  "promptsEn": [
+    "Ask your child: what did Layla do every day?",
+    "Ask your child: what did her mother say about the plant under the soil?",
+    "Ask your child: what is waiting in your home that needs time?"
+  ],
+  "ageBand": "5-7",
+  "theme": "patience",
+  "moralAr": "ما ينمو لا يُستعجَل.",
+  "moralEn": "What grows is not hurried.",
+  "free": false
+}
