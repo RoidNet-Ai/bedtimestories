@@ -7,6 +7,7 @@ class Story {
     required this.titleAr,
     required this.titleEn,
     required this.pages,
+    this.pagesEn = const [],
     required this.promptsAr,
     required this.promptsEn,
     this.cover,
@@ -27,6 +28,15 @@ class Story {
   final String titleAr;
   final String titleEn;
   final List<String> pages; // Arabic, one page per screen
+
+  /// The same pages in English, one for one and in the same order. Empty when
+  /// the story has not been translated yet, and the reader falls back to the
+  /// Arabic rather than showing an English title over an Arabic page.
+  final List<String> pagesEn;
+
+  /// What the reader prints for this language.
+  List<String> pagesIn(String code) =>
+      code == 'en' && pagesEn.length == pages.length ? pagesEn : pages;
   final List<String> promptsAr;
   final List<String> promptsEn;
 
@@ -64,6 +74,7 @@ class Story {
         titleAr: titleAr,
         titleEn: titleEn,
         pages: pages,
+        pagesEn: pagesEn,
         promptsAr: promptsAr,
         promptsEn: promptsEn,
         cover: cover,
@@ -99,6 +110,7 @@ class Story {
         titleAr: j['titleAr'] as String,
         titleEn: j['titleEn'] as String,
         pages: (j['pages'] as List).cast<String>(),
+        pagesEn: ((j['pagesEn'] as List?) ?? const []).cast<String>(),
         promptsAr: (j['promptsAr'] as List).cast<String>(),
         promptsEn: (j['promptsEn'] as List).cast<String>(),
         ageBand: j['ageBand'] as String? ?? '5-7',

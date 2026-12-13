@@ -55,7 +55,8 @@ class _ReaderPageState extends ConsumerState<ReaderPage> {
   }
 
   void _next() {
-    final pages = widget.args.story.pages.length;
+    final pages = widget.args.story.pagesIn(
+        Localizations.localeOf(context).languageCode).length;
     if (_index + 1 < pages) {
       setState(() => _index++);
     } else {
@@ -116,7 +117,12 @@ class _ReaderPageState extends ConsumerState<ReaderPage> {
                           child: ClipRRect(
                             borderRadius: BorderRadius.circular(4),
                             child: LinearProgressIndicator(
-                              value: (_index + 1) / story.pages.length,
+                              value: (_index + 1) /
+                                  story
+                                      .pagesIn(
+                                          Localizations.localeOf(context)
+                                              .languageCode)
+                                      .length,
                               minHeight: 4,
                               backgroundColor: theme.colorScheme.surface
                                   .withValues(alpha: 0.35),
@@ -127,7 +133,8 @@ class _ReaderPageState extends ConsumerState<ReaderPage> {
                         Text(
                           context.tr('pageOf', {
                             'i': '${_index + 1}',
-                            'n': '${story.pages.length}',
+                            'n':
+                                '${story.pagesIn(Localizations.localeOf(context).languageCode).length}',
                           }),
                           style: theme.textTheme.labelLarge,
                         ),
@@ -168,7 +175,9 @@ class _ReaderPageState extends ConsumerState<ReaderPage> {
                           ),
                           child: _PageText(
                             key: ValueKey(_index),
-                            text: story.pages[_index],
+                            text: story
+                                .pagesIn(
+                                    Localizations.localeOf(context).languageCode)[_index],
                             scale: scale,
                             brightness: theme.brightness,
                           ),
