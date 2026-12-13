@@ -596,11 +596,7 @@
           "assets/stories/scenes/s10_2.webp",
           "assets/stories/scenes/s10_3.webp"
         ],
-        "moon": [
-          "full",
-          "full",
-          "none"
-        ]
+        "moon": null
       },
       "ageBand": "7-9",
       "theme": "family",
