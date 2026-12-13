@@ -32,10 +32,12 @@ A's same review: the stories have to be downloaded over the internet and do not
 work offline. That is the complaint of a parent on a car journey or on a plane,
 which is exactly where a bedtime story gets used away from home.
 
-Every clip ships inside the app. There is a download path for a story whose clip
-is not bundled, but it is a fallback, and a parent who never opens the app with
-a network still gets the whole library. We can state this plainly and it is
-true of the artifact they install.
+The twenty shortest stories ship inside the app, so a parent has a real library
+before anything is downloaded and the first bedtime after installing works with
+no network at all. The rest are one tap away in the library's download-everything
+button, and every story has its downloadable clip on the narration host. What we
+must not claim is that the whole library ships in the artifact: it does not, and
+a parent who never opens the app with a network has the twenty, not the sixty.
 
 ## 3. One purchase, not a shelf of locked stories
 

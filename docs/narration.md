@@ -40,15 +40,23 @@ character notes.
 
 There is no clip path in `stories.json`. The path is derived from the story id:
 
-- **bundled** (the twenty shortest, enforced by
-  `test/offline_bank_test.dart`): `assets/stories/audio/<id>.m4a`, shipped in
-  the app.
-- **not bundled**: `narration/<id>.m4a`, fetched from the narration host and
-  cached under `NarrationConfig.cacheFolder`.
+**Every story has a clip in `narration/`, always.** The twenty shortest
+additionally carry a bundled copy in `assets/stories/audio/`, shipped inside the
+app.
 
-A re-rendered clip must replace the file at that path, never sit beside it. A
-story is in exactly one of the two places; a second copy is a stale duplicate
-and is deleted when the replacement lands.
+- `narration/<id>.m4a` — the downloadable copy, served from the narration host
+  and cached under `NarrationConfig.cacheFolder`. Present for every story,
+  bundled or not.
+- `assets/stories/audio/<id>.m4a` — the bundled copy, for the twenty shortest
+  only, enforced by `test/offline_bank_test.dart`.
+
+A bundled story therefore has **two** copies, and that is correct, not a
+duplicate to clean up. Bundling is chosen by measured length, and a length
+changes when a clip is re-rendered: a story can drop out of the bundled twenty
+at any time, and if it had no narration copy it would drop out with nothing to
+download and the reader would get a story that does not play. A bundled copy
+with no narration copy is the defect. The test checks that every bundled story
+has its narration clip and that the two agree on length.
 
 ## Ingest
 
@@ -61,5 +69,6 @@ Give the ingest a **fresh empty directory**. The script ingests every `sNN`
 file it finds in the directory it is given, so a directory with last week's
 renders still in it silently re-encodes last week's stories.
 
-After ingest, move the clip into `assets/stories/audio/` if the story is
-bundled, and delete any duplicate in the other place.
+After ingest, the clip is in `narration/` and stays there. If the story is in
+the bundled twenty, copy it into `assets/stories/audio/` as well. Never delete
+the narration copy of a bundled story.

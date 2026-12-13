@@ -106,4 +106,65 @@ void main() {
     expect(readme.existsSync(), isTrue);
     expect(stories.length, greaterThanOrEqualTo(48));
   });
+
+  test('every bundled story also has its downloadable clip, and the two agree',
+      () {
+    // Bundling is chosen by measured length, and a length changes when a clip is
+    // re-rendered, so a story can drop out of the bundled twenty at any time. If
+    // it had no narration copy it would drop out with nothing to download and the
+    // reader would get a story that does not play. Two copies of a bundled story
+    // are therefore correct; a bundled copy with no narration copy is the defect.
+    final bundled = Directory('assets/stories/audio')
+        .listSync()
+        .whereType<File>()
+        .map((f) => f.uri.pathSegments.last)
+        .where((n) => n.endsWith('.m4a'))
+        .toList()
+      ..sort();
+    for (final name in bundled) {
+      final download = File('narration/$name');
+      expect(download.existsSync(), isTrue,
+          reason: 'assets/stories/audio/$name has no narration/$name, so if it '
+              'dropped out of the bundled twenty it could not be downloaded');
+      final shipped = _seconds(File('assets/stories/audio/$name'));
+      final served = _seconds(download);
+      expect((shipped - served).abs(), lessThan(0.5),
+          reason: '$name: the bundled copy is ${shipped.toStringAsFixed(1)}s and '
+              'the narration copy is ${served.toStringAsFixed(1)}s, so they are '
+              'not the same reading');
+    }
+  });
 }
+
+/// Length of an m4a in seconds, read from its mvhd box.
+double _seconds(File file) {
+  final bytes = file.readAsBytesSync();
+  final at = _findAscii(bytes, 'mvhd');
+  if (at < 0) throw StateError('no mvhd box in ${file.path}');
+  final version = bytes[at + 4];
+  final start = at + 8;
+  final timescale = version == 1 ? _u32(bytes, start + 16) : _u32(bytes, start + 8);
+  final duration = version == 1 ? _u64(bytes, start + 20) : _u32(bytes, start + 12);
+  if (timescale == 0) throw StateError('timescale is zero in ${file.path}');
+  return duration / timescale;
+}
+
+int _findAscii(List<int> bytes, String ascii) {
+  final pattern = ascii.codeUnits;
+  for (var i = 0; i + pattern.length <= bytes.length; i++) {
+    var hit = true;
+    for (var j = 0; j < pattern.length; j++) {
+      if (bytes[i + j] != pattern[j]) {
+        hit = false;
+        break;
+      }
+    }
+    if (hit) return i;
+  }
+  return -1;
+}
+
+int _u32(List<int> bytes, int at) =>
+    (bytes[at] << 24) | (bytes[at + 1] << 16) | (bytes[at + 2] << 8) | bytes[at + 3];
+
+int _u64(List<int> bytes, int at) => (_u32(bytes, at) << 32) | _u32(bytes, at + 4);

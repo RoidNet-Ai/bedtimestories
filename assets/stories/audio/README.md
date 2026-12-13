@@ -17,6 +17,11 @@ One file per story, named after the story id: `s01.m4a`, `s02.m4a`, …
   parent preparing the device before a flight. Until it is pressed, an
   unbundled story needs a connection the first time it is opened.
 - The downloadable copies live in `narration/` at the repo root and are served
-  from `NarrationConfig.remoteBaseUrl`.
+  from `NarrationConfig.remoteBaseUrl`. **Every story has one there**, bundled
+  or not: the bundled set is chosen by measured length, lengths move when a clip
+  is re-rendered, and a story that dropped out of the twenty with no narration
+  copy would be a story that does not play. So a bundled story has two copies on
+  purpose, and this folder plus `narration/` is the correct state. A bundled copy
+  without its narration copy is the defect.
 - The reader shows a disabled control that says جارٍ تحميل الصوت while a clip is
   being fetched, and no player at all for a story with no narration.
