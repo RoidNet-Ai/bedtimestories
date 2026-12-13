@@ -391,6 +391,12 @@
           "assets/stories/scenes/s18_1.webp",
           "assets/stories/scenes/s18_2.webp",
           "assets/stories/scenes/s18_3.webp"
+        ],
+        "moon": [
+          "no-sky",
+          "no-sky",
+          "no-sky",
+          "crescent"
         ]
       },
       "ageBand": "5-7",
