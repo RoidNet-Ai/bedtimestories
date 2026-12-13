@@ -82,7 +82,6 @@ void main() {
     const state = StoriesProgress(
       onboarded: true,
       disclaimerAccepted: true,
-      localeCode: 'ar',
       themeCode: 'dark',
     );
     SharedPreferences.setMockInitialValues(
@@ -224,7 +223,6 @@ void main() {
     final resumePrefs = StoriesProgress(
       onboarded: true,
       disclaimerAccepted: true,
-      localeCode: 'ar',
       themeCode: 'dark',
       positions: {story.id: 84},
     );
