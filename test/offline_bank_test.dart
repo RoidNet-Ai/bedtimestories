@@ -43,55 +43,62 @@ void main() {
     }
   });
 
-  test('every measured clip is a real file, bundled or served from the repo',
-      () {
-    // Ten clips ship inside the app; the rest are fetched once and cached, so
-    // the file has to exist in narration/ or that first read fails. Either way
-    // the bytes are in the repo and no reading depends on a third party.
+  test('the bundled set is exactly the twenty shortest stories', () {
+    // The rule, not a number of files: a parent should have a real library
+    // before anything is downloaded, and the cheapest twenty to bundle are the
+    // twenty shortest. If a story is added or a clip is re-measured, this test
+    // says which way the starter set should move.
     final lengths = jsonDecode(
         File('assets/stories/audio_lengths.json').readAsStringSync()) as Map;
     final seconds = (lengths['seconds'] as Map).cast<String, num>();
-    final parts = ((lengths['parts'] as Map?) ?? const {}).cast<String, List>();
-    expect(seconds.length, greaterThanOrEqualTo(48));
-    var bundled = 0;
-    for (final entry in seconds.entries) {
-      final names = parts[entry.key] == null
-          ? ['${entry.key}.m4a']
-          : [
-              for (var i = 1; i <= parts[entry.key]!.length; i++)
-                '${entry.key}_$i.m4a',
-            ];
-      for (final name in names) {
-        final asset = File('assets/stories/audio/$name');
-        final served = File('narration/$name');
-        expect(asset.existsSync() || served.existsSync(), isTrue,
-            reason: '${entry.key} is ${entry.value}s of narration and $name is '
-                'in neither assets/stories/audio nor narration/');
-        final file = asset.existsSync() ? asset : served;
-        expect(file.lengthSync(), greaterThan(20000),
-            reason: '$name is a clip that is a stub');
-        if (asset.existsSync()) bundled++;
-      }
-    }
-    expect(bundled, greaterThanOrEqualTo(10),
-        reason: 'the first stories are the ones that must work with no '
-            'connection at all');
-  });
-
-  test('a story that is bundled needs nothing from the network', () {
-    // The reader resolves an asset before it looks at the cache or the network,
-    // so these are the ones a parent can open in a car with no signal.
+    final shortest = (seconds.keys.toList()
+          ..sort((a, b) => seconds[a]!.compareTo(seconds[b]!)))
+        .take(20)
+        .toSet();
     final bundled = Directory('assets/stories/audio')
         .listSync()
         .whereType<File>()
         .map((f) => f.uri.pathSegments.last)
         .where((n) => n.endsWith('.m4a'))
+        .map((n) => n.split('.').first.split('_').first)
         .toSet();
-    expect(bundled.length, greaterThanOrEqualTo(10));
-    for (final name in bundled) {
-      expect(File('assets/stories/audio/$name').lengthSync(),
-          greaterThan(20000));
+    expect(bundled, shortest,
+        reason: 'bundled but not among the twenty shortest: '
+            '${bundled.difference(shortest)}; among the shortest but not '
+            'bundled: ${shortest.difference(bundled)}');
+  });
+
+  test('every clip that is not bundled can still be downloaded', () {
+    // The library button and the first open both fetch from narration/ over
+    // NarrationConfig.remoteBaseUrl. A missing file there is a story that
+    // cannot be read on a plane even after pressing the button.
+    final lengths = jsonDecode(
+        File('assets/stories/audio_lengths.json').readAsStringSync()) as Map;
+    final seconds = (lengths['seconds'] as Map).cast<String, num>();
+    final parts = ((lengths['parts'] as Map?) ?? const {}).cast<String, List>();
+    var downloadable = 0;
+    for (final id in seconds.keys) {
+      final names = parts[id] == null
+          ? ['$id.m4a']
+          : [for (var i = 1; i <= parts[id]!.length; i++) '${id}_$i.m4a'];
+      for (final name in names) {
+        final bundled = File('assets/stories/audio/$name');
+        if (bundled.existsSync()) {
+          expect(bundled.lengthSync(), greaterThan(20000),
+              reason: '$name is bundled and is a stub');
+          continue;
+        }
+        final served = File('narration/$name');
+        expect(served.existsSync(), isTrue,
+            reason: '$id is not bundled and $name is not in narration/ '
+                'either, so it cannot be downloaded');
+        expect(served.lengthSync(), greaterThan(20000),
+            reason: '$name in narration/ is a stub');
+        downloadable++;
+      }
     }
+    expect(downloadable, greaterThan(20),
+        reason: 'most of the bank is meant to be downloaded, not shipped');
   });
 
   test('the bank is the size the README describes', () {

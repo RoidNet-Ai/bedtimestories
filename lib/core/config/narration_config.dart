@@ -16,13 +16,14 @@ class NarrationConfig {
       'Modern Standard Arabic, slow and calm, soft smile in the voice, '
       'gentle pauses between sentences, soothing rather than dramatic.';
 
-  /// The first stories ship with the app: small, instant, work offline.
+  /// The twenty shortest stories ship with the app: a real library that works
+  /// with no connection at all. The rest are downloaded once, or in bulk from
+  /// the library button, and cached.
   static const String assetDir = 'assets/stories/audio';
 
-  /// Everything after them is fetched once, the first time the story is
-  /// opened, and kept in a small cache. Hundred stories would otherwise add
-  /// hundreds of megabytes to the download. AAC in an m4a container plays on
-  /// both iOS and Android, so one file serves both platforms.
+  /// Everything else is fetched once, the first time the story is opened, or
+  /// all at once from the library, and kept in a cache. AAC in an m4a container
+  /// plays on both iOS and Android, so one file serves both platforms.
   static const String remoteBaseUrl =
       'https://raw.githubusercontent.com/RoidNet-Ai/bedtimestories/main/narration/';
 
