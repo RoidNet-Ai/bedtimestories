@@ -3247,6 +3247,65 @@
           "none"
         ]
       }
+    },
+    {
+      "id": "s54",
+      "writingTargetMinutes": 5,
+      "titleAr": "بيت نونو",
+      "titleEn": "Nunu's House",
+      "pages": [
+        "في آخر الحديقة، تحت شجرة التوت، عاش قنفذٌ صغير اسمه نونو. ولمّا قصُر النهار وبرد الهواء، قال لنفسه: «أحتاج بيتًا أنام فيه قبل الشتاء.»",
+        "فمرّ على العصفور، فقال العصفور: «بيتي عالٍ بين الأغصان، تعالَ.» حاول نونو أن يصعد، فتعلّقت أشواكه بالغصن، فنزل وقال: «أشواكي ليست للأعالي.»",
+        "ثمّ مرّ على السمكة في البركة، فقالت: «بيتي في الماء، تعالَ.» فوضع نونو قدمه في الماء، فبردت قدمه، فأخرجها وقال: «أشواكي ليست للماء.»",
+        "ثمّ مرّ على النمل، فقال النمل: «بيتنا تحت الأرض، ضيّق ودافئ، تعالَ.» فحاول نونو أن يدخل، فلم تسع أشواكه باب النمل، فقال: «أشواكي كبيرة على بابكم.»",
+        "فجلس نونو تحت الشجرة، ونظر إلى أشواكه الطويلة، وقال: «كلّهم يجدون بيتًا، وأشواكي هي التي تمنعني من كلّ بيت.»",
+        "ثمّ جاءت الريح، فسقطت أوراق الشجرة حوله، ورقة بعد ورقة، حتى صارت فوقه كومة كبيرة، وصار نونو في وسطها.",
+        "فدخل نونو تحت الأوراق، فوجدها دافئة، وسمع الريح من فوقه ولم تصله، وقال: «هنا جيّد، هذه أوراق دافئة.» ثمّ نام.",
+        "وفي الصباح جاءت بنتٌ صغيرة تجمع الأوراق للحديقة، فرأت الكومة تتحرّك قليلًا، فرفعت ورقة من أعلاها، فوجدت نونو نائمًا في وسطها.",
+        "فوضعت الورقة مكانها بهدوء، ومشت على أطراف أصابعها، وقالت لأمّها: «لا نكنس هذه الكومة، فيها بيت.»",
+        "ونام نونو الشتاء كلّه تحت شجرة التوت، وأشواكه حوله مثل سقف صغير، والأوراق فوقه مثل غطاء، ولم يوقظه أحد."
+      ],
+      "pagesEn": [
+        "At the far end of the garden, under the mulberry tree, lived a small hedgehog named Nunu. When the days grew short and the air turned cold, he said to himself, \"I need a house to sleep in before winter.\"",
+        "He passed the sparrow, and the sparrow said, \"My house is high in the branches. Come up.\" Nunu tried to climb, but his spines caught on the branch, so he came down and said, \"My spines are not for heights.\"",
+        "Then he passed the fish in the pond, and the fish said, \"My house is in the water. Come in.\" Nunu put his foot in the water, it went cold, and he pulled it out and said, \"My spines are not for water.\"",
+        "Then he passed the ants, and the ants said, \"Our house is under the ground, narrow and warm. Come in.\" Nunu tried to enter, but his spines would not fit through the ants' door, so he said, \"My spines are too big for your door.\"",
+        "So Nunu sat under the tree, looked at his long spines, and said, \"They all find a house, and it is my spines that keep me out of every one.\"",
+        "Then the wind came, and the leaves of the tree fell around him, leaf after leaf, until there was a big pile over him and Nunu was in the middle of it.",
+        "Nunu went in under the leaves, found them warm, heard the wind above him and did not feel it, and said, \"This is good. These leaves are warm.\" Then he slept.",
+        "In the morning a little girl came to gather leaves for the garden. She saw the pile move a little, lifted a leaf from the top, and found Nunu asleep in the middle of it.",
+        "She put the leaf back quietly, walked on her toes, and said to her mother, \"We are not sweeping this pile. There is a house in it.\"",
+        "All winter Nunu slept under the mulberry tree, his spines around him like a little roof, the leaves over him like a blanket, and nobody woke him."
+      ],
+      "promptsAr": [
+        "اسأل طفلك: لماذا لم يستطع نونو أن يصعد إلى عشّ العصفور؟",
+        "اسأل طفلك: ما الشيء الذي صنع لنونو بيتًا في النهاية؟",
+        "اسأل طفلك: ماذا قالت البنت لأمّها عن كومة الأوراق؟"
+      ],
+      "promptsEn": [
+        "Ask your child: why could Nunu not climb to the sparrow's nest?",
+        "Ask your child: what ended up making a house for Nunu?",
+        "Ask your child: what did the girl tell her mother about the leaf pile?"
+      ],
+      "ageBand": "3-5",
+      "theme": "animals",
+      "moralAr": "أشواكه التي منعته من كلّ بيت صنعت له بيته.",
+      "moralEn": "The spines that kept him out of every house made him his own.",
+      "free": false,
+      "art": {
+        "cover": "assets/stories/covers/s54.webp",
+        "scenes": [
+          "assets/stories/scenes/s54_1.webp",
+          "assets/stories/scenes/s54_2.webp",
+          "assets/stories/scenes/s54_3.webp"
+        ],
+        "moon": [
+          "none",
+          "none",
+          "none",
+          "none"
+        ]
+      }
     }
   ]
 }
