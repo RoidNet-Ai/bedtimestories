@@ -185,7 +185,7 @@ class _ReaderPageState extends ConsumerState<ReaderPage> {
                         ),
                       ),
                     ),
-                    const _NarrationBar(),
+                    _NarrationBar(story: widget.args.story),
                     const SizedBox(height: 8),
                     FilledButton(
                       onPressed: _next,
@@ -304,7 +304,9 @@ class _PageText extends StatelessWidget {
 /// with no narration at all shows nothing, so the reader never has a dead
 /// player in it.
 class _NarrationBar extends ConsumerWidget {
-  const _NarrationBar();
+  const _NarrationBar({required this.story});
+
+  final Story story;
 
   /// Almarai draws the Arabic-Indic zero as a diamond dot, so a padded
   /// "٠٤:٢٤" still opens with what looks like punctuation. Minutes are left
@@ -360,7 +362,35 @@ class _NarrationBar extends ConsumerWidget {
         ],
       );
     }
-    if (!narration.available) return const SizedBox.shrink();
+    // A story with a clip that will not play is a failure a parent must be told
+    // about: the bar used to vanish here, so the tap simply did nothing. A
+    // story with no clip at all is not a failure, and says so quietly instead
+    // of pretending there should be a player.
+    if (!narration.available) {
+      final hasClip = story.audioSeconds != null;
+      return Row(
+        children: [
+          const Icon(Icons.volume_off, size: 20),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Text(
+              context.tr(hasClip ? 'audioUnavailable' : 'audioNone'),
+              style: theme.textTheme.labelLarge?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ),
+          ),
+          if (hasClip)
+            IconButton(
+              tooltip: context.tr('retry'),
+              onPressed: () => ref
+                  .read(narrationProvider.notifier)
+                  .load(story.id, partSeconds: story.audioPartSeconds),
+              icon: const Icon(Icons.refresh, size: 20),
+            ),
+        ],
+      );
+    }
     return Row(
       children: [
         IconButton.filledTonal(

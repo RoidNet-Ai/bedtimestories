@@ -63,6 +63,8 @@ class Strings {
       // reader
       'pageOf': '{i} من {n}',
       'audioLoading': 'جارٍ تحميل الصوت',
+      'audioUnavailable': 'تعذّر تشغيل التسجيل',
+      'audioNone': 'لا يوجد تسجيل لهذه الحكاية بعد',
       'endTitle': 'النهاية',
       'promptsTitle': 'تحدّثا عنها معًا',
       'moralTitle': 'الحكمة من الحكاية',
@@ -203,6 +205,8 @@ class Strings {
       'minutesShort': '{n} min',
       'pageOf': '{i} of {n}',
       'audioLoading': 'Loading the audio',
+      'audioUnavailable': 'The recording would not play',
+      'audioNone': 'This story has no recording yet',
       'endTitle': 'The end',
       'promptsTitle': 'Talk about it together',
       'moralTitle': 'The moral',

@@ -171,7 +171,7 @@ void main() {
       story = stories.first;
     });
 
-    Future<void> pump(WidgetTester t, NarrationState state) async {
+    Future<void> pump(WidgetTester t, NarrationState state, {Story? withStory}) async {
       SharedPreferences.setMockInitialValues({
         'bedtimestories_progress_v1':
             '{"onboarded":true,"disclaimerAccepted":true,"localeCode":"ar"}',
@@ -192,7 +192,7 @@ void main() {
           locale: const Locale('ar'),
           supportedLocales: const [Locale('ar'), Locale('en')],
           localizationsDelegates: GlobalMaterialLocalizations.delegates,
-          home: ReaderPage(args: ReaderArgs(story: story)),
+          home: ReaderPage(args: ReaderArgs(story: withStory ?? story)),
         ),
       ));
       await t.pump(const Duration(milliseconds: 200));
@@ -242,10 +242,33 @@ void main() {
       expect(find.text('١ من ${Strings('ar').d('${story.pages.length}')}'), findsOneWidget);
     });
 
-    testWidgets('a story with no narration shows nothing', (t) async {
-      await pump(t, const NarrationState(phase: NarrationPhase.unavailable));
+    // A competitor's three-star review complains that some stories "do not
+    // open" and answer with a red panel in English. The failure to avoid is the
+    // silent one: the bar used to vanish here, so a parent's tap did nothing
+    // and nothing on screen said why. A story that has a clip and cannot play
+    // it now says so, in Arabic, with a way to try again.
+    testWidgets('a clip that will not play says so, in Arabic, and offers retry',
+        (t) async {
+      // A story that has a clip: the bank fills audioSeconds in from the
+      // manifest, and this test builds the stories straight from stories.json,
+      // so the clip is stated here.
+      await pump(t, const NarrationState(phase: NarrationPhase.unavailable),
+          withStory: story.withAudio(264));
       expect(find.byType(Slider), findsNothing);
-      expect(find.text('جارٍ تحميل الصوت'), findsNothing);
+      expect(find.text('تعذّر تشغيل التسجيل'), findsOneWidget);
+      expect(find.byIcon(Icons.refresh), findsOneWidget);
+      expect(find.text('Could not play the recording'), findsNothing,
+          reason: 'an English failure message in an Arabic reader is the '
+              'complaint this state exists to avoid');
+    });
+
+    testWidgets('a story with no clip at all says that, quietly', (t) async {
+      await pump(t, const NarrationState(phase: NarrationPhase.unavailable),
+          withStory: story.withAudio(null));
+      expect(find.byType(Slider), findsNothing);
+      expect(find.text('لا يوجد تسجيل لهذه الحكاية بعد'), findsOneWidget);
+      expect(find.byIcon(Icons.refresh), findsNothing,
+          reason: 'there is nothing to retry when there is no clip');
     });
   });
 }
