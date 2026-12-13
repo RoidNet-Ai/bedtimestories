@@ -45,5 +45,19 @@
   "theme": "honesty",
   "moralAr": "الصدق ليس نعم أو لا؛ الصدق أن تقول ما حدث بالضبط.",
   "moralEn": "The truth is not yes or no. The truth is saying exactly what happened.",
-  "free": false
+  "free": false,
+  "art": {
+    "cover": "assets/stories/covers/s52.webp",
+    "scenes": [
+      "assets/stories/scenes/s52_1.webp",
+      "assets/stories/scenes/s52_2.webp",
+      "assets/stories/scenes/s52_3.webp"
+    ],
+    "moon": [
+      "none",
+      "none",
+      "none",
+      "none"
+    ]
+  }
 }
