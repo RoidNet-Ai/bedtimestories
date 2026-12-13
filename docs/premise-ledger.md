@@ -11,7 +11,7 @@ the same shape without it being visible here).
 ## Settings already used, at a glance
 
 Garden or courtyard (s02, s05, s11, s14, s26, s30, s36, s38, s41, s47, s53,
-s54) · classroom (s20, s40, s52, s56) · kitchen or bakery (s33, s37, s39, s42,
+s54, s65) · classroom (s20, s40, s52, s56) · kitchen or bakery (s33, s37, s39, s42,
 s45, s50) · bedroom at night (s01, s17, s22, s37, s46, s55) · balcony (s27, s44,
 s50) · pond (s08, s21, s31) · street or shop (s13, s24, s25, s29, s39) · house
 interior, one room or one corridor (s03, s04, s18, s28, s34, s35, s43, s48).
@@ -94,3 +94,4 @@ s45, s53 already carry them).
 | s62 | الحجر الذي فيه وجه / The Stone With a Face in It | kindness | 5-7 | courtyard with a low wall, a boy's room | Kareem (boy, 6) | believes a stone is a face and that it is his | what he saw was real, and it was never only his to see |
 | s63 | العنزة التي صاحت في الليل / The Goat That Cried in the Night | courage | 7-9 | a house at night, an empty lot with an old fence | Maryam (girl, 9) | is told the sound she hears is the wind | she does not argue, she waits for the wind to stop so he hears it too |
 | s64 | إصبع صغير في يدي / A Small Finger in My Hand | family | 3-5 | a room with a new baby's crib | Rima (girl, 4) | does not know what a new brother is for | she finds out she is the big one when he needs someone in the night |
+| s65 | اسمان لطائر واحد / Two Names for One Bird | heritage | 5-7 | grandmother's courtyard, early morning, a fig tree and a low wall | Tala (girl, 6) | is sure two names mean two birds, and spends the morning hunting the second one | one bird can carry two names, and one of them holds a house that is gone |
