@@ -3987,6 +3987,63 @@
      "none"
     ]
    }
+  },
+  {
+   "id": "s66",
+   "writingTargetMinutes": 5,
+   "titleAr": "الخيط في يدي",
+   "titleEn": "The String in My Hand",
+   "pages": [
+    "على سطح بيتنا يهبّ الهواء بعد العصر، ولا يهبّ في وقت آخر. ومن سطحنا نرى أسطح الحيّ كلّها، وخيوط الغسيل، وطائرة ورقية قديمة عالقة على قضيب الهوائي. وفي هذا الوقت نخرج أنا ومُعاذ بالطائرة الورقيّة.",
+    "مُعاذ أكبر منّي بسنة، ويعرف كلّ شيء. يقول: «أمسكي الخيط ولا تفلتيه.» فأمسكه بيدين وأشدّه إلى صدري.",
+    "يهبّ الهواء، فترتفع الطائرة، ويشدّ الخيط أصابعي شدًّا قويًّا. فأشدّه أكثر. فتتمايل، وتنزل، وتقع على السطح.",
+    "يقول مُعاذ: «أفلتيه قليلًا.» فأفلت كثيرًا، فينفلت الخيط كلّه من يدي، وتهرب الطائرة فوق الأسطح، ولا أعرف أين ذهبت.",
+    "نجلس على حافّة السطح. يضحك مُعاذ، وأنا لا أضحك. الخيط ليس في يدي، والطائرة ليست هناك. أنظر إلى يدي، وأفتحها وأقبضها بلا سبب، ولا أعرف أين ذهبت.",
+    "في الغد نصنع طائرة أخرى من ورق وقصبة رقيقة. يضع مُعاذ الخيط في يدي ويقف خلفي ولا يمسك معي، ويقول: «هذه المرّة أنتِ وحدك.» أقف على السطح، والخيط في يدي، والهواء يمرّ على وجهي.",
+    "لا أشدّ ولا أفلت. أفتح أصابعي قليلًا، بمقدار ما يطلب الخيط. يمرّ بين إبهامي وسبّابتي، سنتيمترًا سنتيمترًا.",
+    "ترتفع الطائرة وتبقى في الهواء. أفتح أكثر كلّما شدّت، وأقبض كلّما ارتخى. أحسّ بالهواء يمرّ، وبالطائرة تشدّ وتسترخي، وأفتح وأقبض كأنّ يدي تتنفّس. يدي تعرف، وأنا لا أعرف كيف أعرف.",
+    "يقول مُعاذ: «كيف فعلتِها؟» فأقول: «لا أعرف. يدي عرفت.» ونبقى واقفين، والخيط يتحرّك بين أصابعي وحدها."
+   ],
+   "pagesEn": [
+    "On the roof of our house the wind comes up after the afternoon, and at no other time. From our roof we can see all the roofs of the quarter, the washing lines, and an old kite stuck on the aerial pole. And at that time Muadh and I go out with the kite.",
+    "Muadh is a year older than me and knows everything. He says, \"Hold the string and do not let it go.\" I hold it with both hands and pull it to my chest.",
+    "The wind comes, the kite rises, and the string pulls my fingers hard. So I pull harder. It wavers, comes down and falls on the roof.",
+    "Muadh says, \"Let it out a little.\" I let out a lot, and the whole string runs out of my hand, and the kite escapes over the roofs and I do not know where it went.",
+    "We sit on the edge of the roof. Muadh laughs, and I do not laugh. The string is not in my hand, and the kite is not there. I look at my hand and open and close it for no reason, and I do not know where it went.",
+    "The next day we make another kite from paper and a thin cane. Muadh puts the string in my hand and stands behind me without holding it with me, and says, \"This time you are alone.\" I stand on the roof with the string in my hand and the wind on my face.",
+    "I do not pull and I do not let go. I open my fingers a little, as much as the string asks. It runs between my thumb and forefinger, centimetre by centimetre.",
+    "The kite rises and stays in the air. I open more when it pulls, and close when it slackens. I feel the wind pass, and the kite pulling and easing, and I open and close as if my hand were breathing. My hand knows, and I do not know how it knows.",
+    "Muadh says, \"How did you do it?\" I say, \"I do not know. My hand knew.\" And we stand there, and the string moves between my fingers on its own."
+   ],
+   "promptsAr": [
+    "اسأل طفلك: ماذا حدث للطائرة في المرّة الأولى؟",
+    "اسأل طفلك: ما الشيء الذي عرفته يد البطلة قبل رأسها؟",
+    "اسأل طفلك: هل عندك شيء تعرفه يداك ولا تعرف أنت شرحه؟"
+   ],
+   "promptsEn": [
+    "Ask your child: what happened to the kite the first time?",
+    "Ask your child: what did the girl's hand learn before her head did?",
+    "Ask your child: is there something your hands know that you cannot explain?"
+   ],
+   "ageBand": "5-7",
+   "theme": "courage",
+   "moralAr": "لا يطير إذا قبضتُه، ولا إذا تركتُه؛ يطير إذا فتحتُ يدي بقدر ما يطلب.",
+   "moralEn": "It does not fly if I grip it, nor if I leave it; it flies when I open my hand as much as it asks.",
+   "free": false,
+   "art": {
+    "cover": "assets/stories/covers/s66.webp",
+    "scenes": [
+     "assets/stories/scenes/s66_1.webp",
+     "assets/stories/scenes/s66_2.webp",
+     "assets/stories/scenes/s66_3.webp"
+    ],
+    "moon": [
+     "none",
+     "none",
+     "none",
+     "none"
+    ]
+   }
   }
  ]
 }
