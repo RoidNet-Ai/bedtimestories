@@ -1,0 +1,49 @@
+{
+  "id": "s52",
+  "writingTargetMinutes": 5,
+  "titleAr": "نصف الواجب",
+  "titleEn": "Half the Homework",
+  "pages": [
+    "في صباح يوم الأحد، سألت المعلّمة صفّها: «من لم يُكمل واجبه؟» فرفع ثلاثة تلاميذ أيديهم، ولم يرفع يوسف يده.",
+    "وكان يوسف قد كتب نصف الواجب، ثم توقّف عند المسألة الأخيرة، وأغلق الدفتر، ولم يسأل أحدًا، ونام.",
+    "فلمّا جاء دوره، وقف أمام المقعد، وقال في نفسه كلمتين فقط: «نعم» أو «لا». واحدة تُنجيه من السؤال، وواحدة تُدخله في المشكلة.",
+    "ثم اختار الثالثة، وقال: «كتبتُ إلى نصف المسألة، وتوقّفت عند آخر سطر فيها، ولم أفهم الباقي».",
+    "فسكتت المعلّمة لحظة، ونظرت إلى دفتره المفتوح على الصفحة الأخيرة، ثم قالت: «أرني السطر الذي توقّفت عنده بالضبط، لا الذي قبله».",
+    "فأراها. فأخذت الطباشير، وشرحت المسألة على السبورة للصفّ كلّه، لأنّ نصف الصفّ كان قد توقّف في المكان نفسه.",
+    "فقال زميله في المقعد الخلفي: «وأنا أيضًا توقّفت هناك». ثم قال آخر من الجهة الأخرى: «وأنا».",
+    "فابتسمت المعلّمة، وقالت: «كنتُ أظنّ أنّ المشكلة في الواجب كلّه، فإذا هي في سطر واحد لا يفهمه أحد».",
+    "وفي الطريق إلى البيت، فكّر يوسف فيما سيقوله لأمّه، وجرّب في رأسه: «أكملتُه»، ثم محاها، وقال في نفسه: «سأقول لها ما قلته للمعلّمة».",
+    "وفي البيت، سألته أمّه وهي تطوي الغسيل: «هل أكملتَ واجبك؟» فقال: «لا. لكنّي فهمتُ السطر الذي توقّفت عنده».",
+    "فوقفت أمّه، وتركت الغسيل في سلّتها، ونظرت إليه طويلًا، وقالت: «هذا ليس نصف جواب يا يوسف. هذا جواب كامل».",
+    "ونام يوسف، ودفتره مغلق على نصف المسألة، وهو يعرف تمامًا أين توقّف، ويعرف أيضًا أنّ ذلك ليس عيبًا يُخفى."
+  ],
+  "pagesEn": [
+    "On Sunday morning the teacher asked her class, \"Who did not finish the homework?\" Three children raised their hands. Yusuf did not.",
+    "Yusuf had written half of it, then stopped at the last problem, closed the notebook, asked nobody, and went to sleep.",
+    "When his turn came he stood by his desk and said two words to himself: \"Yes\" or \"No\". One would save him from the question, the other would land him in trouble.",
+    "Then he chose the third thing and said, \"I wrote up to the middle of the problem and stopped at the last line, and I did not understand the rest.\"",
+    "The teacher was quiet for a moment. She looked at his notebook open at the last page and said, \"Show me the line where you stopped, exactly, not the one before it.\"",
+    "He showed her. She took the chalk and worked the problem on the board for the whole class, because half the class had stopped in the same place.",
+    "The boy in the back row said, \"I stopped there too.\" Then another from the other side said, \"And me.\"",
+    "The teacher smiled and said, \"I thought the problem was the homework. It is one line that nobody understood.\"",
+    "On the way home Yusuf thought about what he would say to his mother. He tried it out in his head: \"I finished it.\" Then he rubbed it out and said to himself, \"I will tell her what I told the teacher.\"",
+    "At home his mother asked, folding the washing, \"Did you finish your homework?\" He said, \"No. But I understood the line I stopped at.\"",
+    "His mother stopped, left the washing in the basket, looked at him for a while, and said, \"That is not half an answer, Yusuf. That is a whole one.\"",
+    "Yusuf slept with his notebook closed on half a problem, knowing exactly where he had stopped, and knowing that it was not a fault to hide."
+  ],
+  "promptsAr": [
+    "اسأل طفلك: ما الكلمتان اللتان قالهما يوسف في نفسه؟",
+    "اسأل طفلك: ماذا فعلت المعلّمة حين سمعت جوابه؟",
+    "اسأل طفلك: ماذا تفعل حين تتوقّف في مسألة ولا تفهمها؟"
+  ],
+  "promptsEn": [
+    "Ask your child: which two words did Yusuf say to himself?",
+    "Ask your child: what did the teacher do when she heard his answer?",
+    "Ask your child: what do you do when you stop at a problem you do not understand?"
+  ],
+  "ageBand": "7-9",
+  "theme": "honesty",
+  "moralAr": "الصدق ليس نعم أو لا؛ الصدق أن تقول ما حدث بالضبط.",
+  "moralEn": "The truth is not yes or no. The truth is saying exactly what happened.",
+  "free": false
+}

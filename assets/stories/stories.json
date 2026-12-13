@@ -3060,6 +3060,67 @@
           "none"
         ]
       }
+    },
+    {
+      "id": "s51",
+      "writingTargetMinutes": 5,
+      "titleAr": "المروحة الواحدة",
+      "titleEn": "The One Fan",
+      "pages": [
+        "في تمّوز، كان في بيتنا مروحة واحدة، في غرفة الجلوس، تدور وتُصدر صوتًا مثل نحلة نائمة في يوم قائظ.",
+        "وكان أخي الصغير سامي لا ينام من الحرّ. يتقلّب على الفراش، ويرفس الغطاء، ويقول: «أريد المروحة، أريد المروحة».",
+        "فحملتُ المروحة إلى غرفته، ووضعتها قرب سريره، وأدرتُها على أبطأ سرعة. فنام سامي، ونمتُ أنا في غرفة الجلوس بلا شيء، والعرق على جبهتي.",
+        "وفي الليلة التالية، قال سامي: «المروحة لي»، وأخذها إلى غرفته قبل أن أدخل، وأغلق الباب على نفسه.",
+        "فجلسنا نتخاصم من وراء الباب: هي لي، لا، لي. حتى جاءت أمّي وقالت: «المروحة لا تكفي اثنين، فكّرا في شيء آخر».",
+        "فجرّبنا أوّلًا ما يفعله الناس: وضعنا المروحة في الممرّ بين الغرفتين. فلم يصل الهواء إلى واحدة منهما، وبقيت الغرفتان حارّتين، وازداد الخلاف.",
+        "فجلستُ على الشرفة، ونظرت إلى الشارع، ولاحظتُ أنّ الهواء يمرّ من النافذة ولا يبقى فيها، كأنّه ضيف مستعجل لا يجلس.",
+        "ثم تذكّرتُ ما يفعله جدّي في الحقل في أيّام الصيف: يبلّل قطعة قماش ويعلّقها في الظلّ، فيصير الهواء الذي يمرّ بها أبرد.",
+        "فأخذتُ قميصًا قديمًا، وبلّلته بالماء، وعلّقته أمام النافذة، ووضعت المروحة خلفه، ثمّ انتظرت. وفي منتصف الليل جفّ القميص، فقمتُ وبلّلته من جديد.",
+        "فدخل الهواء، ومرّ على القماش المبلّل، وخرج باردًا. فجاء سامي ووقف أمام النافذة، وقال: «هذا مثل المطر». فضحكنا، ونمنا، والمروحة في الوسط بين الغرفتين.",
+        "وفي الصباح، جاءت أمّي ووقفت عند النافذة، ونظرت إلى القميص المبلّل، وقالت: «لم تقسما المروحة، بل صنعتما هواءً يكفي الاثنين»."
+      ],
+      "pagesEn": [
+        "In July our house had one fan, in the sitting room, turning and humming like a sleeping bee on a scorching day.",
+        "My little brother Sami could not sleep for the heat. He rolled about on the bed, kicked off the sheet, and said, \"I want the fan, I want the fan.\"",
+        "So I carried the fan to his room, put it by his bed, and set it as slow as it would go. Sami slept, and I slept in the sitting room with nothing, sweat on my forehead.",
+        "The next night Sami said, \"The fan is mine,\" and took it to his room before I came in, and shut the door behind him.",
+        "So we argued through the door: it is mine, no, mine. Until our mother came and said, \"The fan is not enough for two. Think of something else.\"",
+        "First we tried what people usually try: we put the fan in the corridor between the two rooms. The air reached neither of them, both rooms stayed hot, and the quarrel got worse.",
+        "I sat on the balcony, looked at the street, and noticed that the air passes through the window and does not stay, like a guest in a hurry who will not sit down.",
+        "Then I remembered what my grandfather does in the field in summer: he wets a piece of cloth and hangs it in the shade, and the air that passes it comes out cooler.",
+        "So I took an old shirt, wet it with water, hung it in front of the window, put the fan behind it, and waited. At midnight the shirt dried, so I got up and wet it again.",
+        "The air came in, passed over the wet cloth, and came out cool. Sami came and stood in front of the window and said, \"This is like rain.\" We laughed, we slept, and the fan stood between the two rooms.",
+        "In the morning our mother came and stood at the window, looked at the wet shirt, and said, \"You did not divide the fan. You made air enough for both of you.\""
+      ],
+      "promptsAr": [
+        "اسأل طفلك: لماذا لم تكفِ المروحة لغرفتين؟",
+        "اسأل طفلك: ماذا فعل الأخ بالقميص والماء؟",
+        "اسأل طفلك: ما الشيء الذي في بيتكم ويكفي اثنين لو فكّرنا؟"
+      ],
+      "promptsEn": [
+        "Ask your child: why was one fan not enough for two rooms?",
+        "Ask your child: what did the brother do with the shirt and the water?",
+        "Ask your child: what thing in your home could be enough for two if we thought about it?"
+      ],
+      "ageBand": "5-7",
+      "theme": "sharing",
+      "moralAr": "أحيانًا لا نقسم ما نملك، بل نجعله يكفي.",
+      "moralEn": "Sometimes you do not divide what you have. You make it enough.",
+      "free": false,
+      "art": {
+        "cover": "assets/stories/covers/s51.webp",
+        "scenes": [
+          "assets/stories/scenes/s51_1.webp",
+          "assets/stories/scenes/s51_2.webp",
+          "assets/stories/scenes/s51_3.webp"
+        ],
+        "moon": [
+          "none",
+          "none",
+          "none",
+          "none"
+        ]
+      }
     }
   ]
 }
