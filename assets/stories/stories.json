@@ -2582,6 +2582,61 @@
           "none"
         ]
       }
+    },
+    {
+      "id": "s43",
+      "writingTargetMinutes": 5,
+      "titleAr": "الكتاب المبلول",
+      "titleEn": "The Wet Book",
+      "pages": [
+        "في مكتبة المدرسة، استعار أنس كتابًا كبيرًا عن الطيور، وكانت صوره ملوّنة، وفيها طائر أزرق على الغلاف. وقالت أمينة المكتبة: «أعده بعد أسبوع، يا أنس».",
+        "وفي البيت، وضعه على الطاولة، وفتحه على صفحة الطائر الأزرق، ونسي كوب الشاي بجانبه. فانقلب الكوب، وابتلّت الصفحة كلّها، وصار الشاي دائرة بنّية على جناح الطائر.",
+        "فحاول أن يجفّفها بمنديل، فتمزّقت الحافة قليلًا، وصار في الورقة خطّ أبيض. فجلس ينظر إلى الورقة، وقال بصوت خفيض: «سأخفيها». فكرةُ الإخفاء جاءت قبل فكرة الإصلاح، وهذا ما حدث في كلّ مرّة بعدها.",
+        "فأغلق الكتاب، ووضعه تحت سريره، وقال: «سأقول إنّي أعدته». وفي كلّ يوم كان يتذكّر، ويؤجّل، وينام متأخرًا قليلًا.",
+        "وفي اليوم السابع، ذهب إلى المكتبة، ووقف أمام الطاولة، ووضع الكتاب عليها، وقال: «لم أعد الكتاب. أنا بلّلته بالشاي، ومزّقت الصفحة، وخبّأته تحت سريري». وقال كلّ شيء دفعة واحدة، لأنّه لو توقّف، لكان ابتلع نصفه.",
+        "فنظرت إليه أمينة المكتبة، ولم تصرخ. وفتحت الكتاب، ونظرت إلى الصفحة، وقالت: «هذه تُصلَح». وأخرجت شريطًا لاصقًا رقيقًا، وعلّمته كيف يضع الورقة الممزّقة بين ورقتي شفّاف، ويمسحها بأصبعه من الوسط إلى الحافة.",
+        "فعمل أنس ببطء، وأصلح الصفحة، ولم تكن مثل الأولى، لكنّها بقيت. فقالت أمينة المكتبة: «الكتاب الآن فيه أثر. هذا ليس عيبًا، لكنّ الصمت كان سيكون».",
+        "وفي البيت، حكى لأمّه ما حدث. فقالت: «ألم تخف؟» فقال: «خفت أكثر وأنا أخفي». ثم نام، والكتاب على الطاولة، مفتوحًا على الصفحة المرمّمة."
+      ],
+      "pagesEn": [
+        "In the school library Anas borrowed a big book about birds. Its pictures were in colour, and there was a blue bird on the cover. The librarian said: \"Bring it back in a week, Anas.\"",
+        "At home he put it on the table, opened it at the page with the blue bird, and forgot the cup of tea beside it. The cup tipped over, the whole page got wet, and the tea left a brown circle on the bird's wing.",
+        "He tried to dry it with a tissue and the edge tore a little, leaving a white line across the page. He sat looking at the page and said in a low voice: \"I will hide it.\" The thought of hiding came before the thought of mending, and that is what happened every time after it.",
+        "So he closed the book, put it under his bed, and said: \"I will say I returned it.\" And every day he remembered, and put it off, and went to sleep a little late.",
+        "And on the seventh day he went to the library, stood at the desk, put the book on it, and said: \"I did not return the book. I spilled tea on it, I tore the page, and I hid it under my bed.\" He said all of it at once, because if he had stopped he would have swallowed half of it.",
+        "The librarian looked at him and did not shout. She opened the book, looked at the page, and said: \"This can be mended.\" She took out a thin roll of tape and showed him how to lay the torn page between two sheets of thin paper and smooth it with his finger from the middle out to the edge.",
+        "Anas worked slowly and mended the page. It was not like the first one, but it held. The librarian said: \"The book has a mark in it now. That is not a fault. But the silence would have been.\"",
+        "At home he told his mother what had happened. She said: \"Were you not afraid?\" He said: \"I was more afraid while I was hiding it.\" Then he slept, and the book lay on the table, open at the mended page."
+      ],
+      "promptsAr": [
+        "اسأل طفلك: لماذا أخفى أنس الكتاب أوّلًا؟",
+        "اطلب منه أن يحكي خطأً صغيرًا فعله، وأنت لا تعاتبه.",
+        "اسألاه: ماذا فعلت أمينة المكتبة حين أخبرها؟"
+      ],
+      "promptsEn": [
+        "Ask your child: why did Anas hide the book at first?",
+        "Ask them to tell you about a small mistake they made, and do not scold them.",
+        "Ask them: what did the librarian do when he told her?"
+      ],
+      "ageBand": "5-7",
+      "theme": "honesty",
+      "moralAr": "الإخفاء يثقل أكثر من الخطأ نفسه.",
+      "moralEn": "Hiding weighs more than the mistake.",
+      "free": false,
+      "art": {
+        "cover": "assets/stories/covers/s43.webp",
+        "scenes": [
+          "assets/stories/scenes/s43_1.webp",
+          "assets/stories/scenes/s43_2.webp",
+          "assets/stories/scenes/s43_3.webp"
+        ],
+        "moon": [
+          "none",
+          "none",
+          "none",
+          "none"
+        ]
+      }
     }
   ]
 }

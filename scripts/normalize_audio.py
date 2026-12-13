@@ -35,7 +35,16 @@ FILTER = ("loudnorm=I={i}:TP={tp}:LRA={lra}")
 # loudnorm's own true-peak limiter leaves a few clips a decibel or two over
 # when the source is very dynamic, so a hard ceiling follows it. level=false
 # keeps the loudness the first stage set.
-CEILING = ",aresample=192000,alimiter=limit=0.84:level=false,aresample=44100"
+#
+# attack=1 matters as much as the ceiling. alimiter's default 5 ms attack lets
+# the first consonant of a hot, tightly compressed render through before it
+# clamps: s43 went in at +0.3 dBTP and came out at +1.7 dBTP with limit=0.84
+# and a 5 ms attack, and -1.3 dBTP with the same ceiling and attack=1. The
+# ceiling then sits at 0.78 rather than 0.84 so the AAC encoder's own overshoot
+# still lands under the -1.5 target with room to spare; on s43's source it
+# measured -2.0 dBTP at -16.3 LUFS.
+CEILING = (",aresample=192000,alimiter=limit=0.78:attack=1:level=false"
+           ",aresample=44100")
 
 
 def clips():

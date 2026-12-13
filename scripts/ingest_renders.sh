@@ -51,7 +51,7 @@ for input in "${files[@]}"; do
     # The same chain the build script uses, so a render that arrives hot or
     # quiet lands on the same target as everything already shipped.
     ffmpeg -hide_banner -loglevel error -y -i "$input" \
-      -af "loudnorm=I=-16:TP=-1.5:LRA=11,aresample=192000,alimiter=limit=0.84:level=false,aresample=44100" \
+      -af "loudnorm=I=-16:TP=-1.5:LRA=11,aresample=192000,alimiter=limit=0.78:attack=1:level=false,aresample=44100" \
       -ar 44100 -ac 1 -c:a aac -b:a 128k "$tmp/$id.m4a"
   else
     cp "$input" "$tmp/$id.m4a"
