@@ -1205,6 +1205,12 @@
           "assets/stories/scenes/s29_1.webp",
           "assets/stories/scenes/s29_2.webp",
           "assets/stories/scenes/s29_3.webp"
+        ],
+        "moon": [
+          "none",
+          "none",
+          "none",
+          "crescent"
         ]
       }
     },
@@ -1247,10 +1253,10 @@
           "assets/stories/scenes/s30_3.webp"
         ],
         "moon": [
-          "no-sky",
-          "no-sky",
-          "no-sky",
-          "no-sky"
+          "none",
+          "none",
+          "none",
+          "none"
         ]
       }
     },
@@ -1389,9 +1395,9 @@
           "assets/stories/scenes/s32_3.webp"
         ],
         "moon": [
-          "no-sky",
-          "no-sky",
-          "no-sky",
+          "none",
+          "none",
+          "none",
           "full"
         ]
       }
