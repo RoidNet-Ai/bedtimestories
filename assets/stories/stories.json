@@ -227,6 +227,12 @@
           "assets/stories/scenes/s06_1.webp",
           "assets/stories/scenes/s06_2.webp",
           "assets/stories/scenes/s06_3.webp"
+        ],
+        "moon": [
+          "crescent",
+          "crescent",
+          "no-sky",
+          "crescent"
         ]
       },
       "ageBand": "5-7",
