@@ -2519,6 +2519,69 @@
           "none"
         ]
       }
+    },
+    {
+      "id": "s42",
+      "writingTargetMinutes": 10,
+      "titleAr": "الرغيف الذي لا يُشترى",
+      "titleEn": "The Loaf You Cannot Buy",
+      "pages": [
+        "في بيت جدّتنا، على السطح، تنّور طين صغير، مغطّى بصفيحة معدنية ثقيلة، وعلى حافّته حجرٌ يمنع الريح من رفعها. وكانت ديمة تصعد إلى السطح كثيرًا، وتراه، وتضع يدها على الطين، وكان الطين ما زال دافئًا قليلًا من شمس النهار، ولم تره مرّة واحدة ساخنًا.",
+        "فقالت ديمة للجدّة سعاد: «لماذا لا نستخدمه؟» فقالت الجدّة: «لأنّ الناس صاروا يشترون الخبز، فبرد التنّور، والتنّور البارد يموت». فقالت ديمة: «وكيف يموت؟» فقالت: «يتشقّق، ثم ينهار، ثم يصير ترابًا مثل الذي جاء منه».",
+        "وفي يوم من أيام الخريف، حين بدأ البرد، قالت الجدّة: «ابنة الجيران ستخطب، وسنخبز لهم». فقالت ديمة: «نخبز؟ في هذا؟» فقالت: «نعم. اذهبي واشتري طحينًا وخميرة وملحًا، وأحضري العلبة التي في الثلاجة». فقالت ديمة: «أنا لا أعرف أن أخبز». فقالت الجدّة: «لم تعرفي أيضًا أن تمشي، ثمّ مشيتِ».",
+        "وفي العلبة عجينة قديمة، عمرها سنوات، تحفظها الجدّة لتكون خميرًا للعجين الجديد، وتقول إنّها «أمّ العجين». ففتحتها ديمة، وشمّت رائحتها، وقالت: «هذه حمضت!» فقالت الجدّة: «هذه تعمل».",
+        "وفي الليل، عجنت الجدّة، وغطّت الطبق ببطانية، وقالت: «الآن ينام. ننام نحن أيضًا». فقالت ديمة: «هل ينام فعلًا؟» فقالت: «كلّ شيء ينمو ينام، وأنتِ كنتِ تنامين كثيرًا، ولهذا كبرتِ».",
+        "وفي الصباح، ارتفع العجين حتى لمس البطانية، وكانت فيه فقاعات صغيرة تتشقّق بصوت خفيف. فغسلت ديمة يديها، ووضعتهما فيه، فغاصتا. فقالت الجدّة: «لا تعصريه. افرديه بلطف، مثل ورقة».",
+        "ثم أشعلت الجدّة النار في التنّور بحطب الزيتون، وانتظرت حتى ابيضّ داخله، وكانت تنظر إلى الجمر ولا تتكلّم. فقالت ديمة: «الآن؟» فأمسكت الجدّة رسغها، وقالت: «ليس بعد. التنّور يكذب وهو صغير».",
+        "وأوّل رغيف لصقته ديمة احترق من جهة، لأنّ النار كانت ما زالت قوية في الأسفل. فحزنت، وقالت: «أفسدته». فقالت الجدّة: «الأوّل للتنّور، لا لنا. والثاني نأكله نحن». والثاني خرج ناقصًا. والثالث خرج صحيحًا، وانتفخ مثل وسادة صغيرة، وطرقنا عليه بإصبع، فسمعنا الصوت الذي يفرح.",
+        "وخبزتا عشرين رغيفًا، ولفّتاهما في قماش أبيض، ووضعتا فوقهما رغيفًا دافئًا ليدفأ الباقي. فصعدت أمّ العروس من الطابق الأسفل، لأنّ الرائحة وصلت إليها قبل الخبر.",
+        "فقالت أمّ العروس: «من علّمك هذا؟» فقالت ديمة: «هي». فقالت الجدّة: «يداها تعلّمتاه هذا الصباح. وهكذا يبقى: يد تعلّم يدًا، ورغيف يعطي رغيفًا». ثم قالت لأمّ العروس: «خذي، هذه لكم، ولا تنسي أن تعطي منها لجارتك».",
+        "وفي المساء، فتحت ديمة دفترها، وكتبت: «طحين، وخميرة، وملح، وقبضة عجينة قديمة، وصبر». ثم أغلقت الدفتر، ووضعت القلم فوقه، وجلست تنظر إلى السطح من الشبّاك.",
+        "ثم قالت: «في المرّة القادمة، سأشعل النار أنا». فقالت الجدّة: «في المرّة القادمة، تشعلينها، وأنا أمسك رسغك إن استعجلت». ثم أضافت: «وإن لم أستطع، فسيمسك أحدٌ آخر، لأنّ هذا لا يبقى في يد واحدة»."
+      ],
+      "pagesEn": [
+        "In our grandmother's house, on the roof, there is a small clay oven covered with a heavy metal sheet, and on its edge a stone keeps the wind from lifting it. Dima went up to the roof often, saw it, put her hand on the clay, which was still a little warm from the afternoon sun, and not once had she seen it hot.",
+        "So Dima said to her grandmother Su'ad: \"Why do we not use it?\" Her grandmother said: \"Because people started buying bread, so the oven went cold, and a cold oven dies.\" Dima said: \"And how does it die?\" She said: \"It cracks, then it falls in, then it becomes earth again, like the earth it came from.\"",
+        "And on one of the autumn days, when the cold began, her grandmother said: \"The neighbours' daughter is to be engaged, and we will bake for them.\" Dima said: \"Bake? In that?\" She said: \"Yes. Go and buy flour and yeast and salt, and bring the tin from the fridge.\" Dima said: \"But I do not know how to bake.\" Her grandmother said: \"You did not know how to walk either, and then you walked.\"",
+        "In the tin was old dough, years old, which her grandmother kept to raise the new dough and called \"the mother of the dough\". Dima opened it, smelled it, and said: \"This has gone sour!\" Her grandmother said: \"This is what works.\"",
+        "At night her grandmother kneaded, covered the bowl with a blanket, and said: \"Now it sleeps. We sleep too.\" Dima said: \"Does it really sleep?\" She said: \"Everything that grows sleeps, and you used to sleep a great deal, which is why you grew.\"",
+        "In the morning the dough had risen until it touched the blanket, and small bubbles in it broke with a soft sound. Dima washed her hands and put them in, and they sank. Her grandmother said: \"Do not squeeze it. Open it gently, like a sheet of paper.\"",
+        "Then her grandmother lit the fire in the oven with olive wood and waited until the inside turned white, watching the embers and saying nothing. Dima said: \"Now?\" Her grandmother held her wrist and said: \"Not yet. The oven lies while it is young.\"",
+        "And the first loaf Dima slapped in burned on one side, because the fire below was still too strong. She was sad and said: \"I have ruined it.\" Her grandmother said: \"The first is for the oven, not for us. The second we eat ourselves.\" The second came out underdone. The third came out right, and rose like a small pillow, and we tapped it with a finger and heard the sound that makes you happy.",
+        "And they baked twenty loaves, wrapped them in a white cloth, and set one warm loaf on top so the rest would stay warm. The bride's mother came up from the floor below, because the smell reached her before the news did.",
+        "The bride's mother said: \"Who taught you this?\" Dima said: \"She did.\" Her grandmother said: \"Her hands learned it this morning. That is how it stays: a hand teaches a hand, and a loaf gives a loaf.\" Then she said to the bride's mother: \"Take these, they are for you, and do not forget to give some of them to your neighbour.\"",
+        "In the evening Dima opened her notebook and wrote: \"Flour, and yeast, and salt, and a fistful of old dough, and patience.\" Then she closed the notebook, put the pencil on top of it, and sat looking out of the window at the roof.",
+        "Then she said: \"Next time I will light the fire myself.\" Her grandmother said: \"Next time you light it, and I will hold your wrist if you are early.\" Then she added: \"And if I cannot, someone else will hold it, because this does not stay in one hand.\""
+      ],
+      "promptsAr": [
+        "اسأل طفلك: لماذا كان الرغيف الأوّل للتنّور لا لهم؟",
+        "اطلب منه أن يسمّي شيئًا يعرفه جدّه أو جدّته بيديه.",
+        "اسألاه: ماذا كتبت ديمة في دفترها؟"
+      ],
+      "promptsEn": [
+        "Ask your child: why was the first loaf for the oven and not for them?",
+        "Ask them to name something their grandparent knows how to do with their hands.",
+        "Ask them: what did Dima write in her notebook?"
+      ],
+      "ageBand": "7-9",
+      "theme": "heritage",
+      "moralAr": "ما نتعلّمه بأيدينا لا يُشترى، ولا يُنسى.",
+      "moralEn": "What our hands learn cannot be bought, and is not forgotten.",
+      "free": false,
+      "art": {
+        "cover": "assets/stories/covers/s42.webp",
+        "scenes": [
+          "assets/stories/scenes/s42_1.webp",
+          "assets/stories/scenes/s42_2.webp",
+          "assets/stories/scenes/s42_3.webp"
+        ],
+        "moon": [
+          "none",
+          "none",
+          "none",
+          "none"
+        ]
+      }
     }
   ]
 }
