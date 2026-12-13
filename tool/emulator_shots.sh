@@ -132,6 +132,9 @@ shot 06-library
 tap_text 'المفضلة فقط|Favorites only' 100 150 4
 shot 06b-library-favorites
 tap_text 'كل الحكايات|All stories' 100 150 3
+# Back to tonight, where the kept story should now offer a way to its shelf.
+tap_text '^الليلة$|^Tonight$' 900 2300 5
+shot 07-home-after-heart
 # Nothing is locked in a debug build: with no store keys billing is
 # unconfigured and storyLocked() is false for every story, so the purchase
 # sheet cannot be opened from here by design. It is rendered instead by
