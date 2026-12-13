@@ -31,7 +31,20 @@ class NarrationConfig {
 
   static String fileName(String storyId) => '$storyId.m4a';
 
+  /// A story read in more than one clip. The speech tool refuses output over
+  /// 10 MB, so a long story is rendered in parts and played as one reading:
+  /// s40_1.m4a, s40_2.m4a. A story with a single clip keeps the plain
+  /// s40.m4a name, so nothing that already ships has to move.
+  static String partFileName(String storyId, int part) =>
+      '${storyId}_$part.m4a';
+
   static String assetPath(String storyId) => '$assetDir/${fileName(storyId)}';
 
   static String remoteUrl(String storyId) => '$remoteBaseUrl${fileName(storyId)}';
+
+  static String partAssetPath(String storyId, int part) =>
+      '$assetDir/${partFileName(storyId, part)}';
+
+  static String partRemoteUrl(String storyId, int part) =>
+      '$remoteBaseUrl${partFileName(storyId, part)}';
 }

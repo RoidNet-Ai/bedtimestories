@@ -18,6 +18,7 @@ class Story {
     this.moralEn = '',
     this.free = false,
     this.audioSeconds,
+    this.audioParts = 1,
   });
 
   final String id;
@@ -66,6 +67,11 @@ class Story {
   /// by scripts/audio_lengths.py. Null only if a story has no clip at all.
   final int? audioSeconds;
 
+  /// How many clips this story's narration is split into. One for almost every
+  /// story. A long story is rendered in parts because the speech tool refuses
+  /// output over 10 MB, and the reader plays the parts in order as one reading.
+  final int audioParts;
+
   /// What the shelf says: the length of the thing that plays when you tap it,
   /// to the nearest minute. The band is a fallback for a story with no clip.
   int get lengthMinutes =>
@@ -73,7 +79,7 @@ class Story {
           ? writingTargetMinutes
           : ((audioSeconds! + 30) ~/ 60);
 
-  Story withAudio(int? seconds) => Story(
+  Story withAudio(int? seconds, {int parts = 1}) => Story(
         id: id,
         writingTargetMinutes: writingTargetMinutes,
         titleAr: titleAr,
@@ -90,6 +96,7 @@ class Story {
         moralEn: moralEn,
         free: free,
         audioSeconds: seconds,
+        audioParts: parts,
       );
 
   String moral(String code) => code == 'en' ? moralEn : moralAr;

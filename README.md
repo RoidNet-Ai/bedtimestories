@@ -51,6 +51,13 @@ and asserts the resolved style is Almarai.
 - One narrator for the whole catalogue: voice and delivery style live in
   `lib/core/config/narration_config.dart` (voice `Sulafat`, warm bedtime
   storyteller, Modern Standard Arabic, fixed style).
+- A long story is read in more than one clip: the speech tool refuses output
+  over 10 MB, so anything past roughly three minutes is rendered in parts
+  (`s40_1.m4a`, `s40_2.m4a`) and the reader plays them in order as one reading.
+  The player holds them as a playlist, so position and duration are the whole
+  story's and seeking crosses a part boundary silently. A story plays whole or
+  not at all: if one part is missing it does not play rather than stop
+  mid-sentence. Single-clip stories keep the plain `s40.m4a` name.
 - Audio ships per story as mono AAC in an m4a, which plays on both platforms,
   normalised to -16 LUFS with a -1.5 dBTP ceiling at 128 kbps. The first ten
   stories are bundled in `assets/stories/audio`; the rest are fetched once from

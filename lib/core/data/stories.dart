@@ -15,9 +15,13 @@ final storyBankProvider = FutureProvider<List<Story>>((ref) async {
       as Map<String, dynamic>;
   final seconds = (lengths['seconds'] as Map<String, dynamic>)
       .map((id, value) => MapEntry(id, (value as num).toInt()));
+  // A story read in more than one clip carries its parts here, in play order.
+  final parts = ((lengths['parts'] as Map<String, dynamic>?) ?? const {})
+      .map((id, value) => MapEntry(id, (value as List).length));
   return (j['stories'] as List)
       .map((e) => Story.fromJson(e as Map<String, dynamic>))
-      .map((story) => story.withAudio(seconds[story.id]))
+      .map((story) =>
+          story.withAudio(seconds[story.id], parts: parts[story.id] ?? 1))
       .toList();
 });
 

@@ -78,15 +78,16 @@ class NarrationController extends Notifier<NarrationState> {
   @override
   NarrationState build() => const NarrationState();
 
-  Future<void> load(String storyId) async {
+  Future<void> load(String storyId, {int parts = 1}) async {
     final token = ++_loadToken;
     await _disposePlayer();
     state = const NarrationState(phase: NarrationPhase.loading);
 
-    NarrationSource? source;
+    List<NarrationSource> sources;
     try {
-      source = await ref.read(narrationResolverProvider).resolve(
+      sources = await ref.read(narrationResolverProvider).resolveParts(
         storyId,
+        parts,
         onProgress: (fraction) {
           if (token == _loadToken) {
             state = state.copyWith(downloadProgress: fraction);
@@ -94,11 +95,11 @@ class NarrationController extends Notifier<NarrationState> {
         },
       );
     } catch (_) {
-      source = null;
+      sources = const <NarrationSource>[];
     }
     if (token != _loadToken) return;
 
-    if (source == null) {
+    if (sources.isEmpty) {
       state = const NarrationState(phase: NarrationPhase.unavailable);
       return;
     }
@@ -113,10 +114,18 @@ class NarrationController extends Notifier<NarrationState> {
     }
 
     try {
-      final loaded = switch (source.kind) {
-        NarrationSourceKind.asset => await player.setAsset(source.path),
-        NarrationSourceKind.cache => await player.setFilePath(source.path),
-      };
+      // One story, one player: the parts are a playlist, so position and
+      // duration are the whole reading's, and seeking crosses a part boundary
+      // without the reader knowing a boundary was there.
+      final loaded = await player.setAudioSources(
+        [
+          for (final source in sources)
+            switch (source.kind) {
+              NarrationSourceKind.asset => AudioSource.asset(source.path),
+              NarrationSourceKind.cache => AudioSource.file(source.path),
+            }
+        ],
+      );
       if (token != _loadToken) {
         await player.dispose();
         return;

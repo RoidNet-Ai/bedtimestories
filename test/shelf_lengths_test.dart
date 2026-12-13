@@ -24,7 +24,7 @@ class _FakeNarration extends NarrationController {
         position: Duration.zero,
       );
   @override
-  Future<void> load(String storyId) async {}
+  Future<void> load(String storyId, {int parts = 1}) async {}
   @override
   Future<void> toggle() async {}
   @override

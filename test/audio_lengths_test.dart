@@ -10,6 +10,14 @@ import 'package:bedtimestories/core/data/stories.dart';
 import 'package:bedtimestories/core/models/story.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+Map<String, List<int>> _parts() {
+  final j = jsonDecode(
+          File('assets/stories/audio_lengths.json').readAsStringSync())
+      as Map<String, dynamic>;
+  final raw = (j['parts'] as Map<String, dynamic>?) ?? const {};
+  return raw.map((id, v) => MapEntry(id, (v as List).cast<num>().map((n) => n.toInt()).toList()));
+}
+
 Map<String, int> _manifest() {
   final j = jsonDecode(
           File('assets/stories/audio_lengths.json').readAsStringSync())
@@ -61,6 +69,20 @@ void main() {
       expect(picked.lengthMinutes, minutes,
           reason: 'picking $minutes minutes gave ${picked.id} '
               '(${picked.audioSeconds}s)');
+    }
+  });
+
+  test('a split story adds up to the length its card states', () {
+    final parts = _parts();
+    expect(parts, isNotEmpty,
+        reason: 'no story is read in parts, so this check proves nothing');
+    for (final entry in parts.entries) {
+      final total = seconds[entry.key];
+      expect(total, isNotNull, reason: '${entry.key} has parts but no total');
+      expect(entry.value.reduce((a, b) => a + b), total,
+          reason: '${entry.key}: the parts must sum to the number on the card');
+      expect(entry.value.length, greaterThan(1),
+          reason: '${entry.key}: a single clip belongs in the plain name');
     }
   });
 }

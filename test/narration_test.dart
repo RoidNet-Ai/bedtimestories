@@ -26,7 +26,7 @@ class _FakeNarration extends NarrationController {
   @override
   NarrationState build() => _initial;
   @override
-  Future<void> load(String storyId) async {}
+  Future<void> load(String storyId, {int parts = 1}) async {}
   @override
   Future<void> toggle() async {}
   @override
@@ -111,6 +111,36 @@ void main() {
         client: MockClient((_) async => throw const SocketException('offline')),
       );
       expect(await r.resolve('s13'), isNull);
+    });
+
+    test('a story read in two clips resolves both, in order', () async {
+      final asked = <String>[];
+      final r = resolver(
+        bundled: const {},
+        client: MockClient((request) async {
+          asked.add(request.url.path);
+          return http.Response.bytes(List<int>.filled(512, 3), 200);
+        }),
+      );
+      final parts = await r.resolveParts('s40', 2);
+      expect(parts, hasLength(2));
+      expect(asked, [
+        endsWith('/s40_1.m4a'),
+        endsWith('/s40_2.m4a'),
+      ], reason: 'the parts are fetched in play order, by part name');
+      expect(parts[0].path, endsWith('s40_1.m4a'));
+      expect(parts[1].path, endsWith('s40_2.m4a'));
+    });
+
+    test('one missing part means the story does not play at all', () async {
+      final r = resolver(
+        bundled: const {},
+        client: MockClient((request) async => request.url.path.endsWith('_2.m4a')
+            ? http.Response('gone', 404)
+            : http.Response.bytes(List<int>.filled(512, 3), 200)),
+      );
+      expect(await r.resolveParts('s40', 2), isEmpty,
+          reason: 'half a reading is worse than none: it stops mid-sentence');
     });
 
     test('progress is reported while downloading', () async {

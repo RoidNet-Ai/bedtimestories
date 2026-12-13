@@ -25,7 +25,11 @@ done
 [ -d "$src" ] || { echo "no such folder: $src"; exit 1; }
 
 shopt -s nullglob
-files=("$src"/s[0-9][0-9].m4a "$src"/s[0-9][0-9].wav "$src"/s[0-9][0-9].ogg "$src"/s[0-9][0-9].mp3)
+# s40.wav is a whole story in one clip; s40_1.wav and s40_2.wav are the parts of
+# one, which is how a long story arrives: the speech tool refuses output over
+# 10 MB, so it is rendered in pieces and played as one reading.
+files=("$src"/s[0-9][0-9].m4a "$src"/s[0-9][0-9].wav "$src"/s[0-9][0-9].ogg "$src"/s[0-9][0-9].mp3 \
+       "$src"/s[0-9][0-9]_[0-9].m4a "$src"/s[0-9][0-9]_[0-9].wav "$src"/s[0-9][0-9]_[0-9].ogg "$src"/s[0-9][0-9]_[0-9].mp3)
 [ ${#files[@]} -gt 0 ] || { echo "no sNN audio in $src"; exit 1; }
 
 tmp="$(mktemp -d)"
@@ -34,7 +38,9 @@ trap 'rm -rf "$tmp"' EXIT
 for input in "${files[@]}"; do
   id="$(basename "$input")"
   id="${id%.*}"
+  # The story number decides bundling, whether or not this is one part of many.
   n="${id#s}"
+  n="${n%%_*}"
   n=$((10#$n))
   if [ "$n" -le 10 ]; then
     out="$here/assets/stories/audio/$id.m4a"

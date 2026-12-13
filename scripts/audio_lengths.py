@@ -11,9 +11,15 @@ rather than typed into a file by hand.
 
 A story with no clip gets no entry: the shelf must not promise a length for
 something that does not play.
+
+A long story is read in more than one clip, because the speech tool refuses
+output over 10 MB. Those arrive as s40_1.m4a, s40_2.m4a and so on, and the
+manifest carries both the parts and their sum, so the card states the length of
+the whole reading while the player has the pieces it needs.
 """
 import json
 import os
+import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -69,27 +75,57 @@ def duration(path):
     raise ValueError(f"{path}: no mvhd box")
 
 
+PART = re.compile(r"^(s\d{2})_(\d+)$")
+
+
 def collect():
-    lengths = {}
+    """(total seconds per story, per-part seconds for the split stories)."""
+    singles = {}
+    parts = {}
     for d in DIRS:
         if not os.path.isdir(d):
             continue
         for name in sorted(os.listdir(d)):
             if not name.endswith(".m4a"):
                 continue
-            story_id = name[:-4]
-            # A bundled clip wins over a downloadable copy of the same story.
-            lengths.setdefault(story_id, duration(os.path.join(d, name)))
-    return dict(sorted(lengths.items()))
+            stem = name[:-4]
+            path = os.path.join(d, name)
+            m = PART.match(stem)
+            if m:
+                story_id, part = m.group(1), int(m.group(2))
+                # A bundled clip wins over a downloadable copy.
+                parts.setdefault(story_id, {}).setdefault(part, duration(path))
+            else:
+                singles.setdefault(stem, duration(path))
+
+    both = sorted(set(singles) & set(parts))
+    if both:
+        raise SystemExit(
+            "these stories have both a whole clip and parts, which is ambiguous: "
+            + ", ".join(both))
+
+    totals = dict(singles)
+    out_parts = {}
+    for story_id, by_part in parts.items():
+        numbers = sorted(by_part)
+        if numbers != list(range(1, len(numbers) + 1)):
+            raise SystemExit(
+                f"{story_id}: parts must run 1..{len(numbers)}, found {numbers}")
+        out_parts[story_id] = [by_part[n] for n in numbers]
+        totals[story_id] = sum(out_parts[story_id])
+    return dict(sorted(totals.items())), dict(sorted(out_parts.items()))
 
 
-def render(lengths):
-    return json.dumps({"seconds": lengths}, indent=2, ensure_ascii=False) + "\n"
+def render(lengths, parts):
+    body = {"seconds": lengths}
+    if parts:
+        body["parts"] = parts
+    return json.dumps(body, indent=2, ensure_ascii=False) + "\n"
 
 
 def main():
-    lengths = collect()
-    body = render(lengths)
+    lengths, parts = collect()
+    body = render(lengths, parts)
     if "--check" in sys.argv:
         current = ""
         if os.path.exists(OUT):
@@ -97,7 +133,8 @@ def main():
         if current != body:
             print("audio_lengths.json is stale; run scripts/audio_lengths.py")
             return 1
-        print(f"audio_lengths.json is current ({len(lengths)} clips)")
+        split = f", {len(parts)} split into parts" if parts else ""
+        print(f"audio_lengths.json is current ({len(lengths)} stories{split})")
         return 0
     open(OUT, "w", encoding="utf-8").write(body)
     print(f"wrote {len(lengths)} clip lengths to {OUT}")

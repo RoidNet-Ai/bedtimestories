@@ -52,21 +52,65 @@ class NarrationResolver {
     String storyId, {
     NarrationProgress? onProgress,
   }) async {
-    final asset = NarrationConfig.assetPath(storyId);
+    final parts = await resolveParts(storyId, 1, onProgress: onProgress);
+    return parts.isEmpty ? null : parts.first;
+  }
+
+  /// Every clip of a story, in play order.
+  ///
+  /// A story plays whole or not at all: if one part cannot be found, this
+  /// returns nothing rather than a reading that stops in the middle of a
+  /// sentence. Single-clip stories take the plain sNN.m4a name, so everything
+  /// already shipped keeps its path.
+  Future<List<NarrationSource>> resolveParts(
+    String storyId,
+    int parts, {
+    NarrationProgress? onProgress,
+  }) async {
+    final out = <NarrationSource>[];
+    for (var part = 1; part <= parts; part++) {
+      final one = await _resolveOne(
+        storyId,
+        part: part,
+        parts: parts,
+        onProgress: part == 1 ? onProgress : null,
+      );
+      if (one == null) return const <NarrationSource>[];
+      out.add(one);
+    }
+    return out;
+  }
+
+  Future<NarrationSource?> _resolveOne(
+    String storyId, {
+    required int part,
+    required int parts,
+    NarrationProgress? onProgress,
+  }) async {
+    final single = parts == 1;
+    final asset = single
+        ? NarrationConfig.assetPath(storyId)
+        : NarrationConfig.partAssetPath(storyId, part);
     if (await _isBundled(asset)) {
       return NarrationSource(NarrationSourceKind.asset, asset);
     }
 
+    final name = single
+        ? NarrationConfig.fileName(storyId)
+        : NarrationConfig.partFileName(storyId, part);
     final dir = await _cacheDirectory();
-    final file = File('${dir.path}/${NarrationConfig.fileName(storyId)}');
+    final file = File('${dir.path}/$name');
     if (await file.exists() && await file.length() > 0) {
       return NarrationSource(NarrationSourceKind.cache, file.path);
     }
 
     if (remoteBaseUrl.isEmpty) return null;
 
+    final url = single
+        ? NarrationConfig.remoteUrl(storyId)
+        : NarrationConfig.partRemoteUrl(storyId, part);
     try {
-      final request = http.Request('GET', Uri.parse(NarrationConfig.remoteUrl(storyId)));
+      final request = http.Request('GET', Uri.parse(url));
       final response = await _client.send(request);
       if (response.statusCode != 200) return null;
       final total = response.contentLength ?? 0;

@@ -36,7 +36,7 @@ class _ReaderPageState extends ConsumerState<ReaderPage> {
     _narration = ref.read(narrationProvider.notifier);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       ref.read(storiesProvider.notifier).markRead(widget.args.story.id);
-      _narration.load(widget.args.story.id);
+      _narration.load(widget.args.story.id, parts: widget.args.story.audioParts);
     });
   }
 
