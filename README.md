@@ -51,8 +51,11 @@ and asserts the resolved style is Almarai.
 - One narrator for the whole catalogue: voice and delivery style live in
   `lib/core/config/narration_config.dart` (voice `Sulafat`, warm bedtime
   storyteller, Modern Standard Arabic, fixed style).
-- Audio is bundled per story as `assets/stories/audio/sNN.ogg` (mono Opus
-  48 kbps) with an `sNN.m4a` twin for iOS, which cannot decode Ogg/Opus.
+- Audio ships per story as mono AAC in an m4a, which plays on both platforms,
+  normalised to -16 LUFS with a -1.5 dBTP ceiling at 128 kbps. The first ten
+  stories are bundled in `assets/stories/audio`; the rest are fetched once from
+  `narration/` and cached. `scripts/normalize_audio.py --check` fails if any
+  clip drifts off that target.
 - `scripts/build_audio.sh <wav-dir>` turns narrator WAVs into both files.
 - The reader shows play, pause and scrub only when a story actually has audio;
   the session is configured for spoken playback and iOS declares the audio
