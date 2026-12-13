@@ -282,8 +282,11 @@ class _PageText extends StatelessWidget {
 class _NarrationBar extends ConsumerWidget {
   const _NarrationBar();
 
+  /// Almarai draws the Arabic-Indic zero as a diamond dot, so a padded
+  /// "٠٤:٢٤" still opens with what looks like punctuation. Minutes are left
+  /// unpadded: a four-minute story reads "٤:٢٤" and never starts with a dot.
   static String _clock(BuildContext context, Duration d) {
-    final m = d.inMinutes.toString().padLeft(2, '0');
+    final m = d.inMinutes;
     final s = (d.inSeconds % 60).toString().padLeft(2, '0');
     return Strings.of(context).d('$m:$s');
   }

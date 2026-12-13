@@ -191,7 +191,7 @@ void main() {
       );
       expect(find.text('جارٍ تحميل الصوت'), findsNothing);
       expect(find.byType(Slider), findsOneWidget);
-      expect(find.text('٠١:١٢'), findsOneWidget);
+      expect(find.text('١:١٢'), findsOneWidget);
       expect(find.byIcon(Icons.play_arrow), findsOneWidget);
     });
 

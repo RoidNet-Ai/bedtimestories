@@ -152,5 +152,11 @@ void main() {
     expect(dots, isEmpty, reason: 'the audio label is a dot cluster: $dots');
     expect(texts.any((s) => s.contains('٢٤')), isTrue,
         reason: 'the audio label does not show the length at rest: $texts');
+    // No padded leading zero either: a 4:24 clip must read "٤:٢٤", not "٠٤:٢٤",
+    // because that leading glyph is a dot in this font.
+    expect(texts.contains('٤:٢٤'), isTrue,
+        reason: 'the length label still opens with a zero: $texts');
+    expect(texts.where((s) => RegExp(r'^٠').hasMatch(s)), isEmpty,
+        reason: 'a clock label opens with a zero dot: $texts');
   });
 }
