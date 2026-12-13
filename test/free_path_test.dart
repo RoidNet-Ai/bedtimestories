@@ -12,7 +12,7 @@ void main() {
   testWidgets('no keys: nothing locked, no paywall on open', (t) async {
     SharedPreferences.setMockInitialValues({
       'bedtimestories_progress_v1':
-          '{"onboarded":true,"disclaimerAccepted":true,"localeCode":"en","readIds":["s01","s02","s03"],"paywallShown":false}',
+          '{"onboarded":true,"disclaimerAccepted":true,"readIds":["s01","s02","s03"],"paywallShown":false}',
     });
     final prefs = await SharedPreferences.getInstance();
     final container =
