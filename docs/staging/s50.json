@@ -1,0 +1,45 @@
+{
+  "id": "s50",
+  "writingTargetMinutes": 5,
+  "titleAr": "شجرة الليمون",
+  "titleEn": "The Lemon Tree",
+  "pages": [
+    "في كلّ زيارة لبيت جدّتي، تجلس على الشرفة، وتضع الشاي أمامنا، وتحكي الحكاية نفسها: عن شجرة ليمون صغيرة زرعتها في يوم من الأيام.",
+    "كان آدم قد سمع الحكاية سبع مرّات. صار يعرف متى تبتسم، ومتى تسكت، ومتى تنظر إلى الأصيص في زاوية الشرفة.",
+    "في المرّة الثامنة، حاول أن يغيّر الموضوع. قال: «جدّتي، هل نأكل الآن؟» فنظرت إليه، وأكملت الحكاية من مكانها، كأنّها لم تسمعه.",
+    "ثم جرّب الصدق. قال: «جدّتي، أنت حكيتِ لي هذه الحكاية قبل اليوم». فسكتت لحظة، وقالت: «صحيح؟»، ثم سكبت الشاي، ولم تكلّم أحدًا.",
+    "فندم آدم. جلس على الكرسي، ونظر إلى الشجرة الصغيرة في الأصيص، وقال في نفسه: «لماذا تعيدها دائمًا؟»",
+    "وفي الزيارة التالية، قرّر أن يسأل سؤالًا في وسط الحكاية، لا بعدها. قال: «جدّتي، من أين جاءت الشجرة؟»",
+    "فوضعت جدّته كأس الشاي، ونظرت إليه كأنّها تراه أوّل مرّة، وقالت: «جئت بها في يوم ولادة أمّك. اشتريتها بقرشين، وحملتها في الطريق كلّه».",
+    "وقالت: «في ذلك اليوم لم يكن عندنا شيء. لا سرير، لا خزانة، ولا شيء أخضر. كانت هذه أوّل شجرة في البيت».",
+    "فنظر آدم إلى الشجرة، ولم يرَ أصيصًا صغيرًا بعد ذلك، بل رأى شرفة قديمة، وبنتًا صغيرة تحمل شجرة بيدها، وأمّه مولودة في الغرفة.",
+    "وفي الزيارة التي بعدها، جاء آدم ومعه كيس تراب، وقال: «جدّتي، نُغيّر تراب الشجرة؟» فحملت جدّته الأصيص بيدها، وقالت: «هذه أوّل مرّة أحد يسألني عن الشجرة، لا عن الحكاية»."
+  ],
+  "pagesEn": [
+    "On every visit to his grandmother's house she sits on the balcony, sets the tea in front of them, and tells the same story: about a small lemon tree she planted one day.",
+    "Adam had heard the story seven times. He knew by now when she would smile, when she would go quiet, and when she would look at the pot in the corner of the balcony.",
+    "On the eighth time he tried to change the subject. \"Grandmother, shall we eat now?\" She looked at him and went on with the story from where she was, as if she had not heard.",
+    "Then he tried being honest. \"Grandmother, you told me this story before.\" She was quiet for a moment and said, \"Did I?\" Then she poured the tea and spoke to no one.",
+    "Adam was sorry. He sat in the chair, looked at the little tree in its pot, and said to himself, \"Why does she tell it again every time?\"",
+    "On the next visit he decided to ask a question in the middle of the story, not after it. \"Grandmother, where did the tree come from?\"",
+    "She set down the glass of tea and looked at him as if she were seeing him for the first time. \"I brought it the day your mother was born. I bought it for two piastres and carried it the whole way.\"",
+    "And she said, \"That day we had nothing. No bed, no cupboard, nothing green. This was the first tree in the house.\"",
+    "Adam looked at the tree, and after that he did not see a small pot. He saw an old balcony, and a small girl carrying a tree in her hand, and his mother being born in the room.",
+    "On the visit after that, Adam came with a bag of soil and said, \"Grandmother, shall we change the tree's soil?\" She lifted the pot in her hands and said, \"This is the first time anyone has asked me about the tree, and not about the story.\""
+  ],
+  "promptsAr": [
+    "اسأل طفلك: كم مرّة سمع آدم الحكاية قبل أن يسأل؟",
+    "اسأل طفلك: من أين جاءت شجرة الليمون؟",
+    "اسأل طفلك: ما الحكاية التي يعيدها أحد في بيتكم دائمًا؟"
+  ],
+  "promptsEn": [
+    "Ask your child: how many times had Adam heard the story before he asked?",
+    "Ask your child: where did the lemon tree come from?",
+    "Ask your child: which story does someone in your home always tell again?"
+  ],
+  "ageBand": "7-9",
+  "theme": "family",
+  "moralAr": "الحكاية التي تُروى مرّتين ليست نسيانًا، بل بابٌ لم نقرعه بعد.",
+  "moralEn": "A story told twice is not forgetting. It is a door nobody has knocked on yet.",
+  "free": false
+}
