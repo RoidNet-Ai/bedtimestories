@@ -110,6 +110,10 @@ shot 03-home
 tap 540 760 6
 wait_node 'التالي|Next' 90
 shot 04-reader
+# The heart in the reader bar keeps this story, so the shelf filter below has
+# something real to show.
+tap_text 'أضف إلى المفضلة|Add to favorites' 100 150 3
+shot 04b-reader-favorite
 tap_text 'التالي|Next' 900 2250 4
 shot 05-reader-page2
 adb shell input keyevent 4 || true
@@ -119,6 +123,10 @@ sleep 4
 tap_text '^الحكايات$|^Library$' 540 2300 5
 wait_node 'مقفل|locked' 90
 shot 06-library
+# One heart in the bar: the shelf shows only the story kept in the reader.
+tap_text 'المفضلة فقط|Favorites only' 100 150 4
+shot 06b-library-favorites
+tap_text 'كل الحكايات|All stories' 100 150 3
 # Nothing is locked in a debug build: with no store keys billing is
 # unconfigured and storyLocked() is false for every story, so the purchase
 # sheet cannot be opened from here by design. It is rendered instead by
