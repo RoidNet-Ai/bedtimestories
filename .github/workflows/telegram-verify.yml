@@ -1,0 +1,35 @@
+name: telegram-verify
+
+# Reads one message back out of a chat and states what is really there: the chat
+# title, the date, the file name, the file size and the caption. It sends
+# nothing and changes nothing. It exists because a send that reported success
+# and a file that is actually in the group are two different claims, and the
+# second one is the only one that matters to the owner.
+on:
+  workflow_dispatch:
+    inputs:
+      chat_id:
+        description: 'Chat to read from, for example -5376832409.'
+        required: true
+        type: string
+      message_id:
+        description: 'Message id to read back, as the send step printed it.'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read the message back from the chat
+        env:
+          API_ID: ${{ secrets.TELEGRAM_API_ID }}
+          API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
+          SESSION: ${{ secrets.TELEGRAM_SESSION }}
+        run: |
+          python3 -m pip install --quiet telethon
+          python3 scripts/telegram_verify.py --chat "${{ inputs.chat_id }}" --message-id "${{ inputs.message_id }}"
