@@ -2883,6 +2883,63 @@
           "none"
         ]
       }
+    },
+    {
+      "id": "s48",
+      "writingTargetMinutes": 5,
+      "titleAr": "حقيبة أبي",
+      "titleEn": "My Father's Bag",
+      "pages": [
+        "في مخزن البيت، بين صناديق وكتب قديمة، وجد زياد حقيبة قماش رمادية، عليها اسم مكتوب بقلم أزرق باهت، ولم يستطع قراءته من الغبار.",
+        "فحملها إلى أبيه، وقال: «وجدت حقيبة، وعليها اسم». فأخذ أبوه الحقيبة بيديه، ونظر إليها طويلًا، ثمّ مسح الغبار عن الاسم، وضحك، وقال: «هذا اسمي».",
+        "وفتح الأب الحقيبة: فيها مقلمة قديمة بسحّاب مكسور، وبليّة زجاجية صغيرة، ودفتر مربّع الأوراق، وقال: «هذه حقيبتي في المدرسة، وأنا في مثل سنّك يا زياد».",
+        "ففتح زياد الدفتر، ووجد رسمًا بقلم رصاص: بيت صغير، وباب أزرق، وشجرة تين، وشمس في الزاوية، وتحت الرسم كلمة واحدة بخطّ طفل: «بيتنا».",
+        "فقال الأب: «رسمته في الصفّ، لأنّ المعلّمة قالت: ارسموا بيتكم. ولم أكن أعرف بيتًا غيره، فرسمت هذا، وأخذت الدرجة، ونسيت الرسم في الدفتر».",
+        "فقال زياد: «وهل ما زال موجودًا؟» فقال أبوه: «نعم، في الحيّ القديم، ولم يُهدَم». فقال زياد: «أريد أن أراه بعيني». فقال أبوه: «يوم الجمعة».",
+        "وفي يوم الجمعة، مشيا في الحيّ القديم، ووقف الأب أمام بيت صغير، له باب أزرق، وأمامه شجرة تين كبيرة، وكانت الشمس في الزاوية، مثل الرسم تمامًا.",
+        "فقال زياد: «إنّه مثل الرسم». فقال أبوه: «تقريبًا. الشجرة كبرت، وأنا كبرت، والباب صبغته مرّتين». ثمّ أخذ زياد البليّة الزجاجية من الحقيبة، ووضعها في جيبه.",
+        "فقال أبوه: «خذها، هي لك». فقال زياد: «لكنّها لك». فقال أبوه: «كانت لي، والآن أعطيتها لك، وهذا أفضل من أن تبقى في المخزن سنين»."
+      ],
+      "pagesEn": [
+        "In the storeroom of the house, between boxes and old books, Ziad found a grey canvas bag with a name written on it in faded blue pen, and he could not read it through the dust.",
+        "He carried it to his father and said: \"I found a bag, and it has a name on it.\" His father took the bag in both hands, looked at it for a long while, then wiped the dust off the name, laughed, and said: \"That is my name.\"",
+        "The father opened the bag: inside were an old pencil case with a broken zip, a small glass marble, and a notebook with square pages. He said: \"This was my school bag, when I was your age, Ziad.\"",
+        "Ziad opened the notebook and found a pencil drawing: a small house, a blue door, a fig tree, and a sun in the corner. Under the drawing, in a child's hand, one word: \"Our house\".",
+        "The father said: \"I drew it in class, because the teacher said, draw your house. I did not know any other house, so I drew this one, and I got a good mark, and the drawing stayed in the notebook.\"",
+        "Ziad said: \"Is it still there?\" His father said: \"Yes, in the old neighbourhood, and it has not been pulled down.\" Ziad said: \"I want to see it with my own eyes.\" His father said: \"On Friday.\"",
+        "On Friday they walked through the old neighbourhood, and the father stopped in front of a small house with a blue door and a big fig tree in front of it, and the sun was in the corner, just like the drawing.",
+        "Ziad said: \"It is like the drawing.\" His father said: \"Almost. The tree grew, and I grew, and I painted the door twice.\" Then Ziad took the glass marble out of the bag and put it in his pocket.",
+        "His father said: \"Take it, it is yours.\" Ziad said: \"But it is yours.\" His father said: \"It was mine, and now I have given it to you, and that is better than leaving it in a storeroom for years.\""
+      ],
+      "promptsAr": [
+        "اسأل طفلك: ماذا وجد زياد في المخزن؟",
+        "اسأل طفلك: ماذا كان في رسم الأب؟",
+        "اسأل طفلك: ما الشيء القديم في بيتكم وله حكاية؟"
+      ],
+      "promptsEn": [
+        "Ask your child: what did Ziad find in the storeroom?",
+        "Ask your child: what was in the father's drawing?",
+        "Ask your child: what old thing in your home has a story?"
+      ],
+      "ageBand": "5-7",
+      "theme": "heritage",
+      "moralAr": "في كلّ بيت شيء قديم يحمل اسمًا، وله حكاية تنتظر من يسأل.",
+      "moralEn": "Every home holds something old with a name on it, and a story waiting for someone to ask.",
+      "free": false,
+      "art": {
+        "cover": "assets/stories/covers/s48.webp",
+        "scenes": [
+          "assets/stories/scenes/s48_1.webp",
+          "assets/stories/scenes/s48_2.webp",
+          "assets/stories/scenes/s48_3.webp"
+        ],
+        "moon": [
+          "none",
+          "none",
+          "none",
+          "none"
+        ]
+      }
     }
   ]
 }
