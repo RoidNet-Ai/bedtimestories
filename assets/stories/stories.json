@@ -3184,6 +3184,69 @@
           "none"
         ]
       }
+    },
+    {
+      "id": "s53",
+      "writingTargetMinutes": 5,
+      "titleAr": "رغيف لينا",
+      "titleEn": "Lina's Loaf",
+      "pages": [
+        "في آخر حوش بيت جدّتي تنّورٌ من طين، قديمٌ أكثر من كلّ من في البيت، واقفٌ في الظلّ منذ سنين. لا أحد يعرف من بناه بالضبط، لكنّ الجميع يعرف من يوقده.",
+        "في كلّ خميس توقد جدّتي النار فيه، وتنتظر حتى يبيضّ الطين من الحرارة، ثمّ تقول: «الآن يستطيع.»",
+        "قلتُ لها: «أريد أن أخبز رغيفي وحدي.» فنظرت إليّ طويلًا، وقالت: «حسنًا. لكنّ العجين لا يستعجل، والنار لا تسمع كلامنا.»",
+        "وضعت في كفّي قطعة عجين، فالتصق الطحين بأصابعي وضحكتُ، فقالت جدّتي: «اضحكي، فالطحين يعرف الضحك، ويفرح إذا فرحنا.»",
+        "رقّقتُ العجين بيدي حتى صار رقيقًا كالورقة، ثمّ رفعته على المشبك الخشبيّ الطويل وأدخلته إلى فم التنّور، كما رأيتها تفعل عشر مرّات.",
+        "لكنّ يدي كانت أسرع من النار، فمال الرغيف على حافّة المشبك وسقط في الرماد. سكتُّ، ونظرتُ إلى الرماد، ثمّ قلت: «أفسدتُه. أفسدتُ كلّ شيء.»",
+        "أخرجته جدّتي من الرماد ونفضته بكفّها، وقالت: «الرماد يُغسل، والعجين يعود إذا عجنتِه من جديد. جرّبي مرّة ثانية، ولا تخافي من التنّور.»",
+        "عجنتُ رغيفًا ثانيًا، وهذه المرّة انتظرتُ حتى يبيضّ الطين، وحرّكت المشبك ببطء، كما تفعل هي، وعدتُ خطوتين إلى الوراء.",
+        "خرج الرغيف مائلًا قليلًا، وأصغر من أرغفتها، فوضعتُه بجانب رغيفها الكبير وقلت: «لماذا لا يشبه رغيفك؟ رغيفك مستقيم، ورغيفي مائل.»",
+        "ضحكت جدّتي وقالت: «لأنّه رغيفك. أنا خبزتُ أرغفتي مئة مرّة، وهذا أوّل رغيف لك، وأوّل رغيف لا يُنسى.»",
+        "جلسنا في الحوش على الحصيرة، وكسرنا الرغيف الحارّ، ووضعنا فيه الزيت والزعتر، وأكلتُ رغيفي كلّه ولم أترك منه شيئًا.",
+        "قلتُ لجدّتي: «سأعلّم ابنتي أن تخبز هنا.» فنظرت إلى التنّور، وقد بقي فيه جمر أحمر صغير، وقالت: «إذًا لم يبرد بعد.»"
+      ],
+      "pagesEn": [
+        "At the far end of my grandmother's yard stands a clay oven, older than everyone in the house, standing in the shade for years. Nobody knows exactly who built it, but everyone knows who lights it.",
+        "Every Thursday my grandmother lights a fire in it and waits until the clay turns white with heat, then she says, \"Now it can.\"",
+        "I said to her, \"I want to bake my own loaf.\" She looked at me a long while and said, \"All right. But dough does not hurry, and fire does not listen to us.\"",
+        "She put a piece of dough in my palm; the flour stuck to my fingers and I laughed. My grandmother said, \"Laugh. Flour knows laughter, and it is glad when we are glad.\"",
+        "I flattened the dough with my hand until it was thin as paper, then lifted it on the long wooden paddle and pushed it into the oven's mouth, the way I had watched her do it ten times.",
+        "But my hand was faster than the fire: the loaf tilted on the paddle's edge and fell into the ash. I went quiet, looked at the ash, and said, \"I ruined it. I ruined everything.\"",
+        "My grandmother took it out of the ash, brushed it with her palm, and said, \"Ash washes off, and dough comes back if you knead it again. Try once more, and do not be afraid of the oven.\"",
+        "I kneaded a second loaf, and this time I waited until the clay turned white and moved the paddle slowly, the way she does, and stepped two steps back.",
+        "The loaf came out a little crooked and smaller than hers. I set it beside her big loaf and said, \"Why doesn't it look like yours? Yours is straight and mine is crooked.\"",
+        "My grandmother laughed and said, \"Because it is yours. I have baked mine a hundred times. This is your first loaf, and a first loaf is not forgotten.\"",
+        "We sat in the yard on the mat, broke the hot loaf, put oil and thyme in it, and I ate my whole loaf and left nothing of it.",
+        "I said, \"I will teach my daughter to bake here.\" She looked at the oven, where a small red ember still glowed, and said, \"Then it has not gone cold yet.\""
+      ],
+      "promptsAr": [
+        "اسأل طفلك: ماذا قالت الجدّة حين وقع الرغيف في الرماد؟",
+        "اسأل طفلك: لماذا كان رغيف لينا مائلًا وأصغر من رغيف جدّتها؟",
+        "اسأل طفلك: ما الشيء الذي تعلّمته من يد أحدٍ كبير؟"
+      ],
+      "promptsEn": [
+        "Ask your child: what did the grandmother say when the loaf fell in the ash?",
+        "Ask your child: why was Lina's loaf crooked and smaller than her grandmother's?",
+        "Ask your child: what is something you learned from a grown-up's hands?"
+      ],
+      "ageBand": "5-7",
+      "theme": "heritage",
+      "moralAr": "ما نصنعه بأيدينا يبقى حيًّا كلّما علّمناه لغيرنا.",
+      "moralEn": "What our hands make stays alive each time we teach it to someone else.",
+      "free": false,
+      "art": {
+        "cover": "assets/stories/covers/s53.webp",
+        "scenes": [
+          "assets/stories/scenes/s53_1.webp",
+          "assets/stories/scenes/s53_2.webp",
+          "assets/stories/scenes/s53_3.webp"
+        ],
+        "moon": [
+          "none",
+          "none",
+          "none",
+          "none"
+        ]
+      }
     }
   ]
 }
