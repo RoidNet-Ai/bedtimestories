@@ -94,6 +94,7 @@ void main() {
   });
 
   test('no borrowed characters or franchises', () {
+    expect(j, isNotEmpty, reason: 'the story bank must load, or this passes over nothing');
     final raw = jsonEncode(j);
     for (final name in [
       'سندريلا',

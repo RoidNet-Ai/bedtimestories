@@ -63,6 +63,7 @@ void main() {
   });
 
   test('no string ends a sentence on a comma', () {
+    expect(text, isNotEmpty, reason: 'the text under test must not be empty, or this passes over nothing');
     final offenders = <String>[];
     text.forEach((key, value) {
       for (final m in _trailingComma.allMatches(value)) {
@@ -74,6 +75,7 @@ void main() {
   });
 
   test('the Arabic decimal separator only ever sits between digits', () {
+    expect(text, isNotEmpty, reason: 'the text under test must not be empty, or this passes over nothing');
     final offenders = text.entries
         .where((e) => e.value.contains('٫') && !_decimalIsOnlyBetweenDigits(e.value))
         .map((e) => '${e.key} -> ${e.value}')
