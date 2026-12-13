@@ -2342,6 +2342,61 @@
         ]
       },
       "writingTargetMinutes": 5
+    },
+    {
+      "id": "s39",
+      "writingTargetMinutes": 5,
+      "titleAr": "قطّة عند باب المخبز",
+      "titleEn": "The Cat at the Bakery Door",
+      "pages": [
+        "في آخر الشارع مخبز صغير، بابه أخضر، وأمامه درجة من حجر. وكل صباح، قبل أن يفتح المخبز، تأتي قطة رمادية، وتجلس على الدرجة، وتنتظر.",
+        "وكان سامر يمرّ بالمخبز كل صباح مع أمه، فيرى القطة، ويقول: «هي تريد خبزًا». فقالت أمه: «ربما». فأخذ سامر قطعة خبز من كيسه، ووضعها أمامها، فلم تنظر إليها.",
+        "فقال سامر: «لا تحبّ الخبز». وفي الصباح التالي، أحضر لها صحنًا صغيرًا فيه حليب، فشربت قليلًا، ثم رجعت إلى مكانها، وجلست، ونظرت إلى الباب الأخضر.",
+        "فسأل سامر الخبّاز: «لماذا تأتي كل يوم؟» فقال الخبّاز: «تجلس هنا كل صباح منذ سنتين. تأتي قبل أن أفتح، وتمشي حين أفتح». فقال سامر: «ولماذا؟» فقال: «لا أعرف. لكنها لا تأخذ شيئًا، ولا تطلب شيئًا».",
+        "فجلس سامر على الدرجة بجانبها، ولم يمدّ يده، ولم يقل شيئًا. فجلست القطة، ونظرت إلى الشارع، ورفعت رأسها حين خرج الخبز من الفرن، لأن الشارع امتلأ برائحة دافئة.",
+        "فقال سامر بصوت خفيض: «آه. أنتِ تجلسين في الرائحة». فحرّكت القطة ذيلها مرة واحدة، كأنها فهمت. وجلسا معًا حتى فُتح الباب الأخضر.",
+        "وفي يوم من الأيام، جاءت القطة ومعها قطة صغيرة، رمادية مثلها، وفي صدرها بقعة بيضاء. فخرج الخبّاز، ووضع لهما صحنًا صغيرًا، وقال: «هذه المرة، تأخذ».",
+        "وفي المساء، سألته أمه: «وماذا أعطتك القطة؟» فقال: «لم تعطني شيئًا. جلست فقط». فقالت أمه: «وأحيانًا، هذا هو الشيء». فابتسم سامر، ونام، وفي الصباح عاد إلى الدرجة."
+      ],
+      "pagesEn": [
+        "At the end of the street there is a small bakery with a green door and a stone step in front of it. And every morning, before the bakery opens, a grey cat comes and sits on the step and waits.",
+        "And Samir passed the bakery every morning with his mother, and saw the cat, and said: \"It wants bread.\" His mother said: \"Maybe.\" So Samir took a piece of bread from his bag and put it in front of her, and she did not look at it.",
+        "Samir said: \"She does not like bread.\" And the next morning he brought her a small bowl of milk. She drank a little, then went back to her place, sat down, and looked at the green door.",
+        "So Samir asked the baker: \"Why does she come every day?\" The baker said: \"She has sat here every morning for two years. She comes before I open, and leaves when I open.\" Samir said: \"And why?\" He said: \"I do not know. But she takes nothing, and asks for nothing.\"",
+        "So Samir sat on the step beside her, and did not reach out his hand, and said nothing. The cat sat, looked at the street, and lifted her head when the bread came out of the oven, because the street filled with a warm smell.",
+        "Then Samir said in a low voice: \"Ah. You are sitting in the smell.\" The cat moved her tail once, as if she understood. And they sat together until the green door opened.",
+        "And one day the cat came with a small kitten, grey like her, with a white patch on its chest. The baker came out and put down a small bowl for them and said: \"This time, take it.\"",
+        "And in the evening his mother asked him: \"And what did the cat give you?\" He said: \"She gave me nothing. She just sat.\" His mother said: \"And sometimes, that is the thing.\" Samir smiled, and slept, and in the morning he went back to the step."
+      ],
+      "promptsAr": [
+        "اسأل طفلك: لماذا كانت القطة تجلس أمام المخبز؟",
+        "اطلب منه أن يسمّي مكانًا يحبّ أن يجلس فيه بلا سبب.",
+        "اسألاه: ماذا أعطى سامر القطة؟"
+      ],
+      "promptsEn": [
+        "Ask your child: why did the cat sit in front of the bakery?",
+        "Ask them to name a place they like to sit in for no reason.",
+        "Ask them: what did Samir give the cat?"
+      ],
+      "ageBand": "3-5",
+      "theme": "animals",
+      "moralAr": "أحيانًا يكفي أن تجلس مع أحد، ولا تعطيه شيئًا.",
+      "moralEn": "Sometimes it is enough to sit with someone, and give them nothing.",
+      "free": false,
+      "art": {
+        "cover": "assets/stories/covers/s39.webp",
+        "scenes": [
+          "assets/stories/scenes/s39_1.webp",
+          "assets/stories/scenes/s39_2.webp",
+          "assets/stories/scenes/s39_3.webp"
+        ],
+        "moon": [
+          "none",
+          "none",
+          "none",
+          "none"
+        ]
+      }
     }
   ]
 }
