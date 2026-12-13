@@ -29,9 +29,11 @@ class NarrationResolver {
     Future<Directory> Function()? cacheDirectory,
     Set<String>? bundled,
     this.remoteBaseUrl = NarrationConfig.remoteBaseUrl,
+    bool? allowDownload,
   })  : _bundle = bundle ?? rootBundle,
         _client = client ?? http.Client(),
-        _cacheDirectory = cacheDirectory ?? _defaultCacheDirectory {
+        _cacheDirectory = cacheDirectory ?? _defaultCacheDirectory,
+        _allowDownload = allowDownload ?? NarrationConfig.downloadEnabled {
     _bundled = bundled;
   }
 
@@ -39,6 +41,7 @@ class NarrationResolver {
   final http.Client _client;
   final Future<Directory> Function() _cacheDirectory;
   final String remoteBaseUrl;
+  final bool _allowDownload;
   Set<String>? _bundled;
 
   static Future<Directory> _defaultCacheDirectory() async {
@@ -104,6 +107,10 @@ class NarrationResolver {
       return NarrationSource(NarrationSourceKind.cache, file.path);
     }
 
+    if (!_allowDownload) {
+      // Every story ships inside the app. Nothing is fetched, ever.
+      return null;
+    }
     if (remoteBaseUrl.isEmpty) return null;
 
     final url = single

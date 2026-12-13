@@ -11,6 +11,14 @@
    "note": "ingested before provenance existed; voice and engine never recorded",
    "voice": "unrecorded"
   },
+  "s01.m4a": {
+   "bundled": {
+    "bitrate": "64k",
+    "bytes": 2184897,
+    "codec": "aac",
+    "seconds": 264.28
+   }
+  },
   "s02": {
    "engine": "unrecorded",
    "measured": {
@@ -21,6 +29,14 @@
    "measured_on": "2026-12-13",
    "note": "ingested before provenance existed; voice and engine never recorded",
    "voice": "unrecorded"
+  },
+  "s02.m4a": {
+   "bundled": {
+    "bitrate": "64k",
+    "bytes": 1701586,
+    "codec": "aac",
+    "seconds": 205.9
+   }
   },
   "s03": {
    "engine": "unrecorded",
@@ -33,6 +49,14 @@
    "note": "ingested before provenance existed; voice and engine never recorded",
    "voice": "unrecorded"
   },
+  "s03.m4a": {
+   "bundled": {
+    "bitrate": "64k",
+    "bytes": 1629397,
+    "codec": "aac",
+    "seconds": 197.16
+   }
+  },
   "s04": {
    "engine": "unrecorded",
    "measured": {
@@ -43,6 +67,14 @@
    "measured_on": "2026-12-13",
    "note": "ingested before provenance existed; voice and engine never recorded",
    "voice": "unrecorded"
+  },
+  "s04.m4a": {
+   "bundled": {
+    "bitrate": "64k",
+    "bytes": 1587131,
+    "codec": "aac",
+    "seconds": 192.08
+   }
   },
   "s05": {
    "engine": "unrecorded",
@@ -55,6 +87,14 @@
    "note": "ingested before provenance existed; voice and engine never recorded",
    "voice": "unrecorded"
   },
+  "s05.m4a": {
+   "bundled": {
+    "bitrate": "64k",
+    "bytes": 1618320,
+    "codec": "aac",
+    "seconds": 195.72
+   }
+  },
   "s06": {
    "engine": "unrecorded",
    "measured": {
@@ -65,6 +105,14 @@
    "measured_on": "2026-12-13",
    "note": "ingested before provenance existed; voice and engine never recorded",
    "voice": "unrecorded"
+  },
+  "s06.m4a": {
+   "bundled": {
+    "bitrate": "64k",
+    "bytes": 1516302,
+    "codec": "aac",
+    "seconds": 183.749
+   }
   },
   "s07": {
    "engine": "unrecorded",
@@ -77,6 +125,14 @@
    "note": "ingested before provenance existed; voice and engine never recorded",
    "voice": "unrecorded"
   },
+  "s07.m4a": {
+   "bundled": {
+    "bitrate": "64k",
+    "bytes": 1615086,
+    "codec": "aac",
+    "seconds": 195.12
+   }
+  },
   "s08": {
    "engine": "unrecorded",
    "measured": {
@@ -87,6 +143,14 @@
    "measured_on": "2026-12-13",
    "note": "ingested before provenance existed; voice and engine never recorded",
    "voice": "unrecorded"
+  },
+  "s08.m4a": {
+   "bundled": {
+    "bitrate": "64k",
+    "bytes": 1434836,
+    "codec": "aac",
+    "seconds": 173.48
+   }
   },
   "s09": {
    "engine": "unrecorded",
@@ -99,6 +163,14 @@
    "note": "ingested before provenance existed; voice and engine never recorded",
    "voice": "unrecorded"
   },
+  "s09.m4a": {
+   "bundled": {
+    "bitrate": "64k",
+    "bytes": 2862309,
+    "codec": "aac",
+    "seconds": 346.16
+   }
+  },
   "s10": {
    "engine": "unrecorded",
    "measured": {
@@ -109,6 +181,14 @@
    "measured_on": "2026-12-13",
    "note": "ingested before provenance existed; voice and engine never recorded",
    "voice": "unrecorded"
+  },
+  "s10.m4a": {
+   "bundled": {
+    "bitrate": "64k",
+    "bytes": 2936480,
+    "codec": "aac",
+    "seconds": 354.801
+   }
   },
   "s11": {
    "engine": "unrecorded",
@@ -121,6 +201,14 @@
    "note": "ingested before provenance existed; voice and engine never recorded",
    "voice": "unrecorded"
   },
+  "s11.m4a": {
+   "bundled": {
+    "bitrate": "64k",
+    "bytes": 2948664,
+    "codec": "aac",
+    "seconds": 356.612
+   }
+  },
   "s12": {
    "engine": "unrecorded",
    "measured": {
@@ -131,6 +219,14 @@
    "measured_on": "2026-12-13",
    "note": "ingested before provenance existed; voice and engine never recorded",
    "voice": "unrecorded"
+  },
+  "s12.m4a": {
+   "bundled": {
+    "bitrate": "64k",
+    "bytes": 2704552,
+    "codec": "aac",
+    "seconds": 326.403
+   }
   },
   "s13": {
    "engine": "unrecorded",
@@ -143,6 +239,14 @@
    "note": "ingested before provenance existed; voice and engine never recorded",
    "voice": "unrecorded"
   },
+  "s13.m4a": {
+   "bundled": {
+    "bitrate": "64k",
+    "bytes": 3143187,
+    "codec": "aac",
+    "seconds": 379.819
+   }
+  },
   "s14": {
    "engine": "unrecorded",
    "measured": {
@@ -153,6 +257,14 @@
    "measured_on": "2026-12-13",
    "note": "ingested before provenance existed; voice and engine never recorded",
    "voice": "unrecorded"
+  },
+  "s14.m4a": {
+   "bundled": {
+    "bitrate": "64k",
+    "bytes": 2755329,
+    "codec": "aac",
+    "seconds": 333.08
+   }
   },
   "s15": {
    "engine": "unrecorded",
@@ -165,6 +277,14 @@
    "note": "ingested before provenance existed; voice and engine never recorded",
    "voice": "unrecorded"
   },
+  "s15.m4a": {
+   "bundled": {
+    "bitrate": "64k",
+    "bytes": 2872737,
+    "codec": "aac",
+    "seconds": 347.201
+   }
+  },
   "s16": {
    "engine": "unrecorded",
    "measured": {
@@ -175,6 +295,14 @@
    "measured_on": "2026-12-13",
    "note": "ingested before provenance existed; voice and engine never recorded",
    "voice": "unrecorded"
+  },
+  "s16.m4a": {
+   "bundled": {
+    "bitrate": "64k",
+    "bytes": 2812272,
+    "codec": "aac",
+    "seconds": 340.1
+   }
   },
   "s17": {
    "engine": "unrecorded",
@@ -187,6 +315,14 @@
    "note": "ingested before provenance existed; voice and engine never recorded",
    "voice": "unrecorded"
   },
+  "s17.m4a": {
+   "bundled": {
+    "bitrate": "64k",
+    "bytes": 2230959,
+    "codec": "aac",
+    "seconds": 269.6
+   }
+  },
   "s18": {
    "engine": "unrecorded",
    "measured": {
@@ -197,6 +333,14 @@
    "measured_on": "2026-12-13",
    "note": "ingested before provenance existed; voice and engine never recorded",
    "voice": "unrecorded"
+  },
+  "s18.m4a": {
+   "bundled": {
+    "bitrate": "64k",
+    "bytes": 2361310,
+    "codec": "aac",
+    "seconds": 285.605
+   }
   },
   "s19": {
    "engine": "unrecorded",
@@ -209,6 +353,14 @@
    "note": "ingested before provenance existed; voice and engine never recorded",
    "voice": "unrecorded"
   },
+  "s19.m4a": {
+   "bundled": {
+    "bitrate": "64k",
+    "bytes": 2238466,
+    "codec": "aac",
+    "seconds": 270.204
+   }
+  },
   "s20": {
    "engine": "unrecorded",
    "measured": {
@@ -219,6 +371,14 @@
    "measured_on": "2026-12-13",
    "note": "ingested before provenance existed; voice and engine never recorded",
    "voice": "unrecorded"
+  },
+  "s20.m4a": {
+   "bundled": {
+    "bitrate": "64k",
+    "bytes": 2547624,
+    "codec": "aac",
+    "seconds": 308.311
+   }
   },
   "s21": {
    "engine": "unrecorded",
@@ -231,6 +391,14 @@
    "note": "ingested before provenance existed; voice and engine never recorded",
    "voice": "unrecorded"
   },
+  "s21.m4a": {
+   "bundled": {
+    "bitrate": "64k",
+    "bytes": 2490141,
+    "codec": "aac",
+    "seconds": 294.003
+   }
+  },
   "s22": {
    "engine": "unrecorded",
    "measured": {
@@ -241,6 +409,14 @@
    "measured_on": "2026-12-13",
    "note": "ingested before provenance existed; voice and engine never recorded",
    "voice": "unrecorded"
+  },
+  "s22.m4a": {
+   "bundled": {
+    "bitrate": "64k",
+    "bytes": 2469223,
+    "codec": "aac",
+    "seconds": 291.7
+   }
   },
   "s23": {
    "engine": "unrecorded",
@@ -253,6 +429,14 @@
    "note": "ingested before provenance existed; voice and engine never recorded",
    "voice": "unrecorded"
   },
+  "s23.m4a": {
+   "bundled": {
+    "bitrate": "64k",
+    "bytes": 2545837,
+    "codec": "aac",
+    "seconds": 300.703
+   }
+  },
   "s24": {
    "engine": "unrecorded",
    "measured": {
@@ -263,6 +447,14 @@
    "measured_on": "2026-12-13",
    "note": "ingested before provenance existed; voice and engine never recorded",
    "voice": "unrecorded"
+  },
+  "s24.m4a": {
+   "bundled": {
+    "bitrate": "64k",
+    "bytes": 3499712,
+    "codec": "aac",
+    "seconds": 413.3
+   }
   },
   "s25": {
    "engine": "unrecorded",
@@ -275,6 +467,14 @@
    "note": "ingested before provenance existed; voice and engine never recorded",
    "voice": "unrecorded"
   },
+  "s25.m4a": {
+   "bundled": {
+    "bitrate": "64k",
+    "bytes": 3369387,
+    "codec": "aac",
+    "seconds": 398.3
+   }
+  },
   "s26": {
    "engine": "unrecorded",
    "measured": {
@@ -285,6 +485,14 @@
    "measured_on": "2026-12-13",
    "note": "ingested before provenance existed; voice and engine never recorded",
    "voice": "unrecorded"
+  },
+  "s26.m4a": {
+   "bundled": {
+    "bitrate": "64k",
+    "bytes": 4107024,
+    "codec": "aac",
+    "seconds": 495.019
+   }
   },
   "s27": {
    "engine": "unrecorded",
@@ -297,6 +505,14 @@
    "note": "ingested before provenance existed; voice and engine never recorded",
    "voice": "unrecorded"
   },
+  "s27.m4a": {
+   "bundled": {
+    "bitrate": "64k",
+    "bytes": 2146496,
+    "codec": "aac",
+    "seconds": 258.11
+   }
+  },
   "s28": {
    "engine": "unrecorded",
    "measured": {
@@ -307,6 +523,14 @@
    "measured_on": "2026-12-13",
    "note": "ingested before provenance existed; voice and engine never recorded",
    "voice": "unrecorded"
+  },
+  "s28.m4a": {
+   "bundled": {
+    "bitrate": "64k",
+    "bytes": 3150614,
+    "codec": "aac",
+    "seconds": 371.903
+   }
   },
   "s29": {
    "engine": "unrecorded",
@@ -319,6 +543,14 @@
    "note": "ingested before provenance existed; voice and engine never recorded",
    "voice": "unrecorded"
   },
+  "s29.m4a": {
+   "bundled": {
+    "bitrate": "64k",
+    "bytes": 3723498,
+    "codec": "aac",
+    "seconds": 449.021
+   }
+  },
   "s30": {
    "engine": "unrecorded",
    "measured": {
@@ -329,6 +561,14 @@
    "measured_on": "2026-12-13",
    "note": "ingested before provenance existed; voice and engine never recorded",
    "voice": "unrecorded"
+  },
+  "s30.m4a": {
+   "bundled": {
+    "bitrate": "64k",
+    "bytes": 2439752,
+    "codec": "aac",
+    "seconds": 288.0
+   }
   },
   "s31": {
    "engine": "unrecorded",
@@ -341,6 +581,14 @@
    "note": "ingested before provenance existed; voice and engine never recorded",
    "voice": "unrecorded"
   },
+  "s31.m4a": {
+   "bundled": {
+    "bitrate": "64k",
+    "bytes": 2467602,
+    "codec": "aac",
+    "seconds": 291.2
+   }
+  },
   "s32": {
    "engine": "unrecorded",
    "measured": {
@@ -351,6 +599,14 @@
    "measured_on": "2026-12-13",
    "note": "ingested before provenance existed; voice and engine never recorded",
    "voice": "unrecorded"
+  },
+  "s32.m4a": {
+   "bundled": {
+    "bitrate": "64k",
+    "bytes": 3099187,
+    "codec": "aac",
+    "seconds": 373.619
+   }
   },
   "s33": {
    "engine": "unrecorded",
@@ -363,6 +619,14 @@
    "note": "ingested before provenance existed; voice and engine never recorded",
    "voice": "unrecorded"
   },
+  "s33.m4a": {
+   "bundled": {
+    "bitrate": "64k",
+    "bytes": 1304262,
+    "codec": "aac",
+    "seconds": 153.908
+   }
+  },
   "s34": {
    "engine": "unrecorded",
    "measured": {
@@ -373,6 +637,14 @@
    "measured_on": "2026-12-13",
    "note": "ingested before provenance existed; voice and engine never recorded",
    "voice": "unrecorded"
+  },
+  "s34.m4a": {
+   "bundled": {
+    "bitrate": "64k",
+    "bytes": 2299230,
+    "codec": "aac",
+    "seconds": 271.403
+   }
   },
   "s35": {
    "engine": "unrecorded",
@@ -385,6 +657,14 @@
    "note": "ingested before provenance existed; voice and engine never recorded",
    "voice": "unrecorded"
   },
+  "s35.m4a": {
+   "bundled": {
+    "bitrate": "64k",
+    "bytes": 2199429,
+    "codec": "aac",
+    "seconds": 265.414
+   }
+  },
   "s36": {
    "engine": "unrecorded",
    "measured": {
@@ -395,6 +675,14 @@
    "measured_on": "2026-12-13",
    "note": "ingested before provenance existed; voice and engine never recorded",
    "voice": "unrecorded"
+  },
+  "s36.m4a": {
+   "bundled": {
+    "bitrate": "64k",
+    "bytes": 1308292,
+    "codec": "aac",
+    "seconds": 154.603
+   }
   },
   "s37": {
    "engine": "unrecorded",
@@ -407,6 +695,14 @@
    "note": "ingested before provenance existed; voice and engine never recorded",
    "voice": "unrecorded"
   },
+  "s37.m4a": {
+   "bundled": {
+    "bitrate": "64k",
+    "bytes": 2558748,
+    "codec": "aac",
+    "seconds": 308.012
+   }
+  },
   "s38": {
    "engine": "unrecorded",
    "measured": {
@@ -417,6 +713,14 @@
    "measured_on": "2026-12-13",
    "note": "ingested before provenance existed; voice and engine never recorded",
    "voice": "unrecorded"
+  },
+  "s38.m4a": {
+   "bundled": {
+    "bitrate": "64k",
+    "bytes": 1269240,
+    "codec": "aac",
+    "seconds": 152.505
+   }
   },
   "s39": {
    "engine": "unrecorded",
@@ -429,7 +733,21 @@
    "note": "ingested before provenance existed; voice and engine never recorded",
    "voice": "unrecorded"
   },
+  "s39.m4a": {
+   "bundled": {
+    "bitrate": "64k",
+    "bytes": 1310825,
+    "codec": "aac",
+    "seconds": 157.909
+   }
+  },
   "s40": {
+   "bundled": {
+    "bitrate": "64k",
+    "bytes": 1313246,
+    "codec": "aac",
+    "seconds": 124.92
+   },
    "engine": "unrecorded",
    "measured": {
     "energy_below_150hz": 0.001,
@@ -451,7 +769,21 @@
    "note": "ingested before provenance existed; voice and engine never recorded",
    "voice": "unrecorded"
   },
+  "s41.m4a": {
+   "bundled": {
+    "bitrate": "64k",
+    "bytes": 1267686,
+    "codec": "aac",
+    "seconds": 152.313
+   }
+  },
   "s42": {
+   "bundled": {
+    "bitrate": "64k",
+    "bytes": 934696,
+    "codec": "aac",
+    "seconds": 144.517
+   },
    "engine": "unrecorded",
    "measured": {
     "energy_below_150hz": 0.001,
@@ -473,6 +805,14 @@
    "note": "ingested before provenance existed; voice and engine never recorded",
    "voice": "unrecorded"
   },
+  "s43.m4a": {
+   "bundled": {
+    "bitrate": "64k",
+    "bytes": 1220065,
+    "codec": "aac",
+    "seconds": 146.819
+   }
+  },
   "s44": {
    "bundled": {
     "bytes": 2077610,
@@ -489,7 +829,21 @@
    "note": "ingested before provenance existed; voice and engine never recorded",
    "voice": "unrecorded"
   },
+  "s44.m4a": {
+   "bundled": {
+    "bitrate": "64k",
+    "bytes": 1046840,
+    "codec": "aac",
+    "seconds": 126.014
+   }
+  },
   "s45": {
+   "bundled": {
+    "bitrate": "64k",
+    "bytes": 1202045,
+    "codec": "aac",
+    "seconds": 129.302
+   },
    "engine": "unrecorded",
    "measured": {
     "energy_below_150hz": 0.001,
@@ -511,7 +865,21 @@
    "note": "ingested before provenance existed; voice and engine never recorded",
    "voice": "unrecorded"
   },
+  "s46.m4a": {
+   "bundled": {
+    "bitrate": "64k",
+    "bytes": 1340660,
+    "codec": "aac",
+    "seconds": 161.717
+   }
+  },
   "s47": {
+   "bundled": {
+    "bitrate": "64k",
+    "bytes": 990984,
+    "codec": "aac",
+    "seconds": 132.4
+   },
    "engine": "unrecorded",
    "measured": {
     "energy_below_150hz": 0.0,
@@ -538,6 +906,14 @@
    "note": "ingested before provenance existed; voice and engine never recorded",
    "voice": "unrecorded"
   },
+  "s48.m4a": {
+   "bundled": {
+    "bitrate": "64k",
+    "bytes": 1194405,
+    "codec": "aac",
+    "seconds": 143.705
+   }
+  },
   "s49": {
    "bundled": {
     "bytes": 2209412,
@@ -553,6 +929,14 @@
    "measured_on": "2026-12-13",
    "note": "ingested before provenance existed; voice and engine never recorded",
    "voice": "unrecorded"
+  },
+  "s49.m4a": {
+   "bundled": {
+    "bitrate": "64k",
+    "bytes": 1124022,
+    "codec": "aac",
+    "seconds": 134.904
+   }
   },
   "s50": {
    "bundled": {
@@ -570,6 +954,14 @@
    "note": "ingested before provenance existed; voice and engine never recorded",
    "voice": "unrecorded"
   },
+  "s50.m4a": {
+   "bundled": {
+    "bitrate": "64k",
+    "bytes": 1117510,
+    "codec": "aac",
+    "seconds": 134.407
+   }
+  },
   "s51": {
    "engine": "tools speak, agreed instruction",
    "instruction": "Warm Arabic storyteller reading a bedtime story to a small child, Modern Standard Arabic, slow and calm, soft smile in the voice, gentle pauses between sentences, soothing rather than dramatic.",
@@ -581,6 +973,14 @@
    },
    "measured_on": "2026-12-13",
    "voice": "Sulafat"
+  },
+  "s51.m4a": {
+   "bundled": {
+    "bitrate": "64k",
+    "bytes": 1305251,
+    "codec": "aac",
+    "seconds": 157.5
+   }
   },
   "s52": {
    "engine": "tools speak, agreed instruction",
@@ -594,6 +994,14 @@
    "measured_on": "2026-12-13",
    "voice": "Sulafat"
   },
+  "s52.m4a": {
+   "bundled": {
+    "bitrate": "64k",
+    "bytes": 1254909,
+    "codec": "aac",
+    "seconds": 151.3
+   }
+  },
   "s53": {
    "engine": "tools speak, agreed instruction",
    "instruction": "Warm Arabic storyteller reading a bedtime story to a small child, Modern Standard Arabic, slow and calm, soft smile in the voice, gentle pauses between sentences, soothing rather than dramatic.",
@@ -605,6 +1013,14 @@
    },
    "measured_on": "2026-12-13",
    "voice": "Sulafat"
+  },
+  "s53.m4a": {
+   "bundled": {
+    "bitrate": "64k",
+    "bytes": 1392860,
+    "codec": "aac",
+    "seconds": 167.1
+   }
   },
   "s54": {
    "bundled": {
@@ -623,6 +1039,14 @@
    "measured_on": "2026-12-13",
    "voice": "Sulafat"
   },
+  "s54.m4a": {
+   "bundled": {
+    "bitrate": "64k",
+    "bytes": 1171053,
+    "codec": "aac",
+    "seconds": 141.3
+   }
+  },
   "s55": {
    "bundled": {
     "bytes": 2358769,
@@ -640,6 +1064,14 @@
    "measured_on": "2026-12-13",
    "voice": "Sulafat"
   },
+  "s55.m4a": {
+   "bundled": {
+    "bitrate": "64k",
+    "bytes": 1215749,
+    "codec": "aac",
+    "seconds": 146.0
+   }
+  },
   "s56": {
    "engine": "tools speak, agreed instruction",
    "instruction": "Warm Arabic storyteller reading a bedtime story to a small child, Modern Standard Arabic, slow and calm, soft smile in the voice, gentle pauses between sentences, soothing rather than dramatic.",
@@ -651,6 +1083,14 @@
    },
    "measured_on": "2026-12-13",
    "voice": "Sulafat"
+  },
+  "s56.m4a": {
+   "bundled": {
+    "bitrate": "64k",
+    "bytes": 1302234,
+    "codec": "aac",
+    "seconds": 156.9
+   }
   },
   "s57": {
    "engine": "tools speak, agreed instruction",
@@ -664,6 +1104,14 @@
    "measured_on": "2026-12-13",
    "voice": "Sulafat"
   },
+  "s57.m4a": {
+   "bundled": {
+    "bitrate": "64k",
+    "bytes": 1305134,
+    "codec": "aac",
+    "seconds": 157.1
+   }
+  },
   "s58": {
    "engine": "tools speak, agreed instruction",
    "instruction": "Warm Arabic storyteller reading a bedtime story to a small child, Modern Standard Arabic, slow and calm, soft smile in the voice, gentle pauses between sentences, soothing rather than dramatic.",
@@ -676,6 +1124,14 @@
    "measured_on": "2026-12-13",
    "voice": "Sulafat"
   },
+  "s58.m4a": {
+   "bundled": {
+    "bitrate": "64k",
+    "bytes": 1366120,
+    "codec": "aac",
+    "seconds": 164.3
+   }
+  },
   "s59": {
    "engine": "tools speak, agreed instruction",
    "instruction": "Warm Arabic storyteller reading a bedtime story to a small child, Modern Standard Arabic, slow and calm, soft smile in the voice, gentle pauses between sentences, soothing rather than dramatic.",
@@ -687,6 +1143,14 @@
    },
    "measured_on": "2026-12-13",
    "voice": "Sulafat"
+  },
+  "s59.m4a": {
+   "bundled": {
+    "bitrate": "64k",
+    "bytes": 1482818,
+    "codec": "aac",
+    "seconds": 178.8
+   }
   },
   "s60": {
    "bundled": {
@@ -705,6 +1169,14 @@
    "measured_on": "2026-12-13",
    "voice": "Sulafat"
   },
+  "s60.m4a": {
+   "bundled": {
+    "bitrate": "64k",
+    "bytes": 1084030,
+    "codec": "aac",
+    "seconds": 130.3
+   }
+  },
   "s61": {
    "engine": "tools speak, agreed instruction",
    "instruction": "Warm Arabic storyteller reading a bedtime story to a small child, Modern Standard Arabic, slow and calm, soft smile in the voice, gentle pauses between sentences, soothing rather than dramatic.",
@@ -716,6 +1188,14 @@
    },
    "measured_on": "2026-12-13",
    "voice": "Sulafat"
+  },
+  "s61.m4a": {
+   "bundled": {
+    "bitrate": "64k",
+    "bytes": 1301437,
+    "codec": "aac",
+    "seconds": 156.3
+   }
   },
   "s62": {
    "engine": "tools speak, agreed instruction",
@@ -729,6 +1209,14 @@
    "measured_on": "2026-12-13",
    "voice": "Sulafat"
   },
+  "s62.m4a": {
+   "bundled": {
+    "bitrate": "64k",
+    "bytes": 1348490,
+    "codec": "aac",
+    "seconds": 162.5
+   }
+  },
   "s63": {
    "engine": "tools speak, agreed instruction",
    "instruction": "Warm Arabic storyteller reading a bedtime story to a small child, Modern Standard Arabic, slow and calm, soft smile in the voice, gentle pauses between sentences, soothing rather than dramatic.",
@@ -741,6 +1229,14 @@
    "measured_on": "2026-12-13",
    "voice": "Sulafat"
   },
+  "s63.m4a": {
+   "bundled": {
+    "bitrate": "64k",
+    "bytes": 1301689,
+    "codec": "aac",
+    "seconds": 156.6
+   }
+  },
   "s64": {
    "engine": "tools speak, agreed instruction",
    "instruction": "Warm Arabic storyteller reading a bedtime story to a small child, Modern Standard Arabic, slow and calm, soft smile in the voice, gentle pauses between sentences, soothing rather than dramatic.",
@@ -752,6 +1248,14 @@
    },
    "measured_on": "2026-12-13",
    "voice": "Sulafat"
+  },
+  "s64.m4a": {
+   "bundled": {
+    "bitrate": "64k",
+    "bytes": 1211415,
+    "codec": "aac",
+    "seconds": 145.7
+   }
   },
   "s65": {
    "bundled": {
@@ -770,6 +1274,14 @@
    "measured_on": "2026-12-13",
    "voice": "Sulafat"
   },
+  "s65.m4a": {
+   "bundled": {
+    "bitrate": "64k",
+    "bytes": 1112637,
+    "codec": "aac",
+    "seconds": 133.8
+   }
+  },
   "s66": {
    "engine": "tools speak, agreed instruction",
    "instruction": "Warm Arabic storyteller reading a bedtime story to a small child, Modern Standard Arabic, slow and calm, soft smile in the voice, gentle pauses between sentences, soothing rather than dramatic.",
@@ -781,6 +1293,14 @@
    },
    "measured_on": "2026-12-13",
    "voice": "Sulafat"
+  },
+  "s66.m4a": {
+   "bundled": {
+    "bitrate": "64k",
+    "bytes": 1229057,
+    "codec": "aac",
+    "seconds": 148.2
+   }
   }
  },
  "schema": 1

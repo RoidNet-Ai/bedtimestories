@@ -55,6 +55,10 @@ void main() {
           bundled: bundled,
           client: client,
           remoteBaseUrl: base,
+          // The download path is dormant in the app now that every story ships
+          // inside it, so these tests turn it on deliberately to prove it still
+          // works if it is ever needed again.
+          allowDownload: true,
           cacheDirectory: () async => cache,
         );
 

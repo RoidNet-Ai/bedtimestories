@@ -21,8 +21,14 @@ class NarrationConfig {
   /// the library button, and cached.
   static const String assetDir = 'assets/stories/audio';
 
-  /// Everything else is fetched once, the first time the story is opened, or
-  /// all at once from the library, and kept in a cache. AAC in an m4a container
+  /// Every story now ships inside the app, so nothing is ever fetched. The
+  /// download path is left in the code, dormant behind this flag, rather than
+  /// deleted: it costs nothing while it is false, and a build that never
+  /// touches the network is easier to prove than one with a hole cut in it.
+  static const bool downloadEnabled = false;
+
+  /// The old behaviour, kept for the record: everything not bundled was fetched
+  /// once, the first time the story was opened, and kept in a cache. AAC in an m4a container
   /// plays on both iOS and Android, so one file serves both platforms.
   static const String remoteBaseUrl =
       'https://raw.githubusercontent.com/RoidNet-Ai/bedtimestories/main/narration/';
