@@ -878,6 +878,12 @@
           "assets/stories/scenes/s16_1.webp",
           "assets/stories/scenes/s16_2.webp",
           "assets/stories/scenes/s16_3.webp"
+        ],
+        "moon": [
+          "crescent",
+          "crescent",
+          "crescent",
+          "crescent"
         ]
       },
       "ageBand": "7-9",
