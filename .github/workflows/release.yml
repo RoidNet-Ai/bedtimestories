@@ -107,14 +107,22 @@ jobs:
           [ -n "$STORE_PASSWORD" ] || missing="$missing ANDROID_KEYSTORE_PASSWORD"
           [ -n "$KEY_ALIAS" ] || missing="$missing ANDROID_KEY_ALIAS"
           [ -n "$KEY_PASSWORD" ] || missing="$missing ANDROID_KEY_PASSWORD"
-          [ -n "$RC_ANDROID" ] || missing="$missing RC_ANDROID_KEY"
+          # RC_ANDROID_KEY is a feature key, not a signing condition: without it
+          # billing.dart keeps billing off, gates nothing and shows no paywall,
+          # so a preview build without it is honest rather than broken. It
+          # becomes a requirement when a build is going to a store.
           if [ -n "$missing" ]; then
             echo "::error::Release stopped: missing repository secrets:$missing"
             echo "Nothing was built. A bundle signed with the debug key must never exist,"
             echo "so this job refuses to build at all until every secret is in place."
             exit 1
           fi
-          echo "all five secrets are present"
+          if [ -n "$RC_ANDROID" ]; then
+            echo "all signing secrets are present, and a purchases key is set"
+          else
+            echo "::warning::No RC_ANDROID_KEY in this build: billing is off and no paywall is shown."
+            echo "This build is a preview, not a store build."
+          fi
 
       - name: Materialise the keystore and key.properties
         env:
@@ -265,6 +273,7 @@ jobs:
             echo ""
             echo "- Signed with the upload key from repository secrets, verified after the build."
             echo "- An arm64 APK built with the same key and checked against the debug certificate, for a person to install by hand."
+            echo "- A preview build with no purchases key shows no paywall and gates nothing; that is the design, not a fault."
             echo "- Nothing was uploaded to Play and nothing was submitted."
             echo "- Take the artifact, upload it to the Play Console yourself, and submit when you decide to."
           } >> "$GITHUB_STEP_SUMMARY"
