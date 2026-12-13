@@ -170,6 +170,44 @@ void main() {
     await expectLater(find.byType(MaterialApp),
         matchesGoldenFile('screenshots/ar/reader_loading.png'));
 
+    // The place a parent stopped at last night, offered above the player. This
+    // is the frame that answers نوري's complaint: a parent should never have to
+    // find their way back into a story they were halfway through.
+    final resumePrefs = StoriesProgress(
+      onboarded: true,
+      disclaimerAccepted: true,
+      localeCode: 'ar',
+      themeCode: 'dark',
+      positions: {story.id: 84},
+    );
+    await prefs.setString(
+        'bedtimestories_progress_v1', jsonEncode(resumePrefs.toJson()));
+    final resumeContainer = ProviderContainer(overrides: [
+      prefsProvider.overrideWithValue(prefs),
+      storyBankProvider.overrideWith((ref) async => stories),
+      narrationProvider.overrideWith(() => _FakeNarration(const NarrationState(
+            phase: NarrationPhase.ready,
+            duration: Duration(minutes: 4, seconds: 24),
+          ))),
+    ]);
+    addTearDown(resumeContainer.dispose);
+    await t.pumpWidget(UncontrolledProviderScope(
+      container: resumeContainer,
+      child: MaterialApp(
+        debugShowCheckedModeBanner: false,
+        locale: const Locale('ar'),
+        supportedLocales: const [Locale('ar'), Locale('en')],
+        localizationsDelegates: GlobalMaterialLocalizations.delegates,
+        theme: AppTheme.build(Brightness.dark, arabic: true),
+        home: ReaderPage(args: ReaderArgs(story: story)),
+      ),
+    ));
+    await _settle(t);
+    await expectLater(find.byType(MaterialApp),
+        matchesGoldenFile('screenshots/ar/reader_resume.png'));
+    await prefs.setString(
+        'bedtimestories_progress_v1', jsonEncode(state.toJson()));
+
     await t.pumpWidget(wrap(const SettingsPage()));
     await _settle(t);
     await expectLater(find.byType(MaterialApp),
