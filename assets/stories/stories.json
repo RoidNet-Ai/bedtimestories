@@ -784,6 +784,12 @@
           "assets/stories/scenes/s14_1.webp",
           "assets/stories/scenes/s14_2.webp",
           "assets/stories/scenes/s14_3.webp"
+        ],
+        "moon": [
+          "none",
+          "none",
+          "none",
+          "none"
         ]
       },
       "ageBand": "7-9",
