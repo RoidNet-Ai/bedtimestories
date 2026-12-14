@@ -1,0 +1,26 @@
+name: Screenshots (render)
+
+# The store frames are goldens: the test renders each screen with the bundled
+# font and real art, and --update-goldens writes the PNGs. Nothing here is
+# published; the artifact is what a person looks at.
+on:
+  workflow_dispatch:
+
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: Render screenshots
+        env:
+          STORE_SHOTS: '1'
+        run: flutter test test/screenshot_test.dart --update-goldens
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bedtimestories-screenshots
+          path: test/screenshots/

@@ -74,6 +74,21 @@ class SettingsPage extends ConsumerWidget {
             ),
           ),
           const SizedBox(height: 12),
+          // The same notice as the first screen, reachable afterwards. It sits
+          // at the top of settings because there is no language row here to put
+          // it under: this app has one language, and that is the whole point of
+          // the notice.
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.translate),
+              title: Text(contentLanguageNoteInEnglish),
+              subtitle: Padding(
+                padding: const EdgeInsets.only(top: 4),
+                child: Text(context.tr('contentLanguageNote')),
+              ),
+            ),
+          ),
+          const SizedBox(height: 12),
           Card(
             child: Column(
               children: [

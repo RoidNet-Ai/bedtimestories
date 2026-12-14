@@ -45,6 +45,15 @@ class OnboardingPage extends ConsumerWidget {
                   ),
                 ),
               const Spacer(),
+              // The one line in English, and the same line in Arabic: a reader
+              // whose device is in English has just opened an Arabic app, and
+              // this is where they find out what they are holding.
+              Text(contentLanguageNoteInEnglish,
+                  style: theme.textTheme.bodySmall?.copyWith(height: 1.5)),
+              const SizedBox(height: 4),
+              Text(context.tr('contentLanguageNote'),
+                  style: theme.textTheme.bodySmall?.copyWith(height: 1.5)),
+              const SizedBox(height: 16),
               FilledButton(
                 onPressed: () async {
                   await ref.read(storiesProvider.notifier).setOnboarded();

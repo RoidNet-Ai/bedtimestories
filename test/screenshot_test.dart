@@ -11,6 +11,7 @@ import 'package:bedtimestories/core/state/app_state.dart';
 import 'package:bedtimestories/core/theme/app_theme.dart';
 import 'package:bedtimestories/features/home/home_page.dart';
 import 'package:bedtimestories/features/library/library_page.dart';
+import 'package:bedtimestories/features/onboarding/onboarding_page.dart';
 import 'package:bedtimestories/features/paywall/paywall_page.dart';
 import 'package:bedtimestories/features/reader/reader_page.dart';
 import 'package:bedtimestories/features/settings/settings_page.dart';
@@ -155,6 +156,13 @@ void main() {
         );
 
     Directory('test/screenshots/ar').createSync(recursive: true);
+
+    // First launch, where the app has to say in English that it is an Arabic
+    // app. The notice sits above the button, both lines of it.
+    await t.pumpWidget(wrap(const OnboardingPage()));
+    await _settle(t);
+    await expectLater(find.byType(MaterialApp),
+        matchesGoldenFile('screenshots/ar/onboarding.png'));
 
     await t.pumpWidget(wrap(const HomePage()));
     await _settle(t);

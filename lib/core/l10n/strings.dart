@@ -2,6 +2,14 @@ import 'package:material_ui/material_ui.dart';
 
 import 'digits.dart';
 
+/// The one line this app says in English, and the reason it is not a row in the
+/// table below: the table is one language by the owner's decision, and this is
+/// not a translation of the app. It is the notice a reader whose device is in
+/// English needs in order to know what they are holding, so it lives on its own
+/// where nobody can mistake it for the start of a second locale.
+const String contentLanguageNoteInEnglish =
+    'The stories are in Arabic, and so is the app. There is no English version.';
+
 /// String table. All user-facing text goes through here.
 class Strings {
   Strings(this.code);
@@ -189,6 +197,10 @@ class Strings {
       'purchaseFailed': 'لم يكتمل الشراء. لم يُخصم أي مبلغ.',
       'lockedTag': 'مقفلة',
       'lockedBody': 'هذه الحكاية جزء من النسخة الكاملة، وفي التطبيق حكايات كثيرة مجانية.',
+      // The one line this app also says in English, for the reader whose device
+      // is in English and who has just opened an Arabic app.
+      'contentLanguageNote':
+          'الحكايات بالعربية، والتطبيق كذلك. لا توجد نسخة إنجليزية.',
     },
   };
 }
