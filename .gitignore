@@ -52,3 +52,9 @@ test/failures/
 android/app/google-services.json
 ios/Runner/GoogleService-Info.plist
 android/build/
+
+# Generated inventories stay out of the repository. The AdMob export lists every
+# app in the fleet with its app id, package id and unit counts, and this is one
+# app's public repo: the ids are not secrets, but the whole portfolio's inventory
+# does not belong here. Produce it on demand, outside the repo.
+docs/generated/
