@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 """Feature graphic (1024x500) for the Play listing, one per shipping locale.
 
-Arabic is the only locale this app ships, so the phone sits on the left and the
-copy on the right. The count line is read from the story bank, never typed twice:
-a bank under a hundred reads stronger as its exact number than as a floored
-number with a plus.
+The app itself is Arabic only, so both graphics show the same Arabic home
+screen. The difference is the copy: the Arabic listing sets it right to left
+under the screen, the English listing sets it left to right beside it. Without
+the English one, an English listing shows no graphic at all.
+
+The count line is read from the story bank, never typed twice: a bank under a
+hundred reads stronger as its exact number than as a floored number with a plus.
 """
 import hashlib
 import json
@@ -18,7 +21,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SHOTS = os.path.join(ROOT, "test", "screenshots")
 FONTS = os.path.join(ROOT, "assets", "fonts", "almarai")
 OUT = os.path.join(ROOT, "store", "out")
-PLAY_LOCALE = {"ar": "ar"}
+PLAY_LOCALE = {"ar": "ar", "en-US": "en-US"}
+# The screen is the same in both graphics: the app has one language, and the
+# listing's language does not change what the app looks like.
+SCREEN = {"ar": "ar", "en-US": "ar"}
 SHIP = "fastlane/metadata/android/{locale}/images/featureGraphic.png"
 MANIFEST = "store/art_manifest.txt"
 
@@ -46,6 +52,12 @@ def count_line(bank):
     return f"{str(n).translate(AR_DIGITS)} {word} مكتوبة لهذا التطبيق"
 
 
+def count_line_en(bank):
+    n = painted_count(bank)
+    word = "story" if n == 1 else "stories"
+    return f"{n} {word} written for this app"
+
+
 def font(size, heavy=True):
     name = "Almarai-ExtraBold.ttf" if heavy else "Almarai-Bold.ttf"
     return ImageFont.truetype(os.path.join(FONTS, name), size)
@@ -61,10 +73,16 @@ def fit(draw, text, max_w, start):
     return font(18)
 
 
+COPY = {
+    "ar": ("حكايات هادئة لطفلك كل ليلة", None, True),
+    "en-US": ("Quiet bedtime stories for your child, every night", None, False),
+}
+
+
 def build(lang):
     bank = bank_count()
-    title = "حكايات هادئة لطفلك كل ليلة"
-    line = count_line(bank)
+    title, _, rtl = COPY[lang]
+    line = count_line(bank) if rtl else count_line_en(bank)
 
     img = Image.new("RGB", (FW, FH))
     d = ImageDraw.Draw(img)
@@ -74,7 +92,7 @@ def build(lang):
                fill=tuple(int(NIGHT[i] + (DUSK[i] - NIGHT[i]) * u) for i in range(3)))
     img = img.convert("RGBA")
 
-    shot = Image.open(os.path.join(SHOTS, lang, "home.png")).convert("RGB")
+    shot = Image.open(os.path.join(SHOTS, SCREEN[lang], "home.png")).convert("RGB")
     shot = shot.crop((0, 200, 1170, 2532))
     pw = 300
     r = pw / shot.width
@@ -93,13 +111,18 @@ def build(lang):
     d = ImageDraw.Draw(img)
     tx0, tx1 = px + pw + 56, FW - 56
     cx, mw = (tx0 + tx1) / 2, tx1 - tx0
+    # Right to left sets the copy centred under the screen; left to right sets it
+    # left-aligned beside it, which is where an English reader looks first.
+    anchor = "ma" if rtl else "la"
+    x = cx if rtl else tx0
     f1 = fit(d, title, mw, 62)
     f2 = fit(d, line, mw, 40)
     y = 150
-    d.text((cx, y), title, font=f1, fill=WHITE, anchor="ma")
+    d.text((x, y), title, font=f1, fill=WHITE, anchor=anchor)
     y2 = y + f1.size + 46
-    d.text((cx, y2), line, font=f2, fill=AMBER, anchor="ma")
-    d.rounded_rectangle([cx - 56, y2 + f2.size + 40, cx + 56, y2 + f2.size + 48], 4, fill=AMBER)
+    d.text((x, y2), line, font=f2, fill=AMBER, anchor=anchor)
+    rule_x = cx - 56 if rtl else tx0
+    d.rounded_rectangle([rule_x, y2 + f2.size + 40, rule_x + 112, y2 + f2.size + 48], 4, fill=AMBER)
 
     os.makedirs(OUT, exist_ok=True)
     path = os.path.join(OUT, f"{lang}_feature_graphic.png")
