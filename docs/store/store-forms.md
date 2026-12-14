@@ -11,7 +11,7 @@ Written 14 Dec 2026. This is the answer sheet for Play Console and App Store Con
 
 - Contains ads: **no**. This app carries no advertising SDK and collects no advertising identifier. Its listing says so in an ADS section, and its data-safety answer is the no-ads set below.
 - In-app purchases: **yes**. One lifetime unlock (`pro_lifetime`). A build without the RevenueCat key shows no paywall and sells nothing.
-- `AppConfig.adsEnabled` is `false` in `lib/core/config/app_config.dart` and nothing reads it today. AdMob is being removed from this app entirely; this file records the answer for the build without it, which is the build that ships. Until that change lands the code still carries the AdMob identifiers, so do not fill this form from a build that still has them.
+- The removal has landed: `google_mobile_ads` is out of `pubspec.yaml`, `AppConfig.adsEnabled` is gone because nothing read it, and `lib/core/ads/` no longer exists. There is no build of this app that still carries the AdMob identifiers.
 - Every answer below about the advertising identifier is the no-ads set: nothing is collected, used or shared.
 
 ## Google Play content rating (IARC questionnaire)

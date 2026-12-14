@@ -13,7 +13,6 @@ class AppConfig {
   /// Child-directed: no ads of any kind, no third-party analytics, and every
   /// external link sits behind the parental gate.
   static const bool isChildDirected = true;
-  static const bool adsEnabled = false;
   static const bool isReligiousApp = false;
   static const bool isHealthApp = false;
   static const String feedbackCollection = 'feedback';
@@ -23,8 +22,7 @@ class AppConfig {
   /// and a locked one is never a leftover at the end of the list.
 
   // Links (all external links carry UTM tracking).
-  static String get website =>
-      'https://roidnet.com/?utm_source=$packageSuffix';
+  static String get website => 'https://roidnet.com/?utm_source=$packageSuffix';
   static String get playStoreUrl =>
       'https://play.google.com/store/apps/details?id=$packageName&utm_source=$packageSuffix';
   static String get privacyPolicyUrl =>

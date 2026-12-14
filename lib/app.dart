@@ -5,7 +5,6 @@ import 'package:material_ui/material_ui.dart';
 
 import 'core/billing/billing.dart';
 import 'core/l10n/strings.dart';
-import 'core/ads/banner_ad_bar.dart';
 import 'core/state/app_state.dart';
 import 'core/theme/app_theme.dart';
 import 'features/about/disclaimer_page.dart';
@@ -77,11 +76,6 @@ class _BedtimeStoriesAppState extends ConsumerState<BedtimeStoriesApp> {
       'dark' => ThemeMode.dark,
       _ => ThemeMode.system,
     };
-    // No ad on the way in: the banner waits until the first-run gate is done,
-    // and it sits above the routed subtree so a route change cannot dispose it.
-    final pastFirstRun =
-        ref.watch(storiesProvider).onboarded &&
-        ref.watch(storiesProvider).disclaimerAccepted;
     return MaterialApp.router(
       routerConfig: _router,
       onGenerateTitle: (ctx) => ctx.tr('appName'),
@@ -110,14 +104,7 @@ class _BedtimeStoriesAppState extends ConsumerState<BedtimeStoriesApp> {
                 ? Brightness.light
                 : Brightness.dark,
           ),
-          child: Column(
-            children: [
-              Expanded(
-                child: _FirstRunGate(router: _router, child: child!),
-              ),
-              if (pastFirstRun) const BannerAdBar(),
-            ],
-          ),
+          child: _FirstRunGate(router: _router, child: child!),
         );
       },
     );

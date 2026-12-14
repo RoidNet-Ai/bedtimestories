@@ -3,6 +3,14 @@
 Nothing here publishes. This file exists so that the only steps left are the
 owner's: paste the secrets, run the workflow, upload the bundle, submit.
 
+## Advertising
+
+This app carries **no advertising SDK**. There is no `google_mobile_ads`
+dependency, no AdMob app id in `AndroidManifest.xml` or `Info.plist`, no
+`AdMob.xcconfig`, and no banner. Any listing or policy answer that says the app
+contains ads is out of date; the app is child-directed (`isChildDirected`), and
+the ads were removed rather than configured for child-directed treatment.
+
 ## What the release workflow does
 
 `.github/workflows/release.yml`, manual only (`workflow_dispatch`):
