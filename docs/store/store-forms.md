@@ -9,9 +9,10 @@ Written 14 Dec 2026. This is the answer sheet for Play Console and App Store Con
 
 ## Ads and purchases
 
-- Contains ads: **yes**. The app id and banner unit are in `lib/core/ads/ad_config.dart`, and the SDK starts on launch behind Google's UMP consent form.
+- Contains ads: **no**. This app carries no advertising SDK and collects no advertising identifier. Its listing says so in an ADS section, and its data-safety answer is the no-ads set below.
 - In-app purchases: **yes**. One lifetime unlock (`pro_lifetime`). A build without the RevenueCat key shows no paywall and sells nothing.
-- Every answer below about the advertising identifier is the ads-on set. This app has no ads-off state.
+- `AppConfig.adsEnabled` is `false` in `lib/core/config/app_config.dart` and nothing reads it today. AdMob is being removed from this app entirely; this file records the answer for the build without it, which is the build that ships. Until that change lands the code still carries the AdMob identifiers, so do not fill this form from a build that still has them.
+- Every answer below about the advertising identifier is the no-ads set: nothing is collected, used or shared.
 
 ## Google Play content rating (IARC questionnaire)
 
@@ -28,7 +29,7 @@ Every content question is "No". The app ships no user-generated content, no user
 | Shares the user's location | No |
 | Shares personal information | No |
 | Digital purchases | Yes |
-| Contains ads | Yes |
+| Contains ads | No |
 
 ## App Store age rating
 
@@ -55,7 +56,7 @@ The app rates **4+**.
 
 In short:
 
-- Advertising ID: collected **yes**, shared **yes** with Google (AdMob), purpose advertising or marketing, optional yes where consent is required (the app runs Google's UMP consent form before the SDK starts).
+- Advertising ID: **not collected**. The app has no advertising SDK, so there is nothing to declare under advertising or marketing.
 - Purchase history: collected **yes**, shared no, purpose app functionality.
 - Device or other IDs: collected **yes**, shared no, purpose app functionality (the anonymous RevenueCat app user id, so a purchase can be restored on another device).
 - Everything else: not collected. No location, personal info, messages, photos or videos, audio, files, calendar, contacts, health, web browsing, app activity, crash logs or in-app search history.
@@ -64,10 +65,10 @@ In short:
 
 Apple's App Privacy, same state:
 
-- Identifiers > Device ID: collected, used for **third-party advertising**.
+- Identifiers > Device ID: **not collected** for advertising. The app has no advertising SDK.
 - Identifiers > User ID: collected, app functionality.
 - Purchases > Purchase history: collected, app functionality.
-- **Tracking: no.** `ios/Runner/Info.plist` has no `NSUserTrackingUsageDescription`, so no tracking permission is asked for and the advertising identifier is not used for tracking. If an ATT prompt is added later, this answer changes to yes.
+- **Tracking: no.** No app in this fleet asks for tracking permission: `NSUserTrackingUsageDescription` may still sit in `Info.plist`, but nothing requests authorisation, so the advertising identifier is never used for tracking across apps. If a request is added later, this answer changes to yes.
 
 ## What this document does not prove
 

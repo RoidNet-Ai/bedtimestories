@@ -10,7 +10,7 @@ class AppConfig {
   static const String appNameAr = 'حكايات قبل النوم';
   static const String developerName = 'RoidNet';
 
-  /// Child-directed: a Google AdMob banner is the only third-party SDK, and every
+  /// Child-directed: no ads of any kind, no third-party analytics, and every
   /// external link sits behind the parental gate.
   static const bool isChildDirected = true;
   static const bool adsEnabled = false;

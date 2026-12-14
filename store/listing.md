@@ -10,12 +10,12 @@ Default language on both stores: English (United States). Arabic is an additiona
 | --- | --- | --- |
 | App name, en-US (limit 30) | `Bedtime Stories in Arabic` | 25 / 30 |
 | Short description, en-US (limit 80) | `70 calm bedtime stories in Arabic, written for this app, with narration.` | 72 / 80 |
-| Full description, en-US (limit 4,000) | `fastlane/metadata/android/en-US/full_description.txt` | 1311 / 4,000 |
+| Full description, en-US (limit 4,000) | `fastlane/metadata/android/en-US/full_description.txt` | 1419 / 4,000 |
 | App name, ar (limit 30) | `حكايات قبل النوم` | 16 / 30 |
 | Short description, ar (limit 80) | `حكايات عربية أصلية تقرأها لطفلك بصوت عالٍ: من ثلاث إلى ثمان دقائق، وخط كبير.` | 76 / 80 |
-| Full description, ar (limit 4,000) | `fastlane/metadata/android/ar/full_description.txt` | 1202 / 4,000 |
+| Full description, ar (limit 4,000) | `fastlane/metadata/android/ar/full_description.txt` | 1277 / 4,000 |
 | Category | Education |  |
-| Contains ads | yes. Every ad answer on both stores is the ads-on set (see `docs/store/store-forms.md`) |  |
+| Contains ads | no. This app carries no advertising SDK, and no advertising identifier is collected (see `docs/store/store-forms.md`) |  |
 | In-app purchases | **yes**. One lifetime unlock (`pro_lifetime`). A build without the RevenueCat key shows no paywall and sells nothing. |  |
 | Privacy policy | https://roidnet.com/links/app-privacy.html |  |
 | Support email | info@roidnet.com |  |
@@ -27,7 +27,7 @@ Default language on both stores: English (United States). Arabic is an additiona
 | Name | `Bedtime Stories in Arabic` (25 / 30) | `حكايات قبل النوم` (16 / 30) |
 | Subtitle | `70 Arabic stories, read aloud` (29 / 30) | `حكايات عربية للقراءة بصوت عالٍ` (30 / 30) |
 | Keywords | `bedtime stories,arabic,stories,kids,read aloud,narration,children` (65 / 100) | `حكايات,قصص أطفال,قبل النوم,عربية,قراءة` (38 / 100) |
-| Description | `description.txt` (1300 / 4,000) | `description.txt` (1205 / 4,000) |
+| Description | `description.txt` (1419 / 4,000) | `description.txt` (1277 / 4,000) |
 
 | App Store record | Value |
 | --- | --- |
@@ -57,4 +57,4 @@ The stories are in Arabic; the UI is in Arabic and English. The English listing 
 
 ## Ads
 
-The app carries a live Google AdMob banner. The app id and the banner unit are in `lib/core/ads/ad_config.dart`, and the SDK starts on launch behind Google's UMP consent form. The Play "contains ads" answer and every data-safety and App Privacy answer about the advertising identifier are the ads-on set, recorded in `docs/store/store-forms.md`.
+The app carries no advertising SDK at all, so there is no advertising identifier to declare on either store. The answers in `docs/store/store-forms.md` are the no-ads set.
