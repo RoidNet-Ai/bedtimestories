@@ -62,7 +62,7 @@ The app rates **4+**.
 
 In short:
 
-- Advertising ID: **not collected**. The app has no advertising SDK, so there is nothing to declare under advertising or marketing.
+- Advertising ID: **not collected**. The app has no advertising SDK. The Google advertising-identifier client (`play-services-ads-identifier`) is still compiled in, because the RevenueCat purchases SDK depends on it, and the app never enables identifier collection: `Purchases.configure` is called with the key alone, with no `collectDeviceIdentifiers()`. Verified on the built APKs on 14 Dec 2026: the release dex has no AdMob package and the Gradle graph has no `play-services-ads`, only `play-services-ads-identifier`.
 - Purchase history: collected **yes**, shared no, purpose app functionality.
 - Device or other IDs: collected **yes**, shared no, purpose app functionality (the anonymous RevenueCat app user id, so a purchase can be restored on another device).
 - Everything else: not collected. No location, personal info, messages, photos or videos, audio, files, calendar, contacts, health, web browsing, app activity, crash logs or in-app search history.
