@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'core/billing/billing.dart';
 import 'core/l10n/strings.dart';
+import 'core/ads/banner_ad_bar.dart';
 import 'core/state/app_state.dart';
 import 'core/theme/app_theme.dart';
 import 'features/about/disclaimer_page.dart';
@@ -22,27 +23,33 @@ GoRouter createRouter() => GoRouter(
     StatefulShellRoute.indexedStack(
       builder: (context, state, shell) => _Shell(shell: shell),
       branches: [
-        StatefulShellBranch(routes: [
-          GoRoute(path: '/home', builder: (_, _) => const HomePage()),
-        ]),
-        StatefulShellBranch(routes: [
-          GoRoute(
+        StatefulShellBranch(
+          routes: [GoRoute(path: '/home', builder: (_, _) => const HomePage())],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
               path: '/library',
               builder: (_, state) => LibraryPage(
-                  initialFavoritesOnly:
-                      state.uri.queryParameters['favorites'] == '1')),
-        ]),
-        StatefulShellBranch(routes: [
-          GoRoute(path: '/settings', builder: (_, _) => const SettingsPage()),
-        ]),
+                initialFavoritesOnly:
+                    state.uri.queryParameters['favorites'] == '1',
+              ),
+            ),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(path: '/settings', builder: (_, _) => const SettingsPage()),
+          ],
+        ),
       ],
     ),
     GoRoute(path: '/onboarding', builder: (_, _) => const OnboardingPage()),
     GoRoute(path: '/disclaimer', builder: (_, _) => const DisclaimerPage()),
     GoRoute(
       path: '/paywall',
-      builder: (_, state) => PaywallPage(
-          args: state.extra as PaywallArgs? ?? const PaywallArgs()),
+      builder: (_, state) =>
+          PaywallPage(args: state.extra as PaywallArgs? ?? const PaywallArgs()),
     ),
     GoRoute(
       path: '/reader',
@@ -70,6 +77,11 @@ class _BedtimeStoriesAppState extends ConsumerState<BedtimeStoriesApp> {
       'dark' => ThemeMode.dark,
       _ => ThemeMode.system,
     };
+    // No ad on the way in: the banner waits until the first-run gate is done,
+    // and it sits above the routed subtree so a route change cannot dispose it.
+    final pastFirstRun =
+        ref.watch(storiesProvider).onboarded &&
+        ref.watch(storiesProvider).disclaimerAccepted;
     return MaterialApp.router(
       routerConfig: _router,
       onGenerateTitle: (ctx) => ctx.tr('appName'),
@@ -91,14 +103,21 @@ class _BedtimeStoriesAppState extends ConsumerState<BedtimeStoriesApp> {
         return AnnotatedRegion<SystemUiOverlayStyle>(
           value: SystemUiOverlayStyle(
             statusBarColor: surface,
-            statusBarIconBrightness:
-                dark ? Brightness.light : Brightness.dark,
+            statusBarIconBrightness: dark ? Brightness.light : Brightness.dark,
             statusBarBrightness: dark ? Brightness.dark : Brightness.light,
             systemNavigationBarColor: surface,
-            systemNavigationBarIconBrightness:
-                dark ? Brightness.light : Brightness.dark,
+            systemNavigationBarIconBrightness: dark
+                ? Brightness.light
+                : Brightness.dark,
           ),
-          child: _FirstRunGate(router: _router, child: child!),
+          child: Column(
+            children: [
+              Expanded(
+                child: _FirstRunGate(router: _router, child: child!),
+              ),
+              if (pastFirstRun) const BannerAdBar(),
+            ],
+          ),
         );
       },
     );
@@ -155,9 +174,12 @@ class _ShellState extends State<_Shell> {
           return;
         }
         _lastBack = now;
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
             duration: const Duration(seconds: 2),
-            content: Text(context.tr('pressBackAgain'))));
+            content: Text(context.tr('pressBackAgain')),
+          ),
+        );
       },
       child: Scaffold(
         body: shell,
@@ -167,17 +189,20 @@ class _ShellState extends State<_Shell> {
               shell.goBranch(i, initialLocation: i == shell.currentIndex),
           destinations: [
             NavigationDestination(
-                icon: const Icon(Icons.nightlight_outlined),
-                selectedIcon: const Icon(Icons.nightlight),
-                label: context.tr('tabTonight')),
+              icon: const Icon(Icons.nightlight_outlined),
+              selectedIcon: const Icon(Icons.nightlight),
+              label: context.tr('tabTonight'),
+            ),
             NavigationDestination(
-                icon: const Icon(Icons.auto_stories_outlined),
-                selectedIcon: const Icon(Icons.auto_stories),
-                label: context.tr('tabLibrary')),
+              icon: const Icon(Icons.auto_stories_outlined),
+              selectedIcon: const Icon(Icons.auto_stories),
+              label: context.tr('tabLibrary'),
+            ),
             NavigationDestination(
-                icon: const Icon(Icons.settings_outlined),
-                selectedIcon: const Icon(Icons.settings),
-                label: context.tr('tabSettings')),
+              icon: const Icon(Icons.settings_outlined),
+              selectedIcon: const Icon(Icons.settings),
+              label: context.tr('tabSettings'),
+            ),
           ],
         ),
       ),

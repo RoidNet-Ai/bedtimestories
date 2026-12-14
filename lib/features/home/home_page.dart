@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../core/ads/banner_ad_bar.dart';
+
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -38,9 +38,6 @@ class HomePage extends ConsumerWidget {
     final favoriteIds = ref.watch(storiesProvider).favoriteIds;
     final billing = ref.watch(billingProvider);
     return Scaffold(
-      // Collapses to nothing until an ad has loaded, so a build with ads off,
-      // unfilled or unconfigured leaves no empty box behind.
-      bottomNavigationBar: const BannerAdBar(),
       body: bank.when(
         loading: () => const _MoonLoading(),
         error: (_, _) => const _MoonLoading(),
@@ -64,31 +61,35 @@ class HomePage extends ConsumerWidget {
                     child: TextButton.icon(
                       onPressed: () => context.go('/library?favorites=1'),
                       icon: const Icon(Icons.favorite, size: 18),
-                      label: Text(context.tr('favoritesLink', {
-                        'n': '${favoriteIds.length}',
-                      })),
+                      label: Text(
+                        context.tr('favoritesLink', {
+                          'n': '${favoriteIds.length}',
+                        }),
+                      ),
                     ),
                   ),
                 ),
               ),
             // The shelves are the real lengths in the bank, shortest first, so
             // the question above them is answered by the clips themselves.
-            for (final minutes in (all.map((s) => s.lengthMinutes).toSet()
-                  .toList()
-                ..sort()))
+            for (final minutes
+                in (all.map((s) => s.lengthMinutes).toSet().toList()..sort()))
               SliverToBoxAdapter(
                 child: _Shelf(
                   label: context.trn('minutesShort', minutes),
-                  stories:
-                      all.where((s) => s.lengthMinutes == minutes).toList(),
+                  stories: all
+                      .where((s) => s.lengthMinutes == minutes)
+                      .toList(),
                   code: code,
                   readIds: readIds,
                   dark: dark,
                   isLocked: (s) => storyLocked(billing, s),
-                  onOpenStory: (s) => context.push('/reader',
-                      extra: ReaderArgs(story: s)),
-                  onLockedStory: (s) => context.push('/paywall',
-                      extra: const PaywallArgs(source: 'home')),
+                  onOpenStory: (s) =>
+                      context.push('/reader', extra: ReaderArgs(story: s)),
+                  onLockedStory: (s) => context.push(
+                    '/paywall',
+                    extra: const PaywallArgs(source: 'home'),
+                  ),
                   onPick: () => _open(context, ref, minutes),
                 ),
               ),
@@ -150,9 +151,12 @@ class _Hero extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Text(kicker,
-                        style: theme.textTheme.labelLarge
-                            ?.copyWith(color: AppColors.moonlight)),
+                    Text(
+                      kicker,
+                      style: theme.textTheme.labelLarge?.copyWith(
+                        color: AppColors.moonlight,
+                      ),
+                    ),
                     const SizedBox(height: 4),
                     Text(
                       minutesQuestion,
@@ -213,15 +217,19 @@ class _Shelf extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(vertical: 4),
                 child: Row(
                   children: [
-                    Text(label,
-                        style: theme.textTheme.titleMedium?.copyWith(
-                          fontWeight: FontWeight.w800,
-                          color: dark ? AppColors.moonlight : AppColors.plum,
-                        )),
+                    Text(
+                      label,
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w800,
+                        color: dark ? AppColors.moonlight : AppColors.plum,
+                      ),
+                    ),
                     const SizedBox(width: 8),
-                    Icon(Icons.chevron_right,
-                        size: 20,
-                        color: dark ? AppColors.moonlight : AppColors.plum),
+                    Icon(
+                      Icons.chevron_right,
+                      size: 20,
+                      color: dark ? AppColors.moonlight : AppColors.plum,
+                    ),
                   ],
                 ),
               ),
@@ -242,7 +250,8 @@ class _Shelf extends StatelessWidget {
                   code: code,
                   read: readIds.contains(story.id),
                   locked: locked,
-                  onTap: () => locked ? onLockedStory(story) : onOpenStory(story),
+                  onTap: () =>
+                      locked ? onLockedStory(story) : onOpenStory(story),
                 );
               },
             ),
@@ -309,8 +318,11 @@ class _CoverCard extends StatelessWidget {
                       child: CircleAvatar(
                         radius: 13,
                         backgroundColor: Colors.black.withValues(alpha: 0.5),
-                        child: const Icon(Icons.lock_outline,
-                            size: 14, color: Colors.white),
+                        child: const Icon(
+                          Icons.lock_outline,
+                          size: 14,
+                          color: Colors.white,
+                        ),
                       ),
                     ),
                 ],
@@ -324,8 +336,10 @@ class _CoverCard extends StatelessWidget {
               story.title(code),
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
-              style: theme.textTheme.bodySmall
-                  ?.copyWith(fontWeight: FontWeight.w700, height: 1.3),
+              style: theme.textTheme.bodySmall?.copyWith(
+                fontWeight: FontWeight.w700,
+                height: 1.3,
+              ),
             ),
           ],
         ),
@@ -345,8 +359,10 @@ class _MoonLoading extends StatelessWidget {
         children: [
           Image.asset('assets/art/moon.webp', width: 150, height: 150),
           const SizedBox(height: 14),
-          Text(context.tr('homeKicker'),
-              style: Theme.of(context).textTheme.titleMedium),
+          Text(
+            context.tr('homeKicker'),
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
         ],
       ),
     );
