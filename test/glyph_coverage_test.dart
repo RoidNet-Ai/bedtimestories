@@ -1,9 +1,8 @@
 // A box where a glyph belongs is the defect this test exists for: a character
-// the app can put on screen that neither bundled face carries is drawn by
+// the app can put on screen that the face drawing it does not carry is drawn by
 // whatever the device happens to provide, and a device without that glyph shows
-// the reader a box. English asked for no face at all until now, so its text was
-// drawn entirely by the platform and nothing could be asked about it. The app
-// carries both faces, and this holds it to them.
+// the reader a box. This holds every shipped string to the faces that actually
+// draw it.
 import 'dart:io';
 import 'dart:typed_data';
 
@@ -78,35 +77,48 @@ Set<int> coverage(String path) {
   return covered;
 }
 
+/// A line break is a break, not a glyph: the tables carry newlines in the long
+/// paragraphs, and no face maps them.
+bool drawn(int rune) => rune >= 0x20 && rune != 0x7F;
+
+/// Every string the tables answer for [lang] that [face] cannot draw.
+List<String> uncoveredBy(String lang, Set<int> face) {
+  final missing = <String>[];
+  final s = Strings(lang);
+  for (final key in Strings.debugKeys) {
+    for (final rune in s.t(key).runes) {
+      if (!drawn(rune) || face.contains(rune)) continue;
+      missing.add('$lang/$key U+${rune.toRadixString(16).toUpperCase()}');
+    }
+  }
+  return missing.toSet().toList();
+}
+
 void main() {
   final faces = {
-    'Almarai': coverage('assets/fonts/almarai/Almarai-Regular.ttf'),
-    'Noto Sans': coverage('assets/fonts/noto/NotoSans-Regular.ttf'),
-
+    'Almarai Regular': coverage('assets/fonts/almarai/Almarai-Regular.ttf'),
+    'Almarai Bold': coverage('assets/fonts/almarai/Almarai-Bold.ttf'),
+    'Almarai ExtraBold': coverage('assets/fonts/almarai/Almarai-ExtraBold.ttf'),
   };
 
-  bool covered(int rune) => faces.values.any((set) => set.contains(rune));
-
-  test('every string in the locale tables has a glyph', () {
-    final missing = <String>[];
-    for (final lang in const ['ar']) {
-      final s = Strings(lang);
-      for (final key in Strings.debugKeys) {
-        for (final rune in s.t(key).runes) {
-          if (!covered(rune)) {
-            missing.add(
-              '$lang/$key U+${rune.toRadixString(16).toUpperCase()}',
-            );
-          }
-        }
-      }
+  test('every shipped string is drawable in every Almarai weight', () {
+    // One language and one face, in three weights: w400 body, w700 headings,
+    // w800 numbers. A weight that lacked a glyph would box exactly where the
+    // app is loudest, so each is held to the whole table separately.
+    for (final name in faces.keys) {
+      final missing = uncoveredBy('ar', faces[name]!);
+      expect(missing, isEmpty, reason: '$name: ${missing.join(', ')}');
     }
-    expect(missing.toSet(), isEmpty, reason: missing.toSet().join(', '));
   });
+
 
   test('every character the code writes into the UI has a glyph', () {
     // Literals in the source, not only the tables: a unit suffix or a separator
     // written straight into a widget is just as visible to the reader.
+    final shipped = <int>{};
+    for (final face in faces.values) {
+      shipped.addAll(face);
+    }
     final missing = <String>[];
     final literal = RegExp(r"'([^'\\\n]|\\.)*'");
     for (final file in Directory('lib')
@@ -117,7 +129,7 @@ void main() {
         final text = match.group(0)!;
         for (final rune in text.runes) {
           if (rune == 0x5C) continue; // the escape character itself
-          if (!covered(rune)) {
+          if (drawn(rune) && !shipped.contains(rune)) {
             missing.add(
               '${file.path} U+${rune.toRadixString(16).toUpperCase()} in $text',
             );
@@ -128,14 +140,15 @@ void main() {
     expect(missing.toSet(), isEmpty, reason: missing.toSet().join('\n'));
   });
 
-
   test('the check can fail: a face does not cover what it does not carry', () {
-    expect(faces['Noto Sans']!.contains(0x627), isFalse,
-        reason: 'Noto Sans has no Arabic; if this passes the parser is not '
-            'reading the cmap and the tests above prove nothing');
-    expect(faces['Almarai']!.contains(0x1F600), isFalse,
+    expect(faces['Almarai Regular']!.contains(0x1F600), isFalse,
         reason: 'no emoji in the Arabic face');
-    expect(faces['Almarai']!.contains(0x2014), isTrue,
+    expect(faces['Almarai Regular']!.contains(0x627), isTrue,
+        reason: 'the alef, so the parser reads Arabic when it is there');
+    expect(faces['Almarai Regular']!.contains(0x2014), isTrue,
         reason: 'the em dash the app writes');
+    expect(faces['Almarai Regular']!.contains(0x0A), isFalse,
+        reason: 'a newline has no glyph, which is why the loops skip control '
+            'characters instead of reporting them as missing');
   });
 }

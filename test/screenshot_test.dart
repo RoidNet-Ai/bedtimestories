@@ -149,7 +149,7 @@ void main() {
             locale: const Locale('ar'),
             supportedLocales: const [Locale('ar')],
             localizationsDelegates: GlobalMaterialLocalizations.delegates,
-            theme: AppTheme.build(Brightness.dark, arabic: true),
+            theme: AppTheme.build(Brightness.dark),
             home: child,
           ),
         );
@@ -207,7 +207,7 @@ void main() {
         locale: const Locale('ar'),
         supportedLocales: const [Locale('ar')],
         localizationsDelegates: GlobalMaterialLocalizations.delegates,
-        theme: AppTheme.build(Brightness.dark, arabic: true),
+        theme: AppTheme.build(Brightness.dark),
         home: ReaderPage(args: ReaderArgs(story: story)),
       ),
     ));
@@ -245,7 +245,7 @@ void main() {
         locale: const Locale('ar'),
         supportedLocales: const [Locale('ar')],
         localizationsDelegates: GlobalMaterialLocalizations.delegates,
-        theme: AppTheme.build(Brightness.dark, arabic: true),
+        theme: AppTheme.build(Brightness.dark),
         home: ReaderPage(args: ReaderArgs(story: story)),
       ),
     ));
@@ -294,7 +294,7 @@ void main() {
         locale: const Locale('ar'),
         supportedLocales: const [Locale('ar')],
         localizationsDelegates: GlobalMaterialLocalizations.delegates,
-        theme: AppTheme.build(Brightness.light, arabic: true),
+        theme: AppTheme.build(Brightness.light),
         home: const PaywallPage(),
       ),
     ));

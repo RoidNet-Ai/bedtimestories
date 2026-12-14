@@ -74,8 +74,8 @@ class _BedtimeStoriesAppState extends ConsumerState<BedtimeStoriesApp> {
       routerConfig: _router,
       onGenerateTitle: (ctx) => ctx.tr('appName'),
       debugShowCheckedModeBanner: false,
-      theme: AppTheme.build(Brightness.light, arabic: true),
-      darkTheme: AppTheme.build(Brightness.dark, arabic: true),
+      theme: AppTheme.build(Brightness.light),
+      darkTheme: AppTheme.build(Brightness.dark),
       themeMode: mode,
       // One locale. The owner's decision on 2026-12-13: this app is Arabic
       // only, because the stories are read in Arabic and an English shell

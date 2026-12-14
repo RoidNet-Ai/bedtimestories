@@ -8,8 +8,8 @@ import 'package:bedtimestories/core/theme/app_theme.dart';
 /// letting Flutter guess from a transparent background.
 void main() {
   test('status icons follow the page ground in both themes', () {
-    final light = AppTheme.build(Brightness.light, arabic: true);
-    final dark = AppTheme.build(Brightness.dark, arabic: true);
+    final light = AppTheme.build(Brightness.light);
+    final dark = AppTheme.build(Brightness.dark);
 
     expect(light.appBarTheme.systemOverlayStyle?.statusBarIconBrightness,
         Brightness.dark,
