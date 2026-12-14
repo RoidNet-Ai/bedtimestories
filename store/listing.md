@@ -1,0 +1,60 @@
+# Bedtime Stories in Arabic: listing copy, and where every field lives
+
+Written 14 Dec 2026. The copy itself lives in `fastlane/metadata/`, one file per field, and that is the only copy in this repo. This sheet maps each field to its file and records the console answers. If a value here disagrees with a file under `fastlane/metadata/`, the file is right and this sheet is stale.
+
+Default language on both stores: English (United States). Arabic is an additional language with a full listing of its own, not a translation stub.
+
+## Google Play
+
+| Field | Value | Characters |
+| --- | --- | --- |
+| App name, en-US (limit 30) | `Bedtime Stories in Arabic` | 25 / 30 |
+| Short description, en-US (limit 80) | `70 calm bedtime stories in Arabic, written for this app, with narration.` | 72 / 80 |
+| Full description, en-US (limit 4,000) | `fastlane/metadata/android/en-US/full_description.txt` | 1300 / 4,000 |
+| App name, ar (limit 30) | `حكايات قبل النوم` | 16 / 30 |
+| Short description, ar (limit 80) | `حكايات عربية أصلية تقرأها لطفلك بصوت عالٍ: من ثلاث إلى ثمان دقائق، وخط كبير.` | 76 / 80 |
+| Full description, ar (limit 4,000) | `fastlane/metadata/android/ar/full_description.txt` | 1205 / 4,000 |
+| Category | Education |  |
+| Contains ads | yes. Every ad answer on both stores is the ads-on set (see `docs/store/store-forms.md`) |  |
+| In-app purchases | **yes**. One lifetime unlock (`pro_lifetime`). A build without the RevenueCat key shows no paywall and sells nothing. |  |
+| Privacy policy | https://roidnet.com/links/app-privacy.html |  |
+| Support email | info@roidnet.com |  |
+
+## App Store
+
+| Field | en-US | ar-SA |
+| --- | --- | --- |
+| Name | `Bedtime Stories in Arabic` (25 / 30) | `حكايات قبل النوم` (16 / 30) |
+| Subtitle | `70 Arabic stories, read aloud` (29 / 30) | `حكايات عربية للقراءة بصوت عالٍ` (30 / 30) |
+| Keywords | `bedtime stories,arabic,stories,kids,read aloud,narration,children` (65 / 100) | `حكايات,قصص أطفال,قبل النوم,عربية,قراءة` (38 / 100) |
+| Description | `description.txt` (1300 / 4,000) | `description.txt` (1205 / 4,000) |
+
+| App Store record | Value |
+| --- | --- |
+| Category | Education |
+| Age rating | 4+ |
+| Privacy policy URL | https://roidnet.com/links/app-privacy.html |
+| Support URL | https://roidnet.com/ |
+| Default language | English (United States) |
+
+## Contact in the listing
+
+- Privacy policy: https://roidnet.com/links/app-privacy.html (returns 200; the general RoidNet policy, in Arabic).
+- Support email: info@roidnet.com, the address the app itself shows in Settings.
+- Support URL for the App Store record: https://roidnet.com/ (the company site, which carries the contact address).
+- No phone number goes in any listing field. The app shows +963 933 025 098 in Settings; the listing still does not print it, because the stores take a support email and not a number.
+
+## Claims in this copy, and where each was checked
+
+| Claim | Checked against |
+| --- | --- |
+| 70 stories | `assets/stories/stories.json` |
+| three to eight minutes | `assets/stories/audio_lengths.json`; `test/store_copy_test.dart` holds the copy to the clip lengths |
+
+## Language
+
+The stories are in Arabic; the UI is in Arabic and English. The English listing says so.
+
+## Ads
+
+The app carries a live Google AdMob banner. The app id and the banner unit are in `lib/core/ads/ad_config.dart`, and the SDK starts on launch behind Google's UMP consent form. The Play "contains ads" answer and every data-safety and App Privacy answer about the advertising identifier are the ads-on set, recorded in `docs/store/store-forms.md`.

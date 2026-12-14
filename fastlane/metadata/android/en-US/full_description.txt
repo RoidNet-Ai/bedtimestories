@@ -7,12 +7,14 @@ WHAT IS INSIDE
 - Every story has its own art, and every one can be read on screen or listened to.
 - Questions at the end of each story, written to start a talk with your child, not to check on them.
 - A favourite mark, so the story your child asks for again is one tap away.
-- Works offline. No account. No ads.
+- Works offline. No account.
 
 WHAT THIS APP DOES NOT DO
-No ads of any kind, no third-party analytics, and nothing collected about you or your child. No external link opens without a parental gate in front of it.
+No account and no sign-up: the app itself collects nothing about you or your child. It shows banner ads from Google AdMob, which uses the device's advertising identifier to choose them. No external link opens without a parental gate in front of it.
 
 LANGUAGE
 The stories are in Arabic. This listing is in English so you know what you are installing.
 
 A note on the stories: they are calm by design. If your child is frightened by something in one, skip it and choose another. Children differ, and nothing in the app insists.
+
+Contains ads (Google AdMob).

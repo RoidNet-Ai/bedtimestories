@@ -18,15 +18,16 @@ absence of borrowed character names.
 
 ## Child-directed
 This app is designed for children, so:
-- no ads of any kind, no analytics, no third-party SDK that collects anything;
+- ads are on: a Google AdMob banner, which uses the device's advertising identifier.
+  No analytics SDK, and no other third-party SDK that collects anything;
 - every external link (website, WhatsApp, privacy, terms, store rating, share)
   sits behind an arithmetic parental gate;
 - no in-app purchases and no billing code at all;
 - the first-run note says the adult reads to the child, and tells them to skip
   any story their child finds frightening.
 
-**Monetisation is deliberately left open** (see the delivery report): free now,
-no ads wired, no IAP wired.
+**Monetisation**: free, with a Google AdMob banner wired from `lib/core/ads/ad_config.dart`.
+The billing code shows no paywall unless the build carries a RevenueCat key.
 
 ## Typography
 The app is **Arabic only**, so the whole theme is drawn in **Almarai**,
@@ -85,6 +86,8 @@ the resolved style is Almarai.
 - Text size control (normal / large / largest) applied to the reading page.
 - iOS privacy manifest (`ios/Runner/PrivacyInfo.xcprivacy`): no tracking, no
   collected data types, UserDefaults access (CA92.1).
-- No AdMob anywhere, so no test ad ID can reach a release build.
+- No AdMob *test* id anywhere: the app carries its own app id and banner unit, and
+  `AdConfig.isReal` refuses Google's test publisher, so a test ad cannot reach a
+  release build.
 
 Not released. Not published to any store.
