@@ -48,7 +48,12 @@ class OnboardingPage extends ConsumerWidget {
               // The one line in English, and the same line in Arabic: a reader
               // whose device is in English has just opened an Arabic app, and
               // this is where they find out what they are holding.
+              // Left to right, in a right-to-left page: an English sentence laid
+              // out right to left puts its full stop at the start of the line,
+              // which is how it read in the first capture of this screen.
               Text(contentLanguageNoteInEnglish,
+                  textDirection: TextDirection.ltr,
+                  textAlign: TextAlign.start,
                   style: theme.textTheme.bodySmall?.copyWith(height: 1.5)),
               const SizedBox(height: 4),
               Text(context.tr('contentLanguageNote'),

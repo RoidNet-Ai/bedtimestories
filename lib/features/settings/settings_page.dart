@@ -81,7 +81,11 @@ class SettingsPage extends ConsumerWidget {
           Card(
             child: ListTile(
               leading: const Icon(Icons.translate),
-              title: Text(contentLanguageNoteInEnglish),
+              // The English line is laid out left to right inside a
+              // right-to-left page, or its full stop jumps to the start.
+              title: Text(contentLanguageNoteInEnglish,
+                  textDirection: TextDirection.ltr,
+                  textAlign: TextAlign.start),
               subtitle: Padding(
                 padding: const EdgeInsets.only(top: 4),
                 child: Text(context.tr('contentLanguageNote')),
