@@ -10,10 +10,10 @@ Default language on both stores: English (United States). Arabic is an additiona
 | --- | --- | --- |
 | App name, en-US (limit 30) | `Bedtime Stories in Arabic` | 25 / 30 |
 | Short description, en-US (limit 80) | `70 calm bedtime stories in Arabic, written for this app, with narration.` | 72 / 80 |
-| Full description, en-US (limit 4,000) | `fastlane/metadata/android/en-US/full_description.txt` | 1300 / 4,000 |
+| Full description, en-US (limit 4,000) | `fastlane/metadata/android/en-US/full_description.txt` | 1311 / 4,000 |
 | App name, ar (limit 30) | `حكايات قبل النوم` | 16 / 30 |
 | Short description, ar (limit 80) | `حكايات عربية أصلية تقرأها لطفلك بصوت عالٍ: من ثلاث إلى ثمان دقائق، وخط كبير.` | 76 / 80 |
-| Full description, ar (limit 4,000) | `fastlane/metadata/android/ar/full_description.txt` | 1205 / 4,000 |
+| Full description, ar (limit 4,000) | `fastlane/metadata/android/ar/full_description.txt` | 1202 / 4,000 |
 | Category | Education |  |
 | Contains ads | yes. Every ad answer on both stores is the ads-on set (see `docs/store/store-forms.md`) |  |
 | In-app purchases | **yes**. One lifetime unlock (`pro_lifetime`). A build without the RevenueCat key shows no paywall and sells nothing. |  |

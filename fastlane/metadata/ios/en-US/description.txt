@@ -10,11 +10,12 @@ WHAT IS INSIDE
 - Works offline. No account.
 
 WHAT THIS APP DOES NOT DO
-No account and no sign-up: the app itself collects nothing about you or your child. It shows banner ads from Google AdMob, which uses the device's advertising identifier to choose them. No external link opens without a parental gate in front of it.
+No account, no sign-up, and the app itself collects nothing about you or your child. No external link opens without a parental gate in front of it.
+
+ADS
+One banner from Google AdMob, which uses the device's advertising identifier to choose it. There is no other third-party SDK in the app.
 
 LANGUAGE
 The stories are in Arabic. This listing is in English so you know what you are installing.
 
 A note on the stories: they are calm by design. If your child is frightened by something in one, skip it and choose another. Children differ, and nothing in the app insists.
-
-Contains ads (Google AdMob).
