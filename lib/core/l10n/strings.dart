@@ -182,6 +182,7 @@ class Strings {
       'gateBody': 'هذا الرابط يخرج من التطبيق. أجب عن السؤال لتتابع.',
       'gateBodyPurchase': 'هذه الشاشة تفتح الشراء. أجب عن السؤال لتتابع.',
       'gatePrompt': 'كم يساوي {a} + {b}؟',
+      'gatePromptMultiply': 'كم يساوي {a} × {b}؟',
       'gateHint': 'الجواب',
       'gateWrong': 'الجواب غير صحيح. حاول مرة أخرى.',
       'gateContinue': 'متابعة',

@@ -4,25 +4,32 @@ import 'package:material_ui/material_ui.dart';
 
 import '../l10n/strings.dart';
 
-/// Asks a simple sum before any link leaves the app. Google Play's Families
-/// policy and Apple's kids rules both expect a gate in front of external
-/// links in a child-directed app, so every external action goes through here.
-/// [bodyKey] is the sentence under the title: the link wording by default,
-/// and the purchase wording where the gate stands in front of the store.
+/// Asks an adult question before a link leaves the app or a purchase screen
+/// opens. Google Play's Families policy and Apple's kids rules both expect a
+/// gate in front of external links and in front of purchasing in a
+/// child-directed app, so both go through here.
+///
+/// [bodyKey] is the sentence under the title: the link wording by default, and
+/// the purchase wording where the gate stands in front of the store.
+/// [multiply] is the harder question the purchase path asks: a two-digit
+/// number times a single digit, out of reach of the child the app is for. The
+/// link path keeps the small sum it has always asked.
 Future<bool> parentalGate(
   BuildContext context, {
   String bodyKey = 'gateBody',
+  bool multiply = false,
 }) async {
   final ok = await showDialog<bool>(
     context: context,
-    builder: (_) => _GateDialog(bodyKey: bodyKey),
+    builder: (_) => _GateDialog(bodyKey: bodyKey, multiply: multiply),
   );
   return ok ?? false;
 }
 
 class _GateDialog extends StatefulWidget {
-  const _GateDialog({this.bodyKey = 'gateBody'});
+  const _GateDialog({this.bodyKey = 'gateBody', this.multiply = false});
   final String bodyKey;
+  final bool multiply;
 
   @override
   State<_GateDialog> createState() => _GateDialogState();
@@ -37,10 +44,23 @@ class _GateDialogState extends State<_GateDialog> {
   @override
   void initState() {
     super.initState();
+    // Drawn fresh every time the dialog opens, never a fixed pair a child
+    // could learn once and reuse.
     final r = Random();
-    _a = 6 + r.nextInt(7);
-    _b = 4 + r.nextInt(8);
+    if (widget.multiply) {
+      // Two digits times one digit: the floor is 10 x 3 and the ceiling is
+      // 99 x 9.
+      _a = 10 + r.nextInt(90);
+      _b = 3 + r.nextInt(7);
+    } else {
+      _a = 6 + r.nextInt(7);
+      _b = 4 + r.nextInt(8);
+    }
   }
+
+  int get _answer => widget.multiply ? _a * _b : _a + _b;
+  String get _questionKey =>
+      widget.multiply ? 'gatePromptMultiply' : 'gatePrompt';
 
   @override
   void dispose() {
@@ -68,7 +88,7 @@ class _GateDialogState extends State<_GateDialog> {
 
   void _check() {
     final answer = _parse(_controller.text);
-    if (answer == _a + _b) {
+    if (answer == _answer) {
       Navigator.of(context).pop(true);
       return;
     }
@@ -86,7 +106,7 @@ class _GateDialogState extends State<_GateDialog> {
           Text(context.tr(widget.bodyKey)),
           const SizedBox(height: 16),
           Text(
-            context.tr('gatePrompt', {'a': '$_a', 'b': '$_b'}),
+            context.tr(_questionKey, {'a': '$_a', 'b': '$_b'}),
             style: Theme.of(context).textTheme.titleLarge
                 ?.copyWith(fontWeight: FontWeight.w700),
           ),

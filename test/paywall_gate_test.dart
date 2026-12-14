@@ -57,23 +57,27 @@ Future<void> _settle(WidgetTester t) async {
   }
 }
 
-/// The two addends the gate is asking about, read back from the question the
-/// dialog actually shows. Arabic-Indic digits, because that is what the app
-/// writes.
-List<int> _question(WidgetTester t) {
+/// The two numbers the gate is asking about and the operator between them,
+/// read back from the question the dialog actually shows. Arabic-Indic digits,
+/// because that is what the app writes.
+({int a, int b, String op})? _question(WidgetTester t) {
   for (final widget in t.widgetList<Text>(find.byType(Text))) {
     final text = widget.data ?? '';
-    final match =
-        RegExp(r'([\u0660-\u0669]+) \+ ([\u0660-\u0669]+)').firstMatch(text);
+    final match = RegExp(r'([\u0660-\u0669]+) ([×+]) ([\u0660-\u0669]+)')
+        .firstMatch(text);
     if (match != null) {
       int value(String arabic) => int.parse(arabic
           .split('')
           .map((c) => (c.codeUnitAt(0) - 0x660).toString())
           .join());
-      return [value(match.group(1)!), value(match.group(2)!)];
+      return (
+        a: value(match.group(1)!),
+        b: value(match.group(3)!),
+        op: match.group(2)!,
+      );
     }
   }
-  return const [];
+  return null;
 }
 
 String _arabicNumber(int n) => n
@@ -139,14 +143,40 @@ void main() {
 
     // The right answer, typed the way the app asks it: Arabic-Indic digits.
     final question = _question(t);
-    expect(question.length, 2, reason: 'the gate shows a sum to answer');
-    await t.enterText(
-        find.byType(TextField), _arabicNumber(question[0] + question[1]));
+    expect(question, isNotNull, reason: 'the gate shows a question to answer');
+    expect(question!.op, '×',
+        reason: 'the purchase gate asks a multiplication, not a small sum');
+    final product = question.a * question.b;
+    await t.enterText(find.byType(TextField), _arabicNumber(product));
     await t.tap(find.text(Strings('ar').t('gateContinue')));
     await t.pump(const Duration(milliseconds: 800));
     await t.pump(const Duration(milliseconds: 800));
 
     expect(find.byType(PaywallPage), findsOneWidget);
+  });
+
+  testWidgets('the purchase question is two digits times one, drawn fresh',
+      (t) async {
+    final seen = <String>{};
+    await pumpShelf(t);
+    for (var i = 0; i < 3; i++) {
+      await t.tap(find.byIcon(Icons.lock_outline).first);
+      await t.pump(const Duration(milliseconds: 400));
+      await t.pump(const Duration(milliseconds: 400));
+      final q = _question(t);
+      expect(q, isNotNull);
+      expect(q!.a, inInclusiveRange(10, 99),
+          reason: 'the first number is two digits, so 10 x 3 is the floor');
+      expect(q.b, inInclusiveRange(3, 9),
+          reason: 'the second is a single digit, so 99 x 9 is the ceiling');
+      expect(q.op, '×');
+      seen.add('${q.a}x${q.b}');
+      // Close the dialog before the next opening.
+      await t.tap(find.text(Strings('ar').t('cancel')));
+      await t.pump(const Duration(milliseconds: 400));
+    }
+    expect(seen.length, greaterThan(1),
+        reason: 'a fixed pair would be learnable and is not a gate');
   });
 
   testWidgets('cancelling the gate opens nothing', (t) async {

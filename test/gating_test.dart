@@ -30,13 +30,15 @@ Future<void> _passGate(WidgetTester t) async {
   final prompt = t
       .widgetList<Text>(find.byType(Text))
       .map((w) => w.data ?? '')
-      .firstWhere((d) => RegExp(r'[\u0660-\u0669]+ \+ ').hasMatch(d));
-  final match = RegExp(r'([\u0660-\u0669]+) \+ ([\u0660-\u0669]+)')
+      .firstWhere((d) => RegExp(r'[\u0660-\u0669]+ [×+] ').hasMatch(d));
+  final match = RegExp(r'([\u0660-\u0669]+) ([×+]) ([\u0660-\u0669]+)')
       .firstMatch(prompt)!;
   int value(String arabic) => int.parse(
     arabic.split('').map((c) => (c.codeUnitAt(0) - 0x660).toString()).join(),
   );
-  final sum = value(match.group(1)!) + value(match.group(2)!);
+  final a = value(match.group(1)!);
+  final b = value(match.group(3)!);
+  final sum = match.group(2) == '×' ? a * b : a + b;
   final arabic = sum
       .toString()
       .split('')

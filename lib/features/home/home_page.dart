@@ -92,6 +92,7 @@ class HomePage extends ConsumerWidget {
                     if (!await parentalGate(
                       context,
                       bodyKey: 'gateBodyPurchase',
+                      multiply: true,
                     )) {
                       return;
                     }

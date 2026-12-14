@@ -243,6 +243,7 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
                           if (!await parentalGate(
                             context,
                             bodyKey: 'gateBodyPurchase',
+                            multiply: true,
                           )) {
                             return;
                           }
