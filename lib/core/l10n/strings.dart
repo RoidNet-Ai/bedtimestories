@@ -90,11 +90,13 @@ class Strings {
       'libraryTitle': 'كل الحكايات',
       // offline pack
       'offlineTitle': 'للقراءة بلا إنترنت',
-      'offlineBody': 'نزّل بقية الحكايات مرّة واحدة، لتقرأها في الطائرة أو حيث لا شبكة.',
+      'offlineBody':
+          'نزّل بقية الحكايات مرّة واحدة، لتقرأها في الطائرة أو حيث لا شبكة.',
       'offlineDownload': 'نزّل الباقي',
       'offlineDownloading': 'ينزل {n} من {m}',
       'offlineReady': 'كل الحكايات جاهزة للقراءة بلا إنترنت',
-      'offlineFailed': 'تعذّر تنزيل بعض الحكايات. جرّب مرّة أخرى حين تعود الشبكة.',
+      'offlineFailed':
+          'تعذّر تنزيل بعض الحكايات. جرّب مرّة أخرى حين تعود الشبكة.',
       'offlineReadyMark': 'جاهزة بلا إنترنت',
       'filterAge': 'العمر',
       'ageAll': 'كل الأعمار',
@@ -119,14 +121,12 @@ class Strings {
       'readTag': 'قُرئت',
       'favoritesOnly': 'المفضلة فقط',
       'favoritesLink': 'المفضلة ({n})',
-      'favoritesSub':
-          'الحكايات التي وضعت قلبًا عليها. اضغط القلب داخل الحكاية لإزالتها من هنا.',
+      'favoritesSub': 'الحكايات التي وضعت قلبًا عليها. اضغط القلب داخل الحكاية لإزالتها من هنا.',
       'audioLength': 'مدة الحكاية',
       'playNarration': 'تشغيل الحكاية',
       'pauseNarration': 'إيقاف الحكاية مؤقتًا',
       'favoritesShowAll': 'كل الحكايات',
-      'favoritesEmpty':
-          'لا حكاية في المفضلة بعد. اضغط القلب داخل أي حكاية لتعود إليها بسرعة.',
+      'favoritesEmpty': 'لا حكاية في المفضلة بعد. اضغط القلب داخل أي حكاية لتعود إليها بسرعة.',
       'favoriteAdd': 'أضف إلى المفضلة',
       'favoriteRemove': 'أزل من المفضلة',
       // disclaimer
@@ -145,13 +145,15 @@ class Strings {
       'textLarger': 'أكبر',
       'settingsAbout': 'حول التطبيق',
       'noAccount': 'بلا حساب، وبلا اشتراك',
-      'noAccountBody': 'لا تسجيل دخول ولا بريد. الحكايات التي تفتحها تبقى على جهازك.',
+      'noAccountBody':
+          'لا تسجيل دخول ولا بريد. الحكايات التي تفتحها تبقى على جهازك.',
       'noSubBody': 'دفعة واحدة، لا اشتراك شهري، ولا شيء تلغيه.',
       'restoreHint': 'غيّرت جهازك؟ استعد شراءك من شاشة الفتح.',
       'settingsPrivacy': 'الخصوصية',
       'settingsPrivacyBody': 'لا يجمع التطبيق أي بيانات ولا يرسل شيئًا. لا حساب، ولا إعلانات، ولا تتبع. ما تقرأه يبقى على جهازك.',
       'settingsReset': 'إعادة ضبط كل شيء',
-      'settingsResetConfirm': 'سيمسح هذا ما قرأته وإعداداتك على هذا الجهاز. متابعة؟',
+      'settingsResetConfirm':
+          'سيمسح هذا ما قرأته وإعداداتك على هذا الجهاز. متابعة؟',
       'settingsResetYes': 'إعادة ضبط',
       'developedBy': 'تطوير RoidNet',
       'website': 'الموقع',
@@ -178,6 +180,7 @@ class Strings {
       // parental gate
       'gateTitle': 'للآباء فقط',
       'gateBody': 'هذا الرابط يخرج من التطبيق. أجب عن السؤال لتتابع.',
+      'gateBodyPurchase': 'هذه الشاشة تفتح الشراء. أجب عن السؤال لتتابع.',
       'gatePrompt': 'كم يساوي {a} + {b}؟',
       'gateHint': 'الجواب',
       'gateWrong': 'الجواب غير صحيح. حاول مرة أخرى.',
@@ -187,16 +190,18 @@ class Strings {
       'paywallSub': 'قرأت أول الحكايات. النسخة الكاملة تفتح كل الحكايات، وتُضاف إليها حكايات جديدة، بلا إعلانات أبدًا.',
       'paywallB1': 'كل الحكايات، وليست الحكايات المجانية فقط',
       'paywallB2': 'كل حكاية جديدة تُضاف لاحقًا',
-      'paywallB3': 'بلا إعلانات، وبلا جمع بيانات',
+      'paywallB3': 'دفعة واحدة، والحكايات تبقى لك دائمًا',
       'paywallCta': 'افتح كل الحكايات',
-      'paywallUnavailable': 'الخطط غير متاحة الآن. تحقق من الاتصال وحاول مجددًا.',
+      'paywallUnavailable':
+          'الخطط غير متاحة الآن. تحقق من الاتصال وحاول مجددًا.',
       'paywallRestore': 'استعادة الشراء',
       'paywallNotNow': 'ليس الآن',
       'paywallLegal': 'دفعة واحدة، بلا تجديد. يُخصم المبلغ من حساب المتجر مرة واحدة، ويمكن استعادة الشراء من هذه الشاشة في أي وقت.',
       'paywallThanks': 'تم الفتح. شكرًا لكم!',
       'purchaseFailed': 'لم يكتمل الشراء. لم يُخصم أي مبلغ.',
       'lockedTag': 'مقفلة',
-      'lockedBody': 'هذه الحكاية جزء من النسخة الكاملة، وفي التطبيق حكايات كثيرة مجانية.',
+      'lockedBody':
+          'هذه الحكاية جزء من النسخة الكاملة، وفي التطبيق حكايات كثيرة مجانية.',
       // The one line this app also says in English, for the reader whose device
       // is in English and who has just opened an Arabic app.
       'contentLanguageNote':

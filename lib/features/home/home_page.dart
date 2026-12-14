@@ -1,6 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -11,6 +10,7 @@ import '../../core/models/story.dart';
 import '../../core/state/app_state.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/book_placeholder.dart';
+import '../../core/widgets/parental_gate.dart';
 import '../paywall/paywall_page.dart';
 import '../reader/reader_page.dart';
 
@@ -86,10 +86,21 @@ class HomePage extends ConsumerWidget {
                   isLocked: (s) => storyLocked(billing, s),
                   onOpenStory: (s) =>
                       context.push('/reader', extra: ReaderArgs(story: s)),
-                  onLockedStory: (s) => context.push(
-                    '/paywall',
-                    extra: const PaywallArgs(source: 'home'),
-                  ),
+                  onLockedStory: (s) async {
+                    // A purchase screen in a child-directed app sits behind the
+                    // parental gate, on both platforms.
+                    if (!await parentalGate(
+                      context,
+                      bodyKey: 'gateBodyPurchase',
+                    )) {
+                      return;
+                    }
+                    if (!context.mounted) return;
+                    context.push(
+                      '/paywall',
+                      extra: const PaywallArgs(source: 'home'),
+                    );
+                  },
                   onPick: () => _open(context, ref, minutes),
                 ),
               ),

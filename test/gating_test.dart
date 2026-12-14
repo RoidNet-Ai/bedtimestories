@@ -7,6 +7,7 @@ import 'dart:io';
 import 'package:bedtimestories/app.dart';
 import 'package:bedtimestories/core/billing/billing.dart';
 import 'package:bedtimestories/core/data/stories.dart';
+import 'package:bedtimestories/core/l10n/strings.dart';
 import 'package:bedtimestories/core/models/story.dart';
 import 'package:bedtimestories/core/state/app_state.dart';
 import 'package:bedtimestories/features/paywall/paywall_page.dart';
@@ -24,32 +25,61 @@ class _FakeBilling extends BillingNotifier {
   BillingState build() => _state;
 }
 
+/// The gate in front of the purchase: read the sum it shows, answer it.
+Future<void> _passGate(WidgetTester t) async {
+  final prompt = t
+      .widgetList<Text>(find.byType(Text))
+      .map((w) => w.data ?? '')
+      .firstWhere((d) => RegExp(r'[\u0660-\u0669]+ \+ ').hasMatch(d));
+  final match = RegExp(r'([\u0660-\u0669]+) \+ ([\u0660-\u0669]+)')
+      .firstMatch(prompt)!;
+  int value(String arabic) => int.parse(
+    arabic.split('').map((c) => (c.codeUnitAt(0) - 0x660).toString()).join(),
+  );
+  final sum = value(match.group(1)!) + value(match.group(2)!);
+  final arabic = sum
+      .toString()
+      .split('')
+      .map((d) => String.fromCharCode(0x660 + int.parse(d)))
+      .join();
+  await t.enterText(find.byType(TextField), arabic);
+  await t.tap(find.text(Strings('ar').t('gateContinue')));
+  await t.pump(const Duration(milliseconds: 800));
+  await t.pump(const Duration(milliseconds: 800));
+}
+
 void main() {
-  final bank =
-      jsonDecode(File('assets/stories/stories.json').readAsStringSync())
-          as Map<String, dynamic>;
+  final bank = jsonDecode(
+    File('assets/stories/stories.json').readAsStringSync(),
+  ) as Map<String, dynamic>;
   final stories = (bank['stories'] as List)
       .map((e) => Story.fromJson(e as Map<String, dynamic>))
       .toList();
 
   Future<void> pumpApp(WidgetTester t, {required bool pro}) async {
     SharedPreferences.setMockInitialValues({
-      'bedtimestories_progress_v1':
-          '{"onboarded":true,"disclaimerAccepted":true,"localeCode":"en","themeCode":"dark"}',
+      'bedtimestories_progress_v1': '{"onboarded":true,"disclaimerAccepted":true,"localeCode":"en","themeCode":"dark"}',
     });
     final prefs = await SharedPreferences.getInstance();
-    final container = ProviderContainer(overrides: [
-      prefsProvider.overrideWithValue(prefs),
-      storyBankProvider.overrideWith((ref) async => stories),
-      billingProvider.overrideWith(
-          () => _FakeBilling(BillingState(configured: true, pro: pro))),
-    ]);
+    final container = ProviderContainer(
+      overrides: [
+        prefsProvider.overrideWithValue(prefs),
+        storyBankProvider.overrideWith((ref) async => stories),
+        billingProvider.overrideWith(
+          () => _FakeBilling(BillingState(configured: true, pro: pro)),
+        ),
+      ],
+    );
     addTearDown(container.dispose);
     t.view.physicalSize = const Size(1170, 2532);
     t.view.devicePixelRatio = 3;
     addTearDown(t.view.reset);
-    await t.pumpWidget(UncontrolledProviderScope(
-        container: container, child: const BedtimeStoriesApp()));
+    await t.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: const BedtimeStoriesApp(),
+      ),
+    );
     await t.pump(const Duration(seconds: 1));
     await t.pump(const Duration(seconds: 1));
   }
@@ -66,10 +96,16 @@ void main() {
     await openLibrary(t);
     expect(find.byIcon(Icons.lock_outline), findsWidgets);
 
-    // A locked story: the tap goes to the paywall, never into the story.
+    // A locked story: the tap asks the adult question, then goes to the
+    // paywall, never into the story.
     await t.tap(find.byIcon(Icons.lock_outline).first);
-    await t.pump(const Duration(seconds: 1));
-    await t.pump(const Duration(seconds: 1));
+    await t.pump(const Duration(milliseconds: 400));
+    expect(
+      find.byType(PaywallPage),
+      findsNothing,
+      reason: 'the purchase screen sits behind the parental gate',
+    );
+    await _passGate(t);
     expect(find.byType(PaywallPage), findsOneWidget);
     expect(find.byType(ReaderPage), findsNothing);
   });
@@ -78,12 +114,14 @@ void main() {
     await pumpApp(t, pro: false);
     await openLibrary(t);
     // The shelf shows the Arabic title now that the app is Arabic only.
-    final bank = jsonDecode(File('assets/stories/stories.json').readAsStringSync())
-        as Map<String, dynamic>;
+    final bank = jsonDecode(
+      File('assets/stories/stories.json').readAsStringSync(),
+    ) as Map<String, dynamic>;
     final story = (bank['stories'] as List).firstWhere(
-        (e) =>
-            (e as Map<String, dynamic>)['titleEn'] == 'The Elephant Who Loved Rain')
-        as Map<String, dynamic>;
+      (e) =>
+          (e as Map<String, dynamic>)['titleEn'] ==
+          'The Elephant Who Loved Rain',
+    ) as Map<String, dynamic>;
     final freeTitle = find.text(story['titleAr'] as String);
     expect(freeTitle, findsOneWidget);
     await t.tap(freeTitle);
@@ -108,14 +146,20 @@ void main() {
           '{"onboarded":true,"disclaimerAccepted":true,"localeCode":"en"}',
     });
     final prefs = await SharedPreferences.getInstance();
-    final container = ProviderContainer(overrides: [
-      prefsProvider.overrideWithValue(prefs),
-      storyBankProvider.overrideWith((ref) async => stories),
-      billingProvider.overrideWith(() => _FakeBilling(const BillingState())),
-    ]);
+    final container = ProviderContainer(
+      overrides: [
+        prefsProvider.overrideWithValue(prefs),
+        storyBankProvider.overrideWith((ref) async => stories),
+        billingProvider.overrideWith(() => _FakeBilling(const BillingState())),
+      ],
+    );
     addTearDown(container.dispose);
-    await t.pumpWidget(UncontrolledProviderScope(
-        container: container, child: const BedtimeStoriesApp()));
+    await t.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: const BedtimeStoriesApp(),
+      ),
+    );
     await t.pump(const Duration(seconds: 1));
     await t.pump(const Duration(seconds: 1));
     await openLibrary(t);

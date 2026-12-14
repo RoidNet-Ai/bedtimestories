@@ -10,6 +10,7 @@ import '../../core/models/story.dart';
 import '../../core/state/app_state.dart';
 import '../paywall/paywall_page.dart';
 import '../../core/widgets/book_placeholder.dart';
+import '../../core/widgets/parental_gate.dart';
 import '../reader/reader_page.dart';
 
 /// The whole shelf: picture-book covers in a grid, the Arabic title and the
@@ -48,22 +49,22 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
     bank.whenData((stories) {
       if (offline.scanning) {
         Future<void>.microtask(
-            () => ref.read(offlinePackProvider.notifier).scan(stories));
+          () => ref.read(offlinePackProvider.notifier).scan(stories),
+        );
       }
     });
     return Scaffold(
       appBar: AppBar(
         title: Text(
-            context.tr(_favoritesOnly ? 'favoritesOnly' : 'libraryTitle')),
+          context.tr(_favoritesOnly ? 'favoritesOnly' : 'libraryTitle'),
+        ),
         actions: [
           IconButton(
             tooltip: context.tr(
-                _favoritesOnly ? 'favoritesShowAll' : 'favoritesOnly'),
-            icon: Icon(_favoritesOnly
-                ? Icons.favorite
-                : Icons.favorite_border),
-            onPressed: () =>
-                setState(() => _favoritesOnly = !_favoritesOnly),
+              _favoritesOnly ? 'favoritesShowAll' : 'favoritesOnly',
+            ),
+            icon: Icon(_favoritesOnly ? Icons.favorite : Icons.favorite_border),
+            onPressed: () => setState(() => _favoritesOnly = !_favoritesOnly),
           ),
         ],
       ),
@@ -76,9 +77,11 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
               ? all.where((s) => favoriteIds.contains(s.id)).toList()
               : all;
           final shown = shelved
-              .where((s) =>
-                  (_ageBand == null || s.ageBand == _ageBand) &&
-                  (_themePicked == null || s.theme == _themePicked))
+              .where(
+                (s) =>
+                    (_ageBand == null || s.ageBand == _ageBand) &&
+                    (_themePicked == null || s.theme == _themePicked),
+              )
               .toList();
           if (shown.isEmpty) {
             if (shelved.isNotEmpty) {
@@ -89,13 +92,17 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(Icons.search_off,
-                          size: 40,
-                          color: Theme.of(context).colorScheme.primary),
+                      Icon(
+                        Icons.search_off,
+                        size: 40,
+                        color: Theme.of(context).colorScheme.primary,
+                      ),
                       const SizedBox(height: 12),
-                      Text(context.tr('filterEmpty'),
-                          textAlign: TextAlign.center,
-                          style: Theme.of(context).textTheme.bodyLarge),
+                      Text(
+                        context.tr('filterEmpty'),
+                        textAlign: TextAlign.center,
+                        style: Theme.of(context).textTheme.bodyLarge,
+                      ),
                       const SizedBox(height: 16),
                       TextButton(
                         onPressed: () => setState(() {
@@ -137,112 +144,126 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
             );
           }
           return CustomScrollView(
-          slivers: [
-            SliverToBoxAdapter(
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(24, 4, 24, 16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      // A favorites shelf is not the place for the all-stories
-                      // instructions, so it says what it is instead.
-                      context.tr(_favoritesOnly ? 'favoritesSub' : 'librarySub'),
-                      style: Theme.of(context).textTheme.bodyMedium,
-                    ),
-                    const SizedBox(height: 8),
-                    // The first question a parent asks is how much is free, so
-                    // the shelf answers it before they scroll.
-                    Align(
-                      alignment: AlignmentDirectional.centerStart,
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 12,
-                          vertical: 6,
-                        ),
-                        decoration: BoxDecoration(
-                          color: Theme.of(context).colorScheme.primary
-                              .withValues(alpha: 0.10),
-                          borderRadius: BorderRadius.circular(999),
-                        ),
-                        child: Text(
-                          context.trn('libraryFree', freeCount, {
-                            'm': '${all.length}',
-                          }),
-                          style: Theme.of(context).textTheme.labelMedium
-                              ?.copyWith(fontWeight: FontWeight.w700),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 12),
-                    _FilterRow(
-                      label: context.tr('filterAge'),
-                      values: _ages(all),
-                      all: context.tr('ageAll'),
-                      selected: _ageBand,
-                      labelFor: (v) => context.tr(_ageKey(v)),
-                      onPick: (v) => setState(() => _ageBand = v),
-                    ),
-                    const SizedBox(height: 6),
-                    _FilterRow(
-                      label: context.tr('filterTheme'),
-                      values: _themes(all),
-                      all: context.tr('themeAll'),
-                      selected: _themePicked,
-                      labelFor: (v) => context.tr(_themeKey(v)),
-                      onPick: (v) => setState(() => _themePicked = v),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-            if (!_favoritesOnly)
+            slivers: [
               SliverToBoxAdapter(
                 child: Padding(
-                  padding: const EdgeInsets.fromLTRB(24, 0, 24, 16),
-                  child: _OfflineRow(
-                    state: offline,
-                    onDownload: () => ref
-                        .read(offlinePackProvider.notifier)
-                        .downloadRest(all),
+                  padding: const EdgeInsets.fromLTRB(24, 4, 24, 16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        // A favorites shelf is not the place for the all-stories
+                        // instructions, so it says what it is instead.
+                        context.tr(
+                          _favoritesOnly ? 'favoritesSub' : 'librarySub',
+                        ),
+                        style: Theme.of(context).textTheme.bodyMedium,
+                      ),
+                      const SizedBox(height: 8),
+                      // The first question a parent asks is how much is free, so
+                      // the shelf answers it before they scroll.
+                      Align(
+                        alignment: AlignmentDirectional.centerStart,
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 12,
+                            vertical: 6,
+                          ),
+                          decoration: BoxDecoration(
+                            color: Theme.of(context).colorScheme.primary
+                                .withValues(alpha: 0.10),
+                            borderRadius: BorderRadius.circular(999),
+                          ),
+                          child: Text(
+                            context.trn('libraryFree', freeCount, {
+                              'm': '${all.length}',
+                            }),
+                            style: Theme.of(context).textTheme.labelMedium
+                                ?.copyWith(fontWeight: FontWeight.w700),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      _FilterRow(
+                        label: context.tr('filterAge'),
+                        values: _ages(all),
+                        all: context.tr('ageAll'),
+                        selected: _ageBand,
+                        labelFor: (v) => context.tr(_ageKey(v)),
+                        onPick: (v) => setState(() => _ageBand = v),
+                      ),
+                      const SizedBox(height: 6),
+                      _FilterRow(
+                        label: context.tr('filterTheme'),
+                        values: _themes(all),
+                        all: context.tr('themeAll'),
+                        selected: _themePicked,
+                        labelFor: (v) => context.tr(_themeKey(v)),
+                        onPick: (v) => setState(() => _themePicked = v),
+                      ),
+                    ],
                   ),
                 ),
               ),
-            SliverPadding(
-              padding: const EdgeInsets.fromLTRB(16, 0, 16, 32),
-              sliver: SliverGrid(
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 2,
-                  mainAxisSpacing: 18,
-                  crossAxisSpacing: 14,
-                  childAspectRatio: 0.62,
+              if (!_favoritesOnly)
+                SliverToBoxAdapter(
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(24, 0, 24, 16),
+                    child: _OfflineRow(
+                      state: offline,
+                      onDownload: () => ref
+                          .read(offlinePackProvider.notifier)
+                          .downloadRest(all),
+                    ),
+                  ),
                 ),
-                delegate: SliverChildBuilderDelegate((context, i) {
-                  final story = shown[i];
-                  final locked = storyLocked(billing, story);
-                  return _BookCard(
-                    story: story,
-                    code: code,
-                    read: readIds.contains(story.id),
-                    favorite: favoriteIds.contains(story.id),
-                    locked: locked,
-                    offline: offline.ready.contains(story.id),
-                    onTap: () {
-                      if (locked) {
+              SliverPadding(
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 32),
+                sliver: SliverGrid(
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 2,
+                    mainAxisSpacing: 18,
+                    crossAxisSpacing: 14,
+                    childAspectRatio: 0.62,
+                  ),
+                  delegate: SliverChildBuilderDelegate((context, i) {
+                    final story = shown[i];
+                    final locked = storyLocked(billing, story);
+                    return _BookCard(
+                      story: story,
+                      code: code,
+                      read: readIds.contains(story.id),
+                      favorite: favoriteIds.contains(story.id),
+                      locked: locked,
+                      offline: offline.ready.contains(story.id),
+                      onTap: () async {
+                        if (locked) {
+                          // A purchase screen in a child-directed app sits behind
+                          // the parental gate, on both platforms.
+                          if (!await parentalGate(
+                            context,
+                            bodyKey: 'gateBodyPurchase',
+                          )) {
+                            return;
+                          }
+                          if (!context.mounted) return;
+                          context.push(
+                            '/paywall',
+                            extra: const PaywallArgs(source: 'library'),
+                          );
+                          return;
+                        }
                         context.push(
-                          '/paywall',
-                          extra: const PaywallArgs(source: 'library'),
+                          '/reader',
+                          extra: ReaderArgs(story: story),
                         );
-                        return;
-                      }
-                      context.push('/reader', extra: ReaderArgs(story: story));
-                    },
-                  );
-                }, childCount: shown.length),
+                      },
+                    );
+                  }, childCount: shown.length),
+                ),
               ),
-            ),
-          ],
-        );
+            ],
+          );
         },
       ),
     );
@@ -267,13 +288,15 @@ class _OfflineRow extends StatelessWidget {
     if (state.complete) {
       return Row(
         children: [
-          Icon(Icons.download_done,
-              size: 18, color: theme.colorScheme.primary),
+          Icon(Icons.download_done, size: 18, color: theme.colorScheme.primary),
           const SizedBox(width: 8),
           Expanded(
-            child: Text(context.tr('offlineReady'),
-                style: theme.textTheme.labelLarge
-                    ?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+            child: Text(
+              context.tr('offlineReady'),
+              style: theme.textTheme.labelLarge?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ),
           ),
         ],
       );
@@ -287,9 +310,12 @@ class _OfflineRow extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(context.tr('offlineTitle'),
-              style: theme.textTheme.labelLarge
-                  ?.copyWith(fontWeight: FontWeight.w700)),
+          Text(
+            context.tr('offlineTitle'),
+            style: theme.textTheme.labelLarge?.copyWith(
+              fontWeight: FontWeight.w700,
+            ),
+          ),
           const SizedBox(height: 4),
           Text(context.tr('offlineBody'), style: theme.textTheme.bodySmall),
           const SizedBox(height: 10),
@@ -324,9 +350,12 @@ class _OfflineRow extends StatelessWidget {
             ),
           if (state.failed.isNotEmpty) ...[
             const SizedBox(height: 8),
-            Text(context.tr('offlineFailed'),
-                style: theme.textTheme.bodySmall
-                    ?.copyWith(color: theme.colorScheme.error)),
+            Text(
+              context.tr('offlineFailed'),
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.error,
+              ),
+            ),
           ],
         ],
       ),
@@ -458,7 +487,6 @@ class _BookCard extends StatelessWidget {
   }
 }
 
-
 /// The string key for an age band: 3-5 becomes age35. Built here so the
 /// translation scanner sees no interpolated key at a call site.
 String _ageKey(String band) => 'age${band.replaceAll('-', '')}';
@@ -476,8 +504,16 @@ List<String> _ages(List<Story> stories) {
 
 List<String> _themes(List<Story> stories) {
   const order = [
-    'animals', 'family', 'kindness', 'courage', 'honesty', 'sharing',
-    'patience', 'going-to-sleep', 'nature', 'heritage',
+    'animals',
+    'family',
+    'kindness',
+    'courage',
+    'honesty',
+    'sharing',
+    'patience',
+    'going-to-sleep',
+    'nature',
+    'heritage',
   ];
   final present = stories.map((s) => s.theme).toSet();
   return order.where(present.contains).toList();
@@ -520,11 +556,11 @@ class _FilterRow extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(label,
-            style: Theme.of(context)
-                .textTheme
-                .labelSmall
-                ?.copyWith(letterSpacing: 0.4)),
+        Text(
+          label,
+          style: Theme.of(context).textTheme.labelSmall
+              ?.copyWith(letterSpacing: 0.4),
+        ),
         const SizedBox(height: 4),
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,
