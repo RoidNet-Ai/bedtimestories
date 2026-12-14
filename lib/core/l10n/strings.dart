@@ -32,6 +32,11 @@ class Strings {
   /// The Arabic table, for the guard test that keeps Latin digits out of it.
   static Map<String, String> get arabicTable => _table['ar']!;
 
+  /// Every key any locale table carries, for the font-coverage test: a string
+  /// the tables can answer has to be drawable in the faces the app ships.
+  static Iterable<String> get debugKeys =>
+      _table.values.expand((m) => m.keys).toSet();
+
   static const Map<String, Map<String, String>> _table = {
     'ar': {
       'appName': 'حكايات قبل النوم',

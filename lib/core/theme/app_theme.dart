@@ -21,6 +21,9 @@ class AppTheme {
   /// stays as the fallback that picks up Arabic glyphs.
   static ThemeData build(Brightness brightness, {bool arabic = false}) {
     final dark = brightness == Brightness.dark;
+    // The app draws with faces it carries, never with the device's.
+    final family = arabic ? 'Almarai' : 'Noto Sans';
+    final fallback = arabic ? const ['Noto Sans'] : const ['Almarai'];
     final scheme = ColorScheme.fromSeed(
       seedColor: AppColors.plum,
       brightness: brightness,
@@ -32,7 +35,7 @@ class AppTheme {
     final base = ThemeData(
       useMaterial3: true,
       colorScheme: scheme,
-      fontFamily: arabic ? 'Almarai' : null,
+      fontFamily: family,
       scaffoldBackgroundColor: dark ? AppColors.indigoDeep : AppColors.cream,
       cardTheme: CardThemeData(
         elevation: 0,
@@ -65,8 +68,8 @@ class AppTheme {
           textStyle: TextStyle(
             fontSize: 20,
             fontWeight: FontWeight.w700,
-            fontFamily: arabic ? 'Almarai' : null,
-            fontFamilyFallback: const ['Almarai'],
+            fontFamily: family,
+            fontFamilyFallback: fallback,
           ),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
         ),
@@ -77,21 +80,25 @@ class AppTheme {
             .withValues(alpha: 0.25),
         labelTextStyle: WidgetStatePropertyAll(TextStyle(
           fontSize: 12,
-          fontFamily: arabic ? 'Almarai' : null,
-          fontFamilyFallback: const ['Almarai'],
+          fontFamily: family,
+          fontFamilyFallback: fallback,
         )),
       ),
     );
     return base.copyWith(
-      textTheme: base.textTheme.apply(fontFamilyFallback: const ['Almarai']),
+      textTheme: base.textTheme.apply(fontFamilyFallback: fallback),
       primaryTextTheme:
-          base.primaryTextTheme.apply(fontFamilyFallback: const ['Almarai']),
+          base.primaryTextTheme.apply(fontFamilyFallback: fallback),
     );
   }
 
   /// The reading page: large, high-contrast, comfortable in dim light.
   static TextStyle pageText(Brightness brightness) => TextStyle(
+        // The story text is Arabic; Almarai draws it. Noto Sans stands behind it
+        // so a Latin word or a character Almarai lacks still comes from a face
+        // the app carries rather than from the device.
         fontFamily: 'Almarai',
+        fontFamilyFallback: const ['Noto Sans'],
         fontSize: 30,
         height: 1.85,
         fontWeight: FontWeight.w500,
