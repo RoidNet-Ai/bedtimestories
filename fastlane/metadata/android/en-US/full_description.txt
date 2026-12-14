@@ -4,6 +4,8 @@ Open the app and pick a story from the shelf. Read it aloud to your child, or le
 
 WHAT IS INSIDE
 - 70 stories, all written for this app. No story here comes from a published book, and no character belongs to anyone else.
+- 13 of them are free, with their narration: enough to find out whether your child takes to the app before you pay anything.
+- One payment opens the other 57, and every story added after that. One payment in all: nothing renews.
 - Every story has its own art, and every one can be read on screen or listened to.
 - Questions at the end of each story, written to start a talk with your child, not to check on them.
 - A favourite mark, so the story your child asks for again is one tap away.
@@ -13,7 +15,7 @@ WHAT THIS APP DOES NOT DO
 No ads of any kind, no third-party analytics, and nothing collected about you or your child. No external link opens without a parental gate in front of it.
 
 ADS
-There is no advertising SDK in this app. No advertising identifier is collected, used or shared, and the app contacts no ad network. Apart from downloading the stories it has not got yet, the app makes no network request at all.
+There is no advertising SDK in this app. No advertising identifier is collected, used or shared, and the app contacts no ad network. The only time it uses the network is the purchase, and the stories added after you installed it.
 
 LANGUAGE
 The stories are in Arabic. This listing is in English so you know what you are installing.
