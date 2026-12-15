@@ -234,6 +234,7 @@ jobs:
       - name: Build the bundle
         env:
           RC_ANDROID: ${{ secrets.RC_ANDROID_KEY }}
+          ADMOB_APP_ID_ANDROID: ca-app-pub-1953373847953177~9249176651
           ADMOB_BANNER_HOME: ${{ secrets.ADMOB_BANNER_HOME_ANDROID }}
           ADMOB_BANNER_LIBRARY: ${{ secrets.ADMOB_BANNER_LIBRARY_ANDROID }}
         run: |
@@ -290,6 +291,7 @@ jobs:
           RC_ANDROID: ${{ secrets.RC_ANDROID_KEY }}
           ADMOB_BANNER_HOME: ${{ secrets.ADMOB_BANNER_HOME_ANDROID }}
           ADMOB_BANNER_LIBRARY: ${{ secrets.ADMOB_BANNER_LIBRARY_ANDROID }}
+          ADMOB_APP_ID_ANDROID: ca-app-pub-1953373847953177~9249176651
 
       - name: Send the APK to the owner, private chat only
         # A user session, not a bot: a bot cannot post a file into a person's own
