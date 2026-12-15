@@ -151,10 +151,6 @@ class _ShellState extends ConsumerState<_Shell>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    // Ads start with the main shell, never over onboarding.
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      ref.read(adsProvider.notifier).ensureStarted();
-    });
   }
 
   @override

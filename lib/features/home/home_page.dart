@@ -29,6 +29,26 @@ class HomePage extends ConsumerWidget {
     await context.push('/reader', extra: ReaderArgs(story: story));
   }
 
+  /// The two big pick buttons answer by the story's target length
+  /// (5 or 10 minutes), the choice a parent actually makes at bedtime.
+  Future<void> _openTarget(
+      BuildContext context, WidgetRef ref, int targetMinutes) async {
+    final all = ref.read(storyBankProvider).asData?.value;
+    if (all == null) return;
+    final billing = ref.read(billingProvider);
+    final pool = all
+        .where((s) =>
+            !storyLocked(billing, s) &&
+            s.writingTargetMinutes == targetMinutes)
+        .toList();
+    if (pool.isEmpty) return;
+    final readIds = ref.read(storiesProvider).readIds;
+    final unread = pool.where((s) => !readIds.contains(s.id)).toList();
+    final choices = unread.isEmpty ? pool : unread;
+    final story = choices[DateTime.now().day % choices.length];
+    await context.push('/reader', extra: ReaderArgs(story: story));
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final code = Localizations.localeOf(context).languageCode;
@@ -55,14 +75,11 @@ class HomePage extends ConsumerWidget {
                 padding: const EdgeInsets.fromLTRB(24, 10, 24, 6),
                 child: Row(
                   children: [
-                    for (final minutes in (all
-                        .map((s) => s.lengthMinutes)
-                        .toSet()
-                        .toList()
-                      ..sort())) ...[
+                    for (final minutes in const [5, 10]) ...[
                       Expanded(
                         child: FilledButton.tonal(
-                          onPressed: () => _open(context, ref, minutes),
+                          onPressed: () =>
+                              _openTarget(context, ref, minutes),
                           child: Text(context.trn('minutesShort', minutes)),
                         ),
                       ),

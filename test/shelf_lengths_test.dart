@@ -80,10 +80,11 @@ void main() {
   testWidgets('tonight states the length in heading and pick button', (t) async {
     await _app(t);
     final labels = _labels(t);
-    // One heading and one pick button per length; no card repeats it.
+    // One heading per real length plus the two pick buttons (5 and 10);
+    // no card repeats its heading.
     expect(labels, isNotEmpty, reason: 'no shelf heading states a length');
     final headings = labels.toSet().length;
-    expect(labels.length, headings * 2,
+    expect(labels.length, headings + 2,
         reason: 'a card repeats the heading: $labels');
   });
 
