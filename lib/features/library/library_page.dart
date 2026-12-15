@@ -46,8 +46,12 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
     // device only: nothing is fetched until a parent presses the button.
     bank.whenData((stories) {
       if (offline.scanning) {
+        // Offline readiness is about stories this parent can open; paid
+        // audio is never fetched or counted for a non-subscriber.
+        final unlocked =
+            stories.where((s) => !storyLocked(billing, s)).toList();
         Future<void>.microtask(
-          () => ref.read(offlinePackProvider.notifier).scan(stories),
+          () => ref.read(offlinePackProvider.notifier).scan(unlocked),
         );
       }
     });

@@ -636,6 +636,7 @@ class _LockedStory extends ConsumerWidget {
       appBar: AppBar(
         title: Text(story.title(code)),
         leading: IconButton(
+          tooltip: context.tr('close'),
           icon: const Icon(Icons.close),
           onPressed: () => context.go('/home'),
         ),

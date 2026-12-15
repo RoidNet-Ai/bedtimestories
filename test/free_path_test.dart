@@ -29,7 +29,12 @@ void main() {
     await t.pump(const Duration(seconds: 1));
     expect(t.takeException(), isNull);
     expect(find.text('Every story'), findsNothing);
-    // Home shelves carry locks on the paid covers even with no store keys.
+    // Paid covers carry locks even with no store keys.
+    await t.tap(find.byIcon(Icons.auto_stories_outlined).last);
+    await t.pump(const Duration(seconds: 1));
+    await t.scrollUntilVisible(find.byIcon(Icons.lock_outline).first, 300,
+        scrollable: find.byType(Scrollable).first);
+    await t.pump(const Duration(milliseconds: 400));
     expect(find.byIcon(Icons.lock_outline), findsWidgets);
   });
 }
