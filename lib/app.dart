@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'core/ads/ads.dart';
 import 'core/billing/billing.dart';
 import 'core/l10n/strings.dart';
 import 'core/state/app_state.dart';
@@ -121,11 +120,6 @@ class _FirstRunGate extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final progress = ref.watch(storiesProvider);
     ref.watch(billingProvider); // starts billing; limits follow it
-    // Ads (UMP consent, then SDK init) start only after onboarding, so no
-    // consent form ever covers the first screens a parent sees.
-    if (progress.onboarded && progress.disclaimerAccepted) {
-      ref.watch(adsProvider);
-    }
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final loc = router.routeInformationProvider.value.uri.path;
       if (!progress.onboarded) {

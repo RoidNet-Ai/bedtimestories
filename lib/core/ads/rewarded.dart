@@ -28,6 +28,8 @@ Future<bool> showRewardedUnlock(
     return false;
   }
   if (!context.mounted) return false;
+  await ref.read(adsProvider.notifier).ensureStarted();
+  if (!context.mounted) return false;
   if (!ref.read(adsProvider).ready || !AdsIds.usable(AdsIds.rewarded)) {
     ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(context.tr('rewardedUnavailable'))));

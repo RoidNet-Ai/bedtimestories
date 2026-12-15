@@ -36,10 +36,19 @@ class AdsState {
 /// treatment and for under-age-of-consent, the content rating is capped at G,
 /// and each request asks for non-personalised ads.
 class AdsController extends Notifier<AdsState> {
+  bool _started = false;
+
   @override
-  AdsState build() {
-    Future.microtask(_start);
-    return const AdsState();
+  AdsState build() => const AdsState();
+
+  /// Starts consent + SDK init on first use. Lazy on purpose: the only ad is
+  /// a parent-chosen rewarded ad, so nothing advertising-shaped runs at
+  /// launch, over onboarding, or in front of a child. The parental gate has
+  /// already passed when this is called.
+  Future<void> ensureStarted() async {
+    if (_started) return;
+    _started = true;
+    await _start();
   }
 
   Future<void> _start() async {
