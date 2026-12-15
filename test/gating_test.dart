@@ -97,7 +97,7 @@ void main() {
       'and the paywall sits behind the parental gate', (t) async {
     await pumpApp(t, pro: false);
     await openLibrary(t);
-    await t.scrollUntilVisible(find.byIcon(Icons.lock_outline).first, 300,
+    await t.scrollUntilVisible(find.byIcon(Icons.lock_outline), 300,
         scrollable: find.byType(Scrollable).first);
     await t.pump(const Duration(milliseconds: 400));
     expect(find.byIcon(Icons.lock_outline), findsWidgets);
@@ -171,7 +171,7 @@ void main() {
     await t.pump(const Duration(seconds: 1));
     await t.pump(const Duration(seconds: 1));
     await openLibrary(t);
-    await t.scrollUntilVisible(find.byIcon(Icons.lock_outline).first, 300,
+    await t.scrollUntilVisible(find.byIcon(Icons.lock_outline), 300,
         scrollable: find.byType(Scrollable).first);
     await t.pump(const Duration(milliseconds: 400));
     expect(find.byIcon(Icons.lock_outline), findsWidgets,
