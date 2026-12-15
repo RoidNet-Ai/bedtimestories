@@ -5,11 +5,15 @@ import 'package:material_ui/material_ui.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../core/billing/billing.dart';
 import '../../core/config/app_config.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/state/app_state.dart';
 import '../../core/widgets/parental_gate.dart';
 
+/// Settings a parent can act on, and nothing else: appearance, text size,
+/// restore, privacy/terms, WhatsApp (button only, the number is never shown
+/// as text), rate/share, a short about, reset. No declarative copy.
 class SettingsPage extends ConsumerWidget {
   const SettingsPage({super.key});
 
@@ -28,8 +32,16 @@ class SettingsPage extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: Text(context.tr('settingsTitle'))),
       body: ListView(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
         children: [
+          ClipRRect(
+            borderRadius: BorderRadius.circular(28),
+            child: AspectRatio(
+              aspectRatio: 16 / 6,
+              child: Image.asset('assets/art/hero.webp', fit: BoxFit.cover),
+            ),
+          ),
+          const SizedBox(height: 16),
           Card(
             child: Column(
               children: [
@@ -74,71 +86,28 @@ class SettingsPage extends ConsumerWidget {
             ),
           ),
           const SizedBox(height: 12),
-          // The same notice as the first screen, reachable afterwards. It sits
-          // at the top of settings because there is no language row here to put
-          // it under: this app has one language, and that is the whole point of
-          // the notice.
-          Card(
-            child: ListTile(
-              leading: const Icon(Icons.translate),
-              // The English line is laid out left to right inside a
-              // right-to-left page, or its full stop jumps to the start.
-              title: Text(contentLanguageNoteInEnglish,
-                  textDirection: TextDirection.ltr,
-                  textAlign: TextAlign.start),
-              subtitle: Padding(
-                padding: const EdgeInsets.only(top: 4),
-                child: Text(context.tr('contentLanguageNote')),
-              ),
-            ),
-          ),
-          const SizedBox(height: 12),
           Card(
             child: Column(
               children: [
                 ListTile(
-                  leading: const Icon(Icons.auto_stories_outlined),
-                  title: Text(
-                      context.trn('readCount', progress.readIds.length)),
+                  leading: const Icon(Icons.restore_outlined),
+                  title: Text(context.tr('paywallRestore')),
+                  onTap: () async {
+                    if (!await parentalGate(context,
+                        bodyKey: 'gateBodyPurchase', multiply: true)) {
+                      return;
+                    }
+                    await ref.read(billingProvider.notifier).restore();
+                  },
                 ),
                 ListTile(
-                  leading: const Icon(Icons.person_off_outlined),
-                  title: Text(context.tr('noAccount')),
-                  subtitle: Text(context.tr('noAccountBody')),
+                  leading: const Icon(Icons.chat_outlined),
+                  title: Text(context.tr('contactWhatsapp')),
+                  onTap: () => _gatedUrl(
+                      context,
+                      AppConfig.getWhatsappUrl(
+                          Localizations.localeOf(context).languageCode)),
                 ),
-                ListTile(
-                  leading: const Icon(Icons.payments_outlined),
-                  title: Text(context.tr('noSubBody')),
-                  subtitle: Text(context.tr('restoreHint')),
-                ),
-                ListTile(
-                  leading: const Icon(Icons.verified_user_outlined),
-                  title: Text(context.tr('settingsAbout')),
-                  onTap: () => context.push('/disclaimer'),
-                ),
-                ListTile(
-                  leading: const Icon(Icons.lock_outline),
-                  title: Text(context.tr('settingsPrivacy')),
-                  onTap: () => showDialog<void>(
-                    context: context,
-                    builder: (ctx) => AlertDialog(
-                      title: Text(ctx.tr('settingsPrivacy')),
-                      content: Text(ctx.tr('settingsPrivacyBody')),
-                      actions: [
-                        TextButton(
-                            onPressed: () => Navigator.pop(ctx),
-                            child: Text(ctx.tr('ok'))),
-                      ],
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 12),
-          Card(
-            child: Column(
-              children: [
                 ListTile(
                   leading: const Icon(Icons.star_outline),
                   title: Text(context.tr('rate')),
@@ -175,28 +144,44 @@ class SettingsPage extends ConsumerWidget {
                     },
                   ),
                 ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 12),
+          Card(
+            child: Column(
+              children: [
                 ListTile(
-                  leading: const Icon(Icons.public),
-                  title: Text(context.tr('website')),
-                  onTap: () => _gatedUrl(context, AppConfig.website),
-                ),
-                ListTile(
-                  leading: const Icon(Icons.chat_outlined),
-                  title: Text(context.tr('contactWhatsapp')),
-                  onTap: () =>
-                      _gatedUrl(context, AppConfig.getWhatsappUrl(
-                          Localizations.localeOf(context).languageCode)),
-                ),
-                ListTile(
-                  leading: const Icon(Icons.privacy_tip_outlined),
+                  leading: const Icon(Icons.lock_outline),
                   title: Text(context.tr('settingsPrivacy')),
-                  subtitle: const Text('roidnet.com'),
-                  onTap: () => _gatedUrl(context, AppConfig.privacyPolicyUrl),
+                  onTap: () => showDialog<void>(
+                    context: context,
+                    builder: (ctx) => AlertDialog(
+                      title: Text(ctx.tr('settingsPrivacy')),
+                      content: Text(ctx.tr('settingsPrivacyBody')),
+                      actions: [
+                        TextButton(
+                            onPressed: () => Navigator.pop(ctx),
+                            child: Text(ctx.tr('ok'))),
+                        TextButton(
+                            onPressed: () {
+                              Navigator.pop(ctx);
+                              _gatedUrl(context, AppConfig.privacyPolicyUrl);
+                            },
+                            child: Text(ctx.tr('settingsPrivacy'))),
+                      ],
+                    ),
+                  ),
                 ),
                 ListTile(
                   leading: const Icon(Icons.description_outlined),
-                  title: const Text('Terms of Use'),
+                  title: const Text('Terms of Use (EULA)'),
                   onTap: () => _gatedUrl(context, AppConfig.termsOfUseUrl),
+                ),
+                ListTile(
+                  leading: const Icon(Icons.nightlight_outlined),
+                  title: Text(context.tr('settingsAbout')),
+                  onTap: () => context.push('/disclaimer'),
                 ),
                 ListTile(
                   leading: const Icon(Icons.delete_forever_outlined),
@@ -226,10 +211,6 @@ class SettingsPage extends ConsumerWidget {
               ],
             ),
           ),
-          const SizedBox(height: 16),
-          Center(
-              child: Text(context.tr('developedBy'),
-                  style: Theme.of(context).textTheme.bodySmall)),
         ],
       ),
     );

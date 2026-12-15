@@ -19,12 +19,9 @@ from telethon.sync import TelegramClient
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-_AR = str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩')
-
-
-def arabic_digits(value):
-    """A number the owner reads in Arabic, the way the app itself prints them."""
-    return str(value).translate(_AR)
+def latin_digits(value):
+    """Latin digits (0-9) always, the owner's rule for every app surface."""
+    return str(value)
 
 
 def story_count():
@@ -47,12 +44,26 @@ def caption(path):
     count = story_count()
     sha = (os.environ.get('GITHUB_SHA') or '')[:7]
     size_mb = os.path.getsize(path) / (1024 * 1024)
-    parts = ['قصص ما قبل النوم — %s قصة' % arabic_digits(count) if count else
+    parts = ['قصص ما قبل النوم — %s قصة' % latin_digits(count) if count else
              'قصص ما قبل النوم']
+    version = ''
+    try:
+        with open(os.path.join(ROOT, 'pubspec.yaml'), encoding='utf-8') as f:
+            for line in f:
+                if line.startswith('version:'):
+                    version = line.split(':', 1)[1].strip()
+                    break
+    except Exception:
+        pass
+    if version:
+        parts.append('الإصدار %s' % latin_digits(version))
+    note = os.environ.get('NOTE', '').strip()
+    if note:
+        parts.append(note)
     parts.append('نسخة تجريبية أندرويد فقط (arm64)')
     if sha:
         parts.append('مبنية من الإصدار %s' % sha)
-    parts.append('حجمها %s ميغابايت' % arabic_digits('%.1f' % size_mb))
+    parts.append('حجمها %s ميغابايت' % latin_digits('%.1f' % size_mb))
     parts.append('ليست نسخة متجر ولا منشورة في أي متجر')
     return '، '.join(parts) + '.'
 

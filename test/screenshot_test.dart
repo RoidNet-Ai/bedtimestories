@@ -93,7 +93,7 @@ void main() {
             as Map<String, dynamic>;
     // The bank provider merges the measured clip lengths in; these frames are
     // built by hand, so they do the same merge. Without it every card reads
-    // "٠ دقائق" and the offline line has nothing true to say.
+    // "0 دقائق" and the offline line has nothing true to say.
     final lengths = jsonDecode(
         File('assets/stories/audio_lengths.json').readAsStringSync()) as Map;
     final seconds = (lengths['seconds'] as Map).cast<String, num>();
@@ -157,8 +157,7 @@ void main() {
 
     Directory('test/screenshots/ar').createSync(recursive: true);
 
-    // First launch, where the app has to say in English that it is an Arabic
-    // app. The notice sits above the button, both lines of it.
+    // First launch: hero art, one promise, one button.
     await t.pumpWidget(wrap(const OnboardingPage()));
     await _settle(t);
     await expectLater(find.byType(MaterialApp),
@@ -224,7 +223,7 @@ void main() {
         matchesGoldenFile('screenshots/ar/reader_loading.png'));
 
     // The place a parent stopped at last night: the player is parked there, so
-    // the clock reads the place and the length together (١:٢٤ / ٤:٢٤) and the
+    // the clock reads the place and the length together (1:24 / 4:24) and the
     // chip offers the way back to the beginning. This is the frame that answers
     // نوري's complaint: a parent should never have to find their way back into a
     // story they were halfway through.

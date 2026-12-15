@@ -14,7 +14,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-final _lengthLabel = RegExp(r'^[٠-٩]+ دقائق$');
+final _lengthLabel = RegExp(r'^[0-9]+ دقائق$');
 
 class _FakeNarration extends NarrationController {
   @override
@@ -77,13 +77,13 @@ List<String> _labels(WidgetTester t) => t
     .toList();
 
 void main() {
-  testWidgets('tonight states the length once, in the heading', (t) async {
+  testWidgets('tonight states the length in heading and pick button', (t) async {
     await _app(t);
     final labels = _labels(t);
-    // One heading per length on the first screen, and no card repeats it.
+    // One heading and one pick button per length; no card repeats it.
     expect(labels, isNotEmpty, reason: 'no shelf heading states a length');
     final headings = labels.toSet().length;
-    expect(labels.length, headings,
+    expect(labels.length, headings * 2,
         reason: 'a card repeats the heading: $labels');
   });
 

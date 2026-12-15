@@ -4,10 +4,9 @@ import 'package:material_ui/material_ui.dart';
 
 import '../l10n/strings.dart';
 
-/// Asks an adult question before a link leaves the app or a purchase screen
-/// opens. Google Play's Families policy and Apple's kids rules both expect a
-/// gate in front of external links and in front of purchasing in a
-/// child-directed app, so both go through here.
+/// Asks an adult question before a purchase screen opens or a link leaves
+/// the app. The app is for parents/general audience, not a kids app; the
+/// purchase gate stays by the owner's decision.
 ///
 /// [bodyKey] is the sentence under the title: the link wording by default, and
 /// the purchase wording where the gate stands in front of the store.
@@ -68,9 +67,8 @@ class _GateDialogState extends State<_GateDialog> {
     super.dispose();
   }
 
-  /// The prompt is written in the app's own numerals (٩ + ٧), so a keyboard
-  /// that types Arabic-Indic digits has to be understood too. Without this the
-  /// gate rejects a correct answer typed the way the app asks the question.
+  /// The prompt uses Latin digits (9 + 7), but a keyboard may still type
+  /// Arabic-Indic digits, so both are understood.
   static int? _parse(String text) {
     final buffer = StringBuffer();
     for (final char in text.trim().characters) {

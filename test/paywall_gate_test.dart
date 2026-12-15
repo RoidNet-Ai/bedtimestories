@@ -1,4 +1,4 @@
-// The purchase screen in a child-directed app sits behind the parental gate:
+// The purchase screen sits behind the parental gate:
 // a locked story asks the adult question first, and the paywall opens only
 // after a correct answer. The capture at the bottom renders the gate with the
 // app's own font and art:
@@ -58,18 +58,14 @@ Future<void> _settle(WidgetTester t) async {
 }
 
 /// The two numbers the gate is asking about and the operator between them,
-/// read back from the question the dialog actually shows. Arabic-Indic digits,
-/// because that is what the app writes.
+/// read back from the question the dialog actually shows, in Latin digits.
 ({int a, int b, String op})? _question(WidgetTester t) {
   for (final widget in t.widgetList<Text>(find.byType(Text))) {
     final text = widget.data ?? '';
-    final match = RegExp(r'([\u0660-\u0669]+) ([×+]) ([\u0660-\u0669]+)')
+    final match = RegExp(r'([0-9]+) ([×+]) ([0-9]+)')
         .firstMatch(text);
     if (match != null) {
-      int value(String arabic) => int.parse(arabic
-          .split('')
-          .map((c) => (c.codeUnitAt(0) - 0x660).toString())
-          .join());
+      int value(String digits) => int.parse(digits);
       return (
         a: value(match.group(1)!),
         b: value(match.group(3)!),
@@ -80,11 +76,6 @@ Future<void> _settle(WidgetTester t) async {
   return null;
 }
 
-String _arabicNumber(int n) => n
-    .toString()
-    .split('')
-    .map((d) => String.fromCharCode(0x660 + int.parse(d)))
-    .join();
 
 void main() {
   final bank =
@@ -148,13 +139,13 @@ void main() {
     expect(find.byType(PaywallPage), findsNothing);
     expect(find.text(Strings('ar').t('gateWrong')), findsOneWidget);
 
-    // The right answer, typed the way the app asks it: Arabic-Indic digits.
+    // The right answer, in Latin digits as the app asks it.
     final question = _question(t);
     expect(question, isNotNull, reason: 'the gate shows a question to answer');
     expect(question!.op, '×',
         reason: 'the purchase gate asks a multiplication, not a small sum');
     final product = question.a * question.b;
-    await t.enterText(find.byType(TextField), _arabicNumber(product));
+    await t.enterText(find.byType(TextField), '$product');
     await t.tap(find.text(Strings('ar').t('gateContinue')));
     await t.pump(const Duration(milliseconds: 800));
     await t.pump(const Duration(milliseconds: 800));

@@ -83,6 +83,7 @@ jobs:
           API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
           SESSION: ${{ secrets.TELEGRAM_SESSION }}
           CHAT: ${{ inputs.chat_id || secrets.TELEGRAM_CHAT_ID }}
+          NOTE: ${{ inputs.note }}
         run: |
           python3 -m pip install --quiet telethon
           python3 scripts/telegram_send.py --file build/app/outputs/flutter-apk/app-release.apk --allow-group

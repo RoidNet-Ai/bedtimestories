@@ -2,9 +2,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/ads/ad_widgets.dart';
+import '../../core/ads/rewarded.dart';
 import '../../core/billing/billing.dart';
 import '../../core/audio/offline_pack.dart';
 import '../../core/data/stories.dart';
+import '../../core/l10n/digits.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/models/story.dart';
 import '../../core/state/app_state.dart';
@@ -185,6 +188,25 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
                           ),
                         ),
                       ),
+                      // Rewarded entry, visible before the free stories run
+                      // out: one ad opens one locked story.
+                      if (!billing.pro &&
+                          all.any((s) => storyLocked(billing, s))) ...[
+                        const SizedBox(height: 10),
+                        Align(
+                          alignment: AlignmentDirectional.centerStart,
+                          child: OutlinedButton.icon(
+                            icon: const Icon(
+                                Icons.ondemand_video_outlined),
+                            label: Text(context.tr('rewardedEntry')),
+                            onPressed: () {
+                              final locked = all.firstWhere(
+                                  (s) => storyLocked(billing, s));
+                              showRewardedUnlock(context, ref, locked.id);
+                            },
+                          ),
+                        ),
+                      ],
                       const SizedBox(height: 12),
                       _FilterRow(
                         label: context.tr('filterAge'),
@@ -233,7 +255,17 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
                     childAspectRatio: 0.62,
                   ),
                   delegate: SliverChildBuilderDelegate((context, i) {
-                    final story = shown[i];
+                    // Native ad in the list, labelled, every eighth slot.
+                    if (!billing.pro && i > 0 && i % 8 == 7) {
+                      return const NativeAdWidget();
+                    }
+                    final storyIndex = billing.pro
+                        ? i
+                        : i - (i ~/ 8);
+                    if (storyIndex >= shown.length) {
+                      return const SizedBox.shrink();
+                    }
+                    final story = shown[storyIndex];
                     final locked = storyLocked(billing, story);
                     return _BookCard(
                       story: story,
@@ -250,7 +282,7 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
                         extra: ReaderArgs(story: story),
                       ),
                     );
-                  }, childCount: shown.length),
+                  }, childCount: billing.pro ? shown.length : shown.length + shown.length ~/ 7),
                 ),
               ),
             ],
@@ -460,7 +492,7 @@ class _BookCard extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           Text(
-            story.title(code),
+            latinDigits(story.title(code)),
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
             style: theme.textTheme.titleSmall?.copyWith(

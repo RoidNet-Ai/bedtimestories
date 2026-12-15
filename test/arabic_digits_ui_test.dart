@@ -1,5 +1,6 @@
-// Nothing a parent reads in Arabic may show a Latin digit, whatever widget
-// drew it: this walks the real screens and inspects every rendered Text.
+// Every number a parent reads is Latin digits (0-9), whatever widget drew
+// it: this walks the real screens and inspects every rendered Text for an
+// Arabic-Indic digit.
 import 'dart:convert';
 import 'dart:io';
 
@@ -14,7 +15,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-final _latinDigit = RegExp(r'[0-9]');
+final _arabicIndicDigit = RegExp(r'[\u0660-\u0669\u06F0-\u06F9]');
 
 class _FakeNarration extends NarrationController {
   _FakeNarration(this._initial);
@@ -48,7 +49,7 @@ List<String> _renderedText(WidgetTester t) {
 }
 
 void main() {
-  testWidgets('every rendered number on the Arabic screens is Arabic-Indic',
+  testWidgets('every rendered number on the Arabic screens is Latin',
       (t) async {
     final bank =
         jsonDecode(File('assets/stories/stories.json').readAsStringSync())
@@ -82,7 +83,7 @@ void main() {
     await t.pump(const Duration(seconds: 1));
     await t.pump(const Duration(seconds: 1));
 
-    final offenders = _renderedText(t).where(_latinDigit.hasMatch).toList();
+    final offenders = _renderedText(t).where(_arabicIndicDigit.hasMatch).toList();
     expect(offenders, isEmpty, reason: offenders.join(' | '));
 
     // Open a story: the page counter and the audio clock live there.
@@ -90,12 +91,10 @@ void main() {
     await t.pump(const Duration(seconds: 1));
     await t.pump(const Duration(seconds: 1));
     final readerOffenders =
-        _renderedText(t).where(_latinDigit.hasMatch).toList();
+        _renderedText(t).where(_arabicIndicDigit.hasMatch).toList();
     expect(readerOffenders, isEmpty, reason: readerOffenders.join(' | '));
 
-    // The elapsed-time label must be big enough that Arabic-Indic digits read
-    // as digits. At labelMedium (12) the zero collapses into a dot and the
-    // whole label looks like decoration.
+    // The elapsed-time label must be big enough to read at a glance.
     final clock = t
         .widgetList<Text>(find.byType(Text))
         .where((w) => (w.data ?? '').contains(':'))
@@ -105,11 +104,11 @@ void main() {
       expect(w.style?.fontSize, isNotNull,
           reason: 'the clock label inherits a size nobody set');
       expect(w.style!.fontSize!, greaterThanOrEqualTo(13),
-          reason: 'the clock label is too small for Arabic-Indic digits');
+          reason: 'the clock label is too small to read');
     }
   });
 
-  testWidgets('the audio label at rest shows the length, never a dot cluster',
+  testWidgets('the audio label at rest shows the length in Latin digits',
       (t) async {
     final bank =
         jsonDecode(File('assets/stories/stories.json').readAsStringSync())
@@ -147,17 +146,11 @@ void main() {
     await t.pump(const Duration(seconds: 1));
 
     final texts = _renderedText(t);
-    // Almarai's Arabic-Indic zero is a diamond dot, so "٠٠:٠٠" reads as
-    // punctuation. Before playback the label must carry the story's length.
-    final dots = texts.where((s) => RegExp(r'^[٠\s:]+$').hasMatch(s)).toList();
-    expect(dots, isEmpty, reason: 'the audio label is a dot cluster: $dots');
-    expect(texts.any((s) => s.contains('٢٤')), isTrue,
-        reason: 'the audio label does not show the length at rest: $texts');
-    // No padded leading zero either: a 4:24 clip must read "٤:٢٤", not "٠٤:٢٤",
-    // because that leading glyph is a dot in this font.
-    expect(texts.contains('٤:٢٤'), isTrue,
-        reason: 'the length label still opens with a zero: $texts');
-    expect(texts.where((s) => RegExp(r'^٠').hasMatch(s)), isEmpty,
-        reason: 'a clock label opens with a zero dot: $texts');
+    expect(texts.where(_arabicIndicDigit.hasMatch), isEmpty,
+        reason: 'an Arabic-Indic digit reached the reader: $texts');
+    // Before playback the label carries the story's length, Latin digits,
+    // minutes unpadded: a 4:24 clip reads "4:24".
+    expect(texts.contains('4:24'), isTrue,
+        reason: 'the length label is not Latin 4:24: $texts');
   });
 }

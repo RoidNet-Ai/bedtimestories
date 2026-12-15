@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/billing/billing.dart';
 import '../../core/data/stories.dart';
+import '../../core/l10n/digits.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/models/story.dart';
 import '../../core/state/app_state.dart';
@@ -46,6 +47,29 @@ class HomePage extends ConsumerWidget {
               child: _Hero(
                 minutesQuestion: context.tr('homeSub'),
                 kicker: context.tr('homeKicker'),
+              ),
+            ),
+            // One tap answers the hero question: pick a length, a story opens.
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(24, 10, 24, 6),
+                child: Row(
+                  children: [
+                    for (final minutes in (all
+                        .map((s) => s.lengthMinutes)
+                        .toSet()
+                        .toList()
+                      ..sort())) ...[
+                      Expanded(
+                        child: FilledButton.tonal(
+                          onPressed: () => _open(context, ref, minutes),
+                          child: Text(context.trn('minutesShort', minutes)),
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                    ],
+                  ],
+                ),
               ),
             ),
             // A shelf nobody can find is a feature that does not exist, and
@@ -333,7 +357,7 @@ class _CoverCard extends StatelessWidget {
             // spends its second line on nothing. In the library, where there
             // are no headings, the card still states the length itself.
             Text(
-              story.title(code),
+              latinDigits(story.title(code)),
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
               style: theme.textTheme.bodySmall?.copyWith(

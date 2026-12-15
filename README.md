@@ -4,34 +4,41 @@
 
 ## The one job
 Tonight's story, ready in ten seconds, at a size an adult can read in dim light.
-Pick 5 or 10 minutes, one story opens, big text, next page, the end. Nothing else.
+Pick a length, one story opens, big text, next page, the end. Nothing else.
 
 ## Content
 - Original stories written for this app. No published story is adapted and no
   third-party character is used; a test fails if a known franchise name appears.
 - Every story is Arabic, split into short pages sized for one screen at large
   text, and ends with read-together prompts (not a quiz).
-- Bank: 20 stories, 7,763 words. 12 five-minute stories (8 pages each) and 8
-ten-minute stories (14-15 pages each). `test/data_test.dart` asserts the shape,
-the Arabic-only pages, the word count against each story's label, and the
-absence of borrowed character names.
+- Bank: 70 stories in two duration sections (49 shorter, 21 longer).
+`test/data_test.dart` asserts the shape, the Arabic-only pages, the word
+count against each story's label, and the absence of borrowed character
+names.
 
-## Child-directed
-This app is designed for children, so:
-- the only ad is an optional rewarded ad a parent chooses behind the
-  parental gate to unlock one locked story — no banner, interstitial or
-  app-open ad, nothing shown to the child, nothing during reading;
-  child-directed treatment, G cap, non-personalised, UMP consent, no
-  advertising identifier, no analytics;
-- every external link (website, WhatsApp, privacy, terms, store rating,
-  share) and every purchase/restore sits behind an arithmetic parental gate;
-- the first-run note says the adult reads to the child, and tells them to
-  skip any story their child finds frightening.
+## Audience and ads
+For parents/general audience, not a kids app (owner decision 2026-12-15
+evening: it will not be listed as a children's app). All five ad formats
+run like the rest of the fleet, and Pro removes every one:
+- banner directly above the bottom navigation bar;
+- interstitial only at a natural break (leaving a finished story), capped,
+  never during reading;
+- app-open on return from background, never on first launch;
+- native in the story list, labelled as an ad;
+- rewarded entry visible before the free stories run out, unlocking one
+  locked story.
+UMP consent runs before the ads SDK initialises. Purchase/restore and
+external links stay behind an arithmetic parental gate. The first-run note
+says the adult reads to the child, and tells them to skip any story their
+child finds frightening.
 
 ## Typography
 The app is **Arabic only**, so the whole theme is drawn in **Almarai**,
 bundled in `assets/fonts/almarai` (Regular/Bold/ExtraBold plus the SIL OFL 1.1
-licence), which also makes the digits inside Arabic sentences match.
+licence), Latin digits (0-9) are used for every number a user sees, including store
+prices: a localised price string such as Arabic-Indic digits is converted by
+`latinDigits` before display, and guard tests keep Arabic-Indic digits and
+locale `NumberFormat` out of the UI.
 `test/screenshot_test.dart` renders the screens with the real font and asserts
 the resolved style is Almarai.
 
@@ -39,8 +46,10 @@ the resolved style is Almarai.
 - Six products, one entitlement `pro`, ids
   `com.roidnet.bedtimestories.pro_weekly` / `pro_monthly` / `pro_yearly` /
   `pro_yearly_discount` / `pro_lifetime` / `pro_lifetime_discount`
-  (Play, App Store and RevenueCat must match; discount lifetime is the
-  paywall hero). Prices always come from the store.
+  (Play, App Store and RevenueCat must match). The first paywall shows the
+  four regular products only; closing it immediately shows the discount
+  offer (yearly_discount + lifetime_discount), and closing that goes home.
+  Prices always come from the store and render in Latin digits.
 - Free set: 24 of 70 stories — 35% per duration section (17 of 49
   five-minute, 7 of 21 ten-minute), balanced across age bands and themes.
 - The paywall shows once after onboarding (never during it, never to a
@@ -88,11 +97,12 @@ the resolved style is Almarai.
   delivering content, and the declared language is Arabic alone.
 - Text size control (normal / large / largest) applied to the reading page.
 - iOS privacy manifest (`ios/Runner/PrivacyInfo.xcprivacy`): no tracking;
-  Device ID / Advertising Data / Product Interaction for the rewarded-only
-  Google Mobile Ads SDK, Purchase History / User ID for RevenueCat.
+  Device ID / Advertising Data / Product Interaction for the Google Mobile
+  Ads SDK, Purchase History / User ID for RevenueCat.
 - AdMob app/unit ids are the real committed ones (Android app
-  ~9249176651, iOS app ~4843027781, rewarded units in
-  `lib/core/ads/ads_ids.dart`); Google's sample publisher is rejected in
-  code, so no test ad ID can reach a release build.
+  ~9249176651, iOS app ~4843027781, all five formats per platform in
+  `lib/core/ads/ads_ids.dart`, live-verified by admob_state run
+  49609114899); Google's sample publisher is rejected in code, so no test
+  ad ID can reach a release build.
 
 Not released. Not published to any store.

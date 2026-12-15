@@ -10,11 +10,10 @@ class AppConfig {
   static const String appNameAr = 'حكايات قبل النوم';
   static const String developerName = 'RoidNet';
 
-  /// Child-directed: the only ad is a parent-chosen rewarded ad behind the
-  /// parental gate (child-directed treatment, G cap, non-personalised, no
-  /// advertising id); no banner on any screen a child sees, no analytics,
-  /// and every external link sits behind the parental gate.
-  static const bool isChildDirected = true;
+  /// For parents/general audience, not a kids app (owner decision
+  /// 2026-12-15 evening): all five ad formats run and Pro removes them.
+  /// The purchase path stays behind the parental gate.
+  static const bool isChildDirected = false;
   static const bool isReligiousApp = false;
   static const bool isHealthApp = false;
   static const String feedbackCollection = 'feedback';
