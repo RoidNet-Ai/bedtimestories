@@ -1,6 +1,7 @@
-// The free/paid split: free stories open for everyone, locked ones show a lock
-// and open the one purchase screen instead of the reader, and a purchase
-// unlocks everything for good.
+// The free/paid split, fail-closed: free stories open for everyone, locked
+// ones show a lock and open the locked screen (never the pages, never the
+// audio), the purchase screen sits behind the parental gate, and a purchase
+// unlocks everything. No store keys changes nothing: paid stays locked.
 import 'dart:convert';
 import 'dart:io';
 
@@ -92,24 +93,28 @@ void main() {
     await t.pump(const Duration(seconds: 1));
   }
 
-  testWidgets('without a purchase, locked stories carry a lock and open the '
-      'purchase screen', (t) async {
+  testWidgets('without a purchase, a locked story opens the locked screen, '
+      'and the paywall sits behind the parental gate', (t) async {
     await pumpApp(t, pro: false);
     await openLibrary(t);
+    await t.scrollUntilVisible(find.byIcon(Icons.lock_outline), 300,
+        scrollable: find.byType(Scrollable).first);
+    await t.pump(const Duration(milliseconds: 400));
     expect(find.byIcon(Icons.lock_outline), findsWidgets);
 
-    // A locked story: the tap asks the adult question, then goes to the
-    // paywall, never into the story.
     await t.tap(find.byIcon(Icons.lock_outline).first);
+    await t.pump(const Duration(milliseconds: 600));
+    await t.pump(const Duration(milliseconds: 600));
+    // The locked screen: no pages, no paywall yet, a parent choice instead.
+    expect(find.text(Strings('ar').t('lockedBody')), findsOneWidget);
+    expect(find.byType(PaywallPage), findsNothing);
+
+    await t.tap(find.text(Strings('ar').t('paywallTitle')));
     await t.pump(const Duration(milliseconds: 400));
-    expect(
-      find.byType(PaywallPage),
-      findsNothing,
-      reason: 'the purchase screen sits behind the parental gate',
-    );
+    expect(find.byType(PaywallPage), findsNothing,
+        reason: 'the purchase screen sits behind the parental gate');
     await _passGate(t);
     expect(find.byType(PaywallPage), findsOneWidget);
-    expect(find.byType(ReaderPage), findsNothing);
   });
 
   testWidgets('a free story opens straight into the reader', (t) async {
@@ -139,7 +144,8 @@ void main() {
     expect(find.byIcon(Icons.lock_outline), findsNothing);
   });
 
-  testWidgets('with no store keys, nothing is locked either', (t) async {
+  testWidgets('with no store keys, paid stories stay locked (fail-closed)',
+      (t) async {
     await pumpApp(t, pro: false);
     // pumpApp configures billing; re-pump with an unconfigured store instead.
     await t.pumpWidget(const SizedBox.shrink());
@@ -165,6 +171,10 @@ void main() {
     await t.pump(const Duration(seconds: 1));
     await t.pump(const Duration(seconds: 1));
     await openLibrary(t);
-    expect(find.byIcon(Icons.lock_outline), findsNothing);
+    await t.scrollUntilVisible(find.byIcon(Icons.lock_outline), 300,
+        scrollable: find.byType(Scrollable).first);
+    await t.pump(const Duration(milliseconds: 400));
+    expect(find.byIcon(Icons.lock_outline), findsWidgets,
+        reason: 'a missing RevenueCat key must never open the paid bank');
   });
 }

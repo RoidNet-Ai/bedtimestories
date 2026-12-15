@@ -1,0 +1,88 @@
+name: Send APK to Telegram
+
+# Builds the signed release arm64 APK (same keystore gate as release.yml) and
+# sends it to the Telegram group for the owner's test. Manual dispatch only:
+# the coordinator decides when; nothing here uploads to a store.
+on:
+  workflow_dispatch:
+    inputs:
+      chat_id:
+        description: 'Telegram chat id (blank: TELEGRAM_CHAT_ID secret)'
+        required: false
+        type: string
+      note:
+        description: 'Caption note, e.g. version + what changed'
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Signing + RevenueCat secrets must be present
+        env:
+          KEYSTORE: ${{ secrets.KEYSTORE_BASE64 || secrets.ANDROID_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.KEYSTORE_STORE_PASSWORD || secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEYSTORE_KEY_ALIAS || secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEYSTORE_KEY_PASSWORD || secrets.ANDROID_KEY_PASSWORD }}
+          RC_ANDROID: ${{ secrets.RC_ANDROID_KEY }}
+        run: |
+          missing=""
+          [ -n "$KEYSTORE" ] || missing="$missing KEYSTORE_BASE64"
+          [ -n "$STORE_PASSWORD" ] || missing="$missing KEYSTORE_STORE_PASSWORD"
+          [ -n "$KEY_ALIAS" ] || missing="$missing KEYSTORE_KEY_ALIAS"
+          [ -n "$KEY_PASSWORD" ] || missing="$missing KEYSTORE_KEY_PASSWORD"
+          [ -n "$RC_ANDROID" ] || missing="$missing RC_ANDROID_KEY"
+          if [ -n "$missing" ]; then echo "::error::missing secrets:$missing"; exit 1; fi
+          echo "all required secrets present"
+      - name: Materialise keystore
+        env:
+          KEYSTORE: ${{ secrets.KEYSTORE_BASE64 || secrets.ANDROID_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.KEYSTORE_STORE_PASSWORD || secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEYSTORE_KEY_ALIAS || secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEYSTORE_KEY_PASSWORD || secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          printf '%s' "$KEYSTORE" | base64 -d > "$RUNNER_TEMP/upload-keystore.jks"
+          {
+            echo "storePassword=$STORE_PASSWORD"
+            echo "keyPassword=$KEY_PASSWORD"
+            echo "keyAlias=$KEY_ALIAS"
+            echo "storeFile=$RUNNER_TEMP/upload-keystore.jks"
+          } > android/key.properties
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: Build signed release arm64 APK
+        env:
+          RC_ANDROID: ${{ secrets.RC_ANDROID_KEY }}
+          ADMOB_APP_ID_ANDROID: ca-app-pub-1953373847953177~9249176651
+        run: |
+          flutter build apk --release --target-platform android-arm64 \
+            --dart-define=RC_ANDROID_KEY="$RC_ANDROID" \
+            --dart-define=RC_IOS_KEY=""
+          apk=build/app/outputs/flutter-apk/app-release.apk
+          test -f "$apk"
+          "$ANDROID_HOME"/build-tools/*/apksigner verify --print-certs "$apk" > "$RUNNER_TEMP/cert.txt" || keytool -printcert -jarfile "$apk" > "$RUNNER_TEMP/cert.txt"
+          if grep -qi "Android Debug" "$RUNNER_TEMP/cert.txt"; then echo "::error::debug-signed APK, refusing to send"; exit 1; fi
+          grep '^version:' pubspec.yaml
+          sha256sum "$apk"
+      - name: Send APK to Telegram group
+        env:
+          API_ID: ${{ secrets.TELEGRAM_API_ID }}
+          API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
+          SESSION: ${{ secrets.TELEGRAM_SESSION }}
+          CHAT: ${{ inputs.chat_id || secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python3 -m pip install --quiet telethon
+          python3 scripts/telegram_send.py --file build/app/outputs/flutter-apk/app-release.apk --allow-group

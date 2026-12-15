@@ -10,11 +10,10 @@ class AppConfig {
   static const String appNameAr = 'حكايات قبل النوم';
   static const String developerName = 'RoidNet';
 
-  /// Child-directed: ads are child-directed only (one anchored adaptive banner
-  /// on the story list and the library, tagged for child-directed treatment and
-  /// under-age-of-consent, capped at G, non-personalised, no advertising id),
-  /// there is no third-party analytics, and every external link sits behind the
-  /// parental gate. The owner's decision on 2026-12-15: this app carries ads.
+  /// Child-directed: the only ad is a parent-chosen rewarded ad behind the
+  /// parental gate (child-directed treatment, G cap, non-personalised, no
+  /// advertising id); no banner on any screen a child sees, no analytics,
+  /// and every external link sits behind the parental gate.
   static const bool isChildDirected = true;
   static const bool isReligiousApp = false;
   static const bool isHealthApp = false;
@@ -29,9 +28,9 @@ class AppConfig {
   static String get playStoreUrl =>
       'https://play.google.com/store/apps/details?id=$packageName&utm_source=$packageSuffix';
   static String get privacyPolicyUrl =>
-      'https://roidnet-ai.github.io/roidnet-dashboard/legal/app-privacy.html?utm_source=$packageSuffix';
+      'https://roidnet.com/links/app-privacy.html?utm_source=$packageSuffix';
   static String get termsOfUseUrl =>
-      'https://roidnet-ai.github.io/roidnet-dashboard/legal/app-terms.html?utm_source=$packageSuffix';
+      'https://roidnet.com/links/app-terms.html?utm_source=$packageSuffix';
   static String get iqraUrl =>
       'https://roidnet.com/links/iqra.html?utm_source=$packageSuffix';
   static String get ourAppsUrl =>
@@ -43,7 +42,7 @@ class AppConfig {
   static const String roidnetUrl = 'https://roidnet.com/';
   static const String supportEmail = 'info@roidnet.com';
   static const String whatsappNumber = '+963933025098';
-  static const String contactPhone = '+963 933 025 098';
+  static const String contactPhone = '+905510185488';
 
   static String getWhatsappUrl(String languageCode) {
     final isArabic = languageCode == 'ar';

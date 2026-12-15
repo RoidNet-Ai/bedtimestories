@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:bedtimestories/core/audio/narration_source.dart';
+import 'package:bedtimestories/core/billing/billing.dart';
 import 'package:bedtimestories/core/audio/offline_pack.dart';
 import 'package:bedtimestories/core/data/stories.dart';
 import 'package:bedtimestories/core/models/story.dart';
@@ -41,6 +42,11 @@ List<Story> _stories(int count) {
         );
       }(),
   ];
+}
+
+class _ProBilling extends BillingNotifier {
+  @override
+  BillingState build() => const BillingState(configured: true, pro: true);
 }
 
 /// A device with some clips already on it and a network that answers for the
@@ -160,6 +166,9 @@ void main() {
         prefsProvider.overrideWithValue(prefs),
         storyBankProvider.overrideWith((ref) async => stories),
         narrationResolverProvider.overrideWithValue(resolver),
+        // A subscriber: every story is unlocked, so the offline pack covers
+        // the whole shelf. (Non-subscribers only fetch unlocked audio.)
+        billingProvider.overrideWith(() => _ProBilling()),
       ]);
       addTearDown(container.dispose);
       t.view.physicalSize = const Size(1170, 2532);

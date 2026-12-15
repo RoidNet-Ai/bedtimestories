@@ -235,14 +235,10 @@ jobs:
         env:
           RC_ANDROID: ${{ secrets.RC_ANDROID_KEY }}
           ADMOB_APP_ID_ANDROID: ca-app-pub-1953373847953177~9249176651
-          ADMOB_BANNER_HOME: ${{ secrets.ADMOB_BANNER_HOME_ANDROID }}
-          ADMOB_BANNER_LIBRARY: ${{ secrets.ADMOB_BANNER_LIBRARY_ANDROID }}
         run: |
           flutter build appbundle --release \
             --dart-define=RC_ANDROID_KEY="$RC_ANDROID" \
-            --dart-define=RC_IOS_KEY="" \
-            --dart-define=ADMOB_BANNER_HOME_ANDROID="$ADMOB_BANNER_HOME" \
-            --dart-define=ADMOB_BANNER_LIBRARY_ANDROID="$ADMOB_BANNER_LIBRARY"
+            --dart-define=RC_IOS_KEY=""
 
       - name: Prove the bundle is signed with the release key, not the debug key
         run: |
@@ -273,9 +269,7 @@ jobs:
         run: |
           flutter build apk --release --target-platform android-arm64 \
             --dart-define=RC_ANDROID_KEY="$RC_ANDROID" \
-            --dart-define=RC_IOS_KEY="" \
-            --dart-define=ADMOB_BANNER_HOME_ANDROID="$ADMOB_BANNER_HOME" \
-            --dart-define=ADMOB_BANNER_LIBRARY_ANDROID="$ADMOB_BANNER_LIBRARY"
+            --dart-define=RC_IOS_KEY=""
           apk=build/app/outputs/flutter-apk/app-release.apk
           test -f "$apk" || { echo "::error::no APK at $apk"; exit 1; }
           "$ANDROID_HOME"/build-tools/*/apksigner verify --print-certs "$apk" \
@@ -289,8 +283,6 @@ jobs:
           sha256sum "$apk" | tee "$RUNNER_TEMP/apk-sha256.txt"
         env:
           RC_ANDROID: ${{ secrets.RC_ANDROID_KEY }}
-          ADMOB_BANNER_HOME: ${{ secrets.ADMOB_BANNER_HOME_ANDROID }}
-          ADMOB_BANNER_LIBRARY: ${{ secrets.ADMOB_BANNER_LIBRARY_ANDROID }}
           ADMOB_APP_ID_ANDROID: ca-app-pub-1953373847953177~9249176651
 
       - name: Send the APK to the owner, private chat only
@@ -347,7 +339,7 @@ jobs:
             echo ""
             echo "- Signed with the upload key from repository secrets, verified after the build."
             echo "- An arm64 APK built with the same key and checked against the debug certificate, for a person to install by hand."
-            echo "- A preview build with no purchases key shows no paywall and gates nothing; that is the design, not a fault."
+            echo "- Fail-closed: a build with no purchases key keeps free stories open and paid stories locked."
             echo "- Nothing was uploaded to Play and nothing was submitted."
             echo "- Take the artifact, upload it to the Play Console yourself, and submit when you decide to."
           } >> "$GITHUB_STEP_SUMMARY"

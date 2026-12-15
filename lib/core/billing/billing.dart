@@ -8,8 +8,10 @@ import '../state/app_state.dart';
 
 /// RevenueCat public SDK keys are passed at build time, for example
 /// `--dart-define=RC_ANDROID_KEY=goog_xxx --dart-define=RC_IOS_KEY=appl_xxx`.
-/// Without a key for the current platform billing stays off: nothing is
-/// gated and no paywall is shown, so a build without keys never locks users.
+///
+/// Fail-closed (owner rule): without a key, or when RevenueCat init fails,
+/// free stories stay open and paid stories stay locked for everyone except a
+/// cached Pro entitlement. Billing failure never unlocks the bank.
 class BillingConfig {
   BillingConfig._();
 
@@ -19,7 +21,7 @@ class BillingConfig {
   /// Entitlement identifier configured in RevenueCat.
   static const String entitlement = 'pro';
 
-  /// Offering identifier of the one-time welcome offer (optional).
+  /// Offering identifier of the one-time welcome offer (discount products).
   static const String welcomeOffering = 'welcome';
 
   static String get apiKey {
@@ -27,19 +29,56 @@ class BillingConfig {
     return defaultTargetPlatform == TargetPlatform.iOS ? iosKey : androidKey;
   }
 
-  /// This app sells one thing at one price: the whole story bank, once. The
-  /// identifier must match Play, the App Store and RevenueCat.
-  static const String product = 'pro_lifetime';
+  // Store product ids follow com.roidnet.bedtimestories.<product>, the same
+  // pattern as ekpssprep/securityplusprep. Prices always come from the store.
+  static const String weekly = 'com.roidnet.bedtimestories.pro_weekly';
+  static const String monthly = 'com.roidnet.bedtimestories.pro_monthly';
+  static const String yearly = 'com.roidnet.bedtimestories.pro_yearly';
+  static const String yearlyDiscount =
+      'com.roidnet.bedtimestories.pro_yearly_discount';
+  static const String lifetime = 'com.roidnet.bedtimestories.pro_lifetime';
+  static const String lifetimeDiscount =
+      'com.roidnet.bedtimestories.pro_lifetime_discount';
 
-  /// The single package to offer, whatever else the store offering holds. The
-  /// price shown is always the store's own, never written in the app.
-  static Package? singlePackage(Offering? offering) {
-    final packages = offering?.availablePackages ?? const <Package>[];
-    if (packages.isEmpty) return null;
-    for (final package in packages) {
-      if (package.storeProduct.identifier == product) return package;
+  /// The six products, hero first: the discounted lifetime is the offer the
+  /// paywall leads with, then lifetime, then the subscriptions.
+  static const List<String> kinds = [
+    lifetimeDiscount,
+    lifetime,
+    yearlyDiscount,
+    yearly,
+    monthly,
+    weekly,
+  ];
+
+  static bool isSubscription(String productId) =>
+      !kindOf(productId).contains('lifetime');
+
+  /// The short kind of a store identifier: strips the bundle prefix and any
+  /// Play base-plan suffix (`id:base-plan`).
+  static String kindOf(String identifier) {
+    var id = identifier.split(':').first;
+    const prefix = 'com.roidnet.bedtimestories.';
+    if (id.startsWith(prefix)) id = id.substring(prefix.length);
+    return id;
+  }
+
+  /// Every known package from the current and welcome offerings, deduped and
+  /// in [kinds] order. Unknown products are never shown.
+  static List<Package> packages(Offering? current, Offering? welcome) {
+    final byKind = <String, Package>{};
+    for (final offering in [current, welcome]) {
+      for (final package in offering?.availablePackages ?? const <Package>[]) {
+        final kind = kindOf(package.storeProduct.identifier);
+        if (kinds.any((k) => kindOf(k) == kind)) {
+          byKind.putIfAbsent(kind, () => package);
+        }
+      }
     }
-    return packages.first;
+    return [
+      for (final kind in kinds)
+        if (byKind[kindOf(kind)] != null) byKind[kindOf(kind)]!,
+    ];
   }
 }
 
@@ -51,6 +90,7 @@ class BillingState {
     this.welcome,
     this.loading = false,
     this.error,
+    this.rewardedIds = const <String>{},
   });
 
   final bool configured;
@@ -60,8 +100,13 @@ class BillingState {
   final bool loading;
   final String? error;
 
-  /// True when free-tier limits and paywalls apply.
-  bool get gating => configured && !pro;
+  /// Stories unlocked one at a time by a rewarded ad (parental-gated).
+  final Set<String> rewardedIds;
+
+  /// True when free-tier limits and paywalls apply. Fail-closed: this does
+  /// not depend on [configured], so a missing key or a failed init locks the
+  /// paid bank instead of opening it. A cached [pro] still unlocks.
+  bool get gating => !pro;
 
   BillingState copyWith({
     bool? configured,
@@ -71,6 +116,7 @@ class BillingState {
     bool? loading,
     String? error,
     bool clearError = false,
+    Set<String>? rewardedIds,
   }) =>
       BillingState(
         configured: configured ?? this.configured,
@@ -79,22 +125,27 @@ class BillingState {
         welcome: welcome ?? this.welcome,
         loading: loading ?? this.loading,
         error: clearError ? null : (error ?? this.error),
+        rewardedIds: rewardedIds ?? this.rewardedIds,
       );
 }
 
 class BillingNotifier extends Notifier<BillingState> {
   static const _proKey = 'pro_cached';
+  static const _rewardedKey = 'rewarded_story_ids';
 
   @override
   BillingState build() {
     final prefs = ref.watch(prefsProvider);
     Future.microtask(_init);
-    return BillingState(pro: prefs.getBool(_proKey) ?? false);
+    return BillingState(
+      pro: prefs.getBool(_proKey) ?? false,
+      rewardedIds: (prefs.getStringList(_rewardedKey) ?? const []).toSet(),
+    );
   }
 
   Future<void> _init() async {
     final key = BillingConfig.apiKey;
-    if (key.isEmpty) return;
+    if (key.isEmpty) return; // fail-closed: paid stays locked, free open
     try {
       await Purchases.configure(PurchasesConfiguration(key));
       state = state.copyWith(configured: true);
@@ -102,6 +153,7 @@ class BillingNotifier extends Notifier<BillingState> {
       _apply(await Purchases.getCustomerInfo());
       await refreshOfferings();
     } catch (_) {
+      // Keep the cached entitlement; never clear pro on a failure.
       state = state.copyWith(error: 'init');
     }
   }
@@ -111,6 +163,13 @@ class BillingNotifier extends Notifier<BillingState> {
     final pro = info.entitlements.active.containsKey(BillingConfig.entitlement);
     ref.read(prefsProvider).setBool(_proKey, pro);
     state = state.copyWith(pro: pro);
+  }
+
+  /// A rewarded ad unlocks exactly one story, for good on this device.
+  Future<void> unlockWithReward(String storyId) async {
+    final next = {...state.rewardedIds, storyId};
+    state = state.copyWith(rewardedIds: next);
+    await ref.read(prefsProvider).setStringList(_rewardedKey, next.toList());
   }
 
   Future<void> refreshOfferings() async {
@@ -165,9 +224,8 @@ class BillingNotifier extends Notifier<BillingState> {
 final billingProvider =
     NotifierProvider<BillingNotifier, BillingState>(BillingNotifier.new);
 
-/// True when this story needs the purchase before it can be read.
-///
-/// Free stories are free forever; nothing at all is locked when billing is not
-/// configured for the build, so a build without store keys stays open.
+/// True when this story needs Pro (or a rewarded unlock) before it can be
+/// read or heard. Free stories are free forever; paid stories are locked for
+/// non-subscribers even when billing is unconfigured or failed to init.
 bool storyLocked(BillingState billing, Story story) =>
-    billing.gating && !story.free;
+    !story.free && !billing.pro && !billing.rewardedIds.contains(story.id);

@@ -2,8 +2,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/billing/billing.dart';
+import '../../core/config/app_config.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/widgets/parental_gate.dart';
 
@@ -12,21 +14,24 @@ class PaywallArgs {
   final String source;
 }
 
-/// The full-bank unlock for parents. It is never shown on open: it appears
-/// after the parent has read a few stories, or when they tap a locked one.
+/// The full-bank unlock for parents: six products (weekly / monthly / yearly
+/// / yearly_discount / lifetime / lifetime_discount), the discounted lifetime
+/// first as the hero offer. Prices are always the store's own.
 ///
-/// In a child-directed app every purchase action sits behind the parental
-/// gate, so a child tapping the button cannot buy anything.
-///
-/// Safe when the store side is missing: no RevenueCat key means billing is
-/// unconfigured and nothing is gated; an empty offering shows a message and a
-/// way out instead of a dead button.
+/// Shown once after onboarding (never during it, never to subscribers), and
+/// when a parent chooses it from a locked story. Every purchase, restore and
+/// external link sits behind the parental gate. An empty offering shows a
+/// message and a way out instead of a dead button; paid stories stay locked
+/// either way (fail-closed).
 class PaywallPage extends ConsumerWidget {
   const PaywallPage({super.key, this.args = const PaywallArgs()});
   final PaywallArgs args;
 
   Future<void> _buy(BuildContext context, WidgetRef ref, Package package) async {
-    if (!await parentalGate(context)) return;
+    if (!await parentalGate(context,
+        bodyKey: 'gateBodyPurchase', multiply: true)) {
+      return;
+    }
     final ok = await ref.read(billingProvider.notifier).buy(package);
     if (!context.mounted) return;
     if (ok) {
@@ -39,11 +44,29 @@ class PaywallPage extends ConsumerWidget {
     }
   }
 
+  Future<void> _openLink(BuildContext context, String url) async {
+    if (!await parentalGate(context)) return;
+    try {
+      await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+    } catch (_) {
+      // No handler available; ignore.
+    }
+  }
+
+  String _labelKey(String kind) => switch (kind) {
+        'pro_weekly' => 'planWeekly',
+        'pro_monthly' => 'planMonthly',
+        'pro_yearly' => 'planYearly',
+        'pro_yearly_discount' => 'planYearlyDiscount',
+        'pro_lifetime' => 'planLifetime',
+        _ => 'planLifetimeDiscount',
+      };
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final billing = ref.watch(billingProvider);
-    final package = BillingConfig.singlePackage(billing.current);
+    final packages = BillingConfig.packages(billing.current, billing.welcome);
     return Scaffold(
       appBar: AppBar(
         title: Text(context.tr('paywallTitle')),
@@ -89,9 +112,9 @@ class PaywallPage extends ConsumerWidget {
             Text(context.tr('paywallThanks'),
                 textAlign: TextAlign.center,
                 style: theme.textTheme.titleMedium)
-          else if (billing.loading)
+          else if (billing.loading && packages.isEmpty)
             const Center(child: CircularProgressIndicator())
-          else if (package == null)
+          else if (packages.isEmpty)
             Container(
               padding: const EdgeInsets.fromLTRB(16, 18, 16, 18),
               decoration: BoxDecoration(
@@ -116,20 +139,37 @@ class PaywallPage extends ConsumerWidget {
               ),
             )
           else
-            Padding(
-              padding: const EdgeInsets.only(bottom: 10),
-              child: FilledButton(
-                onPressed: () => _buy(context, ref, package),
-                child: Text(
-                  '${context.tr('paywallCta')} · '
-                  '${Strings.of(context).d(package.storeProduct.priceString)}',
-                ),
+            for (var i = 0; i < packages.length; i++)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 10),
+                child: i == 0
+                    ? FilledButton(
+                        onPressed: billing.loading
+                            ? null
+                            : () => _buy(context, ref, packages[i]),
+                        child: Text(
+                          '${context.tr('paywallBestOffer')} · '
+                          '${context.tr(_labelKey(BillingConfig.kindOf(packages[i].storeProduct.identifier)))} · '
+                          '${Strings.of(context).d(packages[i].storeProduct.priceString)}',
+                        ),
+                      )
+                    : OutlinedButton(
+                        onPressed: billing.loading
+                            ? null
+                            : () => _buy(context, ref, packages[i]),
+                        child: Text(
+                          '${context.tr(_labelKey(BillingConfig.kindOf(packages[i].storeProduct.identifier)))} · '
+                          '${Strings.of(context).d(packages[i].storeProduct.priceString)}',
+                        ),
+                      ),
               ),
-            ),
           const SizedBox(height: 4),
           TextButton(
             onPressed: () async {
-              if (!await parentalGate(context)) return;
+              if (!await parentalGate(context,
+                  bodyKey: 'gateBodyPurchase', multiply: true)) {
+                return;
+              }
               await ref.read(billingProvider.notifier).restore();
               if (!context.mounted) return;
               if (ref.read(billingProvider).pro) context.pop();
@@ -139,6 +179,19 @@ class PaywallPage extends ConsumerWidget {
           TextButton(
             onPressed: () => context.canPop() ? context.pop() : context.go('/home'),
             child: Text(context.tr('paywallNotNow')),
+          ),
+          Wrap(
+            alignment: WrapAlignment.center,
+            children: [
+              TextButton(
+                onPressed: () => _openLink(context, AppConfig.termsOfUseUrl),
+                child: const Text('Terms of Use (EULA)'),
+              ),
+              TextButton(
+                onPressed: () => _openLink(context, AppConfig.privacyPolicyUrl),
+                child: Text(context.tr('settingsPrivacy')),
+              ),
+            ],
           ),
           const SizedBox(height: 8),
           Text(context.tr('paywallLegal'),

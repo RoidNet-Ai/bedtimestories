@@ -26,5 +26,11 @@ void main() {
     test('a real unit id is usable', () {
       expect(AdsIds.usable('ca-app-pub-1953373847953177/6347681145'), isTrue);
     });
+
+    test('the committed rewarded units are real, never the sample', () {
+      expect(AdsIds.usable(AdsIds.androidRewardedUnitId), isTrue);
+      expect(AdsIds.usable(AdsIds.iosRewardedUnitId), isTrue);
+      expect(AdsIds.rewarded, isNot(startsWith(AdsIds.samplePublisher)));
+    });
   });
 }

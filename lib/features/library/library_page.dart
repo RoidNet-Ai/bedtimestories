@@ -8,9 +8,7 @@ import '../../core/data/stories.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/models/story.dart';
 import '../../core/state/app_state.dart';
-import '../paywall/paywall_page.dart';
 import '../../core/widgets/book_placeholder.dart';
-import '../../core/widgets/parental_gate.dart';
 import '../reader/reader_page.dart';
 
 /// The whole shelf: picture-book covers in a grid, the Arabic title and the
@@ -48,8 +46,12 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
     // device only: nothing is fetched until a parent presses the button.
     bank.whenData((stories) {
       if (offline.scanning) {
+        // Offline readiness is about stories this parent can open; paid
+        // audio is never fetched or counted for a non-subscriber.
+        final unlocked =
+            stories.where((s) => !storyLocked(billing, s)).toList();
         Future<void>.microtask(
-          () => ref.read(offlinePackProvider.notifier).scan(stories),
+          () => ref.read(offlinePackProvider.notifier).scan(unlocked),
         );
       }
     });
@@ -211,9 +213,13 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
                     padding: const EdgeInsets.fromLTRB(24, 0, 24, 16),
                     child: _OfflineRow(
                       state: offline,
+                      // Only stories this parent can open are downloaded:
+                      // paid audio is never fetched for a non-subscriber.
                       onDownload: () => ref
                           .read(offlinePackProvider.notifier)
-                          .downloadRest(all),
+                          .downloadRest(all
+                              .where((s) => !storyLocked(billing, s))
+                              .toList()),
                     ),
                   ),
                 ),
@@ -236,29 +242,13 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
                       favorite: favoriteIds.contains(story.id),
                       locked: locked,
                       offline: offline.ready.contains(story.id),
-                      onTap: () async {
-                        if (locked) {
-                          // A purchase screen in a child-directed app sits behind
-                          // the parental gate, on both platforms.
-                          if (!await parentalGate(
-                            context,
-                            bodyKey: 'gateBodyPurchase',
-                            multiply: true,
-                          )) {
-                            return;
-                          }
-                          if (!context.mounted) return;
-                          context.push(
-                            '/paywall',
-                            extra: const PaywallArgs(source: 'library'),
-                          );
-                          return;
-                        }
-                        context.push(
-                          '/reader',
-                          extra: ReaderArgs(story: story),
-                        );
-                      },
+                      // Locked or not, the tap opens the reader route; the
+                      // reader itself refuses a locked story and offers the
+                      // parent-gated rewarded / paywall choices there.
+                      onTap: () => context.push(
+                        '/reader',
+                        extra: ReaderArgs(story: story),
+                      ),
                     );
                   }, childCount: shown.length),
                 ),

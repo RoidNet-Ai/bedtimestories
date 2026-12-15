@@ -12,6 +12,7 @@ class StoriesProgress {
     this.themeCode = 'system',
     this.onboarded = false,
     this.disclaimerAccepted = false,
+    this.paywallShown = false,
     this.textScale = 1.0,
     this.readIds = const <String>[],
     this.favoriteIds = const <String>[],
@@ -21,6 +22,7 @@ class StoriesProgress {
   final String themeCode; // system | light | dark
   final bool onboarded;
   final bool disclaimerAccepted;
+  final bool paywallShown;
   final double textScale; // 1.0 | 1.2 | 1.4
   final List<String> readIds;
   final List<String> favoriteIds;
@@ -33,6 +35,7 @@ class StoriesProgress {
     String? themeCode,
     bool? onboarded,
     bool? disclaimerAccepted,
+    bool? paywallShown,
     double? textScale,
     List<String>? readIds,
     List<String>? favoriteIds,
@@ -42,6 +45,7 @@ class StoriesProgress {
         themeCode: themeCode ?? this.themeCode,
         onboarded: onboarded ?? this.onboarded,
         disclaimerAccepted: disclaimerAccepted ?? this.disclaimerAccepted,
+        paywallShown: paywallShown ?? this.paywallShown,
         textScale: textScale ?? this.textScale,
         readIds: readIds ?? this.readIds,
         favoriteIds: favoriteIds ?? this.favoriteIds,
@@ -52,6 +56,7 @@ class StoriesProgress {
         'themeCode': themeCode,
         'onboarded': onboarded,
         'disclaimerAccepted': disclaimerAccepted,
+        'paywallShown': paywallShown,
         'textScale': textScale,
         'readIds': readIds,
         'favoriteIds': favoriteIds,
@@ -62,6 +67,7 @@ class StoriesProgress {
         themeCode: j['themeCode'] as String? ?? 'system',
         onboarded: j['onboarded'] as bool? ?? false,
         disclaimerAccepted: j['disclaimerAccepted'] as bool? ?? false,
+        paywallShown: j['paywallShown'] as bool? ?? false,
         textScale: (j['textScale'] as num?)?.toDouble() ?? 1.0,
         readIds: (j['readIds'] as List? ?? const []).cast<String>(),
         favoriteIds:
@@ -106,6 +112,11 @@ class StoriesNotifier extends Notifier<StoriesProgress> {
 
   Future<void> setOnboarded() async {
     state = state.copyWith(onboarded: true);
+    await _save();
+  }
+
+  Future<void> markPaywallShown() async {
+    state = state.copyWith(paywallShown: true);
     await _save();
   }
 
