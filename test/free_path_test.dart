@@ -32,9 +32,12 @@ void main() {
     // Paid covers carry locks even with no store keys.
     await t.tap(find.byIcon(Icons.auto_stories_outlined).last);
     await t.pump(const Duration(seconds: 1));
-    await t.scrollUntilVisible(find.byIcon(Icons.lock_outline), 300,
-        scrollable: find.byType(Scrollable).first);
-    await t.pump(const Duration(milliseconds: 400));
+    for (var i = 0;
+        i < 10 && find.byIcon(Icons.lock_outline).evaluate().isEmpty;
+        i++) {
+      await t.drag(find.byType(CustomScrollView).last, const Offset(0, -500));
+      await t.pump(const Duration(milliseconds: 400));
+    }
     expect(find.byIcon(Icons.lock_outline), findsWidgets);
   });
 }

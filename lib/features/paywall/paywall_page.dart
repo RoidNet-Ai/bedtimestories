@@ -180,8 +180,8 @@ class PaywallPage extends ConsumerWidget {
             onPressed: () => context.canPop() ? context.pop() : context.go('/home'),
             child: Text(context.tr('paywallNotNow')),
           ),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
+          Wrap(
+            alignment: WrapAlignment.center,
             children: [
               TextButton(
                 onPressed: () => _openLink(context, AppConfig.termsOfUseUrl),
