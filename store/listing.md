@@ -15,7 +15,7 @@ Default language on both stores: English (United States). Arabic is an additiona
 | Short description, ar (limit 80) | `حكايات قبل النوم بالعربية: من ثلاث دقائق إلى ثمان، للقراءة والاستماع.` | 69 / 80 |
 | Full description, ar (limit 4,000) | `fastlane/metadata/android/ar/full_description.txt` | 2382 / 4,000 |
 | Category | Education |  |
-| Contains ads | no. This app carries no advertising SDK, and no advertising identifier is collected (see `docs/store/store-forms.md`) |  |
+| Contains ads | Yes on Google Play. See `docs/store/store-forms.md` for child-directed AdMob and the platform-specific privacy answers. |  |
 | In-app purchases | **yes**. One lifetime unlock (`pro_lifetime`). A build without the RevenueCat key shows no paywall and sells nothing. |  |
 | Privacy policy | https://roidnet-ai.github.io/roidnet-dashboard/legal/app-privacy.html |  |
 | Terms of use | https://roidnet-ai.github.io/roidnet-dashboard/legal/app-terms.html |  |
@@ -59,4 +59,4 @@ The stories are in Arabic; the UI is in Arabic and English. The English listing 
 
 ## Ads
 
-The app carries no advertising SDK at all, so there is no advertising identifier to declare on either store. The answers in `docs/store/store-forms.md` are the no-ads set.
+The Android release is configured for child-directed, non-personalized AdMob banners. Its source manifest removes the Android advertising ID permission. The iOS app does not configure ad delivery. See [the store forms](../docs/store/store-forms.md) for the disclosures and release checks. The full descriptions make no advertising claim.
