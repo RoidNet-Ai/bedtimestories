@@ -50,8 +50,7 @@ class AdsController extends Notifier<AdsState> {
 
     MobileAds.instance.updateRequestConfiguration(
       RequestConfiguration(
-        tagForChildDirectedTreatment: TagForChildDirectedTreatment.yes,
-        tagForUnderAgeOfConsent: TagForUnderAgeOfConsent.yes,
+        ageRestrictedTreatment: AgeRestrictedTreatment.child,
         maxAdContentRating: MaxAdContentRating.g,
       ),
     );
