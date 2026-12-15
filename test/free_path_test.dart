@@ -30,7 +30,8 @@ void main() {
     expect(t.takeException(), isNull);
     expect(find.text('Every story'), findsNothing);
     // Paid covers carry locks even with no store keys.
-    await t.tap(find.byIcon(Icons.auto_stories_outlined).last);
+    await t.tap(find.text('الحكايات').last);
+    await t.pump(const Duration(seconds: 1));
     await t.pump(const Duration(seconds: 1));
     for (var i = 0;
         i < 10 && find.byIcon(Icons.lock_outline).evaluate().isEmpty;
