@@ -17,6 +17,9 @@ class _FakeBilling extends BillingNotifier {
 
 void main() {
   Future<void> pumpPaywall(WidgetTester t) async {
+    t.view.physicalSize = const Size(1170, 2532);
+    t.view.devicePixelRatio = 3;
+    addTearDown(t.view.reset);
     final router = GoRouter(
       initialLocation: '/paywall',
       routes: [
