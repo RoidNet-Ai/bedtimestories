@@ -253,7 +253,7 @@ echo "gate answer computed: ${answer:+yes}"
 adb shell input tap 540 1220 || true; sleep 2
 adb shell input text "$answer" || true; sleep 2
 shot 14b-parental-gate
-tap_text '^متابعة$' 540 1580 6
+tap_text 'متابعة' 540 1200 6
 if wait_node 'افتح كل الحكايات' 60; then
   shot 15-paywall-from-locked
   tap_text 'إغلاق' 100 130 5
