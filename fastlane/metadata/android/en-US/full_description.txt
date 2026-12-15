@@ -1,23 +1,31 @@
-Bedtime stories for a calm end to the day, in Arabic.
+Arabic Bedtime Stories brings together 70 original stories to read aloud or listen to together. Pick a story by its length, turn the pages at your own pace and finish with a question you can talk over with your child. Thirteen stories are available to read and listen to when you start.
 
-Open the app and pick a story from the shelf. Read it aloud to your child, or let the narration read it. Each story is short enough for bedtime, and each ends with a question or two that start a conversation rather than test anything.
+📚 One story at a time
+✅ Open the shelf to choose a story. Each one has its own cover so you can recognize the ones you have read.
+✅ Check the running time on the story card before you open it. The narration lasts roughly three to eight minutes, depending on the story.
+✅ Read from short pages with large text. You can increase the text size in settings if you prefer larger type.
+✅ Mark a story as a favorite to find it easily the next time your child asks for it.
 
-WHAT IS INSIDE
-- 70 stories, all written for this app. No story here comes from a published book, and no character belongs to anyone else.
-- 13 of them are free, with their narration: enough to find out whether your child takes to the app before you pay anything.
-- One payment opens the other 57, and every story added after that. One payment in all: nothing renews.
-- Every story has its own art, and every one can be read on screen or listened to.
-- Questions at the end of each story, written to start a talk with your child, not to check on them.
-- A favourite mark, so the story your child asks for again is one tap away.
-- Works offline. No account. No ads.
+🎧 Read aloud or let the narrator read
+The stories are written and narrated in Modern Standard Arabic. Start playback when you want to listen, or read the words yourself when you want to set the pace. You can take longer than the recorded length if you pause to talk or look at the illustration.
 
-WHAT THIS APP DOES NOT DO
-No ads of any kind, no third-party analytics, and nothing collected about you or your child. No external link opens without a parental gate in front of it.
+Find a familiar story in favorites when you want to read it again. If a theme or a scene upsets your child, go back to the shelf and pick another story. There is no need to finish a story just because you opened it.
 
-ADS
-There is no advertising SDK in this app. No advertising identifier is collected, used or shared, and the app contacts no ad network. The only time it uses the network is the purchase, and the stories added after you installed it.
+💬 Make room for a conversation
+Each story ends with short prompts for a parent and child to talk about together. They are conversation starters, not scores or comprehension tests. Talk about a moment that caught your attention, ask what your child thought of it, or skip the questions when it is time to stop.
 
-LANGUAGE
-The stories are in Arabic. This listing is in English so you know what you are installing.
+The stories are designed for an adult to read with a child. You choose what to open and how much to read. External links are placed behind a parental check so they are separate from the ordinary reading experience.
 
-A note on the stories: they are calm by design. If your child is frightened by something in one, skip it and choose another. Children differ, and nothing in the app insists.
+🔓 Start with 13 narrated stories
+The 13 free stories include their narration. One payment opens the other 57 stories and any stories added later. It is a one-time unlock and does not renew. The story collection is original to the app, not a collection of shortened copies of published books.
+
+🌙 Choose what fits tonight
+Use the shorter running times when you have just a few minutes, or choose a longer story when you can read without watching the clock. The illustrations and narration give you different ways to come back to a favorite even when you already know how it ends.
+
+🖼️ Stop on a page when you want to
+Read a short page aloud and give your child time to look at its picture. You can linger on the page that interests them instead of turning immediately. If you read the same story again, let them choose what to notice or discuss that time. The reading prompts are there when useful, not something you have to finish.
+
+📱 A bookshelf you can use offline
+The current stories and narration are available offline, so you can read and listen when you are away from home. Opening the purchased stories requires the unlock. You do not need a reading account. The stories and narration are in Arabic.
+
+For support and inquiries: info@roidnet.com

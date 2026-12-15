@@ -8,12 +8,12 @@ Default language on both stores: English (United States). Arabic is an additiona
 
 | Field | Value | Characters |
 | --- | --- | --- |
-| App name, en-US (limit 30) | `Bedtime Stories in Arabic` | 25 / 30 |
-| Short description, en-US (limit 80) | `70 calm bedtime stories in Arabic, written for this app, with narration.` | 72 / 80 |
-| Full description, en-US (limit 4,000) | `fastlane/metadata/android/en-US/full_description.txt` | 1649 / 4,000 |
-| App name, ar (limit 30) | `حكايات قبل النوم` | 16 / 30 |
-| Short description, ar (limit 80) | `حكايات عربية أصلية تقرأها لطفلك بصوت عالٍ: من ثلاث إلى ثمان دقائق، وخط كبير.` | 76 / 80 |
-| Full description, ar (limit 4,000) | `fastlane/metadata/android/ar/full_description.txt` | 1381 / 4,000 |
+| App name, en-US (limit 30) | `Arabic Bedtime Stories to Read` | 30 / 30 |
+| Short description, en-US (limit 80) | `Arabic Bedtime Stories: read aloud or listen, then talk about the story.` | 72 / 80 |
+| Full description, en-US (limit 4,000) | `fastlane/metadata/android/en-US/full_description.txt` | 3043 / 4,000 |
+| App name, ar (limit 30) | `حكايات قبل النوم بصوت هادئ` | 26 / 30 |
+| Short description, ar (limit 80) | `حكايات قبل النوم بالعربية: من ثلاث دقائق إلى ثمان، للقراءة والاستماع.` | 69 / 80 |
+| Full description, ar (limit 4,000) | `fastlane/metadata/android/ar/full_description.txt` | 2382 / 4,000 |
 | Category | Education |  |
 | Contains ads | no. This app carries no advertising SDK, and no advertising identifier is collected (see `docs/store/store-forms.md`) |  |
 | In-app purchases | **yes**. One lifetime unlock (`pro_lifetime`). A build without the RevenueCat key shows no paywall and sells nothing. |  |
