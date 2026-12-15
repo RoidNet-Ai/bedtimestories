@@ -169,22 +169,20 @@ jobs:
           [ -n "$STORE_PASSWORD" ] || missing="$missing KEYSTORE_STORE_PASSWORD"
           [ -n "$KEY_ALIAS" ] || missing="$missing KEYSTORE_KEY_ALIAS"
           [ -n "$KEY_PASSWORD" ] || missing="$missing KEYSTORE_KEY_PASSWORD"
-          # RC_ANDROID_KEY is a feature key, not a signing condition: without it
-          # billing.dart keeps billing off, gates nothing and shows no paywall,
-          # so a preview build without it is honest rather than broken. It
-          # becomes a requirement when a build is going to a store.
           if [ -n "$missing" ]; then
             echo "::error::Release stopped: missing repository secrets:$missing"
             echo "Nothing was built. A bundle signed with the debug key must never exist,"
             echo "so this job refuses to build at all until every secret is in place."
             exit 1
           fi
-          if [ -n "$RC_ANDROID" ]; then
-            echo "all signing secrets are present, and a purchases key is set"
-          else
-            echo "::warning::No RC_ANDROID_KEY in this build: billing is off and no paywall is shown."
-            echo "This build is a preview, not a store build."
+          # This app has a product and an entitlement, so a bundle that cannot
+          # take a purchase must not be handed back at all: the purchases key is
+          # as much a condition as the signing key is.
+          if [ -z "$RC_ANDROID" ]; then
+            echo "::error::Release stopped: RC_ANDROID_KEY is not set, so this bundle could not take a purchase."
+            exit 1
           fi
+          echo "all signing secrets are present, and a purchases key is set"
 
       - name: Materialise the keystore and key.properties
         env:
