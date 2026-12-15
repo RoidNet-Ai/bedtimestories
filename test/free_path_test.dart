@@ -1,6 +1,6 @@
-// The free path must survive a build with no store products: without
-// RevenueCat keys nothing is gated, no lock appears, and the paywall is never
-// pushed on open.
+// Fail-closed free path: with no store keys the free stories stay open, the
+// paid bank stays locked, and no paywall is pushed on open for a returning
+// parent (it is shown once, after onboarding, and then never again).
 import 'package:bedtimestories/app.dart';
 import 'package:bedtimestories/core/state/app_state.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -9,10 +9,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
-  testWidgets('no keys: nothing locked, no paywall on open', (t) async {
+  testWidgets('no keys: free open, paid locked, no paywall on open', (t) async {
     SharedPreferences.setMockInitialValues({
       'bedtimestories_progress_v1':
-          '{"onboarded":true,"disclaimerAccepted":true,"readIds":["s01","s02","s03"],"paywallShown":false}',
+          '{"onboarded":true,"disclaimerAccepted":true,"paywallShown":true,"readIds":["s01","s02","s03"]}',
     });
     final prefs = await SharedPreferences.getInstance();
     final container =
@@ -29,6 +29,7 @@ void main() {
     await t.pump(const Duration(seconds: 1));
     expect(t.takeException(), isNull);
     expect(find.text('Every story'), findsNothing);
-    expect(find.byIcon(Icons.lock_outline), findsNothing);
+    // Home shelves carry locks on the paid covers even with no store keys.
+    expect(find.byIcon(Icons.lock_outline), findsWidgets);
   });
 }

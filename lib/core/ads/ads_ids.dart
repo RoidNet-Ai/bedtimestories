@@ -1,27 +1,39 @@
-/// Ad unit identifiers for this app, and the one rule that decides whether an
-/// id may be used at all.
+import 'package:flutter/foundation.dart';
+
+/// The one ad this app shows: a rewarded ad a parent chooses, behind the
+/// parental gate, to unlock one locked story. There is deliberately no
+/// banner/interstitial/app-open ad: home and the library are screens a child
+/// looks at, so nothing advertising-shaped lives on them.
 ///
-/// The ids arrive at build time (`--dart-define=ADMOB_BANNER_HOME_ANDROID=...`
-/// and `ADMOB_BANNER_LIBRARY_ANDROID=...`). They are not secrets: an ad unit id
-/// ships inside every build that shows the unit. They are read here, in one
-/// place, so a build with no ids, a half-filled id, or Google's sample
-/// publisher can never show an ad and can never earn on the owner's account by
-/// accident.
+/// Unit ids are public (they ship in every build) and committed here like the
+/// other RoidNet apps; a dart-define can override them. Google's sample
+/// publisher is never usable, so a test id can never reach a release.
 class AdsIds {
   AdsIds._();
 
-  static const String homeBanner =
-      String.fromEnvironment('ADMOB_BANNER_HOME_ANDROID');
-  static const String libraryBanner =
-      String.fromEnvironment('ADMOB_BANNER_LIBRARY_ANDROID');
+  static const String _rewardedAndroidDefine =
+      String.fromEnvironment('ADMOB_REWARDED_ANDROID');
+  static const String _rewardedIosDefine =
+      String.fromEnvironment('ADMOB_REWARDED_IOS');
+
+  static const String androidRewardedUnitId =
+      'ca-app-pub-1953373847953177/3180968465';
+  static const String iosRewardedUnitId =
+      'ca-app-pub-1953373847953177/2630304127';
+
+  static bool get _ios =>
+      !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS;
+
+  static String get rewarded {
+    final define = _ios ? _rewardedIosDefine : _rewardedAndroidDefine;
+    if (usable(define)) return define;
+    return _ios ? iosRewardedUnitId : androidRewardedUnitId;
+  }
 
   /// Google's sample publisher. Its units serve test ads and earn nothing, so
   /// they are treated exactly like an empty id.
   static const String samplePublisher = 'ca-app-pub-3940256099942544';
 
-  /// A unit id is usable only in the real form AdMob issues:
-  /// `ca-app-pub-<publisher digits>/<unit digits>`, and never the sample
-  /// publisher and never an obvious placeholder.
   static bool usable(String id) {
     final value = id.trim();
     if (value.isEmpty) return false;
@@ -40,6 +52,5 @@ class AdsIds {
     return true;
   }
 
-  /// True when at least one placement can show an ad.
-  static bool get anyUsable => usable(homeBanner) || usable(libraryBanner);
+  static bool get anyUsable => usable(rewarded);
 }

@@ -9,15 +9,15 @@ Written 14 Dec 2026. This is the answer sheet for Play Console and App Store Con
 
 ## Links the listing carries
 
-- Privacy policy URL: https://roidnet-ai.github.io/roidnet-dashboard/legal/app-privacy.html
-- Terms of use URL: https://roidnet-ai.github.io/roidnet-dashboard/legal/app-terms.html
-- Both are the RoidNet policy pages, English and Arabic on one page, written for these ten apps. The older pages on roidnet.com are no longer linked from anything here.
+- Privacy policy URL: https://roidnet.com/links/app-privacy.html
+- Terms of use URL: https://roidnet.com/links/app-terms.html
+- Both are the shared RoidNet policy pages linked from the app, the paywall and both listings. Contact phone for listings: +905510185488.
 
 ## Ads and purchases
 
-- Google Play, Contains ads: **Yes**. The intended Android release uses the Google Mobile Ads SDK (AdMob) for banners on the story list and library in builds with live Android ad-unit IDs. The paid entitlement hides the banners; it does not change the Play answer.
-- Requests are child-directed, capped at rating G and marked non-personalized. Google UMP runs before the SDK is initialized, and the app checks `canRequestAds()` before enabling banners. Confirm the AdMob message and Families self-certified SDK version before submission.
-- In-app purchases: **Yes**. One lifetime unlock (`pro_lifetime`). Use the actual release build and store product when verifying the purchase flow.
+- Google Play, Contains ads: **Yes**. The only ad is an optional, parent-chosen rewarded ad behind the parental gate that unlocks one locked story. No banner/interstitial/app-open ad exists in the code; nothing is shown to the child or during reading.
+- Requests are child-directed (AgeRestrictedTreatment.child), capped at rating G, non-personalised, UMP consent with under-age-of-consent tagging runs before the SDK is initialised, and `canRequestAds()` gates loading. Android removes the AD_ID permission; iOS collects no IDFA and shows no ATT prompt. AdMob: Android app ca-app-pub-1953373847953177~9249176651, iOS app ca-app-pub-1953373847953177~4843027781; rewarded units Android /3180968465, iOS /2630304127 (committed in lib/core/ads/ads_ids.dart).
+- In-app purchases: **Yes**. Six products, entitlement `pro`: com.roidnet.bedtimestories.pro_weekly / pro_monthly / pro_yearly / pro_yearly_discount (subscriptions) and pro_lifetime / pro_lifetime_discount (one-time, discount is the paywall hero). Free set: 24 of 70 stories (17 of 49 five-minute, 7 of 21 ten-minute = 35% per section). Fail-closed: no RevenueCat key or a failed init keeps paid stories locked.
 
 ## Google Play content rating (IARC questionnaire)
 
@@ -65,12 +65,11 @@ The app rates **4+**.
 - The ads SDK disclosure also identifies IP address (which may infer approximate location), product interactions, and diagnostics, including performance data and crash logs. Check these categories and their documented purposes against the release SDK before filling the form. Do not answer “not collected” merely because the app does not use Firebase; this SDK is separate.
 - Purchase history: collected for app functionality. Data is encrypted in transit per the SDK documentation. The app's own data can be cleared on the device. Privacy requests: info@roidnet.com.
 
-## Apple App Privacy: verify the shipped iOS build
+## Apple App Privacy: iOS build with rewarded ads
 
-- **Tracking: No for the currently configured app.** There is no ATT request, no iOS ad-unit configuration and no `GADApplicationIdentifier` in the checked-in iOS app. Do not mark tracking Yes merely because the Dart package includes the Google Mobile Ads SDK.
-- The current iOS target does not configure ad delivery; do not select Identifiers > Device ID for ad delivery on the strength of the Android change. Keep the applicable purchase history and anonymous user ID disclosures for RevenueCat.
-- **If ads are enabled in an iOS release**, use the [Google Mobile Ads iOS disclosure](https://developers.google.com/admob/ios/privacy/data-disclosure). Add **Identifiers > Device ID, Third-Party Advertising** if that build collects an advertising or app-/developer-scoped device ID, and declare other applicable SDK data and whether any data is linked or used for tracking. The tracking answer must reflect actual use, not the presence of ads. Confirm [Apple's Kids Category restrictions](https://developer.apple.com/app-store/review/guidelines/) before enabling ads in a Kids Category build.
+- **Tracking: No.** Child-directed, non-personalised rewarded ads only; no IDFA, no ATT prompt. PrivacyInfo.xcprivacy declares Device ID, Advertising Data and Product Interaction (not linked, not tracking, Third-Party Advertising) for the Google Mobile Ads SDK, plus Purchase History and User ID (App Functionality) for RevenueCat.
+- GADApplicationIdentifier is committed in ios/Runner/Info.plist with the SKAdNetwork list. If the app is placed in the Kids Category, confirm the rewarded-only, parent-gated placement against Apple's Kids rules before submission.
 
 ## Before submitting
 
-This is a source review, updated 15 Dec 2026, not a release APK/IPA or network test. Verify the merged release manifests, configured ad SDKs and actual data transmitted. The linked shared privacy page still says Bedtime Stories has no ads and must be updated to match the release before submission. No console answers were submitted from here.
+This is a source review, updated 15 Dec 2026, not a release APK/IPA or network test. Verify the merged release manifests, configured ad SDKs and actual data transmitted. Verify the shared privacy page describes the parent-gated rewarded ad before submission. No console answers were submitted from here.

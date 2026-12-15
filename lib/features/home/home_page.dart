@@ -10,8 +10,6 @@ import '../../core/models/story.dart';
 import '../../core/state/app_state.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/book_placeholder.dart';
-import '../../core/widgets/parental_gate.dart';
-import '../paywall/paywall_page.dart';
 import '../reader/reader_page.dart';
 
 /// Tonight, as a child's bookshelf: the question on an illustration, then two
@@ -23,8 +21,9 @@ class HomePage extends ConsumerWidget {
     final all = ref.read(storyBankProvider).asData?.value;
     if (all == null) return;
     final billing = ref.read(billingProvider);
-    final free = all.where((s) => s.free).toList();
-    final pool = billing.gating && free.isNotEmpty ? free : all;
+    // Tonight's pick is always a story this parent can actually open:
+    // free, rewarded-unlocked, or everything for a subscriber.
+    final pool = all.where((s) => !storyLocked(billing, s)).toList();
     final story = pickStory(pool, ref.read(storiesProvider).readIds, minutes);
     await context.push('/reader', extra: ReaderArgs(story: story));
   }
@@ -86,22 +85,11 @@ class HomePage extends ConsumerWidget {
                   isLocked: (s) => storyLocked(billing, s),
                   onOpenStory: (s) =>
                       context.push('/reader', extra: ReaderArgs(story: s)),
-                  onLockedStory: (s) async {
-                    // A purchase screen in a child-directed app sits behind the
-                    // parental gate, on both platforms.
-                    if (!await parentalGate(
-                      context,
-                      bodyKey: 'gateBodyPurchase',
-                      multiply: true,
-                    )) {
-                      return;
-                    }
-                    if (!context.mounted) return;
-                    context.push(
-                      '/paywall',
-                      extra: const PaywallArgs(source: 'home'),
-                    );
-                  },
+                  // A locked cover opens the locked screen, not the story and
+                  // not the store: the parent chooses rewarded or paywall
+                  // there, each behind the parental gate.
+                  onLockedStory: (s) =>
+                      context.push('/reader', extra: ReaderArgs(story: s)),
                   onPick: () => _open(context, ref, minutes),
                 ),
               ),

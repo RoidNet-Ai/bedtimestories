@@ -3,8 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'core/ads/ads_banner.dart';
-import 'core/ads/ads_ids.dart';
+import 'core/ads/ads.dart';
 import 'core/billing/billing.dart';
 import 'core/l10n/strings.dart';
 import 'core/state/app_state.dart';
@@ -122,6 +121,11 @@ class _FirstRunGate extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final progress = ref.watch(storiesProvider);
     ref.watch(billingProvider); // starts billing; limits follow it
+    // Ads (UMP consent, then SDK init) start only after onboarding, so no
+    // consent form ever covers the first screens a parent sees.
+    if (progress.onboarded && progress.disclaimerAccepted) {
+      ref.watch(adsProvider);
+    }
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final loc = router.routeInformationProvider.value.uri.path;
       if (!progress.onboarded) {
@@ -171,19 +175,7 @@ class _ShellState extends State<_Shell> {
         );
       },
       child: Scaffold(
-        body: Column(
-          children: [
-            Expanded(child: shell),
-            // Ads live here and nowhere else: the story list (branch 0) and
-            // the library (branch 1). Settings has none, and the reader and
-            // the paywall are outside this shell entirely, so no ad ever
-            // appears inside a story or over the purchase.
-            if (shell.currentIndex == 0)
-              const AdsBannerBar(unitId: AdsIds.homeBanner)
-            else if (shell.currentIndex == 1)
-              const AdsBannerBar(unitId: AdsIds.libraryBanner),
-          ],
-        ),
+        body: shell,
         bottomNavigationBar: NavigationBar(
           selectedIndex: shell.currentIndex,
           onDestinationSelected: (i) =>

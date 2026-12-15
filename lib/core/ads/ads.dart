@@ -9,7 +9,7 @@ enum AdsStatus {
   /// Nothing has happened yet.
   starting,
 
-  /// Consent is settled and the SDK is initialised; banners may load.
+  /// Consent is settled and the SDK is initialised; a rewarded ad may load.
   ready,
 
   /// Ads stay off. `reason` says why, for the log and for a test.
@@ -59,7 +59,7 @@ class AdsController extends Notifier<AdsState> {
     final settled = Completer<void>();
     try {
       consent.requestConsentInfoUpdate(
-        ConsentRequestParameters(),
+        ConsentRequestParameters(tagForUnderAgeOfConsent: true),
         () async {
           try {
             await ConsentForm.loadAndShowConsentFormIfRequired((_) async {});

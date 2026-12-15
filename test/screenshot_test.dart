@@ -289,7 +289,7 @@ void main() {
     // The purchase sheet as it appears when the store is configured but no
     // product has come back yet: a real message and a way out, never a dead
     // button. This is also the only way to see it in a build with no store
-    // keys, where nothing is gated and the sheet is unreachable.
+    // keys, where paid stories stay locked (fail-closed).
     final gateContainer = ProviderContainer(overrides: [
       prefsProvider.overrideWithValue(prefs),
       billingProvider.overrideWith(_StubBilling.new),

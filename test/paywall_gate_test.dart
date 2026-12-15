@@ -127,7 +127,11 @@ void main() {
     expect(find.byIcon(Icons.lock_outline), findsWidgets);
 
     await t.tap(find.byIcon(Icons.lock_outline).first);
-    await t.pump(const Duration(milliseconds: 400));
+    await t.pump(const Duration(milliseconds: 600));
+    await t.pump(const Duration(milliseconds: 600));
+    // The locked screen first; the parent picks the paywall there.
+    expect(find.text(Strings('ar').t('lockedBody')), findsOneWidget);
+    await t.tap(find.text(Strings('ar').t('paywallTitle')));
     await t.pump(const Duration(milliseconds: 400));
 
     // The gate, and not the purchase screen.
@@ -159,8 +163,11 @@ void main() {
       (t) async {
     final seen = <String>{};
     await pumpShelf(t);
+    await t.tap(find.byIcon(Icons.lock_outline).first);
+    await t.pump(const Duration(milliseconds: 600));
+    await t.pump(const Duration(milliseconds: 600));
     for (var i = 0; i < 3; i++) {
-      await t.tap(find.byIcon(Icons.lock_outline).first);
+      await t.tap(find.text(Strings('ar').t('paywallTitle')));
       await t.pump(const Duration(milliseconds: 400));
       await t.pump(const Duration(milliseconds: 400));
       final q = _question(t);
@@ -182,6 +189,9 @@ void main() {
   testWidgets('cancelling the gate opens nothing', (t) async {
     await pumpShelf(t);
     await t.tap(find.byIcon(Icons.lock_outline).first);
+    await t.pump(const Duration(milliseconds: 600));
+    await t.pump(const Duration(milliseconds: 600));
+    await t.tap(find.text(Strings('ar').t('paywallTitle')));
     await t.pump(const Duration(milliseconds: 400));
     await t.tap(find.text(Strings('ar').t('cancel')));
     await t.pump(const Duration(milliseconds: 800));
@@ -195,6 +205,9 @@ void main() {
     await pumpShelf(t);
     await _settle(t);
     await t.tap(find.byIcon(Icons.lock_outline).first);
+    await t.pump(const Duration(milliseconds: 600));
+    await _settle(t);
+    await t.tap(find.text(Strings('ar').t('paywallTitle')));
     await t.pump(const Duration(milliseconds: 400));
     await _settle(t);
     expect(find.text(Strings('ar').t('gateTitle')), findsOneWidget);

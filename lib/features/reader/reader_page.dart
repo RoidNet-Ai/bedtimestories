@@ -4,11 +4,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/ads/rewarded.dart';
 import '../../core/audio/narration_player.dart';
+import '../../core/billing/billing.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/models/story.dart';
 import '../../core/state/app_state.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/parental_gate.dart';
+import '../paywall/paywall_page.dart';
 
 class ReaderArgs {
   const ReaderArgs({required this.story});
@@ -42,6 +46,21 @@ class _ReaderPageState extends ConsumerState<ReaderPage> {
   /// seeks away afterwards is not dragged back.
   bool _parked = false;
 
+  /// Reading (and its audio) starts only once the story is unlocked. A locked
+  /// story reached by any route — list, favorites, filter, restored route —
+  /// shows the locked screen and loads nothing.
+  bool _started = false;
+
+  void _startIfUnlocked() {
+    if (_started || !mounted) return;
+    if (storyLocked(ref.read(billingProvider), widget.args.story)) return;
+    _started = true;
+    _stories.markRead(widget.args.story.id);
+    _parkAtSavedPlace(ref.read(narrationProvider));
+    _narration.load(widget.args.story.id,
+        partSeconds: widget.args.story.audioPartSeconds);
+  }
+
   @override
   void initState() {
     super.initState();
@@ -49,14 +68,7 @@ class _ReaderPageState extends ConsumerState<ReaderPage> {
     // a provider from dispose() is unsafe.
     _narration = ref.read(narrationProvider.notifier);
     _stories = ref.read(storiesProvider.notifier);
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      _stories.markRead(widget.args.story.id);
-      // A clip that is already loaded (the page was reopened) needs no second
-      // load, but it still has to be put at the saved place.
-      _parkAtSavedPlace(ref.read(narrationProvider));
-      _narration.load(widget.args.story.id,
-          partSeconds: widget.args.story.audioPartSeconds);
-    });
+    WidgetsBinding.instance.addPostFrameCallback((_) => _startIfUnlocked());
     // Every second of the reading passes through here, so the saved place is
     // always the one the parent last heard, not the one a screen was showing.
     _clock = ref.listenManual<NarrationState>(narrationProvider, (prev, next) {
@@ -123,6 +135,11 @@ class _ReaderPageState extends ConsumerState<ReaderPage> {
   Widget build(BuildContext context) {
     final code = Localizations.localeOf(context).languageCode;
     final story = widget.args.story;
+    final billing = ref.watch(billingProvider);
+    if (storyLocked(billing, story)) {
+      return _LockedStory(story: story, code: code);
+    }
+    WidgetsBinding.instance.addPostFrameCallback((_) => _startIfUnlocked());
     final scale = ref.watch(storiesProvider).textScale;
     final favorite =
         ref.watch(storiesProvider).favoriteIds.contains(story.id);
@@ -600,6 +617,72 @@ class _End extends StatelessWidget {
           child: Text(context.tr('libraryLink')),
         ),
       ],
+    );
+  }
+}
+
+/// A paid story a non-subscriber reached: no pages, no audio, no prompts.
+/// The parent may unlock this one story with a rewarded ad, or open the
+/// paywall — both behind the parental gate. Nothing here is for the child.
+class _LockedStory extends ConsumerWidget {
+  const _LockedStory({required this.story, required this.code});
+  final Story story;
+  final String code;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final theme = Theme.of(context);
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(story.title(code)),
+        leading: IconButton(
+          icon: const Icon(Icons.close),
+          onPressed: () => context.go('/home'),
+        ),
+      ),
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(24, 24, 24, 24),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const Icon(Icons.lock_outline, size: 56),
+              const SizedBox(height: 16),
+              Text(context.tr('lockedTag'),
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.titleLarge
+                      ?.copyWith(fontWeight: FontWeight.w800)),
+              const SizedBox(height: 8),
+              Text(context.tr('lockedBody'),
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.bodyLarge?.copyWith(height: 1.6)),
+              const Spacer(),
+              OutlinedButton.icon(
+                icon: const Icon(Icons.ondemand_video_outlined),
+                onPressed: () => showRewardedUnlock(context, ref, story.id),
+                label: Text(context.tr('rewardedCta')),
+              ),
+              const SizedBox(height: 10),
+              FilledButton(
+                onPressed: () async {
+                  if (!await parentalGate(context,
+                      bodyKey: 'gateBodyPurchase', multiply: true)) {
+                    return;
+                  }
+                  if (!context.mounted) return;
+                  context.push('/paywall',
+                      extra: const PaywallArgs(source: 'reader'));
+                },
+                child: Text(context.tr('paywallTitle')),
+              ),
+              TextButton(
+                onPressed: () => context.go('/home'),
+                child: Text(context.tr('paywallNotNow')),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

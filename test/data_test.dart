@@ -77,15 +77,16 @@ void main() {
 
   test('the free set is a real set, not the leftovers', () {
     final free = stories.where((s) => s.free).toList();
-    expect(free.length, inInclusiveRange(12, 15));
+    expect(free.length, 24);
     for (final band in const ['3-5', '5-7', '7-9']) {
       expect(free.where((s) => s.ageBand == band).length,
           greaterThanOrEqualTo(3),
           reason: band);
     }
     expect(free.map((s) => s.theme).toSet().length, greaterThanOrEqualTo(6));
-    expect(free.where((s) => s.writingTargetMinutes == 5), isNotEmpty);
-    expect(free.where((s) => s.writingTargetMinutes == 10), isNotEmpty);
+    // 35% per duration section: 17 of 49 five-minute, 7 of 21 ten-minute.
+    expect(free.where((s) => s.writingTargetMinutes == 5).length, 17);
+    expect(free.where((s) => s.writingTargetMinutes == 10).length, 7);
     // The free set is spread through the bank, not parked at the front.
     expect(stories.take(10).where((s) => s.free).length,
         greaterThanOrEqualTo(3));

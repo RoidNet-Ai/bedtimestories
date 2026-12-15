@@ -43,7 +43,7 @@
    "theme": "going-to-sleep",
    "moralAr": "بعض الأسئلة أحلى من جوابها، والنوم يأتي حين نسأل بهدوء.",
    "moralEn": "Some questions are sweeter than their answers.",
-   "free": false,
+   "free": true,
    "pagesEn": [
     "In a small house at the end of the street, Nour sat on her bed before sleep and looked from the window at the sky. The moon that night was very small, like a thin silver bow hung in the air, and the stars were few, as if they were disappearing one by one. Nour heard a distant sound, then silence, then the sound of a car passing in the big street.",
     "Nour said to the moon: \"You are small tonight. Are you all right?\" The moon did not answer in words, but it shone faintly, like a half-closed eye. She sat looking at it and forgot that time was passing, and forgot that she had to sleep. The bed was warm, the pillow soft, and the room quiet except for the sound of the fridge in the kitchen.",
@@ -373,7 +373,7 @@
    "theme": "patience",
    "moralAr": "البطيء يصل أيضًا، ويرى الطريق أكثر من غيره.",
    "moralEn": "The slow one arrives too, and sees more of the road.",
-   "free": false,
+   "free": true,
    "pagesEn": [
     "There was a tortoise named Sabr, who lived near a small field. She walked slowly, and did not apologise for it. The wind passed over her quickly and said: \"How slow you are!\" And Sabr would raise her head and say: \"I see everything.\"",
     "One day the wind said: \"I will race you. Who reaches the big rock first?\" Sabr looked at the far rock and said: \"All right.\" The wind set off, moved the grass, sent a leaf flying, and arrived in an instant. Then it came back and circled the tortoise.",
@@ -550,7 +550,7 @@
    "theme": "honesty",
    "moralAr": "بعض الأبواب تُفتح بالسؤال، لا بالمفتاح.",
    "moralEn": "Some doors open with a question, not a key.",
-   "free": false,
+   "free": true,
    "pagesEn": [
     "In Grandmother Salma's house there was a small blue door at the end of the corridor, always closed. Grandmother used to say: \"That is the storeroom door, there is nothing in it.\" But Salma noticed that the key was not in the door. It was in the kitchen drawer.",
     "One day Salma found the key in the drawer, stood in front of the blue door, and looked at it. The key was heavy, and cold, and a little rusted. She said to herself: \"I will open it, then close it, and nobody will know.\"",
@@ -1274,7 +1274,7 @@
    "theme": "animals",
    "moralAr": "ما نحبّه لا نحتاج أن نحبسه.",
    "moralEn": "What we love does not need to be kept in a pocket.",
-   "free": false,
+   "free": true,
    "art": {
     "cover": "assets/stories/covers/s21.webp",
     "scenes": [
@@ -1521,7 +1521,7 @@
    "theme": "honesty",
    "moralAr": "الأمانة ليست في الشيء الذي نردّه، بل في الشيء الذي نحكيه.",
    "moralEn": "Honesty is not only what we return, but what we tell.",
-   "free": false,
+   "free": true,
    "art": {
     "cover": "assets/stories/covers/s25.webp",
     "scenes": [
@@ -2007,7 +2007,7 @@
    "titleEn": "A Warm Loaf",
    "ageBand": "3-5",
    "theme": "sharing",
-   "free": false,
+   "free": true,
    "pages": [
     "في الصباح الباكر، خبزت أمّ سلمى خبزًا صغيرًا. ملأت رائحة الخبز البيت كلّه، وخرجت سلمى إلى الشرفة تحمل رغيفًا دافئًا في يدها، ووراءها أخوها الصغير يجرّ كرسيه الخشبي على البلاط.",
     "جلست سلمى على الدرجة الأولى، ووضعت الرغيف أمامها. كان الرغيف أكبر من يدها، وساخنًا قليلًا، فتركته يتنفّس. مرّ عصفور صغير، فوقف على السور، ونظر إلى الرغيف ولم يتحرّك.",
@@ -2227,7 +2227,7 @@
    "titleEn": "The Cat Who Counts Windows",
    "ageBand": "5-7",
    "theme": "going-to-sleep",
-   "free": false,
+   "free": true,
    "pages": [
     "في آخر شارعنا مخبز صغير، سقفه من قصدير، وعلى سطحه قطٌّ رمادي اسمه «سُكّر». كان سُكّر ينام في النهار بين أكياس الطحين، ولا ينام في الليل مثل بقية القطط، بل يجلس على حافة السطح، وينظر إلى نوافذ البيوت، واحدة واحدة.",
     "كان سُكّر يعدّ النوافذ المضاءة، ويحصيها على مهل. وكلما انطفأ ضوء نافذة، هزّ ذيله مرة واحدة، كأنه يقول لصاحبها: «نمْ، أنا ساهر». ولم يكن أحد يسمعه، إلا أنا في تلك الليلة.",
@@ -2925,7 +2925,7 @@
    "theme": "heritage",
    "moralAr": "في كلّ بيت شيء قديم يحمل اسمًا، وله حكاية تنتظر من يسأل.",
    "moralEn": "Every home holds something old with a name on it, and a story waiting for someone to ask.",
-   "free": false,
+   "free": true,
    "art": {
     "cover": "assets/stories/covers/s48.webp",
     "scenes": [
@@ -3045,7 +3045,7 @@
    "theme": "family",
    "moralAr": "الحكاية التي تُروى مرّتين ليست نسيانًا، بل بابٌ لم نقرعه بعد.",
    "moralEn": "A story told twice is not forgetting. It is a door nobody has knocked on yet.",
-   "free": false,
+   "free": true,
    "art": {
     "cover": "assets/stories/covers/s50.webp",
     "scenes": [
@@ -3474,7 +3474,7 @@
    "theme": "kindness",
    "moralAr": "ما تستطيع أن تفعله، تفعله اليوم، لا غدًا.",
    "moralEn": "What you can do, you do today, not tomorrow.",
-   "free": false,
+   "free": true,
    "art": {
     "cover": "assets/stories/covers/s57.webp",
     "scenes": [
@@ -3600,7 +3600,7 @@
    "theme": "heritage",
    "moralAr": "الخريطة لم تكذب؛ كانت صادقة في يومها.",
    "moralEn": "The map did not lie. It was true on its day.",
-   "free": false,
+   "free": true,
    "art": {
     "cover": "assets/stories/covers/s59.webp",
     "scenes": [

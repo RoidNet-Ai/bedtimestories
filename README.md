@@ -18,15 +18,15 @@ absence of borrowed character names.
 
 ## Child-directed
 This app is designed for children, so:
-- no ads of any kind, no analytics, no third-party SDK that collects anything;
-- every external link (website, WhatsApp, privacy, terms, store rating, share)
-  sits behind an arithmetic parental gate;
-- no in-app purchases and no billing code at all;
-- the first-run note says the adult reads to the child, and tells them to skip
-  any story their child finds frightening.
-
-**Monetisation is deliberately left open** (see the delivery report): free now,
-no ads wired, no IAP wired.
+- the only ad is an optional rewarded ad a parent chooses behind the
+  parental gate to unlock one locked story — no banner, interstitial or
+  app-open ad, nothing shown to the child, nothing during reading;
+  child-directed treatment, G cap, non-personalised, UMP consent, no
+  advertising identifier, no analytics;
+- every external link (website, WhatsApp, privacy, terms, store rating,
+  share) and every purchase/restore sits behind an arithmetic parental gate;
+- the first-run note says the adult reads to the child, and tells them to
+  skip any story their child finds frightening.
 
 ## Typography
 The app is **Arabic only**, so the whole theme is drawn in **Almarai**,
@@ -36,15 +36,19 @@ licence), which also makes the digits inside Arabic sentences match.
 the resolved style is Almarai.
 
 ## Monetisation
-- One unlock: the whole story bank. Product ids `pro_yearly` and `pro_lifetime`
-  (Play, App Store and RevenueCat must match), entitlement `pro`.
-- The paywall never appears on open. It appears after the parent has read three
-  stories, or when they tap a locked story; the first six stories stay free.
-- In this child-directed app every purchase and restore action sits behind the
-  parental gate.
-- Safe with no store side: without `RC_ANDROID_KEY` / `RC_IOS_KEY` billing stays
-  unconfigured and nothing is gated; an empty offering shows a message and a way
-  out rather than a dead button. `test/free_path_test.dart` covers that.
+- Six products, one entitlement `pro`, ids
+  `com.roidnet.bedtimestories.pro_weekly` / `pro_monthly` / `pro_yearly` /
+  `pro_yearly_discount` / `pro_lifetime` / `pro_lifetime_discount`
+  (Play, App Store and RevenueCat must match; discount lifetime is the
+  paywall hero). Prices always come from the store.
+- Free set: 24 of 70 stories — 35% per duration section (17 of 49
+  five-minute, 7 of 21 ten-minute), balanced across age bands and themes.
+- The paywall shows once after onboarding (never during it, never to a
+  subscriber), and from a locked story's locked screen.
+- Fail-closed: without `RC_ANDROID_KEY` / `RC_IOS_KEY`, or if RevenueCat
+  init fails, free stories stay open and paid stories stay locked; a cached
+  entitlement still unlocks. `test/fail_closed_test.dart` and
+  `test/free_path_test.dart` cover that.
 
 ## Narration
 - One narrator for the whole catalogue: voice and delivery style live in
@@ -83,8 +87,12 @@ the resolved style is Almarai.
 - `tools/l10n_content_gate.py` fails the build if a declared language stops
   delivering content, and the declared language is Arabic alone.
 - Text size control (normal / large / largest) applied to the reading page.
-- iOS privacy manifest (`ios/Runner/PrivacyInfo.xcprivacy`): no tracking, no
-  collected data types, UserDefaults access (CA92.1).
-- No AdMob anywhere, so no test ad ID can reach a release build.
+- iOS privacy manifest (`ios/Runner/PrivacyInfo.xcprivacy`): no tracking;
+  Device ID / Advertising Data / Product Interaction for the rewarded-only
+  Google Mobile Ads SDK, Purchase History / User ID for RevenueCat.
+- AdMob app/unit ids are the real committed ones (Android app
+  ~9249176651, iOS app ~4843027781, rewarded units in
+  `lib/core/ads/ads_ids.dart`); Google's sample publisher is rejected in
+  code, so no test ad ID can reach a release build.
 
 Not released. Not published to any store.
