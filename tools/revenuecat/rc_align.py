@@ -151,7 +151,7 @@ def apply(apps,products,entitlements,offering_packages):
                 wanted[(app["id"],suf)]=existing["id"]
                 print("product exists",app.get("type"),existing.get("store_identifier"),existing["id"])
             else:
-                status,data=write(f"create product {app.get('type')} {store_id}","POST",f"/projects/{PROJECT}/products",{"store_identifier":store_id,"app_id":app["id"],"type":TYPES[suf],"display_name":suf})
+                status,data=write(f"create product {app.get('type')} {store_id}","POST",f"/projects/{PROJECT}/products",{"store_identifier":store_id,"app_id":app["id"],"type":TYPES[suf],"display_name":(PLAY_SUFFIX.get(suf,suf) if app is play else suf)})
                 if status<300 and data.get("id"): wanted[(app["id"],suf)]=data["id"]
     pro=next((e for e in entitlements if e.get("lookup_key")=="pro"),None)
     if not pro:
@@ -183,7 +183,7 @@ def apply(apps,products,entitlements,offering_packages):
         for suf,lookup in pkg_map.items():
             pkg=by_lookup.get(lookup)
             if not pkg:
-                status,data=write(f"create package {off_lookup}/{lookup}","POST",f"/projects/{PROJECT}/offerings/{offering['id']}/packages",{"lookup_key":lookup,"display_name":suf})
+                status,data=write(f"create package {off_lookup}/{lookup}","POST",f"/projects/{PROJECT}/offerings/{offering['id']}/packages",{"lookup_key":lookup,"display_name":(PLAY_SUFFIX.get(suf,suf) if app is play else suf)})
                 if status<300: pkg=data
             if not pkg: continue
             ids=[wanted[(a["id"],suf)] for a in (ios,play) if a and (a["id"],suf) in wanted]
