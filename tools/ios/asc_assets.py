@@ -99,11 +99,20 @@ def apply_metadata(app, ver):
                 'type': 'appInfos', 'id': info['id'],
                 'relationships': {'primaryCategory': {'data': {'type': 'appCategories', 'id': 'EDUCATION'}}}}})
             print(' PRIMARY_CATEGORY EDUCATION', st); ok = ok and st < 300
+        st, ard = call('GET', f"/v1/appInfos/{info['id']}/ageRatingDeclaration")
+        decl = ard.get('data') or {}
+        print(' AGE_RATING advertising=', (decl.get('attributes') or {}).get('advertising'))
+        if decl.get('id') and not (decl.get('attributes') or {}).get('advertising'):
+            st, _ = call('PATCH', f"/v1/ageRatingDeclarations/{decl['id']}", {'data': {
+                'type': 'ageRatingDeclarations', 'id': decl['id'],
+                'attributes': {'advertising': True}}})
+            print(' AGE_RATING advertising=True', st); ok = ok and st < 300
         il = {l['attributes']['locale']: l for l in getall(f"/v1/appInfos/{info['id']}/appInfoLocalizations")}
         for locale in ('en-US', 'ar-SA'):
             want = {'name': read_meta(locale, 'name.txt'),
                     'subtitle': read_meta(locale, 'subtitle.txt'),
-                    'privacyPolicyUrl': 'https://roidnet.com/links/app-privacy.html'}
+                    'privacyPolicyUrl': 'https://roidnet.com/links/app-privacy.html',
+                    'privacyChoicesUrl': 'https://roidnet.com/links/app-privacy.html'}
             if locale in il:
                 st, _ = call('PATCH', f"/v1/appInfoLocalizations/{il[locale]['id']}", {'data': {
                     'type': 'appInfoLocalizations', 'id': il[locale]['id'], 'attributes': want}})
