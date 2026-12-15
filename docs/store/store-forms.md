@@ -1,75 +1,116 @@
 # Store record: Bedtime Stories in Arabic
 
-Written 14 Dec 2026. This is the answer sheet for Play Console and App Store Connect. Nothing here is uploaded automatically, and the listing copy is in `fastlane/metadata/`.
+Updated 15 Dec 2026 (owner decision, evening): **this is not a kids app**.
+It is for parents / general audiences, it is not in Apple's Kids Category
+and not in Google Play Families, and the free version carries all five
+AdMob formats like the other RoidNet apps. The app and stories are Arabic
+only; the English listing describes the Arabic app and claims no English
+content. Nothing here is uploaded automatically, and the listing copy is
+in `fastlane/metadata/`. No review submission before the owner's APK test
+and explicit order.
 
-## Category
+## Category and audience
 
-- Google Play: **Education**
-- App Store: **Education** (primary). No secondary category.
+- Google Play: **Education**. Target audience: **18+** (parents / general),
+  not directed at children, no Designed for Families.
+- App Store: **Education** (primary), no secondary category, **not Kids
+  Category** (`kidsAgeBand` is null live). Age rating 4+ by content, with
+  `advertising=true` declared.
 
 ## Links the listing carries
 
 - Privacy policy URL: https://roidnet.com/links/app-privacy.html
 - Terms of use URL: https://roidnet.com/links/app-terms.html
-- Both are the shared RoidNet policy pages linked from the app, the paywall and both listings. Contact phone for listings: +905510185488.
+- Contact phone for listings: +905510185488. Support email info@roidnet.com.
 
 ## Ads and purchases
 
-- Google Play, Contains ads: **Yes**. The only ad is an optional, parent-chosen rewarded ad behind the parental gate that unlocks one locked story. No banner/interstitial/app-open ad exists in the code; nothing is shown to the child or during reading.
-- Requests are child-directed (AgeRestrictedTreatment.child), capped at rating G, non-personalised, UMP consent with under-age-of-consent tagging runs before the SDK is initialised, and `canRequestAds()` gates loading. Android removes the AD_ID permission; iOS collects no IDFA and shows no ATT prompt. AdMob: Android app ca-app-pub-1953373847953177~9249176651, iOS app ca-app-pub-1953373847953177~4843027781; rewarded units Android /3180968465, iOS /2630304127 (committed in lib/core/ads/ads_ids.dart).
-- In-app purchases: **Yes**. Six products, entitlement `pro`: com.roidnet.bedtimestories.pro_weekly / pro_monthly / pro_yearly / pro_yearly_discount (subscriptions) and pro_lifetime / pro_lifetime_discount (one-time, discount is the paywall hero). Free set: 24 of 70 stories (17 of 49 five-minute, 7 of 21 ten-minute = 35% per section). Fail-closed: no RevenueCat key or a failed init keeps paid stories locked.
+- Contains ads: **Yes**, both stores. Five AdMob formats in the free
+  version: banner (above the bottom bar), interstitial at natural breaks,
+  app-open on return from background, native in lists (labeled as ads),
+  and an optional rewarded ad that unlocks one locked story. Pro removes
+  all ads.
+- General-audience ad setup like the other apps: UMP consent before ad
+  requests, ATT on iOS where applicable, **not** child-directed treatment,
+  no under-age-of-consent tagging, AAID/IDFA handled as in the other
+  general-audience apps (the code lane owns the SDK configuration; verify
+  on the release build that no child-directed flags remain and that the
+  AD_ID permission state matches this sheet before submitting).
+- AdMob: Android app ca-app-pub-1953373847953177~9249176651, iOS app
+  ca-app-pub-1953373847953177~4843027781, five ad units per platform.
+- In-app purchases: **Yes**. Six products, entitlement `pro`:
+  pro_weekly $2.99 / pro_monthly $4.99 / pro_yearly $19.99 /
+  pro_yearly_discount $14.99 (Play id pro_yrdisc) subscriptions, and
+  pro_lifetime $34.99 / pro_lifetime_discount $24.99 one-time.
+  Free set: 24 of 70 stories (35% per duration section). Fail-closed:
+  no RevenueCat key or a failed init keeps paid stories locked.
+  Closing the first paywall shows the discount offer; closing that goes home.
 
 ## Google Play content rating (IARC questionnaire)
 
-The ads and digital purchase answers are Yes. The app ships no user-generated content, no user-to-user interaction, no third-party web browsing, no violence, no sexual content, no profanity, no drugs and no gambling.
-
-| Question | Answer |
-| --- | --- |
-| Violence (cartoon, realistic, blood) | No |
-| Sexuality, nudity, suggestive content | No |
-| Profanity or crude humour | No |
-| Controlled substances (drugs, alcohol, tobacco) | No |
-| Gambling (real or simulated) | No |
-| User-generated content, or users interacting | No |
-| Shares the user's location | No |
-| Shares personal information | No |
-| Digital purchases | Yes |
-| Contains ads | Yes |
+Ads and digital purchases: Yes. No user-generated content, no
+user-to-user interaction, no third-party web browsing, no violence, no
+sexual content, no profanity, no drugs, no gambling. Expected: Everyone /
+PEGI 3.
 
 ## App Store age rating
 
-The app rates **4+**.
+4+ by content; every content question None/No, `advertising=true`,
+`kidsAgeBand=null` (verified live 2026-12-15, run 49609149411).
 
-| Question | Answer |
-| --- | --- |
-| Cartoon or fantasy violence | None |
-| Realistic violence | None |
-| Prolonged graphic or sadistic realistic violence | None |
-| Profanity or crude humour | None |
-| Mature or suggestive themes | None |
-| Horror or fear themes | None |
-| Medical or treatment information | None |
-| Alcohol, tobacco or drug use | None |
-| Simulated gambling | None |
-| Sexual content or nudity | None |
-| Graphic sexual content and nudity | None |
-| Gambling and contests | None |
-| Unrestricted web access | None |
-| User-generated content | None |
+## Google Play Data safety (general audience, AdMob five formats)
 
-## Google Play Data safety: Android release with ads
+Same answers as the other general-audience RoidNet apps; use the Google
+Mobile Ads SDK disclosure for the shipped SDK version.
 
-- **Does the app collect or share any of the required data types? Yes.** The Google Mobile Ads SDK handles data even though the application has no standalone analytics service. Use the [Google Ads SDK disclosure](https://developers.google.com/admob/android/privacy/play-data-disclosure) for the SDK shipped in the release when entering the form.
-- **Android advertising ID (AAID): No.** `android/app/src/main/AndroidManifest.xml` removes `com.google.android.gms.permission.AD_ID`. Verify the permission is absent in the merged release manifest and confirm on the release build that the app does not transmit AAID. Do not copy the ads-on AAID answer used by general-audience apps. [Google Play Families policy](https://support.google.com/googleplay/android-developer/answer/9893335) prohibits sending AAID from children or users of unknown age.
-- **Device or other IDs: Yes for SDK data as applicable**, including app-scoped identifiers handled by the ads SDK and the anonymous purchase user identifier used by RevenueCat. App-scoped IDs are not the Android advertising ID. Where the ads SDK shares other IDs, disclose sharing with Google for its documented purposes; use the SDK version and Android release configuration to confirm the fields.
-- The ads SDK disclosure also identifies IP address (which may infer approximate location), product interactions, and diagnostics, including performance data and crash logs. Check these categories and their documented purposes against the release SDK before filling the form. Do not answer “not collected” merely because the app does not use Firebase; this SDK is separate.
-- Purchase history: collected for app functionality. Data is encrypted in transit per the SDK documentation. The app's own data can be cleared on the device. Privacy requests: info@roidnet.com.
+- Collects/shares data: **Yes** (ads SDK + RevenueCat).
+- **Advertising ID (AAID): Yes** - collected and shared with Google for
+  advertising / fraud prevention, as in the other apps. (The earlier
+  child-directed "AAID: No" answer is superseded by the not-a-kids-app
+  decision; the release manifest must match before submitting.)
+- Device or other IDs: Yes (ads SDK app-scoped IDs, RevenueCat anonymous
+  user ID) - app functionality / advertising.
+- Approximate location (IP-derived): Yes, shared with Google for advertising.
+- App interactions / product interactions: Yes, advertising + analytics.
+- Crash logs, diagnostics, performance data: Yes, analytics / app functionality.
+- Purchase history: Yes, app functionality (RevenueCat).
+- No account, no name/email/phone collected by the app, no precise
+  location, no user-generated content.
+- Encrypted in transit: Yes. Deletion requests: info@roidnet.com.
 
-## Apple App Privacy: iOS build with rewarded ads
+## Apple App Privacy (general audience, AdMob five formats)
 
-- **Tracking: No.** Child-directed, non-personalised rewarded ads only; no IDFA, no ATT prompt. PrivacyInfo.xcprivacy declares Device ID, Advertising Data and Product Interaction (not linked, not tracking, Third-Party Advertising) for the Google Mobile Ads SDK, plus Purchase History and User ID (App Functionality) for RevenueCat.
-- GADApplicationIdentifier is committed in ios/Runner/Info.plist with the SKAdNetwork list. If the app is placed in the Kids Category, confirm the rewarded-only, parent-gated placement against Apple's Kids rules before submission.
+Same shape as the other general-audience apps (e.g. home.cleaning.rotation):
+
+- **Tracking: Yes** - Device ID, Third-Party Advertising (AdMob), with ATT.
+- Linked to you: Purchase History (App Functionality, RevenueCat).
+- Not linked: Coarse Location and Advertising Data (Third-Party
+  Advertising); Product Interaction (Analytics + App Functionality);
+  Crash Data (Analytics).
+- PrivacyInfo.xcprivacy in the build must declare the same (tracking
+  domains googleads.g.doubleclick.net + pagead2.googlesyndication.com);
+  the code lane owns the manifest - verify against the release build.
+- The App Privacy questionnaire has no API: paste-ready answers are on the
+  dashboard page; not API-verifiable as filled.
+
+## Store images state (verified live 2026-12-15)
+
+- Apple (run 49609149411): en-US and ar-SA, APP_IPHONE_67 10/10 COMPLETE
+  (1320x2868) and APP_IPHONE_61 10/10 COMPLETE (1179x2556); header
+  3840x1646 and search 3840x2560 placed per locale. **No iPad set** although
+  the app is universal (TARGETED_DEVICE_FAMILY 1,2): Omar to supply
+  APP_IPAD_PRO_3GEN_129 10 per locale (2048x2732).
+- Play (run 49609136142): en-US and ar, icon 1 + featureGraphic 1 +
+  phoneScreenshots 8/8 each; tablet sets 0. Production track empty.
+- The current designed sets still show Arabic-Indic digits in the captured
+  UI (and 5-or-10-minutes overlay copy; clips are 3-8 minutes), so Omar
+  must regenerate every set with Latin digits 0-9 and correct length copy
+  before submission. Apple re-upload is safe while PREPARE_FOR_SUBMISSION;
+  a Play images/listing commit is auto-sent for review by Play (proven run
+  49605254376), so Play re-upload waits for the owner's test and order.
 
 ## Before submitting
 
-This is a source review, updated 15 Dec 2026, not a release APK/IPA or network test. Verify the merged release manifests, configured ad SDKs and actual data transmitted. Verify the shared privacy page describes the parent-gated rewarded ad before submission. No console answers were submitted from here.
+Verify on the exact release build: five ad formats actually shown, Latin
+digits everywhere, discount paywall on first close, icon in the APK.
+No console answers were submitted from here.

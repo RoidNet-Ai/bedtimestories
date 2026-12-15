@@ -1,8 +1,8 @@
 # Bedtime Stories in Arabic: listing copy, and where every field lives
 
-Written 14 Dec 2026. The copy itself lives in `fastlane/metadata/`, one file per field, and that is the only copy in this repo. This sheet maps each field to its file and records the console answers. If a value here disagrees with a file under `fastlane/metadata/`, the file is right and this sheet is stale.
+Updated 15 Dec 2026: not a kids app (parents/general, 18+), five AdMob formats, Arabic-only app; English listing describes the Arabic app and claims no English content. Latin digits 0-9 everywhere. The copy itself lives in `fastlane/metadata/`, one file per field, and that is the only copy in this repo. This sheet maps each field to its file and records the console answers. If a value here disagrees with a file under `fastlane/metadata/`, the file is right and this sheet is stale.
 
-Default language on both stores: English (United States). Arabic is an additional language with a full listing of its own, not a translation stub.
+Default language on both stores: English (United States). Arabic is an additional language with a full listing of its own. The app itself is Arabic only.
 
 ## Google Play
 
@@ -15,10 +15,10 @@ Default language on both stores: English (United States). Arabic is an additiona
 | Short description, ar (limit 80) | `حكايات قبل النوم بالعربية: من ثلاث دقائق إلى ثمان، للقراءة والاستماع.` | 69 / 80 |
 | Full description, ar (limit 4,000) | `fastlane/metadata/android/ar/full_description.txt` | 2382 / 4,000 |
 | Category | Education |  |
-| Contains ads | Yes on Google Play. See `docs/store/store-forms.md` for child-directed AdMob and the platform-specific privacy answers. |  |
-| In-app purchases | **yes**. One lifetime unlock (`pro_lifetime`). A build without the RevenueCat key shows no paywall and sells nothing. |  |
-| Privacy policy | https://roidnet-ai.github.io/roidnet-dashboard/legal/app-privacy.html |  |
-| Terms of use | https://roidnet-ai.github.io/roidnet-dashboard/legal/app-terms.html |  |
+| Contains ads | Yes, both stores: banner, interstitial, app-open, native, rewarded. Pro removes all. See `docs/store/store-forms.md`. |  |
+| In-app purchases | **yes**. Six products: weekly $2.99, monthly $4.99, yearly $19.99, yearly_discount $14.99 (Play `pro_yrdisc`), lifetime $34.99, lifetime_discount $24.99. |  |
+| Privacy policy | https://roidnet.com/links/app-privacy.html |  |
+| Terms of use | https://roidnet.com/links/app-terms.html |  |
 | Support email | info@roidnet.com |  |
 
 ## App Store
@@ -27,24 +27,24 @@ Default language on both stores: English (United States). Arabic is an additiona
 | --- | --- | --- |
 | Name | `Bedtime Stories in Arabic` (25 / 30) | `حكايات قبل النوم` (16 / 30) |
 | Subtitle | `70 Arabic stories, read aloud` (29 / 30) | `حكايات عربية للقراءة بصوت عالٍ` (30 / 30) |
-| Keywords | `kids,narration,children,audio,toddler,story time,picture book,offline,family,illustrated` (88 / 100 bytes) | `قصص,أطفال,استماع,حكاية,سرد,تسجيل,رسوم,قارئ,عائلة,فصحى` (97 / 100 bytes) |
+| Keywords | `arabic,parents,family,narration,audio,story time,picture book,offline,illustrated,read aloud,sleep` (98 / 100 bytes) | `حكايات,قصص,استماع,سرد,رسوم,عائلة,فصحى,قراءة,نوم,صوت` (93 / 100 bytes) |
 | Description | `description.txt` (1797 / 4,000) | `description.txt` (1561 / 4,000) |
 
 | App Store record | Value |
 | --- | --- |
 | Category | Education |
 | Age rating | 4+ |
-| Privacy policy URL | https://roidnet-ai.github.io/roidnet-dashboard/legal/app-privacy.html |
+| Privacy policy URL | https://roidnet.com/links/app-privacy.html |
 | Support URL | https://roidnet.com/ |
 | Default language | English (United States) |
 
 ## Contact in the listing
 
-- Privacy policy: https://roidnet-ai.github.io/roidnet-dashboard/legal/app-privacy.html (English and Arabic on one page, written for these ten apps).
-- Terms of use: https://roidnet-ai.github.io/roidnet-dashboard/legal/app-terms.html (English and Arabic, same page pair).
+- Privacy policy: https://roidnet.com/links/app-privacy.html (English and Arabic on one page, written for these ten apps).
+- Terms of use: https://roidnet.com/links/app-terms.html (English and Arabic, same page pair).
 - Support email: info@roidnet.com, the address the app itself shows in Settings.
 - Support URL for the App Store record: https://roidnet.com/ (the company site, which carries the contact address).
-- No phone number goes in any listing field. The app shows +963 933 025 098 in Settings; the listing still does not print it, because the stores take a support email and not a number.
+- Listing contact phone is +905510185488 (store contact). In-app contact is the Syrian WhatsApp button only, number never printed as text.
 
 ## Claims in this copy, and where each was checked
 
