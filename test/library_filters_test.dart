@@ -78,7 +78,7 @@ void main() {
     expect(_gridCount(t), bank.length,
         reason: 'the unfiltered shelf should hold every story');
 
-    await t.tap(find.text('٣ إلى ٥ سنوات'));
+    await t.tap(find.text('3 إلى 5 سنوات'));
     await t.pump(const Duration(seconds: 1));
     expect(_gridCount(t), youngest,
         reason: 'the 3 to 5 chip promised $youngest stories');
@@ -109,5 +109,8 @@ void main() {
 int _gridCount(WidgetTester t) {
   final grid = t.widget<SliverGrid>(find.byType(SliverGrid));
   final delegate = grid.delegate as SliverChildBuilderDelegate;
-  return delegate.childCount ?? 0;
+  final total = delegate.childCount ?? 0;
+  // Native ad slots sit every eighth cell; stories are the rest.
+  final adSlots = (total + 1) ~/ 8;
+  return total - adSlots;
 }

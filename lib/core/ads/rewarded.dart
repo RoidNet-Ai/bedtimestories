@@ -6,28 +6,19 @@ import 'package:material_ui/material_ui.dart';
 
 import '../billing/billing.dart';
 import '../l10n/strings.dart';
-import '../widgets/parental_gate.dart';
 import 'ads.dart';
 import 'ads_ids.dart';
 
-/// One rewarded ad unlocks one locked story.
-///
-/// Child-directed rules, all enforced here: the offer sits behind the
-/// parental gate (multiply question), the request is non-personalised (the
-/// SDK-wide child treatment + G cap live in ads.dart), it is only ever
-/// started by a parent's tap on a locked story — never during reading — and
-/// subscribers never see it. Any failure leaves the story locked.
+/// One rewarded ad unlocks one locked story. The entry is visible before
+/// the free stories run out (library header and every locked story), it is
+/// only ever started by a tap — never during reading — and Pro never sees
+/// it. Any failure leaves the story locked.
 Future<bool> showRewardedUnlock(
   BuildContext context,
   WidgetRef ref,
   String storyId,
 ) async {
   if (ref.read(billingProvider).pro) return true;
-  if (!await parentalGate(context,
-      bodyKey: 'gateBodyReward', multiply: true)) {
-    return false;
-  }
-  if (!context.mounted) return false;
   await ref.read(adsProvider.notifier).ensureStarted();
   if (!context.mounted) return false;
   if (!ref.read(adsProvider).ready || !AdsIds.usable(AdsIds.rewarded)) {
@@ -39,7 +30,7 @@ Future<bool> showRewardedUnlock(
   var earned = false;
   await RewardedAd.load(
     adUnitId: AdsIds.rewarded,
-    request: const AdRequest(nonPersonalizedAds: true),
+    request: const AdRequest(),
     rewardedAdLoadCallback: RewardedAdLoadCallback(
       onAdLoaded: (ad) {
         ad.fullScreenContentCallback = FullScreenContentCallback(

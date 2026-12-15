@@ -31,21 +31,12 @@ Future<void> _passGate(WidgetTester t) async {
   final prompt = t
       .widgetList<Text>(find.byType(Text))
       .map((w) => w.data ?? '')
-      .firstWhere((d) => RegExp(r'[\u0660-\u0669]+ [×+] ').hasMatch(d));
-  final match = RegExp(r'([\u0660-\u0669]+) ([×+]) ([\u0660-\u0669]+)')
-      .firstMatch(prompt)!;
-  int value(String arabic) => int.parse(
-    arabic.split('').map((c) => (c.codeUnitAt(0) - 0x660).toString()).join(),
-  );
-  final a = value(match.group(1)!);
-  final b = value(match.group(3)!);
+      .firstWhere((d) => RegExp(r'[0-9]+ [×+] ').hasMatch(d));
+  final match = RegExp(r'([0-9]+) ([×+]) ([0-9]+)').firstMatch(prompt)!;
+  final a = int.parse(match.group(1)!);
+  final b = int.parse(match.group(3)!);
   final sum = match.group(2) == '×' ? a * b : a + b;
-  final arabic = sum
-      .toString()
-      .split('')
-      .map((d) => String.fromCharCode(0x660 + int.parse(d)))
-      .join();
-  await t.enterText(find.byType(TextField), arabic);
+  await t.enterText(find.byType(TextField), '$sum');
   await t.tap(find.text(Strings('ar').t('gateContinue')));
   await t.pump(const Duration(milliseconds: 800));
   await t.pump(const Duration(milliseconds: 800));
@@ -97,8 +88,12 @@ void main() {
       'and the paywall sits behind the parental gate', (t) async {
     await pumpApp(t, pro: false);
     await openLibrary(t);
-    await t.scrollUntilVisible(find.byIcon(Icons.lock_outline), 300,
-        scrollable: find.byType(Scrollable).first);
+    for (var i = 0;
+        i < 12 && find.byIcon(Icons.lock_outline).evaluate().isEmpty;
+        i++) {
+      await t.drag(find.byType(Scrollable).first, const Offset(0, -300));
+      await t.pump(const Duration(milliseconds: 400));
+    }
     await t.pump(const Duration(milliseconds: 400));
     expect(find.byIcon(Icons.lock_outline), findsWidgets);
 
@@ -171,8 +166,12 @@ void main() {
     await t.pump(const Duration(seconds: 1));
     await t.pump(const Duration(seconds: 1));
     await openLibrary(t);
-    await t.scrollUntilVisible(find.byIcon(Icons.lock_outline), 300,
-        scrollable: find.byType(Scrollable).first);
+    for (var i = 0;
+        i < 12 && find.byIcon(Icons.lock_outline).evaluate().isEmpty;
+        i++) {
+      await t.drag(find.byType(Scrollable).first, const Offset(0, -300));
+      await t.pump(const Duration(milliseconds: 400));
+    }
     await t.pump(const Duration(milliseconds: 400));
     expect(find.byIcon(Icons.lock_outline), findsWidgets,
         reason: 'a missing RevenueCat key must never open the paid bank');

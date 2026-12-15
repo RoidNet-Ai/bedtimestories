@@ -8,10 +8,10 @@
 	<array/>
 	<key>NSPrivacyCollectedDataTypes</key>
 	<array>
-		<!-- Google Mobile Ads, child-directed + non-personalised only: no
-		     IDFA, no tracking, no ATT prompt. The SDK still collects an
-		     app-scoped device id, advertising data and product interaction
-		     for ad delivery and fraud prevention. -->
+		<!-- Google Mobile Ads (general audience, UMP consent; no ATT prompt
+		     in code, so no IDFA tracking): the SDK collects an app-scoped
+		     device id, advertising data and product interaction for ad
+		     delivery and fraud prevention. -->
 		<dict>
 			<key>NSPrivacyCollectedDataType</key>
 			<string>NSPrivacyCollectedDataTypeDeviceID</string>

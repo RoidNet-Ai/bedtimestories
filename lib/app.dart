@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'core/ads/ad_widgets.dart';
+import 'core/ads/ads.dart';
 import 'core/billing/billing.dart';
 import 'core/l10n/strings.dart';
 import 'core/state/app_state.dart';
@@ -132,16 +134,47 @@ class _FirstRunGate extends ConsumerWidget {
   }
 }
 
-class _Shell extends StatefulWidget {
+class _Shell extends ConsumerStatefulWidget {
   const _Shell({required this.shell});
   final StatefulNavigationShell shell;
 
   @override
-  State<_Shell> createState() => _ShellState();
+  ConsumerState<_Shell> createState() => _ShellState();
 }
 
-class _ShellState extends State<_Shell> {
+class _ShellState extends ConsumerState<_Shell>
+    with WidgetsBindingObserver {
   DateTime? _lastBack;
+  DateTime? _backgroundedAt;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.paused) {
+      _backgroundedAt = DateTime.now();
+    } else if (state == AppLifecycleState.resumed &&
+        _backgroundedAt != null) {
+      final away = DateTime.now().difference(_backgroundedAt!);
+      _backgroundedAt = null;
+      // App-open only on a real return from background, never first launch.
+      if (away >= const Duration(seconds: 3)) {
+        ref
+            .read(adsProvider.notifier)
+            .maybeShowAppOpen(pro: ref.read(billingProvider).pro);
+      }
+    }
+  }
   StatefulNavigationShell get shell => widget.shell;
 
   @override
@@ -170,7 +203,12 @@ class _ShellState extends State<_Shell> {
       },
       child: Scaffold(
         body: shell,
-        bottomNavigationBar: NavigationBar(
+        bottomNavigationBar: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            // Banner directly above the bottom bar, never under/behind it.
+            const BannerAdWidget(),
+            NavigationBar(
           selectedIndex: shell.currentIndex,
           onDestinationSelected: (i) =>
               shell.goBranch(i, initialLocation: i == shell.currentIndex),
@@ -189,6 +227,8 @@ class _ShellState extends State<_Shell> {
               icon: const Icon(Icons.settings_outlined),
               selectedIcon: const Icon(Icons.settings),
               label: context.tr('tabSettings'),
+            ),
+            ],
             ),
           ],
         ),

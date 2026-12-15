@@ -210,7 +210,7 @@ void main() {
             () => Future<void>.delayed(const Duration(milliseconds: 10)));
         await t.pump(const Duration(milliseconds: 50));
       }
-      expect(find.text('كل الحكايات جاهزة للقراءة بلا إنترنت'), findsOneWidget);
+      expect(find.text('جاهزة بلا إنترنت'), findsOneWidget);
       expect(resolver.asked, [stories[10].id]);
     });
   });

@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:bedtimestories/core/ads/ads_ids.dart';
 
@@ -31,6 +33,30 @@ void main() {
       expect(AdsIds.usable(AdsIds.androidRewardedUnitId), isTrue);
       expect(AdsIds.usable(AdsIds.iosRewardedUnitId), isTrue);
       expect(AdsIds.rewarded, isNot(startsWith(AdsIds.samplePublisher)));
+    });
+
+    test('all five formats have real distinct units on both platforms', () {
+      expect(AdsIds.allUnitIds.length, 10);
+      expect(AdsIds.allUnitIds.toSet().length, 10,
+          reason: 'a unit id is reused across formats/platforms');
+      for (final id in AdsIds.allUnitIds) {
+        expect(AdsIds.usable(id), isTrue, reason: id);
+      }
+    });
+
+    test('not a kids app: no child-directed ad treatment in code', () {
+      final offenders = <String>[];
+      for (final entity in Directory('lib').listSync(recursive: true)) {
+        if (entity is! File || !entity.path.endsWith('.dart')) continue;
+        final src = entity.readAsStringSync();
+        if (src.contains('AgeRestrictedTreatment.child') ||
+            src.contains('tagForUnderAgeOfConsent: true') ||
+            src.contains('isChildDirected = true') ||
+            src.contains('MaxAdContentRating.g')) {
+          offenders.add(entity.path);
+        }
+      }
+      expect(offenders, isEmpty, reason: offenders.join('\n'));
     });
   });
 }

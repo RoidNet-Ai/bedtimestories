@@ -9,7 +9,7 @@ enum AdsStatus {
   /// Nothing has happened yet.
   starting,
 
-  /// Consent is settled and the SDK is initialised; a rewarded ad may load.
+  /// Consent is settled and the SDK is initialised; ads may load.
   ready,
 
   /// Ads stay off. `reason` says why, for the log and for a test.
@@ -25,26 +25,33 @@ class AdsState {
   bool get ready => status == AdsStatus.ready;
 }
 
-/// Starts Google Mobile Ads for this app.
+/// Starts Google Mobile Ads and owns the two full-screen formats.
 ///
-/// Order matters and is fixed here: the child-directed request configuration
-/// goes in first, then the UMP consent flow is awaited, and only then is
-/// MobileAds initialised. A failure at any step leaves ads off, so the app is
-/// never left half-initialised and never shows an ad before consent.
+/// The app is for parents/general audience, not a kids app (owner decision
+/// 2026-12-15 evening): no child-directed treatment, no under-age consent
+/// tag, no G cap. UMP consent still runs before the SDK initialises, and a
+/// failure at any step leaves ads off rather than half-initialised.
 ///
-/// The app is child-directed, so every request is tagged for child-directed
-/// treatment and for under-age-of-consent, the content rating is capped at G,
-/// and each request asks for non-personalised ads.
+/// Interstitials show only at natural breaks (after a story ends, on the way
+/// back to the list — never during reading) with a frequency cap. App-open
+/// shows on return from background, never on first launch. Pro removes all
+/// formats: every show path checks it.
 class AdsController extends Notifier<AdsState> {
   bool _started = false;
+  InterstitialAd? _interstitial;
+  AppOpenAd? _appOpen;
+  bool _showingFullScreen = false;
+  DateTime? _lastInterstitialAt;
+  DateTime? _lastAppOpenAt;
+
+  /// Minimum gap between interstitials, so finishing stories back to back
+  /// never turns into an ad wall.
+  static const Duration interstitialGap = Duration(minutes: 2);
+  static const Duration appOpenGap = Duration(minutes: 2);
 
   @override
   AdsState build() => const AdsState();
 
-  /// Starts consent + SDK init on first use. Lazy on purpose: the only ad is
-  /// a parent-chosen rewarded ad, so nothing advertising-shaped runs at
-  /// launch, over onboarding, or in front of a child. The parental gate has
-  /// already passed when this is called.
   Future<void> ensureStarted() async {
     if (_started) return;
     _started = true;
@@ -57,18 +64,11 @@ class AdsController extends Notifier<AdsState> {
       return;
     }
 
-    MobileAds.instance.updateRequestConfiguration(
-      RequestConfiguration(
-        ageRestrictedTreatment: AgeRestrictedTreatment.child,
-        maxAdContentRating: MaxAdContentRating.g,
-      ),
-    );
-
     final consent = ConsentInformation.instance;
     final settled = Completer<void>();
     try {
       consent.requestConsentInfoUpdate(
-        ConsentRequestParameters(tagForUnderAgeOfConsent: true),
+        ConsentRequestParameters(),
         () async {
           try {
             await ConsentForm.loadAndShowConsentFormIfRequired((_) async {});
@@ -104,6 +104,102 @@ class AdsController extends Notifier<AdsState> {
     }
 
     state = const AdsState(status: AdsStatus.ready);
+    _loadInterstitial();
+    _loadAppOpen();
+  }
+
+  void _loadInterstitial() {
+    if (!state.ready || _interstitial != null) return;
+    InterstitialAd.load(
+      adUnitId: AdsIds.interstitial,
+      request: const AdRequest(),
+      adLoadCallback: InterstitialAdLoadCallback(
+        onAdLoaded: (ad) => _interstitial = ad,
+        onAdFailedToLoad: (_) => _interstitial = null,
+      ),
+    );
+  }
+
+  void _loadAppOpen() {
+    if (!state.ready || _appOpen != null) return;
+    AppOpenAd.load(
+      adUnitId: AdsIds.appOpen,
+      request: const AdRequest(),
+      adLoadCallback: AppOpenAdLoadCallback(
+        onAdLoaded: (ad) => _appOpen = ad,
+        onAdFailedToLoad: (_) => _appOpen = null,
+      ),
+    );
+  }
+
+  bool _gapPassed(DateTime? last, Duration gap) =>
+      last == null || DateTime.now().difference(last) >= gap;
+
+  /// Shows the interstitial if one is loaded, the cap allows it and the user
+  /// is not Pro. Returns true when an ad actually showed; callers navigate
+  /// either way after it closes.
+  Future<bool> maybeShowInterstitial({required bool pro}) async {
+    if (pro || !state.ready || _showingFullScreen) return false;
+    if (!_gapPassed(_lastInterstitialAt, interstitialGap)) return false;
+    final ad = _interstitial;
+    if (ad == null) {
+      _loadInterstitial();
+      return false;
+    }
+    _interstitial = null;
+    _showingFullScreen = true;
+    _lastInterstitialAt = DateTime.now();
+    final done = Completer<void>();
+    ad.fullScreenContentCallback = FullScreenContentCallback(
+      onAdDismissedFullScreenContent: (ad) {
+        ad.dispose();
+        _showingFullScreen = false;
+        _loadInterstitial();
+        if (!done.isCompleted) done.complete();
+      },
+      onAdFailedToShowFullScreenContent: (ad, _) {
+        ad.dispose();
+        _showingFullScreen = false;
+        _loadInterstitial();
+        if (!done.isCompleted) done.complete();
+      },
+    );
+    await ad.show();
+    await done.future;
+    return true;
+  }
+
+  /// App-open on return from background. Never on first launch (the caller
+  /// only invokes this after a real backgrounding), capped, Pro-free.
+  Future<bool> maybeShowAppOpen({required bool pro}) async {
+    if (pro || !state.ready || _showingFullScreen) return false;
+    if (!_gapPassed(_lastAppOpenAt, appOpenGap)) return false;
+    final ad = _appOpen;
+    if (ad == null) {
+      _loadAppOpen();
+      return false;
+    }
+    _appOpen = null;
+    _showingFullScreen = true;
+    _lastAppOpenAt = DateTime.now();
+    final done = Completer<void>();
+    ad.fullScreenContentCallback = FullScreenContentCallback(
+      onAdDismissedFullScreenContent: (ad) {
+        ad.dispose();
+        _showingFullScreen = false;
+        _loadAppOpen();
+        if (!done.isCompleted) done.complete();
+      },
+      onAdFailedToShowFullScreenContent: (ad, _) {
+        ad.dispose();
+        _showingFullScreen = false;
+        _loadAppOpen();
+        if (!done.isCompleted) done.complete();
+      },
+    );
+    await ad.show();
+    await done.future;
+    return true;
   }
 }
 

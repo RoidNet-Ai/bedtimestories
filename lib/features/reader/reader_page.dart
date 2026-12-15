@@ -4,9 +4,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/ads/ads.dart';
 import '../../core/ads/rewarded.dart';
 import '../../core/audio/narration_player.dart';
 import '../../core/billing/billing.dart';
+import '../../core/l10n/digits.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/models/story.dart';
 import '../../core/state/app_state.dart';
@@ -146,7 +148,7 @@ class _ReaderPageState extends ConsumerState<ReaderPage> {
     final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(
-        title: Text(story.title(code)),
+        title: Text(latinDigits(story.title(code))),
         leading: IconButton(
           icon: const Icon(Icons.close),
           onPressed: () => context.go('/home'),
@@ -247,9 +249,9 @@ class _ReaderPageState extends ConsumerState<ReaderPage> {
                           ),
                           child: _PageText(
                             key: ValueKey(_index),
-                            text: story
+                            text: latinDigits(story
                                 .pagesIn(
-                                    Localizations.localeOf(context).languageCode)[_index],
+                                    Localizations.localeOf(context).languageCode)[_index]),
                             scale: scale,
                             brightness: theme.brightness,
                           ),
@@ -379,9 +381,7 @@ class _NarrationBar extends ConsumerWidget {
 
   final Story story;
 
-  /// Almarai draws the Arabic-Indic zero as a diamond dot, so a padded
-  /// "٠٤:٢٤" still opens with what looks like punctuation. Minutes are left
-  /// unpadded: a four-minute story reads "٤:٢٤" and never starts with a dot.
+  /// Minutes are left unpadded: a four-minute story reads "4:24".
   /// Before the clip has moved, the label is the length alone.
   static bool _atRest(NarrationState n) =>
       n.position.inSeconds == 0 && !n.playing;
@@ -505,8 +505,7 @@ class _NarrationBar extends ConsumerWidget {
                     ),
               ),
             ),
-            // Almarai draws the Arabic-Indic zero as a diamond dot, so an elapsed
-            // "٠٠:٠٠" at rest reads as punctuation rather than a time. Before the
+            // Before the
             // narration starts the label shows the story's length instead, which
             // has real digits in it and answers the question a parent has then.
             // Once it has started the label is a pair, elapsed / total, so a
@@ -539,14 +538,23 @@ class _NarrationBar extends ConsumerWidget {
   }
 }
 
-class _End extends StatelessWidget {
+class _End extends ConsumerWidget {
   const _End({required this.story, required this.code});
   final Story story;
   final String code;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
+    // Natural break: the story is finished. Leaving the end screen may show
+    // one capped interstitial, never during reading, never for Pro.
+    Future<void> leave(String route) async {
+      await ref
+          .read(adsProvider.notifier)
+          .maybeShowInterstitial(pro: ref.read(billingProvider).pro);
+      if (context.mounted) context.go(route);
+    }
+
     return ListView(
       children: [
         const SizedBox(height: 12),
@@ -570,7 +578,7 @@ class _End extends StatelessWidget {
                           color: theme.colorScheme.primary,
                           fontWeight: FontWeight.w700)),
                   const SizedBox(height: 6),
-                  Text(story.moral(code),
+                  Text(latinDigits(story.moral(code)),
                       style: theme.textTheme.titleMedium
                           ?.copyWith(height: 1.6, fontWeight: FontWeight.w600)),
                 ],
@@ -596,7 +604,7 @@ class _End extends StatelessWidget {
                       children: [
                         const Text('•  '),
                         Expanded(
-                            child: Text(p,
+                            child: Text(latinDigits(p),
                                 style: theme.textTheme.bodyLarge
                                     ?.copyWith(height: 1.6))),
                       ],
@@ -608,12 +616,12 @@ class _End extends StatelessWidget {
         ),
         const SizedBox(height: 20),
         FilledButton(
-          onPressed: () => context.go('/home'),
+          onPressed: () => leave('/home'),
           child: Text(context.tr('anotherStory')),
         ),
         const SizedBox(height: 4),
         TextButton(
-          onPressed: () => context.go('/library'),
+          onPressed: () => leave('/library'),
           child: Text(context.tr('libraryLink')),
         ),
       ],
@@ -623,7 +631,7 @@ class _End extends StatelessWidget {
 
 /// A paid story a non-subscriber reached: no pages, no audio, no prompts.
 /// The parent may unlock this one story with a rewarded ad, or open the
-/// paywall — both behind the parental gate. Nothing here is for the child.
+/// paywall (behind the parental gate).
 class _LockedStory extends ConsumerWidget {
   const _LockedStory({required this.story, required this.code});
   final Story story;
@@ -634,7 +642,7 @@ class _LockedStory extends ConsumerWidget {
     final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(
-        title: Text(story.title(code)),
+        title: Text(latinDigits(story.title(code))),
         leading: IconButton(
           tooltip: context.tr('close'),
           icon: const Icon(Icons.close),
@@ -647,7 +655,26 @@ class _LockedStory extends ConsumerWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const Icon(Icons.lock_outline, size: 56),
+              if (story.cover != null)
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(28),
+                  child: AspectRatio(
+                    aspectRatio: 16 / 10,
+                    child: Stack(
+                      fit: StackFit.expand,
+                      children: [
+                        Image.asset(story.cover!, fit: BoxFit.cover),
+                        const ColoredBox(color: Color(0x66000000)),
+                        const Center(
+                          child: Icon(Icons.lock_outline,
+                              size: 48, color: Colors.white),
+                        ),
+                      ],
+                    ),
+                  ),
+                )
+              else
+                const Icon(Icons.lock_outline, size: 56),
               const SizedBox(height: 16),
               Text(context.tr('lockedTag'),
                   textAlign: TextAlign.center,

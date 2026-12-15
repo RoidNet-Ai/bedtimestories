@@ -7,6 +7,8 @@ import '../../core/l10n/strings.dart';
 import '../../core/state/app_state.dart';
 import '../paywall/paywall_page.dart';
 
+/// The short parent note before the first story, and the same page behind
+/// Settings > About. One picture, three actionable lines, one button.
 class DisclaimerPage extends ConsumerWidget {
   const DisclaimerPage({super.key});
 
@@ -14,15 +16,28 @@ class DisclaimerPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final accepted = ref.watch(storiesProvider).disclaimerAccepted;
     return Scaffold(
-      appBar: AppBar(title: Text(context.tr('disclaimerTitle'))),
+      appBar: AppBar(
+        title: Text(context.tr(
+            accepted ? 'settingsAbout' : 'disclaimerTitle')),
+      ),
       body: ListView(
-        padding: const EdgeInsets.all(20),
+        padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
         children: [
-          Icon(Icons.menu_book_outlined,
-              size: 48, color: Theme.of(context).colorScheme.primary),
-          const SizedBox(height: 16),
-          Text(context.tr('disclaimerBody'),
-              style: Theme.of(context).textTheme.bodyLarge?.copyWith(height: 1.7)),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(28),
+            child: AspectRatio(
+              aspectRatio: 16 / 9,
+              child: Image.asset('assets/art/moon.webp', fit: BoxFit.cover),
+            ),
+          ),
+          const SizedBox(height: 20),
+          Text(
+            context.tr('disclaimerBody'),
+            style: Theme.of(context)
+                .textTheme
+                .bodyLarge
+                ?.copyWith(height: 1.8, fontSize: 19),
+          ),
           const SizedBox(height: 24),
           if (!accepted)
             FilledButton(

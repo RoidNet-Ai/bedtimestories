@@ -50,9 +50,19 @@ void main() {
     expect(storyLocked(billing, _story('s98')), isTrue);
   });
 
-  test('the six product ids follow the fleet pattern, hero first', () {
-    expect(BillingConfig.kinds.first, BillingConfig.lifetimeDiscount);
+  test('the six product ids follow the fleet pattern', () {
     expect(BillingConfig.kinds.length, 6);
+    // First paywall: regular only. Discount offer: the two discount ids.
+    expect(BillingConfig.regularKinds, [
+      BillingConfig.lifetime,
+      BillingConfig.yearly,
+      BillingConfig.monthly,
+      BillingConfig.weekly,
+    ]);
+    expect(BillingConfig.discountKinds, [
+      BillingConfig.lifetimeDiscount,
+      BillingConfig.yearlyDiscount,
+    ]);
     for (final id in BillingConfig.kinds) {
       expect(id, startsWith('com.roidnet.bedtimestories.pro_'));
     }

@@ -2,14 +2,6 @@ import 'package:material_ui/material_ui.dart';
 
 import 'digits.dart';
 
-/// The one line this app says in English, and the reason it is not a row in the
-/// table below: the table is one language by the owner's decision, and this is
-/// not a translation of the app. It is the notice a reader whose device is in
-/// English needs in order to know what they are holding, so it lives on its own
-/// where nobody can mistake it for the start of a second locale.
-const String contentLanguageNoteInEnglish =
-    'The stories are in Arabic, and so is the app. There is no English version.';
-
 /// String table. All user-facing text goes through here.
 class Strings {
   Strings(this.code);
@@ -34,10 +26,11 @@ class Strings {
   /// True when the table has [key], in this locale.
   bool has(String key) => _table['ar']!.containsKey(key);
 
-  /// A numeral the user will read. Arabic UI shows Arabic-Indic digits.
-  String d(String value) => arabicDigits(value);
+  /// A numeral the user will read. Latin digits (0-9) always, even when the
+  /// store localises a price into Arabic-Indic digits.
+  String d(String value) => latinDigits(value);
 
-  /// The Arabic table, for the guard test that keeps Latin digits out of it.
+  /// The Arabic table, for the guard test that keeps Arabic-Indic digits out.
   static Map<String, String> get arabicTable => _table['ar']!;
 
   /// Every key any locale table carries, for the font-coverage test: a string
@@ -60,10 +53,10 @@ class Strings {
       'retry': 'إعادة المحاولة',
       // onboarding
       'welcomeTitle': 'حكاية واحدة، كل ليلة',
-      'welcomeSub': 'اختر حكاية بحسب الوقت الذي لديك، وتفتح لك حكاية واحدة بخط كبير تقرأها لطفلك بصوت عالٍ. لا شيء آخر.',
-      'welcomeB1': 'حكايات مكتوبة لهذا التطبيق، بلا شخصيات من قصص معروفة',
-      'welcomeB2': 'خط كبير يُقرأ في ضوء خفيف',
-      'welcomeB3': 'في النهاية: أسئلة تقرأها وتتحدثان عنها معًا',
+      'welcomeSub': 'اختر حكاية، واقرأها لطفلك بخط كبير.',
+      'welcomeB1': 'حكايات بصوتها',
+      'welcomeB2': 'خط كبير لليل',
+      'welcomeB3': 'أسئلة تتحدثان عنها معًا',
       'onboardingDone': 'لنبدأ',
       // home
       'homeKicker': 'حكاية الليلة',
@@ -90,19 +83,17 @@ class Strings {
       'libraryTitle': 'كل الحكايات',
       // offline pack
       'offlineTitle': 'للقراءة بلا إنترنت',
-      'offlineBody':
-          'نزّل بقية الحكايات مرّة واحدة، لتقرأها في الطائرة أو حيث لا شبكة.',
+      'offlineBody': 'نزّل الحكايات للقراءة بلا شبكة.',
       'offlineDownload': 'نزّل الباقي',
       'offlineDownloading': 'ينزل {n} من {m}',
-      'offlineReady': 'كل الحكايات جاهزة للقراءة بلا إنترنت',
-      'offlineFailed':
-          'تعذّر تنزيل بعض الحكايات. جرّب مرّة أخرى حين تعود الشبكة.',
+      'offlineReady': 'جاهزة بلا إنترنت',
+      'offlineFailed': 'تعذّر التنزيل. حاول لاحقًا.',
       'offlineReadyMark': 'جاهزة بلا إنترنت',
       'filterAge': 'العمر',
       'ageAll': 'كل الأعمار',
-      'age35': '٣ إلى ٥ سنوات',
-      'age57': '٥ إلى ٧ سنوات',
-      'age79': '٧ إلى ٩ سنوات',
+      'age35': '3 إلى 5 سنوات',
+      'age57': '5 إلى 7 سنوات',
+      'age79': '7 إلى 9 سنوات',
       'filterTheme': 'الموضوع',
       'themeAll': 'كل المواضيع',
       'theme_courage': 'الشجاعة',
@@ -115,23 +106,23 @@ class Strings {
       'theme_animals': 'الحيوانات',
       'theme_honesty': 'الصدق',
       'theme_heritage': 'التراث',
-      'filterEmpty': 'لا حكاية بهذه التصفية. جرّب عمرًا آخر أو موضوعًا آخر.',
-      'librarySub': 'اختر حكاية بنفسك. الحكايات التي قرأتها سابقًا معلّمة.',
+      'filterEmpty': 'لا حكاية هنا. جرّب تصفية أخرى.',
+      'librarySub': 'اختر حكاية.',
       'libraryFree': '{n} حكاية مجانية من {m}، وتبقى مجانية.',
       'readTag': 'قُرئت',
       'favoritesOnly': 'المفضلة فقط',
       'favoritesLink': 'المفضلة ({n})',
-      'favoritesSub': 'الحكايات التي وضعت قلبًا عليها. اضغط القلب داخل الحكاية لإزالتها من هنا.',
+      'favoritesSub': 'حكاياتك المفضلة.',
       'audioLength': 'مدة الحكاية',
       'playNarration': 'تشغيل الحكاية',
       'pauseNarration': 'إيقاف الحكاية مؤقتًا',
       'favoritesShowAll': 'كل الحكايات',
-      'favoritesEmpty': 'لا حكاية في المفضلة بعد. اضغط القلب داخل أي حكاية لتعود إليها بسرعة.',
+      'favoritesEmpty': 'اضغط القلب داخل أي حكاية لحفظها هنا.',
       'favoriteAdd': 'أضف إلى المفضلة',
       'favoriteRemove': 'أزل من المفضلة',
       // disclaimer
       'disclaimerTitle': 'قبل أن نبدأ',
-      'disclaimerBody': 'حكايات هذا التطبيق مكتوبة خصيصًا له، ولا تعتمد على قصص منشورة أو شخصيات لأحد آخر.\n\nالتطبيق أداة قراءة للوالدين: يقرأ الوالد الحكاية بصوت عالٍ لطفله. لا إعلان يظهر للطفل: الإعلان الوحيد اختياري للوالدين خلف سؤال حسابي لفتح حكاية، ولا يظهر أثناء القراءة أبدًا، ولا يُفتح أي رابط خارجي أو شراء دون سؤال حسابي يمنع الأطفال من الضغط عليه.\n\nالأسئلة في نهاية كل حكاية ليست اختبارًا، بل بداية حديث.\n\nإن كان طفلك يخاف من شيء في حكاية، تخطَّ تلك الحكاية واختر غيرها؛ كل الحكايات هادئة، لكن الأطفال يختلفون.',
+      'disclaimerBody': 'اقرأ الحكاية لطفلك بصوت عالٍ. الشراء خلف سؤال للآباء. إن أخافت حكاية طفلك، تخطَّها واختر غيرها.',
       'disclaimerAccept': 'فهمت',
       // settings
       'settingsTitle': 'الإعدادات',
@@ -144,28 +135,15 @@ class Strings {
       'textLarge': 'كبير',
       'textLarger': 'أكبر',
       'settingsAbout': 'حول التطبيق',
-      'noAccount': 'بلا حساب',
-      'noAccountBody':
-          'لا تسجيل دخول ولا بريد. الحكايات التي تفتحها تبقى على جهازك.',
-      'noSubBody': 'خطط أسبوعية وشهرية وسنوية، أو فتح مدى الحياة بدفعة واحدة. الإلغاء من حساب المتجر.',
-      'restoreHint': 'غيّرت جهازك؟ استعد شراءك من شاشة الفتح.',
       'settingsPrivacy': 'الخصوصية',
-      'settingsPrivacyBody': 'لا حساب ولا تتبع إعلاني. الإعلان الوحيد اختياري للوالدين خلف بوابة حسابية لفتح حكاية واحدة، وهو مناسب للأطفال وغير مخصص، ولا يظهر أثناء القراءة، ويختفي مع النسخة الكاملة. ما تقرأه يبقى على جهازك.',
+      'settingsPrivacyBody': 'ما تقرأه يبقى على جهازك. تظهر إعلانات في النسخة المجانية وتختفي مع النسخة الكاملة.',
       'settingsReset': 'إعادة ضبط كل شيء',
       'settingsResetConfirm':
           'سيمسح هذا ما قرأته وإعداداتك على هذا الجهاز. متابعة؟',
       'settingsResetYes': 'إعادة ضبط',
-      'developedBy': 'تطوير RoidNet',
-      'website': 'الموقع',
       'contactWhatsapp': 'تواصل معنا عبر واتساب',
       'share': 'شارك التطبيق',
       'rate': 'قيّم التطبيق',
-      'readCount_zero': 'لم تقرأ حكاية بعد',
-      'readCount_one': 'قرأت حكاية واحدة',
-      'readCount_two': 'قرأت حكايتين',
-      'readCount_few': 'قرأت {n} حكايات',
-      'readCount_many': 'قرأت {n} حكاية',
-      'readCount_other': 'قرأت {n} حكاية',
       'minutesShort_one': 'دقيقة',
       'minutesShort_two': 'دقيقتان',
       'minutesShort_few': '{n} دقائق',
@@ -176,11 +154,10 @@ class Strings {
       'libraryFree_few': '{n} حكايات مجانية من {m}، وتبقى مجانية.',
       'libraryFree_many': '{n} حكاية مجانية من {m}، وتبقى مجانية.',
       'libraryFree_other': '{n} حكاية مجانية من {m}، وتبقى مجانية.',
-      'readCount': 'قرأت {n} حكاية',
       // parental gate
       'gateTitle': 'للآباء فقط',
-      'gateBody': 'هذا الرابط يخرج من التطبيق. أجب عن السؤال لتتابع.',
-      'gateBodyPurchase': 'هذه الشاشة تفتح الشراء. أجب عن السؤال لتتابع.',
+      'gateBody': 'أجب عن السؤال لتتابع.',
+      'gateBodyPurchase': 'أجب عن السؤال لتتابع.',
       'gatePrompt': 'كم يساوي {a} + {b}؟',
       'gatePromptMultiply': 'كم يساوي {a} × {b}؟',
       'gateHint': 'الجواب',
@@ -188,22 +165,25 @@ class Strings {
       'gateContinue': 'متابعة',
       // paywall
       'paywallTitle': 'كل الحكايات',
-      'paywallSub': 'النسخة الكاملة تفتح كل الحكايات بصوتها، وتُضاف إليها حكايات جديدة، وتُخفي الإعلانات.',
-      'paywallB1': 'كل الحكايات، وليست الحكايات المجانية فقط',
-      'paywallB2': 'كل حكاية جديدة تُضاف لاحقًا',
-      'paywallB3': 'بلا إعلانات، وكل حكاية جديدة تُضاف لاحقًا',
+      'paywallSub': 'افتح كل الحكايات بصوتها، بلا إعلانات.',
+      'paywallB1': 'كل الحكايات مفتوحة',
+      'paywallB2': 'حكايات جديدة لاحقًا',
+      'paywallB3': 'بلا إعلانات',
       'paywallCta': 'افتح كل الحكايات',
       'paywallUnavailable':
           'الخطط غير متاحة الآن. تحقق من الاتصال وحاول مجددًا.',
       'paywallRestore': 'استعادة الشراء',
       'paywallNotNow': 'ليس الآن',
-      'paywallLegal': 'الاشتراكات تتجدد تلقائيًا ما لم تُلغَ قبل نهاية الفترة من إعدادات حساب المتجر، ويُخصم مبلغ التجديد من حسابك. خطة مدى الحياة دفعة واحدة بلا تجديد. يمكن استعادة الشراء من هذه الشاشة في أي وقت.',
+      'paywallLegal': 'الاشتراك يتجدد تلقائيًا ما لم يُلغَ من حساب المتجر قبل نهاية الفترة. مدى الحياة دفعة واحدة.',
       'paywallThanks': 'تم الفتح. شكرًا لكم!',
       'purchaseFailed': 'لم يكتمل الشراء. لم يُخصم أي مبلغ.',
-      'gateBodyReward': 'هذا الإعلان للوالدين فقط، ويفتح هذه الحكاية. أجب عن السؤال لتتابع.',
       'rewardedCta': 'شاهد إعلانًا لفتح هذه الحكاية',
+      'rewardedEntry': 'شاهد إعلانًا وافتح حكاية مقفلة',
+      'adLabel': 'إعلان',
       'rewardedUnavailable': 'الإعلان غير متاح الآن. الحكاية ما زالت مقفلة، ويمكنك المحاولة لاحقًا.',
       'paywallBestOffer': 'العرض الأفضل',
+      'discountTitle': 'عرض خاص',
+      'discountSub': 'خصم على السنوي ومدى الحياة.',
       'planWeekly': 'أسبوعي',
       'planMonthly': 'شهري',
       'planYearly': 'سنوي',
@@ -211,12 +191,7 @@ class Strings {
       'planLifetime': 'مدى الحياة',
       'planLifetimeDiscount': 'مدى الحياة مخفّض',
       'lockedTag': 'مقفلة',
-      'lockedBody':
-          'هذه الحكاية جزء من النسخة الكاملة، وفي التطبيق حكايات كثيرة مجانية.',
-      // The one line this app also says in English, for the reader whose device
-      // is in English and who has just opened an Arabic app.
-      'contentLanguageNote':
-          'الحكايات بالعربية، والتطبيق كذلك. لا توجد نسخة إنجليزية.',
+      'lockedBody': 'هذه الحكاية في النسخة الكاملة.',
     },
   };
 }
@@ -228,7 +203,7 @@ class Strings {
 ///
 /// Only the number one itself counts as one. A modulo-a-hundred shortcut
 /// ("n % 100 == 1") turns every hundred-and-one into one and prints واحدة
-/// where the noun should stand alone: 101 is قرأت ١٠١ حكاية, not واحدة.
+/// where the noun should stand alone: 101 is قرأت 101 حكاية, not واحدة.
 String arCountForm(int n) {
   if (n == 0) return 'zero';
   if (n == 1) return 'one';

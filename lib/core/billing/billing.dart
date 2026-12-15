@@ -40,16 +40,25 @@ class BillingConfig {
   static const String lifetimeDiscount =
       'com.roidnet.bedtimestories.pro_lifetime_discount';
 
-  /// The six products, hero first: the discounted lifetime is the offer the
-  /// paywall leads with, then lifetime, then the subscriptions.
-  static const List<String> kinds = [
-    lifetimeDiscount,
+  /// The first paywall: regular products only, lifetime first. The discount
+  /// products never appear here; they are the offer shown when this paywall
+  /// is closed (owner rule, 2026-12-15).
+  static const List<String> regularKinds = [
     lifetime,
-    yearlyDiscount,
     yearly,
     monthly,
     weekly,
   ];
+
+  /// The discount offer shown immediately after the first paywall closes:
+  /// discounted lifetime first, then discounted yearly.
+  static const List<String> discountKinds = [
+    lifetimeDiscount,
+    yearlyDiscount,
+  ];
+
+  /// All six products.
+  static const List<String> kinds = [...regularKinds, ...discountKinds];
 
   static bool isSubscription(String productId) =>
       !kindOf(productId).contains('lifetime');
@@ -66,20 +75,27 @@ class BillingConfig {
     return id;
   }
 
-  /// Every known package from the current and welcome offerings, deduped and
-  /// in [kinds] order. Unknown products are never shown.
-  static List<Package> packages(Offering? current, Offering? welcome) {
+  /// Known packages from the current and welcome offerings, deduped and in
+  /// display order. With [discount] false only the regular products are
+  /// returned; with it true only the two discount products. Unknown products
+  /// are never shown.
+  static List<Package> packages(
+    Offering? current,
+    Offering? welcome, {
+    bool discount = false,
+  }) {
+    final wanted = discount ? discountKinds : regularKinds;
     final byKind = <String, Package>{};
     for (final offering in [current, welcome]) {
       for (final package in offering?.availablePackages ?? const <Package>[]) {
         final kind = kindOf(package.storeProduct.identifier);
-        if (kinds.any((k) => kindOf(k) == kind)) {
+        if (wanted.any((k) => kindOf(k) == kind)) {
           byKind.putIfAbsent(kind, () => package);
         }
       }
     }
     return [
-      for (final kind in kinds)
+      for (final kind in wanted)
         if (byKind[kindOf(kind)] != null) byKind[kindOf(kind)]!,
     ];
   }

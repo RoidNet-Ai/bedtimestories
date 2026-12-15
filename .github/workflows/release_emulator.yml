@@ -1,9 +1,11 @@
 name: Release emulator proof
 
-# The release (R8-minified) APK on a real emulator: install, cold launch,
-# onboarding, paywall once after it, a free story with audio, a locked paid
-# story, settings. Screenshots + logcat are the evidence. Manual only; this
-# never uploads to a store and never sends anything to Telegram.
+# The release (R8-minified) APK on a real emulator: launcher icon, install,
+# cold launch, onboarding, first paywall (regular only, Latin digits) ->
+# discount offer -> home, all five ad formats (Google test ads on the real
+# units), a free story with audio, a locked paid story, settings.
+# Screenshots + logcat are the evidence. Manual only; this never uploads to
+# a store and never sends anything to Telegram.
 on:
   workflow_dispatch:
 
@@ -30,9 +32,34 @@ jobs:
         env:
           ADMOB_APP_ID_ANDROID: ca-app-pub-1953373847953177~9249176651
         run: |
+          # PAYWALL_PREVIEW shows sample localised prices so the Latin-digit
+          # conversion is photographed with no Play account on the emulator.
+          # Store/Telegram builds never set it (guard test).
           flutter build apk --release --target-platform android-x64 \
-            --dart-define=RC_ANDROID_KEY="" --dart-define=RC_IOS_KEY=""
+            --dart-define=RC_ANDROID_KEY="" --dart-define=RC_IOS_KEY="" \
+            --dart-define=PAYWALL_PREVIEW=true
           ls -la build/app/outputs/flutter-apk/app-release.apk
+      - name: Icon inside the APK is the real launcher icon
+        run: |
+          apk=build/app/outputs/flutter-apk/app-release.apk
+          python3 - <<'PY'
+          import hashlib, sys, zipfile
+          apk = 'build/app/outputs/flutter-apk/app-release.apk'
+          repo = 'android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png'
+          with zipfile.ZipFile(apk) as z:
+              names = [n for n in z.namelist() if 'ic_launcher' in n]
+              print('icon entries in APK:', names)
+              if not names:
+                  sys.exit('no launcher icon inside the APK')
+              in_apk = [n for n in names if 'xxxhdpi' in n]
+              data = z.read(in_apk[0]) if in_apk else z.read(names[0])
+          repo_data = open(repo, 'rb').read()
+          print('apk icon sha256 ', hashlib.sha256(data).hexdigest())
+          print('repo icon sha256', hashlib.sha256(repo_data).hexdigest())
+          if in_apk and data != repo_data:
+              sys.exit('APK icon differs from the repo launcher icon')
+          print('icon in APK matches the repo launcher icon')
+          PY
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
