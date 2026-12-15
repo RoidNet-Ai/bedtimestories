@@ -59,7 +59,7 @@ def listings(suf, benefits=False):
     return out
 def inspect():
     r = s.get(B + '/subscriptions'); print('SUBS', r.status_code, r.text[:400] if not r.ok else '')
-    subs = {x['productId']: x for x in r.json().get('subscriptions', [])} if r.ok else {}
+    subs = {x['productId']: x for x in (r.json().get('subscriptions', []) if r.text else [])} if r.ok else {}
     for pid, x in sorted(subs.items()):
         print('SUB', pid, 'listings=', [(l.get('languageCode'), l.get('title')) for l in x.get('listings', [])])
         for bp in x.get('basePlans', []):
@@ -67,7 +67,7 @@ def inspect():
             print(' BASEPLAN', bp['basePlanId'], bp.get('state'), 'US=', us, 'regions=', len(bp.get('regionalConfigs', [])),
                   'otherUSD=', val((bp.get('otherRegionsConfig') or {}).get('usdPrice')))
     r = s.get(B + '/oneTimeProducts'); print('OTPS', r.status_code, r.text[:400] if not r.ok else '')
-    otps = {x['productId']: x for x in r.json().get('oneTimeProducts', [])} if r.ok else {}
+    otps = {x['productId']: x for x in (r.json().get('oneTimeProducts', []) if r.text else [])} if r.ok else {}
     for pid, x in sorted(otps.items()):
         print('OTP', pid, 'listings=', [(l.get('languageCode'), l.get('title')) for l in x.get('listings', [])])
         for po in x.get('purchaseOptions', []):
