@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
@@ -55,25 +57,33 @@ class AdsController extends Notifier<AdsState> {
     );
 
     final consent = ConsentInformation.instance;
+    final settled = Completer<void>();
     try {
-      await consent.requestConsentInfoUpdate(
+      consent.requestConsentInfoUpdate(
         ConsentRequestParameters(),
         () async {
           try {
             await ConsentForm.loadAndShowConsentFormIfRequired((_) async {});
           } catch (_) {
             // A form that cannot load is not a reason to block ads forever:
-            // canRequestAds below is the real gate.
+            // canRequestAds() below is the real gate.
           }
+          if (!settled.isCompleted) settled.complete();
         },
-        (_) async {},
+        (FormError _) {
+          if (!settled.isCompleted) settled.complete();
+        },
       );
     } catch (_) {
       state = const AdsState(status: AdsStatus.off, reason: 'consent-failed');
       return;
     }
+    await settled.future.timeout(
+      const Duration(seconds: 20),
+      onTimeout: () {},
+    );
 
-    if (!consent.canRequestAds) {
+    if (!await consent.canRequestAds()) {
       state = const AdsState(status: AdsStatus.off, reason: 'no-consent');
       return;
     }
