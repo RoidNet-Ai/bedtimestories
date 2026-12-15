@@ -53,15 +53,19 @@ jobs:
           badging = open('/tmp/badging.txt').read() if False else None
           import os
           badging = open(os.path.join(os.environ['RUNNER_TEMP'], 'badging.txt')).read()
-          m = re.search(r"icon='([^']+)'", badging)
-          if not m:
+          paths = re.findall(r"application-icon-\d+='([^']+)'", badging)
+          if not paths:
+              m = re.search(r"icon='([^']+)'", badging)
+              paths = [m.group(1)] if m else []
+          if not paths:
               sys.exit('aapt badging shows no application icon')
-          icon_path = m.group(1)
-          print('application icon in APK:', icon_path)
+          print('application icons in APK:', paths)
           with zipfile.ZipFile(apk) as z:
-              if icon_path not in z.namelist():
-                  sys.exit(f'icon {icon_path} missing from APK entries')
-              data = z.read(icon_path)
+              missing = [p for p in paths if p not in z.namelist()]
+              if missing:
+                  sys.exit(f'icons missing from APK entries: {missing}')
+              # Largest density wins for the dimension check.
+              data = max((z.read(p) for p in paths), key=len)
           print('icon bytes:', len(data), 'sha256:', hashlib.sha256(data).hexdigest())
           if data[:8] == b'\x89PNG\r\n\x1a\n':
               w, h = struct.unpack('>II', data[16:24])
