@@ -60,6 +60,9 @@ class BillingConfig {
     var id = identifier.split(':').first;
     const prefix = 'com.roidnet.bedtimestories.';
     if (id.startsWith(prefix)) id = id.substring(prefix.length);
+    // Play rejects the long yearly-discount subscription id as malformed,
+    // so Play carries pro_yrdisc while Apple carries pro_yearly_discount.
+    if (id == 'pro_yrdisc') return 'pro_yearly_discount';
     return id;
   }
 

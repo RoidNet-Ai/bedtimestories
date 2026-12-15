@@ -18,6 +18,9 @@ MODE=sys.argv[1] if len(sys.argv)>1 else "inspect"
 SUFFIXES=["pro_weekly","pro_monthly","pro_yearly","pro_yearly_discount","pro_lifetime","pro_lifetime_discount"]
 TYPES={s:("non_consumable" if "lifetime" in s else "subscription") for s in SUFFIXES}
 BASE_PLANS={"pro_weekly":"weekly","pro_monthly":"monthly","pro_yearly":"yearly","pro_yearly_discount":"yearly-discount"}
+# Play rejects the long yearly-discount subscription id; Play uses
+# pro_yrdisc, Apple pro_yearly_discount (billing.dart maps the alias).
+PLAY_SUFFIX={"pro_yearly_discount":"pro_yrdisc"}
 # Offering -> {suffix: package lookup}. Paywall merges current+welcome by
 # product kind, so package lookups only need to be stable and unique.
 OFFERINGS={"default":{"pro_weekly":"$rc_weekly","pro_monthly":"$rc_monthly","pro_yearly":"$rc_yearly","pro_lifetime":"$rc_lifetime"},
@@ -100,6 +103,7 @@ def write(label,method,path,body):
         print("  ERROR",json.dumps(data)[:600]); FAILURES.append(f"{label} {status}")
     return status,data
 def suffix_of(store_id):
+    if "pro_yrdisc" in store_id: return "pro_yearly_discount"
     for suf in SUFFIXES:
         if store_id==suf or store_id.endswith("."+suf) or store_id.startswith(suf+":") or ("."+suf+":") in store_id:
             return suf
@@ -137,7 +141,7 @@ def apply(apps,products,entitlements,offering_packages):
     # the exact one is created so purchases resolve.
     wanted={}
     for suf in SUFFIXES:
-        play_id=f"{PACKAGE}.{suf}" + (":"+BASE_PLANS[suf] if suf in BASE_PLANS else "")
+        play_id=f"{PACKAGE}.{PLAY_SUFFIX.get(suf,suf)}" + (":"+BASE_PLANS[suf] if suf in BASE_PLANS else "")
         for app,store_id in ((ios,f"{BUNDLE}.{suf}"),(play,play_id)):
             if not app: continue
             existing=next((p for p in products if p.get("app_id")==app["id"] and p.get("store_identifier")==store_id),None)
@@ -155,6 +159,19 @@ def apply(apps,products,entitlements,offering_packages):
         pro=data if status<300 else None
     if pro and wanted:
         write("attach products to entitlement pro","POST",f"/projects/{PROJECT}/entitlements/{pro['id']}/actions/attach_products",{"product_ids":sorted(set(wanted.values()))})
+    # Detach wrong-id near-miss products (e.g. the long Play yearly-discount
+    # id Play rejects) so only exact identifiers carry the entitlement.
+    wanted_ids=set(wanted.values())
+    wrong=[p for p in products if p["id"] not in wanted_ids and suffix_of(p.get("store_identifier",""))]
+    if pro and wrong:
+        print("WRONG_ID_PRODUCTS",[(p.get("store_identifier"),p["id"]) for p in wrong])
+        write("detach wrong-id from entitlement pro","POST",f"/projects/{PROJECT}/entitlements/{pro['id']}/actions/detach_products",{"product_ids":[p["id"] for p in wrong]})
+        for _off,_pkgs in offering_packages.values():
+            for _pkg in _pkgs:
+                _att=list_all(f"/projects/{PROJECT}/packages/{_pkg['id']}/products")
+                _hit=[x for x in _att if ((x.get("product") or {}).get("id") or x.get("product_id") or x.get("id")) in [p["id"] for p in wrong]]
+                if _hit:
+                    write(f"detach wrong-id from pkg {_pkg.get('lookup_key')}","POST",f"/projects/{PROJECT}/packages/{_pkg['id']}/actions/detach_products",{"product_ids":[(x.get("product") or {}).get("id") or x.get("product_id") or x.get("id") for x in _hit]})
     for off_lookup,pkg_map in OFFERINGS.items():
         entry=offering_packages.get(off_lookup)
         if not entry:
