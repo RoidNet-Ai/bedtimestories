@@ -1,0 +1,175 @@
+#!/usr/bin/env python3
+"""Inspect/create/reprice/activate Play products for bedtimestories.
+
+Six products, US base prices (decision 2026-12-15): weekly 2.99,
+monthly 4.99, yearly 19.99, yearly_discount 14.99, lifetime 34.99,
+lifetime_discount 24.99. Regional prices via pricing:convertRegionPrices.
+Modes: inspect|apply. Product APIs only; never submits for review or
+touches tracks/production.
+"""
+import sys
+from google.oauth2 import service_account
+from google.auth.transport.requests import AuthorizedSession
+pkg = sys.argv[1] if len(sys.argv) > 1 else 'com.roidnet.bedtimestories'
+mode = sys.argv[2] if len(sys.argv) > 2 else 'inspect'
+c = service_account.Credentials.from_service_account_file(
+    'play-sa.json', scopes=['https://www.googleapis.com/auth/androidpublisher'])
+s = AuthorizedSession(c)
+B = f'https://androidpublisher.googleapis.com/androidpublisher/v3/applications/{pkg}'
+TARGETS = {'pro_weekly': 2.99, 'pro_monthly': 4.99, 'pro_yearly': 19.99,
+           'pro_yearly_discount': 14.99, 'pro_lifetime': 34.99,
+           'pro_lifetime_discount': 24.99}
+PERIODS = {'pro_weekly': 'P1W', 'pro_monthly': 'P1M', 'pro_yearly': 'P1Y',
+           'pro_yearly_discount': 'P1Y'}
+BASE_PLANS = {'pro_weekly': 'weekly', 'pro_monthly': 'monthly',
+              'pro_yearly': 'yearly', 'pro_yearly_discount': 'yearly-discount'}
+# (en title, en desc, ar title, ar desc)
+TITLES = {
+ 'pro_weekly': ('Pro Weekly', 'Unlock all 70 stories for a week',
+                'Pro أسبوعي', 'افتح كل الحكايات السبعين لأسبوع'),
+ 'pro_monthly': ('Pro Monthly', 'Unlock all 70 stories for a month',
+                 'Pro شهري', 'افتح كل الحكايات السبعين لشهر'),
+ 'pro_yearly': ('Pro Yearly', 'Unlock all 70 stories for a year',
+                'Pro سنوي', 'افتح كل الحكايات السبعين لسنة'),
+ 'pro_yearly_discount': ('Pro Yearly Offer', 'Unlock all 70 stories for a year',
+                         'Pro سنوي بعرض', 'افتح كل الحكايات السبعين لسنة'),
+ 'pro_lifetime': ('Pro Lifetime', 'Unlock all 70 stories forever',
+                  'Pro مدى الحياة', 'افتح كل الحكايات السبعين للأبد'),
+ 'pro_lifetime_discount': ('Pro Lifetime Offer', 'Unlock all 70 stories forever',
+                           'Pro مدى الحياة بعرض', 'افتح كل الحكايات السبعين للأبد'),
+}
+def money(v, cur='USD'):
+    u = int(v); n = int(round((v - u) * 1e9))
+    q = {'currencyCode': cur, 'units': str(u)}
+    if n: q['nanos'] = n
+    return q
+def val(p): return int(p.get('units', '0')) + p.get('nanos', 0) / 1e9 if p else None
+def convert(usd):
+    r = s.post(B + '/pricing:convertRegionPrices', json={'price': money(usd)})
+    print('CONVERT', usd, r.status_code, r.text[:500] if not r.ok else '')
+    if not r.ok: return {}, None
+    d = r.json(); return d.get('convertedRegionPrices', {}), d.get('convertedOtherRegionsPrice', {})
+def listings(suf, benefits=False):
+    en_t, en_d, ar_t, ar_d = TITLES[suf]
+    out = [{'languageCode': 'en-US', 'title': en_t, 'description': en_d},
+           {'languageCode': 'ar', 'title': ar_t, 'description': ar_d}]
+    if benefits:
+        out[0]['benefits'] = ['Unlock all 70 stories and narration']
+        out[1]['benefits'] = ['افتح كل الحكايات السبعين والسرد']
+    return out
+def inspect():
+    r = s.get(B + '/subscriptions'); print('SUBS', r.status_code, r.text[:400] if not r.ok else '')
+    subs = {x['productId']: x for x in r.json().get('subscriptions', [])} if r.ok else {}
+    for pid, x in sorted(subs.items()):
+        print('SUB', pid, 'listings=', [(l.get('languageCode'), l.get('title')) for l in x.get('listings', [])])
+        for bp in x.get('basePlans', []):
+            us = [val(c2.get('price')) for c2 in bp.get('regionalConfigs', []) if c2['regionCode'] == 'US']
+            print(' BASEPLAN', bp['basePlanId'], bp.get('state'), 'US=', us, 'regions=', len(bp.get('regionalConfigs', [])),
+                  'otherUSD=', val((bp.get('otherRegionsConfig') or {}).get('usdPrice')))
+    r = s.get(B + '/oneTimeProducts'); print('OTPS', r.status_code, r.text[:400] if not r.ok else '')
+    otps = {x['productId']: x for x in r.json().get('oneTimeProducts', [])} if r.ok else {}
+    for pid, x in sorted(otps.items()):
+        print('OTP', pid, 'listings=', [(l.get('languageCode'), l.get('title')) for l in x.get('listings', [])])
+        for po in x.get('purchaseOptions', []):
+            us = [val(c2.get('price')) for c2 in po.get('regionalPricingAndAvailabilityConfigs', []) if c2['regionCode'] == 'US']
+            print(' PURCHASE_OPTION', po.get('purchaseOptionId'), po.get('state'), 'US=', us,
+                  'regions=', len(po.get('regionalPricingAndAvailabilityConfigs', [])),
+                  'newUSD=', val((po.get('newRegionsConfig') or {}).get('usdPrice')))
+    return subs, otps
+subs, otps = inspect()
+if mode != 'apply': sys.exit(0)
+ok = True
+for suf in ('pro_weekly', 'pro_monthly', 'pro_yearly', 'pro_yearly_discount'):
+    pid = f'{pkg}.{suf}'
+    conv, other = convert(TARGETS[suf])
+    regional = [{'regionCode': rc, 'newSubscriberAvailability': True,
+                 'price': (p.get('price') if isinstance(p, dict) and 'price' in p else p)}
+                for rc, p in conv.items()]
+    if not any(x['regionCode'] == 'US' for x in regional):
+        regional.append({'regionCode': 'US', 'newSubscriberAvailability': True, 'price': money(TARGETS[suf])})
+    other_cfg = {'usdPrice': (other or {}).get('usdPrice', money(TARGETS[suf])),
+                 'eurPrice': (other or {}).get('eurPrice', money(round(TARGETS[suf] * 0.92, 2), 'EUR')),
+                 'newSubscriberAvailability': True}
+    if pid in subs:
+        x = subs[pid]
+        us_now = None
+        for bp in x.get('basePlans', []):
+            for c2 in bp.get('regionalConfigs', []):
+                if c2['regionCode'] == 'US': us_now = val(c2.get('price'))
+        print(suf, 'exists US=', us_now, 'target=', TARGETS[suf])
+        if us_now is None or abs(us_now - TARGETS[suf]) > 0.005 or len(x.get('listings', [])) < 2:
+            for bp in x.get('basePlans', []):
+                bp['regionalConfigs'] = regional
+                bp['otherRegionsConfig'] = other_cfg
+                bp.pop('state', None)
+            x['listings'] = listings(suf, benefits=True)
+            rv = (x.get('regionsVersion') or {}).get('version', '2026/01')
+            r = s.patch(f'{B}/subscriptions/{pid}',
+                        params={'updateMask': 'basePlans,listings', 'regionsVersion.version': rv}, json=x)
+            print(' PATCH_SUB', pid, r.status_code, r.text[:800] if not r.ok else ''); ok = ok and r.ok
+        for bp in subs[pid].get('basePlans', []):
+            if bp.get('state') != 'ACTIVE':
+                r = s.post(f"{B}/subscriptions/{pid}/basePlans/{bp['basePlanId']}:activate", json={})
+                print(' ACTIVATE', bp['basePlanId'], r.status_code, r.text[:500]); ok = ok and r.ok
+        continue
+    body = {'productId': pid, 'listings': listings(suf, benefits=True),
+            'basePlans': [{'basePlanId': BASE_PLANS[suf],
+                           'autoRenewingBasePlanType': {'billingPeriodDuration': PERIODS[suf],
+                                                        'gracePeriodDuration': 'P3D',
+                                                        'resubscribeState': 'RESUBSCRIBE_STATE_ACTIVE'},
+                           'regionalConfigs': regional, 'otherRegionsConfig': other_cfg}]}
+    r = s.post(B + '/subscriptions', params={'productId': pid, 'regionsVersion.version': '2026/01'}, json=body)
+    print('CREATE_SUB', pid, r.status_code, r.text[:1000]); ok = ok and r.ok
+    if r.ok:
+        r = s.post(f"{B}/subscriptions/{pid}/basePlans/{BASE_PLANS[suf]}:activate", json={})
+        print(' ACTIVATE', BASE_PLANS[suf], r.status_code, r.text[:500]); ok = ok and r.ok
+for suf in ('pro_lifetime', 'pro_lifetime_discount'):
+    pid = f'{pkg}.{suf}'
+    conv, other = convert(TARGETS[suf])
+    regional = [{'regionCode': rc, 'price': (p.get('price') if isinstance(p, dict) and 'price' in p else p),
+                 'availability': 'AVAILABILITY_AVAILABLE'} for rc, p in conv.items()]
+    if not any(x['regionCode'] == 'US' for x in regional):
+        regional.append({'regionCode': 'US', 'price': money(TARGETS[suf]), 'availability': 'AVAILABILITY_AVAILABLE'})
+    new_cfg = {'usdPrice': (other or {}).get('usdPrice', money(TARGETS[suf])),
+               'eurPrice': (other or {}).get('eurPrice', money(round(TARGETS[suf] * 0.92, 2), 'EUR')),
+               'availability': 'AVAILABILITY_AVAILABLE'}
+    if pid in otps:
+        x = otps[pid]
+        us_now = None
+        for po in x.get('purchaseOptions', []):
+            for c2 in po.get('regionalPricingAndAvailabilityConfigs', []):
+                if c2['regionCode'] == 'US': us_now = val(c2.get('price'))
+        print(suf, 'exists US=', us_now, 'target=', TARGETS[suf])
+        if us_now is None or abs(us_now - TARGETS[suf]) > 0.005 or len(x.get('listings', [])) < 2:
+            for po in x.get('purchaseOptions', []):
+                po['regionalPricingAndAvailabilityConfigs'] = regional
+                po['newRegionsConfig'] = new_cfg
+                po.pop('state', None)
+            x['listings'] = listings(suf)
+            rv = (x.get('regionsVersion') or {}).get('version', '2026/01')
+            r = s.post(B + '/oneTimeProducts:batchUpdate', json={'requests': [{
+                'oneTimeProduct': x, 'updateMask': 'purchaseOptions,listings',
+                'regionsVersion': {'version': rv},
+                'latencyTolerance': 'PRODUCT_UPDATE_LATENCY_TOLERANCE_LATENCY_TOLERANT'}]})
+            print(' BATCHUPDATE_OTP', pid, r.status_code, r.text[:800] if not r.ok else ''); ok = ok and r.ok
+        for po in otps[pid].get('purchaseOptions', []):
+            if po.get('state') != 'ACTIVE':
+                r = s.post(f"{B}/oneTimeProducts/{pid}/purchaseOptions:batchUpdateStates",
+                           json={'requests': [{'activatePurchaseOptionRequest': {
+                               'packageName': pkg, 'productId': pid,
+                               'purchaseOptionId': po['purchaseOptionId']}}]})
+                print(' ACTIVATE_OTP', po['purchaseOptionId'], r.status_code, r.text[:800]); ok = ok and r.ok
+        continue
+    body = {'productId': pid, 'listings': listings(suf),
+            'purchaseOptions': [{'purchaseOptionId': 'buy', 'buyOption': {'legacyCompatible': True},
+                                 'regionalPricingAndAvailabilityConfigs': regional,
+                                 'newRegionsConfig': new_cfg}]}
+    r = s.post(B + '/oneTimeProducts', params={'productId': pid, 'regionsVersion.version': '2026/01'}, json=body)
+    print('CREATE_OTP', pid, r.status_code, r.text[:1000]); ok = ok and r.ok
+    if r.ok:
+        r = s.post(f"{B}/oneTimeProducts/{pid}/purchaseOptions:batchUpdateStates",
+                   json={'requests': [{'activatePurchaseOptionRequest': {
+                       'packageName': pkg, 'productId': pid, 'purchaseOptionId': 'buy'}}]})
+        print(' ACTIVATE_OTP buy', r.status_code, r.text[:800]); ok = ok and r.ok
+print('--- AFTER ---'); inspect()
+sys.exit(0 if ok else 1)
