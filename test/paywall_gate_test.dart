@@ -115,8 +115,12 @@ void main() {
   testWidgets('a locked story asks the adult question before the paywall',
       (t) async {
     await pumpShelf(t);
-    await t.scrollUntilVisible(find.byIcon(Icons.lock_outline).first, 300,
-        scrollable: find.byType(Scrollable).first);
+    for (var i = 0;
+        i < 12 && find.byIcon(Icons.lock_outline).evaluate().isEmpty;
+        i++) {
+      await t.drag(find.byType(Scrollable).first, const Offset(0, -300));
+      await t.pump(const Duration(milliseconds: 400));
+    }
     await t.pump(const Duration(milliseconds: 400));
     expect(find.byIcon(Icons.lock_outline), findsWidgets);
 
@@ -157,8 +161,12 @@ void main() {
       (t) async {
     final seen = <String>{};
     await pumpShelf(t);
-    await t.scrollUntilVisible(find.byIcon(Icons.lock_outline).first, 300,
-        scrollable: find.byType(Scrollable).first);
+    for (var i = 0;
+        i < 12 && find.byIcon(Icons.lock_outline).evaluate().isEmpty;
+        i++) {
+      await t.drag(find.byType(Scrollable).first, const Offset(0, -300));
+      await t.pump(const Duration(milliseconds: 400));
+    }
     await t.pump(const Duration(milliseconds: 400));
     await t.tap(find.byIcon(Icons.lock_outline).first);
     await t.pump(const Duration(milliseconds: 600));
@@ -185,8 +193,12 @@ void main() {
 
   testWidgets('cancelling the gate opens nothing', (t) async {
     await pumpShelf(t);
-    await t.scrollUntilVisible(find.byIcon(Icons.lock_outline).first, 300,
-        scrollable: find.byType(Scrollable).first);
+    for (var i = 0;
+        i < 12 && find.byIcon(Icons.lock_outline).evaluate().isEmpty;
+        i++) {
+      await t.drag(find.byType(Scrollable).first, const Offset(0, -300));
+      await t.pump(const Duration(milliseconds: 400));
+    }
     await t.pump(const Duration(milliseconds: 400));
     await t.tap(find.byIcon(Icons.lock_outline).first);
     await t.pump(const Duration(milliseconds: 600));

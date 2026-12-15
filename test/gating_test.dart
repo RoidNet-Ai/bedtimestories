@@ -97,8 +97,12 @@ void main() {
       'and the paywall sits behind the parental gate', (t) async {
     await pumpApp(t, pro: false);
     await openLibrary(t);
-    await t.scrollUntilVisible(find.byIcon(Icons.lock_outline).first, 300,
-        scrollable: find.byType(Scrollable).first);
+    for (var i = 0;
+        i < 12 && find.byIcon(Icons.lock_outline).evaluate().isEmpty;
+        i++) {
+      await t.drag(find.byType(Scrollable).first, const Offset(0, -300));
+      await t.pump(const Duration(milliseconds: 400));
+    }
     await t.pump(const Duration(milliseconds: 400));
     expect(find.byIcon(Icons.lock_outline), findsWidgets);
 
@@ -171,8 +175,12 @@ void main() {
     await t.pump(const Duration(seconds: 1));
     await t.pump(const Duration(seconds: 1));
     await openLibrary(t);
-    await t.scrollUntilVisible(find.byIcon(Icons.lock_outline).first, 300,
-        scrollable: find.byType(Scrollable).first);
+    for (var i = 0;
+        i < 12 && find.byIcon(Icons.lock_outline).evaluate().isEmpty;
+        i++) {
+      await t.drag(find.byType(Scrollable).first, const Offset(0, -300));
+      await t.pump(const Duration(milliseconds: 400));
+    }
     await t.pump(const Duration(milliseconds: 400));
     expect(find.byIcon(Icons.lock_outline), findsWidgets,
         reason: 'a missing RevenueCat key must never open the paid bank');
