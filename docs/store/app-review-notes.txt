@@ -1,35 +1,33 @@
-Bedtime Stories (com.roidnet.bedtimestories) — App Review notes
+Bedtime Stories (com.roidnet.bedtimestories) - App Review notes
 
-Purpose and audience: Arabic bedtime stories for a parent to read aloud to
-their child (ages 3-9), or to play as narration. The adult operates the app;
-the child listens. The app and all stories are in Arabic; the English listing
-exists so reviewers and parents know what they are installing.
+Purpose and audience: Arabic bedtime stories for parents and general
+audiences to read aloud to their child, or to play as narration. This is
+not a Kids Category app and is not directed at children; the adult
+operates the app. The app and all stories are in Arabic only.
 
 Access: no account, no login, no demo credentials. On first launch there is
-a short onboarding, a parent note, then the paywall once (close it with
-"ليس الآن" / Not now). 24 of the 70 stories are free with narration and open
-immediately. The other 46 show a lock; tapping one shows a locked screen,
-never the story text or audio.
+a short onboarding, then the paywall once (close it to continue free; the
+discount offer follows, close that to reach home). 24 of the 70 stories are
+free with narration and open immediately. The other 46 show a lock; tapping
+one shows a locked screen, never the story text or audio.
 
-Paid content: six products, one RevenueCat entitlement "pro" —
+Paid content: six products, one RevenueCat entitlement "pro" -
 com.roidnet.bedtimestories.pro_weekly, .pro_monthly, .pro_yearly,
 .pro_yearly_discount (subscriptions, auto-renewing), .pro_lifetime and
 .pro_lifetime_discount (one-time). Any of them unlocks all 70 stories, all
-narration, future stories, and removes ads. Prices are shown from the store
-on the paywall. Purchase and restore sit behind a parental gate (a
-multiplication question), as do all external links.
+narration, future stories, and removes all ads. Prices are shown from the
+store on the paywall.
 
-Ads: the only ad is an optional rewarded ad a parent may choose, behind the
-same parental gate, to unlock one locked story. There is no banner, no
-interstitial and no app-open ad; nothing is shown to the child and nothing
-appears during reading. Requests are child-directed, capped at content
-rating G, non-personalised, with UMP consent and under-age-of-consent
-tagging. No advertising identifier is collected and there is no ATT prompt.
+Ads: the free version contains Google AdMob ads in five formats - banner
+(above the bottom bar), interstitial at natural breaks, app-open on return
+from background, native ads in lists (labeled as ads), and an optional
+rewarded ad that unlocks one locked story. Pro removes all ads. UMP consent
+runs before ad requests; ATT is requested on iOS where applicable.
 
 External services: RevenueCat (purchases/entitlement), Google Mobile Ads
-(rewarded only, as above), and story narration files fetched once and cached
-for offline reading. No analytics, no account backend, no user-generated
-content, no chat, no location.
+(five formats, as above), and story narration files fetched once and cached
+for offline reading. No analytics of our own, no account backend, no
+user-generated content, no chat, no location.
 
 Regional differences: none. The same catalogue, free set and products are
 offered in every territory; prices are localised by the store.
