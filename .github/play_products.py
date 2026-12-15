@@ -23,6 +23,10 @@ PERIODS = {'pro_weekly': 'P1W', 'pro_monthly': 'P1M', 'pro_yearly': 'P1Y',
            'pro_yearly_discount': 'P1Y'}
 BASE_PLANS = {'pro_weekly': 'weekly', 'pro_monthly': 'monthly',
               'pro_yearly': 'yearly', 'pro_yearly_discount': 'yearly-discount'}
+# Play rejects the long yearly-discount subscription id as malformed
+# (45 chars); the fleet convention is pro_yrdisc on Play (Apple keeps
+# pro_yearly_discount; billing.dart kindOf maps the alias).
+PLAY_SUFFIX = {'pro_yearly_discount': 'pro_yrdisc'}
 # (en title, en desc, ar title, ar desc)
 TITLES = {
  'pro_weekly': ('Pro Weekly', 'Unlock all 70 stories for a week',
@@ -80,7 +84,7 @@ subs, otps = inspect()
 if mode != 'apply': sys.exit(0)
 ok = True
 for suf in ('pro_weekly', 'pro_monthly', 'pro_yearly', 'pro_yearly_discount'):
-    pid = f'{pkg}.{suf}'
+    pid = f"{pkg}.{PLAY_SUFFIX.get(suf, suf)}"
     conv, other = convert(TARGETS[suf])
     regional = [{'regionCode': rc, 'newSubscriberAvailability': True,
                  'price': (p.get('price') if isinstance(p, dict) and 'price' in p else p)}
@@ -123,28 +127,45 @@ for suf in ('pro_weekly', 'pro_monthly', 'pro_yearly', 'pro_yearly_discount'):
     if r.ok:
         r = s.post(f"{B}/subscriptions/{pid}/basePlans/{BASE_PLANS[suf]}:activate", json={})
         print(' ACTIVATE', BASE_PLANS[suf], r.status_code, r.text[:500]); ok = ok and r.ok
+ZERO_DECIMAL = ('JPY', 'KRW', 'VND', 'IDR', 'CLP', 'COP', 'HUF', 'TWD',
+                'XOF', 'XAF', 'ISK', 'UGX', 'PYG', 'KHR', 'LAK', 'MMK')
+def snap(p, f):
+    if f == 1.0: return p
+    cur = p['currencyCode']; v = val(p) * f
+    if cur in ZERO_DECIMAL:
+        v = round(v / 100) * 100 if v >= 10000 else round(v / 10) * 10 if v >= 1000 else round(v)
+    elif v >= 10: v = round(v) - 0.01
+    else: v = round(v, 2)
+    return money(max(v, 0.01), cur)
+def scale_otp(x, target):
+    """Reprice in place: US exact, other regions scaled+snap, availability
+    values preserved verbatim from the live product (the enum Play returns
+    is not the one its create docs suggest)."""
+    for po in x.get('purchaseOptions', []):
+        rc = {c2['regionCode']: c2 for c2 in po.get('regionalPricingAndAvailabilityConfigs', [])}
+        old_us = val(rc['US']['price']) if 'US' in rc else None
+        f = target / old_us if old_us else 1.0
+        for code, cfg in rc.items():
+            cfg['price'] = money(target) if code == 'US' else snap(cfg['price'], f)
+        n = po.get('newRegionsConfig') or {}
+        if n.get('usdPrice'): n['usdPrice'] = money(target)
+        if n.get('eurPrice'): n['eurPrice'] = snap(n['eurPrice'], f)
+        po.pop('state', None)
+    return x
+import copy
 for suf in ('pro_lifetime', 'pro_lifetime_discount'):
     pid = f'{pkg}.{suf}'
-    conv, other = convert(TARGETS[suf])
-    regional = [{'regionCode': rc, 'price': (p.get('price') if isinstance(p, dict) and 'price' in p else p),
-                 'availability': 'AVAILABILITY_AVAILABLE'} for rc, p in conv.items()]
-    if not any(x['regionCode'] == 'US' for x in regional):
-        regional.append({'regionCode': 'US', 'price': money(TARGETS[suf]), 'availability': 'AVAILABILITY_AVAILABLE'})
-    new_cfg = {'usdPrice': (other or {}).get('usdPrice', money(TARGETS[suf])),
-               'eurPrice': (other or {}).get('eurPrice', money(round(TARGETS[suf] * 0.92, 2), 'EUR')),
-               'availability': 'AVAILABILITY_AVAILABLE'}
     if pid in otps:
         x = otps[pid]
         us_now = None
         for po in x.get('purchaseOptions', []):
             for c2 in po.get('regionalPricingAndAvailabilityConfigs', []):
                 if c2['regionCode'] == 'US': us_now = val(c2.get('price'))
+            print(suf, 'availability sample=', [c2.get('availability') for c2 in po.get('regionalPricingAndAvailabilityConfigs', [])[:2]],
+                  'newRegions availability=', (po.get('newRegionsConfig') or {}).get('availability'))
         print(suf, 'exists US=', us_now, 'target=', TARGETS[suf])
         if us_now is None or abs(us_now - TARGETS[suf]) > 0.005 or len(x.get('listings', [])) < 2:
-            for po in x.get('purchaseOptions', []):
-                po['regionalPricingAndAvailabilityConfigs'] = regional
-                po['newRegionsConfig'] = new_cfg
-                po.pop('state', None)
+            scale_otp(x, TARGETS[suf])
             x['listings'] = listings(suf)
             rv = (x.get('regionsVersion') or {}).get('version', '2026/01')
             r = s.post(B + '/oneTimeProducts:batchUpdate', json={'requests': [{
@@ -160,16 +181,26 @@ for suf in ('pro_lifetime', 'pro_lifetime_discount'):
                                'purchaseOptionId': po['purchaseOptionId']}}]})
                 print(' ACTIVATE_OTP', po['purchaseOptionId'], r.status_code, r.text[:800]); ok = ok and r.ok
         continue
-    body = {'productId': pid, 'listings': listings(suf),
-            'purchaseOptions': [{'purchaseOptionId': 'buy', 'buyOption': {'legacyCompatible': True},
-                                 'regionalPricingAndAvailabilityConfigs': regional,
-                                 'newRegionsConfig': new_cfg}]}
-    r = s.post(B + '/oneTimeProducts', params={'productId': pid, 'regionsVersion.version': '2026/01'}, json=body)
-    print('CREATE_OTP', pid, r.status_code, r.text[:1000]); ok = ok and r.ok
+    # Create via batchUpdate allowMissing, cloned from the live lifetime
+    # product so regional availability values are exactly Play's own.
+    template = otps.get(f'{pkg}.pro_lifetime')
+    if not template:
+        print('CREATE_OTP', pid, 'no lifetime template to clone'); ok = False; continue
+    x = copy.deepcopy(template)
+    x['productId'] = pid
+    x['listings'] = listings(suf)
+    scale_otp(x, TARGETS[suf])
+    rv = (x.get('regionsVersion') or {}).get('version', '2026/01')
+    r = s.post(B + '/oneTimeProducts:batchUpdate', json={'requests': [{
+        'oneTimeProduct': x, 'updateMask': 'listings,purchaseOptions',
+        'regionsVersion': {'version': rv}, 'allowMissing': True,
+        'latencyTolerance': 'PRODUCT_UPDATE_LATENCY_TOLERANCE_LATENCY_TOLERANT'}]})
+    print('CREATE_OTP batchUpdate allowMissing', pid, r.status_code, r.text[:800] if not r.ok else ''); ok = ok and r.ok
     if r.ok:
+        po_id = x['purchaseOptions'][0]['purchaseOptionId']
         r = s.post(f"{B}/oneTimeProducts/{pid}/purchaseOptions:batchUpdateStates",
                    json={'requests': [{'activatePurchaseOptionRequest': {
-                       'packageName': pkg, 'productId': pid, 'purchaseOptionId': 'buy'}}]})
-        print(' ACTIVATE_OTP buy', r.status_code, r.text[:800]); ok = ok and r.ok
+                       'packageName': pkg, 'productId': pid, 'purchaseOptionId': po_id}}]})
+        print(' ACTIVATE_OTP', po_id, r.status_code, r.text[:800]); ok = ok and r.ok
 print('--- AFTER ---'); inspect()
 sys.exit(0 if ok else 1)
