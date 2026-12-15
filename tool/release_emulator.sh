@@ -227,15 +227,11 @@ else
 fi
 wait_node 'كم دقيقة|دقائق' 60 || fail=1
 
-# A locked paid story (s09) shows the locked screen, never its pages.
-tap_text '^الحكايات$' 540 2300 5
-locked_found=""
-for i in $(seq 1 16); do
-  if [ -n "$(find_node 'رحلة إلى جزيرة الغيوم')" ]; then locked_found=1; break; fi
-  adb shell input swipe 540 1750 540 950 400 || true; sleep 2
-done
-if [ -z "$locked_found" ]; then echo "::error::locked story title not found in library"; fail=1; fi
-tap_text 'رحلة إلى جزيرة الغيوم' 540 1200 6
+# A locked paid story on the home shelf (s44) shows the locked screen,
+# never its pages.
+tap_text '^الليلة$' 900 2300 5
+wait_node 'النبتة التي انتظرت' 60 || fail=1
+tap_text 'النبتة التي انتظرت' 540 1200 6
 if wait_node 'في النسخة الكاملة' 60; then
   shot 14-locked-story
 else
