@@ -148,8 +148,10 @@ def scale_otp(x, target):
         for code, cfg in rc.items():
             cfg['price'] = money(target) if code == 'US' else snap(cfg['price'], f)
         n = po.get('newRegionsConfig') or {}
-        if n.get('usdPrice'): n['usdPrice'] = money(target)
-        if n.get('eurPrice'): n['eurPrice'] = snap(n['eurPrice'], f)
+        n['usdPrice'] = money(target)
+        n['eurPrice'] = snap(n['eurPrice'], f) if n.get('eurPrice') else money(round(target * 0.92, 2), 'EUR')
+        n.setdefault('availability', 'AVAILABLE')
+        po['newRegionsConfig'] = n
         po.pop('state', None)
     return x
 import copy
@@ -164,7 +166,7 @@ for suf in ('pro_lifetime', 'pro_lifetime_discount'):
             print(suf, 'availability sample=', [c2.get('availability') for c2 in po.get('regionalPricingAndAvailabilityConfigs', [])[:2]],
                   'newRegions availability=', (po.get('newRegionsConfig') or {}).get('availability'))
         print(suf, 'exists US=', us_now, 'target=', TARGETS[suf])
-        if us_now is None or abs(us_now - TARGETS[suf]) > 0.005 or len(x.get('listings', [])) < 2:
+        if us_now is None or abs(us_now - TARGETS[suf]) > 0.005 or len(x.get('listings', [])) < 2 or not (x['purchaseOptions'][0].get('newRegionsConfig') or {}).get('usdPrice'):
             scale_otp(x, TARGETS[suf])
             x['listings'] = listings(suf)
             rv = (x.get('regionsVersion') or {}).get('version', '2026/01')
