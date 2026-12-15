@@ -250,10 +250,11 @@ print(int(m.group(1)) * int(m.group(2)) if m else '')
 PY
 )
 echo "gate answer computed: ${answer:+yes}"
-tap_text 'الجواب' 540 1300 2
+adb shell input tap 540 1220 || true; sleep 2
 adb shell input text "$answer" || true; sleep 2
-tap_text 'متابعة' 300 1600 6
-if wait_node 'ليس الآن' 60; then
+shot 14b-parental-gate
+tap_text '^متابعة$' 540 1580 6
+if wait_node 'افتح كل الحكايات' 60; then
   shot 15-paywall-from-locked
   tap_text 'إغلاق' 100 130 5
 else
