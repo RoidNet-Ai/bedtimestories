@@ -10,8 +10,11 @@ class AppConfig {
   static const String appNameAr = 'حكايات قبل النوم';
   static const String developerName = 'RoidNet';
 
-  /// Child-directed: no ads of any kind, no third-party analytics, and every
-  /// external link sits behind the parental gate.
+  /// Child-directed: ads are child-directed only (one anchored adaptive banner
+  /// on the story list and the library, tagged for child-directed treatment and
+  /// under-age-of-consent, capped at G, non-personalised, no advertising id),
+  /// there is no third-party analytics, and every external link sits behind the
+  /// parental gate. The owner's decision on 2026-12-15: this app carries ads.
   static const bool isChildDirected = true;
   static const bool isReligiousApp = false;
   static const bool isHealthApp = false;

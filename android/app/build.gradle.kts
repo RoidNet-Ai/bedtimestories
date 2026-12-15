@@ -12,6 +12,21 @@ if (keystorePropertiesFile.exists()) {
     keystorePropertiesFile.inputStream().use { keystoreProperties.load(it) }
 }
 
+
+// The AdMob application id, injected into the manifest through the same
+// placeholder mechanism the unit ids use. It is committed in
+// android/gradle.properties. A build whose id is missing or is Google's test
+// publisher fails here, because the alternative is an SDK that refuses to
+// initialise at runtime and an app that silently earns nothing.
+val admobAppId: String =
+    (project.findProperty("ADMOB_APP_ID_ANDROID") as String?)
+        ?.trim()
+        ?.takeIf { it.startsWith("ca-app-pub-") && !it.startsWith("ca-app-pub-3940256099942544") }
+        ?: throw GradleException(
+            "ADMOB_APP_ID_ANDROID is missing or points at Google's test publisher. " +
+                "Set the app's real AdMob application id in android/gradle.properties."
+        )
+
 android {
     namespace = "com.roidnet.bedtimestories"
     compileSdk = 37
@@ -39,6 +54,7 @@ android {
         // flag during build.
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+        manifestPlaceholders["admobAppId"] = admobAppId
     }
 
     signingConfigs {
@@ -72,6 +88,24 @@ android {
         }
     }
 }
+
+
+// A release bundle must carry the real AdMob app id. Google's test publisher
+// serves test ads and reports no revenue, so a build that would ship it fails
+// here instead of shipping quietly.
+val requireAdmobAppIdForRelease by tasks.registering {
+    doLast {
+        val id = System.getenv("ADMOB_APP_ID_ANDROID")?.trim().orEmpty()
+        if (id.isEmpty() || id.contains("3940256099942544") || !id.startsWith("ca-app-pub-")) {
+            throw GradleException(
+                "ADMOB_APP_ID_ANDROID is missing or is Google's test publisher ID. " +
+                    "A release build needs the real AdMob app ID from the AdMob console.")
+        }
+    }
+}
+
+tasks.matching { it.name == "assembleRelease" || it.name == "bundleRelease" }
+    .configureEach { dependsOn(requireAdmobAppIdForRelease) }
 
 kotlin {
     compilerOptions {

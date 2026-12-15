@@ -35,12 +35,16 @@ jobs:
       - run: flutter analyze
       - run: flutter test
       - name: flutter build apk --debug
+        env:
+          ADMOB_BANNER_HOME: ${{ secrets.ADMOB_BANNER_HOME_ANDROID }}
+          ADMOB_BANNER_LIBRARY: ${{ secrets.ADMOB_BANNER_LIBRARY_ANDROID }}
         run: |
-          if ! flutter build apk --debug; then
+          DEFINES="--dart-define=ADMOB_BANNER_HOME_ANDROID=$ADMOB_BANNER_HOME --dart-define=ADMOB_BANNER_LIBRARY_ANDROID=$ADMOB_BANNER_LIBRARY"
+          if ! flutter build apk --debug $DEFINES; then
             echo "first attempt failed, waiting 30s, then running it once more"
             sleep 30
             echo "attempt 2 of 2, retry after a failed first attempt, not a clean build"
-            flutter build apk --debug
+            flutter build apk --debug $DEFINES
           fi
 
   # The real app on a real Android, with screenshots as the evidence.
@@ -59,12 +63,16 @@ jobs:
           cache: true
       - run: flutter pub get
       - name: flutter build apk --debug
+        env:
+          ADMOB_BANNER_HOME: ${{ secrets.ADMOB_BANNER_HOME_ANDROID }}
+          ADMOB_BANNER_LIBRARY: ${{ secrets.ADMOB_BANNER_LIBRARY_ANDROID }}
         run: |
-          if ! flutter build apk --debug; then
+          DEFINES="--dart-define=ADMOB_BANNER_HOME_ANDROID=$ADMOB_BANNER_HOME --dart-define=ADMOB_BANNER_LIBRARY_ANDROID=$ADMOB_BANNER_LIBRARY"
+          if ! flutter build apk --debug $DEFINES; then
             echo "first attempt failed, waiting 30s, then running it once more"
             sleep 30
             echo "attempt 2 of 2, retry after a failed first attempt, not a clean build"
-            flutter build apk --debug
+            flutter build apk --debug $DEFINES
           fi
       - name: Enable KVM
         run: |
