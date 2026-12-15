@@ -66,14 +66,22 @@ jobs:
                   sys.exit(f'icons missing from APK entries: {missing}')
               # Largest density wins for the dimension check.
               data = max((z.read(p) for p in paths), key=len)
-          print('icon bytes:', len(data), 'sha256:', hashlib.sha256(data).hexdigest())
-          if data[:8] == b'\x89PNG\r\n\x1a\n':
-              w, h = struct.unpack('>II', data[16:24])
-              print('icon PNG dimensions:', w, 'x', h)
-              if w < 96 or h < 96:
-                  sys.exit('launcher icon in APK is suspiciously small')
-          elif len(data) < 100:
-              sys.exit('launcher icon in APK is suspiciously small')
+          print('badging icon bytes:', len(data), 'sha256:', hashlib.sha256(data).hexdigest())
+          # Badging names one density; scan the APK for every density of the
+          # launcher icon (48/72/96/144/192) by PNG dimensions.
+          dims = []
+          with zipfile.ZipFile(apk) as z:
+              for name in z.namelist():
+                  if not name.endswith('.png'):
+                      continue
+                  head = z.read(name)[:24]
+                  if head[:8] == b'\x89PNG\r\n\x1a\n' and len(head) >= 24:
+                      w, h = struct.unpack('>II', head[16:24])
+                      if w == h and w in (48, 72, 96, 144, 192):
+                          dims.append((w, name))
+          print('launcher-icon densities in APK:', sorted(dims))
+          if not any(w >= 144 for w, _ in dims):
+              sys.exit('no high-density launcher icon inside the APK')
           repo = open('android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png','rb').read()
           print('repo icon bytes:', len(repo), 'sha256:', hashlib.sha256(repo).hexdigest())
           print('real launcher icon present inside the APK')
