@@ -27,7 +27,7 @@ Default language on both stores: English (United States). Arabic is an additiona
 | --- | --- | --- |
 | Name | `Bedtime Stories in Arabic` (25 / 30) | `حكايات قبل النوم` (16 / 30) |
 | Subtitle | `70 Arabic stories, read aloud` (29 / 30) | `حكايات عربية للقراءة بصوت عالٍ` (30 / 30) |
-| Keywords | `bedtime stories,arabic,stories,kids,read aloud,narration,children` (65 / 100) | `حكايات,قصص أطفال,قبل النوم,عربية,قراءة` (38 / 100) |
+| Keywords | `kids,narration,children,audio,toddler,story time,picture book,offline,family,illustrated` (88 / 100 bytes) | `قصص,أطفال,استماع,حكاية,سرد,تسجيل,رسوم,قارئ,عائلة,فصحى` (97 / 100 bytes) |
 | Description | `description.txt` (1649 / 4,000) | `description.txt` (1381 / 4,000) |
 
 | App Store record | Value |
