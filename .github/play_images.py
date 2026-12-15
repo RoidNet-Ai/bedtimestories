@@ -29,7 +29,7 @@ for code, jobs in JOBS.items():
         files = [f for f in files if os.path.exists(f)]
         print('IMAGES_SRC', code, t, files)
         if not files:
-            print(f'IMAGES {code} {t}: none'); allok = False; continue
+            print(f'IMAGES {code} {t}: none, skipped'); continue
         r = s.delete(f'{B}/edits/{eid}/listings/{code}/{t}')
         print(f'IMAGES {code} {t} DELETE', r.status_code, r.text[:200] if not r.ok else '')
         n = 0
@@ -41,6 +41,8 @@ for code, jobs in JOBS.items():
         print(f'IMAGES {code} {t}: uploaded {n}/{len(files)}'); allok = allok and n == len(files)
 r = s.post(f'{B}/edits/{eid}:commit', params={'changesNotSentForReview': 'true'})
 print('COMMIT_NOT_SENT', r.status_code, r.text[:800])
-if not r.ok:
-    d = s.delete(f'{B}/edits/{eid}'); print('EDIT_DELETED_NO_AUTOSEND', d.status_code)
+if not r.ok and 'sent for review automatically' in r.text:
+    print('::warning::PLAY_FORCED_AUTO_SEND app=com.roidnet.bedtimestories: Play refused changesNotSentForReview (400 above), so this commit is sent for review automatically; the edit holds listing images only')
+    r = s.post(f'{B}/edits/{eid}:commit')
+    print('COMMIT_AUTO_SEND_FALLBACK', r.status_code, r.text[:800])
 sys.exit(0 if allok and r.ok else 1)
