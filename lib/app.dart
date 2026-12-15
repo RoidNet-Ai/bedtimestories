@@ -139,7 +139,7 @@ class _Shell extends ConsumerStatefulWidget {
   final StatefulNavigationShell shell;
 
   @override
-  State<_Shell> createState() => _ShellState();
+  ConsumerState<_Shell> createState() => _ShellState();
 }
 
 class _ShellState extends ConsumerState<_Shell>
