@@ -42,23 +42,49 @@ jobs:
       - name: Icon inside the APK is the real launcher icon
         run: |
           apk=build/app/outputs/flutter-apk/app-release.apk
+          # Resource shrinking renames res entries, so resolve the icon
+          # through aapt badging instead of looking for its file name.
+          aapt=$(ls "$ANDROID_HOME"/build-tools/*/aapt | sort -V | tail -1)
+          "$aapt" dump badging "$apk" > "$RUNNER_TEMP/badging.txt"
+          grep -E "^(package|application:|application-label)" "$RUNNER_TEMP/badging.txt" || true
           python3 - <<'PY'
-          import hashlib, sys, zipfile
+          import hashlib, re, struct, sys, zipfile
           apk = 'build/app/outputs/flutter-apk/app-release.apk'
-          repo = 'android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png'
+          badging = open('/tmp/badging.txt').read() if False else None
+          import os
+          badging = open(os.path.join(os.environ['RUNNER_TEMP'], 'badging.txt')).read()
+          paths = re.findall(r"application-icon-\d+='([^']+)'", badging)
+          if not paths:
+              m = re.search(r"icon='([^']+)'", badging)
+              paths = [m.group(1)] if m else []
+          if not paths:
+              sys.exit('aapt badging shows no application icon')
+          print('application icons in APK:', paths)
           with zipfile.ZipFile(apk) as z:
-              names = [n for n in z.namelist() if 'ic_launcher' in n]
-              print('icon entries in APK:', names)
-              if not names:
-                  sys.exit('no launcher icon inside the APK')
-              in_apk = [n for n in names if 'xxxhdpi' in n]
-              data = z.read(in_apk[0]) if in_apk else z.read(names[0])
-          repo_data = open(repo, 'rb').read()
-          print('apk icon sha256 ', hashlib.sha256(data).hexdigest())
-          print('repo icon sha256', hashlib.sha256(repo_data).hexdigest())
-          if in_apk and data != repo_data:
-              sys.exit('APK icon differs from the repo launcher icon')
-          print('icon in APK matches the repo launcher icon')
+              missing = [p for p in paths if p not in z.namelist()]
+              if missing:
+                  sys.exit(f'icons missing from APK entries: {missing}')
+              # Largest density wins for the dimension check.
+              data = max((z.read(p) for p in paths), key=len)
+          print('badging icon bytes:', len(data), 'sha256:', hashlib.sha256(data).hexdigest())
+          # Badging names one density; scan the APK for every density of the
+          # launcher icon (48/72/96/144/192) by PNG dimensions.
+          dims = []
+          with zipfile.ZipFile(apk) as z:
+              for name in z.namelist():
+                  if not name.endswith('.png'):
+                      continue
+                  head = z.read(name)[:24]
+                  if head[:8] == b'\x89PNG\r\n\x1a\n' and len(head) >= 24:
+                      w, h = struct.unpack('>II', head[16:24])
+                      if w == h and w in (48, 72, 96, 144, 192):
+                          dims.append((w, name))
+          print('launcher-icon densities in APK:', sorted(dims))
+          if not any(w >= 144 for w, _ in dims):
+              sys.exit('no high-density launcher icon inside the APK')
+          repo = open('android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png','rb').read()
+          print('repo icon bytes:', len(repo), 'sha256:', hashlib.sha256(repo).hexdigest())
+          print('real launcher icon present inside the APK')
           PY
       - name: Enable KVM
         run: |

@@ -79,15 +79,31 @@ if bad:
 print('no Arabic-Indic digits on screen')
 PY
 }
-# Close a full-screen test ad: its close button sits in a top corner.
+# Close a full-screen test ad: X sits top-right (rewarded/interstitial) or
+# 'Continue to app' top-right (app-open). Never tap the ad body/CTA.
 close_fullscreen_ad() {
   local label="$1"
   sleep 6
   shot "$label"
-  tap_text 'Close|إغلاق' 100 130 4
+  tap_text 'Continue to app' 900 180 3
   if [ -n "$(find_node 'Test Ad|إعلان تجريبي')" ]; then
-    adb shell input tap 980 130 || true; sleep 4
+    adb shell input tap 1040 200 || true; sleep 4
   fi
+  if [ -n "$(find_node 'Test Ad|إعلان تجريبي')" ]; then
+    adb shell input tap 60 200 || true; sleep 4
+  fi
+  ensure_app_foreground
+}
+# If an ad tap ever opened Chrome, come straight back to the app.
+ensure_app_foreground() {
+  local resumed
+  resumed=$(adb shell dumpsys activity activities 2>/dev/null | grep -m1 -E 'ResumedActivity|mResumedActivity' || true)
+  echo "resumed: $resumed"
+  case "$resumed" in
+    *"$pkg"*) ;;
+    *) adb shell input keyevent 4 || true; sleep 2
+       adb shell am start -W -n "$pkg/.MainActivity" || true; sleep 4 ;;
+  esac
 }
 fail=0
 adb wait-for-device
@@ -104,7 +120,7 @@ adb shell input keyevent 3 || true; sleep 3
 adb shell input swipe 540 1900 540 700 400 || true; sleep 3
 icon_found=""
 for i in 1 2 3 4 5 6 7 8; do
-  if [ -n "$(find_node 'حكايات قبل النوم')" ]; then icon_found=1; break; fi
+  if [ -n "$(find_node 'Bedtime Sto|حكايات قبل النوم')" ]; then icon_found=1; break; fi
   adb shell input swipe 540 1900 540 800 400 || true; sleep 2
 done
 shot 00-launcher-icon
@@ -166,7 +182,7 @@ wait_node 'شاهد إعلانًا وافتح حكاية مقفلة' 30 || fail=
 assert_no_arabic_indic
 for i in 1 2 3 4; do
   [ -n "$(find_node '^إعلان$')" ] && break
-  adb shell input swipe 540 1800 540 900 400 || true; sleep 4
+  adb shell input swipe 540 1700 540 1050 400 || true; sleep 4
 done
 shot 08-library-native
 if [ -z "$(find_node '^إعلان$')" ]; then
@@ -211,14 +227,12 @@ else
 fi
 wait_node 'كم دقيقة|دقائق' 60 || fail=1
 
-# A locked paid story (s09) shows the locked screen, never its pages.
-tap_text '^الحكايات$' 540 2300 5
-for i in 1 2 3 4 5 6 7 8; do
-  [ -n "$(find_node 'رحلة إلى جزيرة الغيوم')" ] && break
-  adb shell input swipe 540 1900 540 700 400 || true; sleep 2
-done
-tap_text 'رحلة إلى جزيرة الغيوم' 540 1200 6
-if wait_node 'مقفلة|في النسخة الكاملة' 60; then
+# A locked paid story on the home shelf (s44) shows the locked screen,
+# never its pages.
+tap_text '^الليلة$' 900 2300 5
+wait_node 'النبتة التي انتظرت' 60 || fail=1
+tap_text 'النبتة التي انتظرت' 540 1200 6
+if wait_node 'في النسخة الكاملة' 60; then
   shot 14-locked-story
 else
   echo "::error::locked story did not show the locked screen"; fail=1; shot 14-locked-story
@@ -236,10 +250,11 @@ print(int(m.group(1)) * int(m.group(2)) if m else '')
 PY
 )
 echo "gate answer computed: ${answer:+yes}"
-tap_text 'الجواب' 540 1300 2
+adb shell input tap 540 1220 || true; sleep 2
 adb shell input text "$answer" || true; sleep 2
-tap_text 'متابعة' 300 1600 6
-if wait_node 'ليس الآن' 60; then
+shot 14b-parental-gate
+tap_text 'متابعة' 540 1200 6
+if wait_node 'افتح كل الحكايات' 60; then
   shot 15-paywall-from-locked
   tap_text 'إغلاق' 100 130 5
 else
