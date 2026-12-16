@@ -1,1 +1,1 @@
-arabic,parents,family,narration,audio,story time,picture book,offline,illustrated,read aloud,sleep
+parents,family,narration,audio,story time,picture book,offline,illustrated,sleep,kids,children,calm

@@ -14,6 +14,5 @@ ADS
 The free version contains ads: banner, interstitial, app-open and native ads, plus an optional rewarded ad that unlocks one locked story. Pro removes all ads.
 
 Support: info@roidnet.com
-Phone: +905510185488
 Privacy Policy: https://roidnet.com/links/app-privacy.html
 Terms of Use (EULA): https://roidnet.com/links/app-terms.html
