@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Apply store texts from fastlane metadata to Play and/or Apple, then
 read back independently. Usage: store_text_fix.py play|apple|both
-Play: details contact fields + en-US/ar listings, commit sent for review.
+Play: details contact fields + en-US/ar listings + production release
+notes from changelogs, commit sent for review.
 Apple: version localization description/keywords/promo/support/marketing
 (+ copyright when COPYRIGHT env set). Secrets from CI env, never printed."""
 import json, os, sys, time
@@ -43,6 +44,26 @@ def play():
         print("PLAY listing put", code, r.status_code, r.text[:300] if not r.ok else "")
         if not r.ok:
             s.delete(f"{base}/edits/{eid}"); raise SystemExit("listing put failed")
+    # Production release notes from changelogs (preserve status/codes/name).
+    notes = []
+    for code, folder in (("en-US", "en-US"), ("ar", "ar")):
+        note = rd(f"fastlane/metadata/android/{folder}/changelogs/default.txt")
+        assert note and 0 < len(note) <= 500, f"notes {code} len {len(note or '')}"
+        notes.append({"language": code, "text": note})
+        print("PLAY notes", code, len(note), "chars")
+    tr = s.get(f"{base}/edits/{eid}/tracks/production")
+    print("PLAY production get", tr.status_code)
+    track = tr.json() if tr.ok else {}
+    releases = track.get("releases") or []
+    if not releases:
+        s.delete(f"{base}/edits/{eid}"); raise SystemExit("no production release for notes")
+    for rel in releases:
+        rel["releaseNotes"] = notes
+        print("PLAY notes release", rel.get("status"), rel.get("versionCodes"), repr(rel.get("name")))
+    r = s.put(f"{base}/edits/{eid}/tracks/production", json=track)
+    print("PLAY production notes put", r.status_code, r.text[:500] if not r.ok else "")
+    if not r.ok:
+        s.delete(f"{base}/edits/{eid}"); raise SystemExit("production notes put failed")
     r = s.post(f"{base}/edits/{eid}:commit",
                params={"changesNotSentForReview": "false"})
     print("PLAY commit sent-for-review", r.status_code, r.text[:500])
