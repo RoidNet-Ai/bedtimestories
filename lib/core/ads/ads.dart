@@ -112,7 +112,7 @@ class AdsController extends Notifier<AdsState> {
     if (!state.ready || _interstitial != null) return;
     InterstitialAd.load(
       adUnitId: AdsIds.interstitial,
-      request: const AdRequest(),
+      request: AdsIds.request,
       adLoadCallback: InterstitialAdLoadCallback(
         onAdLoaded: (ad) => _interstitial = ad,
         onAdFailedToLoad: (_) => _interstitial = null,
@@ -124,7 +124,7 @@ class AdsController extends Notifier<AdsState> {
     if (!state.ready || _appOpen != null) return;
     AppOpenAd.load(
       adUnitId: AdsIds.appOpen,
-      request: const AdRequest(),
+      request: AdsIds.request,
       adLoadCallback: AppOpenAdLoadCallback(
         onAdLoaded: (ad) => _appOpen = ad,
         onAdFailedToLoad: (_) => _appOpen = null,
