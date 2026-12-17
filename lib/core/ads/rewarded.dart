@@ -30,7 +30,7 @@ Future<bool> showRewardedUnlock(
   var earned = false;
   await RewardedAd.load(
     adUnitId: AdsIds.rewarded,
-    request: const AdRequest(),
+    request: AdsIds.request,
     rewardedAdLoadCallback: RewardedAdLoadCallback(
       onAdLoaded: (ad) {
         ad.fullScreenContentCallback = FullScreenContentCallback(
