@@ -44,6 +44,22 @@ void main() {
       }
     });
 
+    test('iOS ads are non-personalised, matching App Privacy', () {
+      // No ATT prompt + PrivacyInfo NSPrivacyTracking=false + published
+      // App Privacy "Tracking: None" means every iOS ad request must say
+      // nonPersonalizedAds explicitly, through the one central request.
+      final ids = File('lib/core/ads/ads_ids.dart').readAsStringSync();
+      expect(ids, contains('AdRequest(nonPersonalizedAds: _ios)'));
+      for (final entity in Directory('lib').listSync(recursive: true)) {
+        if (entity is! File || !entity.path.endsWith('.dart')) continue;
+        if (entity.path.endsWith('ads_ids.dart')) continue;
+        final src = entity.readAsStringSync();
+        expect(src.contains('AdRequest('), isFalse,
+            reason: '${entity.path} builds its own AdRequest; '
+                'use AdsIds.request so iOS stays non-personalised');
+      }
+    });
+
     test('not a kids app: no child-directed ad treatment in code', () {
       final offenders = <String>[];
       for (final entity in Directory('lib').listSync(recursive: true)) {

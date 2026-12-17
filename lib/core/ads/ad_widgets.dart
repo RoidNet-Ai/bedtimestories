@@ -28,7 +28,7 @@ class _BannerAdWidgetState extends ConsumerState<BannerAdWidget> {
     _ad = BannerAd(
       adUnitId: AdsIds.banner,
       size: AdSize.banner,
-      request: const AdRequest(),
+      request: AdsIds.request,
       listener: BannerAdListener(
         onAdLoaded: (_) {
           if (mounted) setState(() => _loaded = true);
@@ -83,7 +83,7 @@ class _NativeAdWidgetState extends ConsumerState<NativeAdWidget> {
     _loading = true;
     _ad = NativeAd(
       adUnitId: AdsIds.native,
-      request: const AdRequest(),
+      request: AdsIds.request,
       listener: NativeAdListener(
         onAdLoaded: (_) {
           if (mounted) setState(() => _loaded = true);

@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 /// All five ad formats, live-verified in AdMob for this app (Android app
 /// ~9249176651, iOS app ~4843027781; admob_state run 49609114899).
@@ -39,6 +40,15 @@ class AdsIds {
       'ca-app-pub-1953373847953177/3180968465';
   static const String iosRewardedUnitId =
       'ca-app-pub-1953373847953177/2630304127';
+
+  /// The one ad request every format uses.
+  ///
+  /// iOS carries no ATT prompt and PrivacyInfo.xcprivacy declares
+  /// NSPrivacyTracking=false, matching the published App Privacy answers
+  /// (Tracking: None). So every iOS request is explicitly
+  /// non-personalised; a default AdRequest() would leave that to the SDK.
+  /// Android keeps the default (personalised, AAID declared on Play).
+  static AdRequest get request => AdRequest(nonPersonalizedAds: _ios);
 
   static bool get _ios =>
       !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS;

@@ -1,7 +1,7 @@
 name: bedtimestories
 description: "Arabic bedtime stories for parents to read aloud: pick 5 or 10 minutes, one story, big text."
 publish_to: 'none'
-version: 1.0.0+3
+version: 1.0.0+4
 
 environment:
   sdk: ^3.14.0

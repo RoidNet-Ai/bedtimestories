@@ -78,20 +78,20 @@ Mobile Ads SDK disclosure for the shipped SDK version.
   location, no user-generated content.
 - Encrypted in transit: Yes. Deletion requests: info@roidnet.com.
 
-## Apple App Privacy (general audience, AdMob five formats)
+## Apple App Privacy (published answers, dashboard-verified 2026-12-16)
 
-Same shape as the other general-audience apps (e.g. home.cleaning.rotation):
-
-- **Tracking: Yes** - Device ID, Third-Party Advertising (AdMob), with ATT.
-- Linked to you: Purchase History (App Functionality, RevenueCat).
-- Not linked: Coarse Location and Advertising Data (Third-Party
-  Advertising); Product Interaction (Analytics + App Functionality);
-  Crash Data (Analytics).
-- PrivacyInfo.xcprivacy in the build must declare the same (tracking
-  domains googleads.g.doubleclick.net + pagead2.googlesyndication.com);
-  the code lane owns the manifest - verify against the release build.
-- The App Privacy questionnaire has no API: paste-ready answers are on the
-  dashboard page; not API-verifiable as filled.
+- **Tracking: None.** Nothing collected is used to track across apps or
+  websites. iOS has no ATT prompt and every iOS ad request is explicitly
+  non-personalised (`AdsIds.request`, `nonPersonalizedAds: true` on iOS);
+  PrivacyInfo.xcprivacy declares `NSPrivacyTracking=false`.
+- Linked to you: None (no account, no login; RevenueCat anonymous).
+- Not linked (9): Device ID, Advertising Data, Product Interaction,
+  Coarse Location, Performance Data (Third-Party Advertising + Analytics);
+  Crash Data (Analytics + App Functionality); Other Diagnostic Data
+  (Third-Party Advertising + Analytics + App Functionality); User ID and
+  Purchase History (App Functionality). All Linked: No, Tracking: No.
+- The questionnaire has no API; Muhammad published these answers in App
+  Store Connect on 2026-12-17. The copy-ready list is on the dashboard page.
 
 ## Store images state (verified live 2026-12-15)
 
