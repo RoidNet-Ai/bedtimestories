@@ -3,6 +3,60 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:bedtimestories/core/ads/ads_ids.dart';
 
+/// Code only: line and block comments blanked, string literals masked, and the
+/// line count kept so an offence reports the line a person can open. ad_config
+/// documents the rule with the words "AdRequest() is a personalised request",
+/// and a scan over raw text reads that sentence as an offence.
+List<String> codeLines(String source) {
+  final out = <String>[];
+  var inBlock = false;
+  for (final raw in source.split('\n')) {
+    final line = StringBuffer();
+    var i = 0;
+    while (i < raw.length) {
+      if (inBlock) {
+        final end = raw.indexOf('*/', i);
+        if (end < 0) {
+          i = raw.length;
+        } else {
+          inBlock = false;
+          i = end + 2;
+        }
+        continue;
+      }
+      if (raw.startsWith('/*', i)) {
+        inBlock = true;
+        i += 2;
+        continue;
+      }
+      if (raw.startsWith('//', i)) break;
+      final ch = raw[i];
+      if (ch == "'" || ch == '"') {
+        line.write(ch);
+        i++;
+        while (i < raw.length) {
+          final c = raw[i];
+          line.write(c);
+          i++;
+          if (c == '\\') {
+            if (i < raw.length) {
+              line.write(raw[i]);
+              i++;
+            }
+          } else if (c == ch) {
+            break;
+          }
+        }
+        continue;
+      }
+      line.write(ch);
+      i++;
+    }
+    out.add(line.toString());
+  }
+  return out;
+}
+
 void main() {
   group('an ad unit id is used only when it is real', () {
     test('empty or blank ids keep ads off', () {
@@ -49,11 +103,12 @@ void main() {
       // App Privacy "Tracking: None" means every iOS ad request must say
       // nonPersonalizedAds explicitly, through the one central request.
       final ids = File('lib/core/ads/ads_ids.dart').readAsStringSync();
-      expect(ids, contains('AdRequest(nonPersonalizedAds: _ios)'));
+      expect(ids, contains('AdRequest(nonPersonalizedAds: true)'),
+          reason: 'the one request object must carry the flag itself');
       for (final entity in Directory('lib').listSync(recursive: true)) {
         if (entity is! File || !entity.path.endsWith('.dart')) continue;
         if (entity.path.endsWith('ads_ids.dart')) continue;
-        final src = entity.readAsStringSync();
+        final src = codeLines(entity.readAsStringSync()).join('\n');
         expect(src.contains('AdRequest('), isFalse,
             reason: '${entity.path} builds its own AdRequest; '
                 'use AdsIds.request so iOS stays non-personalised');
@@ -64,7 +119,7 @@ void main() {
       final offenders = <String>[];
       for (final entity in Directory('lib').listSync(recursive: true)) {
         if (entity is! File || !entity.path.endsWith('.dart')) continue;
-        final src = entity.readAsStringSync();
+        final src = codeLines(entity.readAsStringSync()).join('\n');
         if (src.contains('AgeRestrictedTreatment.child') ||
             src.contains('tagForUnderAgeOfConsent: true') ||
             src.contains('isChildDirected = true') ||

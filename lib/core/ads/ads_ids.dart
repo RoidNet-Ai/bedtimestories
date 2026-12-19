@@ -45,9 +45,9 @@ class AdsIds {
   ///
   /// iOS carries no ATT prompt and PrivacyInfo.xcprivacy declares
   /// NSPrivacyTracking=false, matching the published App Privacy answers
-  /// (Tracking: None). So every iOS request is explicitly
-  /// non-personalised; a default AdRequest() would leave that to the SDK.
-  /// Android keeps the default (personalised, AAID declared on Play).
+  /// (Tracking: None). So every request, on both platforms, is explicitly
+  /// non-personalised; a default AdRequest() would leave that to the SDK, and
+  /// a personalised request beside a Tracking No form is a false declaration.
   static AdRequest get request => AdRequest(nonPersonalizedAds: true);
 
   static bool get _ios =>
