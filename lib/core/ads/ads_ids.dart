@@ -48,7 +48,7 @@ class AdsIds {
   /// (Tracking: None). So every iOS request is explicitly
   /// non-personalised; a default AdRequest() would leave that to the SDK.
   /// Android keeps the default (personalised, AAID declared on Play).
-  static AdRequest get request => AdRequest(nonPersonalizedAds: _ios);
+  static AdRequest get request => AdRequest(nonPersonalizedAds: true);
 
   static bool get _ios =>
       !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS;
