@@ -74,3 +74,12 @@ UI: 139 of 139 keys, complete. Content: 70 of 70 titles, 70 of 70 morals, 1 of
 
 Gates, run here: Flutter 3.50.3, `flutter analyze` no issues, `flutter test` 133
 passed, 2 skipped. No l10n generation in this repo (the table is hand-written).
+
+## Traps for the next reader
+
+- Parse the string table as Dart, not line by line. An entry written across two
+  lines read singly invents a missing key, and adding it back breaks the build
+  with a duplicate.
+- The goldens in this fleet reproduce exactly on Flutter 3.50.3 (download the
+  linux stable tarball, unpack, put bin on PATH, set PUB_CACHE), so a golden that
+  moves moved because of an edit and not because of the machine.
