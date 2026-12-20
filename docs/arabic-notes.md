@@ -1,0 +1,76 @@
+# Arabic notes - Bedtime stories
+
+Read this before adding or changing an Arabic string in this app.
+
+## This app is Arabic-only, so "pairs" is the wrong unit
+
+`lib/core/l10n/strings.dart` holds one locale table, `ar`, and `t()` reads
+`_table['ar']` and nothing else. There is no English UI to compare against, which
+is why an English/Arabic extractor produced almost nothing here and why the app
+was listed as unread. The honest measure is strings read, not pairs: 139 of 139
+keys.
+
+The story content is different. `assets/stories/stories.json` holds 70 stories,
+and each one carries its Arabic and its English in the same object - titleAr /
+titleEn, pages / pagesEn, promptsAr / promptsEn, moralAr / moralEn. That pairs by
+construction, the way a positional dump cannot.
+
+## What an audit found (20 December 2026)
+
+Strings changed: 1, and it is in a place nobody looks at.
+
+The prefilled WhatsApp message in `lib/core/config/app_config.dart` was
+ungrammatical: "أنا قادم من تطبيق (X) وأرغب في الاستفسار عن خدمات تطوير التطبيقات
+مخصصة" - the adjective مخصصة stranded at the end of the sentence with nothing to
+agree with, and "أنا قادم من تطبيق" a word-for-word calque of "I am coming from
+the app". It is the first thing a reader sees when they tap support. Now:
+"أتواصل معكم من تطبيق (X) وأرغب في الاستفسار عن خدمات تطوير التطبيقات المخصصة".
+
+The same sentence, identical to the letter, is in yds and in collage.arabic - and
+probably in every app in the fleet, because it is boilerplate copied per app
+rather than a shared table. Fixed in the apps this audit touched; the rest is a
+fleet sweep for whoever owns the chrome.
+
+Nothing else was changed. The UI table is MSA throughout and the parent-and-child
+address is consistent (تحدّثا عنها معًا, اقرأها مرة أخرى); the count strings use
+the app's own `tn()` forms rather than a singular/plural pair, and
+`arCountForm` handles 101 correctly, which is the case most Arabic plurals get
+wrong.
+
+## The story content: what was read and what was not
+
+Read in full, in both languages: one story end to end (s01, eight pages, three
+prompts, the moral), and all 70 title pairs and all 70 moral pairs.
+
+Checked structurally across all 70: page counts match between languages (70 of
+70), prompt counts match (70 of 70), no empty Arabic field, no Latin word left
+inside an Arabic page, and the Arabic/English character ratio sits in a tight
+0.68-0.84 band - which is what parallel Arabic-English prose looks like. An
+outlier in that band would have meant a dropped or an added paragraph; there was
+none.
+
+NOT read: the body text of the other 69 stories. That is roughly 115,000 Arabic
+characters, and the structural pass cannot catch a wrong word inside a
+well-formed paragraph. Two things point the other way - the sample read is clean
+prose, not translation, and the morals and titles all match - but this is a
+sample, and it is stated as one.
+
+One observation, not a defect: the Arabic moral sometimes carries a clause the
+English does not (s01: "والنوم يأتي حين نسأل بهدوء" after "بعض الأسئلة أحلى من
+جوابها"). The Arabic is the fuller text here; the English is the summary.
+
+## The three cross-string checks
+
+One word for two things: none found. One thing with two names: none found -
+حكاية is the story everywhere, النسخة الكاملة is the paid version, مقفلة is
+locked, and the paywall does not invent a second word for either. Register: MSA
+throughout, including the parental gate, the disclaimer and the paywall legal
+line.
+
+## How much was looked at
+
+UI: 139 of 139 keys, complete. Content: 70 of 70 titles, 70 of 70 morals, 1 of
+70 stories read end to end, plus the structural pass over all 70.
+
+Gates, run here: Flutter 3.50.3, `flutter analyze` no issues, `flutter test` 133
+passed, 2 skipped. No l10n generation in this repo (the table is hand-written).
