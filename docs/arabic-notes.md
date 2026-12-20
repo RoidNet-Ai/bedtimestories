@@ -83,3 +83,38 @@ passed, 2 skipped. No l10n generation in this repo (the table is hand-written).
 - The goldens in this fleet reproduce exactly on Flutter 3.50.3 (download the
   linux stable tarball, unpack, put bin on PATH, set PUB_CACHE), so a golden that
   moves moved because of an edit and not because of the machine.
+
+## Third read, 21 December 2026 (a third reader, no strings changed)
+
+UI: all 140 keys of the single `ar` table were read again, as Arabic (there is no
+English UI to pair with - see the top of this file). No defect found. The support
+message fix recorded above is in: `app_config.dart` reads أتواصل معكم من تطبيق
+($appName) وأرغب في الاستفسار عن خدمات تطوير التطبيقات المخصصة.
+
+Content: all 70 title pairs and all 70 moral pairs were read again against their
+English, and two stories were read end to end in both languages - s49 (Tap Tap at
+the Window) and s67 (The Clock That Got Tired). Both match their English page for
+page: the bird's reflection, the grandmother's diagnosis, the red cloth; the
+clock's key, the father's "it runs out, it does not stop". No meaning error found
+in either.
+
+Strings changed: 0. This pass found nothing it was entitled to change.
+
+One observation, not a change, and it corrects a claim made above: the register is
+NOT uniformly MSA. s67 narrates in a colloquial-leaning voice - كانت تعبانة,
+الشيء التعبان, كان تعبانًا فقط - where the other 69 stories are MSA (كانت متعبة,
+الشيء المتعب). It is consistent inside that story and it is the voice of a child
+telling what she did to a clock, so this pass left it alone: changing it would be
+style, not a defect. A reader who wants one register for the whole library should
+decide that for all 70 at once, not story by story.
+
+## How much was looked at (third read)
+
+UI: 140 of 140 keys, complete. Content: 70 of 70 titles, 70 of 70 morals, 2 of 70
+stories read end to end in this pass (s49, s67) on top of the one the earlier pass
+read (s01). That leaves 67 of 70 story bodies still unread - roughly 110,000
+Arabic characters - and the structural pass recorded above is all that stands
+behind them. Stated as a gap, not as coverage.
+
+Gates: no string and no content changed, so nothing needed re-running; the tree
+commits exactly as the earlier pass left it apart from this file.
