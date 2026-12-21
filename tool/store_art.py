@@ -189,15 +189,23 @@ def layout(d, runs, f, max_w, rtl, max_lines=3):
 # both to the same fraction in every frame keeps the set consistent and keeps a
 # test ad out of store art.
 TOP_CROP = 0.028
-BOTTOM_CROP = 0.845
+BOTTOM_CROP = 0.975
+# The banner slot sits at y=2406 on a 2868-tall screen; these screens carry
+# it, so their frame ends just above it and the ad never ships.
+AD_SCREENS = {"03-home", "04-library", "04b-library-scrolled", "08-settings"}
+AD_CROP = 0.838
 
 
-def crop_capture(img):
+def bottom_crop(name):
+    return AD_CROP if name in AD_SCREENS else BOTTOM_CROP
+
+
+def crop_capture(img, bottom=BOTTOM_CROP):
     w, h = img.size
-    return img.crop((0, int(h * TOP_CROP), w, int(h * BOTTOM_CROP)))
+    return img.crop((0, int(h * TOP_CROP), w, int(h * bottom)))
 
 
-def framed(canvas, shot, box, radius, bezel):
+def framed(canvas, shot, box, radius, bezel, bottom=BOTTOM_CROP):
     x0, y0, x1, y1 = box
     sh = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
     ImageDraw.Draw(sh).rounded_rectangle([x0, y0 + bezel, x1, y1 + bezel],
@@ -207,7 +215,7 @@ def framed(canvas, shot, box, radius, bezel):
     d.rounded_rectangle([x0, y0, x1, y1], radius=radius, fill=FRAME)
     inner = (x0 + bezel, y0 + bezel, x1 - bezel, y1 - bezel)
     iw, ih = inner[2] - inner[0], inner[3] - inner[1]
-    s = crop_capture(shot)
+    s = crop_capture(shot, bottom)
     scale = iw / s.width
     img = s.resize((iw, max(int(s.height * scale), ih)), Image.LANCZOS)
     mask = Image.new("L", (iw, ih), 0)
@@ -243,6 +251,11 @@ def portrait(locale, tag, w, h, outdir):
     top = int(40 * s)
     frame_top = max(int(560 * s), top + int(tallest) + int(44 * s))
     frame_top = min(frame_top, int(760 * s))
+    room = h - frame_top - int(40 * s)
+    # The tallest screen in the set is a full-height one, cropped at BOTTOM_CROP.
+    tallest_aspect = (h * (BOTTOM_CROP - TOP_CROP)) / w
+    frame_width = int(room / tallest_aspect)
+    frame_width = min(frame_width, w - 2 * margin)
 
     made = []
     for idx, (cap, btext, lines, tf, sub_lines) in enumerate(plans, start=1):
@@ -276,16 +289,16 @@ def portrait(locale, tag, w, h, outdir):
             y += int(sub_font.size * 1.32)
 
         cw, ch = shot.size
-        aspect = (ch * (BOTTOM_CROP - TOP_CROP)) / cw
-        fw = w - 2 * margin
+        bottom = bottom_crop(cap)
+        aspect = (ch * (bottom - TOP_CROP)) / cw
+        # One width for the whole set: the tallest frame (a full-height screen)
+        # decides it, so every phone in the set is the same size on the page.
+        fw = frame_width
         fh = int(fw * aspect)
-        room = h - frame_top - int(30 * s)
-        if fh > room:
-            fh = room
-            fw = int(fh / aspect)
+        top_here = frame_top + max(0, (room - fh) // 2)
         fx = (w - fw) // 2
-        canvas = framed(canvas, shot, (fx, frame_top, fx + fw, frame_top + fh),
-                        int(fw * 0.06), max(6, int(fw * 0.011)))
+        canvas = framed(canvas, shot, (fx, top_here, fx + fw, top_here + fh),
+                        int(fw * 0.06), max(6, int(fw * 0.011)), bottom)
         out = os.path.join(outdir, f"{idx:02d}.png")
         canvas.convert("RGB").save(out, "PNG")
         made.append(out)
