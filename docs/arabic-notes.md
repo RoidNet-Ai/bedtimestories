@@ -164,3 +164,28 @@ stands behind them. That is the gap, stated as a number.
 Gates: `flutter test` in two batches at three workers - 48 and 85 tests, all
 passing, 2 skipped. analyze was not re-run in this pass; the change is inside a
 JSON asset and the test suite covers it.
+
+## Batch one of the remaining bodies (s03-s13), ten read
+
+Read end to end in both languages: s03, s04, s05, s06, s07, s08, s09, s11, s12,
+s13. Three defects, all wrong words rather than grammar.
+
+- s04, the letter in Grandmother's box. The English letter says "tell her I
+  arrived safely" - the one thing the letter exists to say - and the Arabic said
+  only سلّم على أمي, greet my mother. The arrival was missing. Now وأخبرها أني
+  وصلت سالمًا.
+- s09, first page: "let her legs dangle in the air" read وترجّل ساقيها. ترجّل is
+  to dismount from a horse; the verb is not transitive and does not mean dangle.
+  Now وتترك ساقيها تتدلّى.
+- s13, the old man's book: "he described the cover to her" read وصف له الغلاف -
+  the pronoun points the wrong way, so the Arabic has the girl describing the
+  cover to the man who came to ask. Now وصف لها الغلاف.
+
+So the rate in this batch is 3 in 10, higher than the 1 in 15 the first stories
+suggested, and all three are the same shape: a small word carrying the point of
+the scene.
+
+Running total: 25 of 70 bodies read; 45 remain, about 70,000 characters.
+
+Gates: `flutter test` in two batches at three workers - 48 and 85, all passing,
+2 skipped.
