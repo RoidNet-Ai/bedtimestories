@@ -1,0 +1,344 @@
+"""Store art for bedtimestories, composed from real device captures.
+
+Every screen inside a frame is a PNG the emulator drew (build 1.0.0+3); the
+composer only puts the frame, the badge, the title and the subtitle around it.
+Nothing here redraws the app, and every numeral in the copy is Latin.
+
+Copy is wrapped to the canvas before it is drawn: a title that runs past the
+edge is the one failure a screenshot set cannot survive.
+"""
+import os
+import sys
+
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+CAP = os.environ.get("CAPTURES", os.path.join("build", "store-captures"))
+OUT = os.environ.get("ART_OUT", os.path.join("store", "art-out"))
+FONT = os.path.join("assets", "fonts", "almarai", "Almarai-%s.ttf")
+
+BG_TOP = (18, 21, 42)
+BG_BOTTOM = (40, 44, 70)
+BLOB = (44, 49, 78)
+PINK = (201, 138, 168)
+CREAM = (247, 239, 221)
+INK = (27, 30, 51)
+FRAME = (9, 11, 22)
+
+SPEC = {
+    "en": [
+        ("03-home", "BEDTIME STORIES",
+         [("One Arabic story ", "c"), ("every night", "p")],
+         "Pick 5 or 10 minutes and start"),
+        ("04-library", "SEVENTY TALES",
+         [("Seventy original ", "c"), ("Arabic tales", "p")],
+         "Written for this app, no borrowed characters"),
+        ("05-reader-page1", "ONE PAGE PER SCREEN",
+         [("Read without ", "c"), ("squinting", "p")],
+         "One page per screen, no scrolling"),
+        ("07-reader-audio", "READ ALOUD",
+         [("A tale ", "c"), ("read aloud", "p")],
+         "Narration from 2 to 8 minutes"),
+        ("10-reader-large-type", "LARGER TEXT",
+         [("Big text for ", "c"), ("dim light", "p")],
+         "An adult reads, the child listens"),
+        ("08-settings", "PARENT SETTINGS",
+         [("Text size and ", "c"), ("quiet", "p")],
+         "Set it once, it stays"),
+        ("13-parental-gate", "PARENTAL GATE",
+         [("Links stay behind ", "c"), ("the gate", "p")],
+         "Purchases and links need an adult"),
+        ("12-locked-story", "SOME TALES NEED A PARENT",
+         [("Every tale is ", "c"), ("marked", "p")],
+         "No surprise charges inside a story"),
+        ("11-about", "WHAT PARENTS SHOULD KNOW",
+         [("Written for ", "c"), ("reading aloud", "p")],
+         "No ads inside the story"),
+        ("14-story-end", "A CALM ENDING",
+         [("Every night ends ", "c"), ("quietly", "p")],
+         "Another tale is one tap away"),
+    ],
+    "ar": [
+        ("03-home", "حكايات قبل النوم",
+         [("حكاية واحدة ", "c"), ("كل ليلة", "p")],
+         "اختر 5 أو 10 دقائق وابدأ"),
+        ("04-library", "سبعون حكاية",
+         [("سبعون حكاية ", "c"), ("أصلية", "p")],
+         "مكتوبة لهذا التطبيق، بلا شخصيات معروفة"),
+        ("05-reader-page1", "صفحة واحدة لكل شاشة",
+         [("اقرأ دون ", "c"), ("إجهاد العين", "p")],
+         "صفحة واحدة لكل شاشة، بلا تمرير"),
+        ("07-reader-audio", "تُقرأ بصوت عالٍ",
+         [("حكاية ", "c"), ("تُقرأ بصوت عالٍ", "p")],
+         "الصوت من 2 إلى 8 دقائق"),
+        ("10-reader-large-type", "خط أكبر",
+         [("خط كبير في ", "c"), ("الضوء الخفيف", "p")],
+         "الكبير يقرأ والطفل يسمع"),
+        ("08-settings", "إعدادات الوالدين",
+         [("حجم الخط ", "c"), ("والهدوء", "p")],
+         "اضبطها مرة واحدة وتبقى"),
+        ("13-parental-gate", "بوابة الوالدين",
+         [("الشراء والروابط خلف ", "c"), ("البوابة", "p")],
+         "الشراء والروابط تحتاج والدًا"),
+        ("12-locked-story", "بعض الحكايات للوالدين",
+         [("كل حكاية ", "c"), ("معلّمة", "p")],
+         "لا رسوم مفاجئة داخل الحكاية"),
+        ("11-about", "ما يجب أن يعرفه الوالدون",
+         [("مكتوبة ", "c"), ("للقراءة بصوت عالٍ", "p")],
+         "لا إعلانات داخل الحكاية"),
+        ("14-story-end", "نهاية هادئة",
+         [("كل ليلة تنتهي ", "c"), ("بهُدوء", "p")],
+         "حكاية أخرى على بعد لمسة"),
+    ],
+}
+
+SIZES = {
+    "iphone-6.7": (1320, 2868),
+    "iphone-6.1": (1179, 2556),
+    "ipad-13": (2048, 2732),
+    "play": (1080, 1920),
+}
+
+
+def font(weight, size):
+    return ImageFont.truetype(FONT % weight, size)
+
+
+def direction(rtl):
+    return ("rtl", "ar") if rtl else ("ltr", "en")
+
+
+def text_len(d, text, f, rtl):
+    dr, lang = direction(rtl)
+    return d.textlength(text, font=f, direction=dr, language=lang)
+
+
+def background(w, h):
+    strip = Image.new("RGB", (1, h))
+    for y in range(h):
+        t = y / max(h - 1, 1)
+        strip.putpixel((0, y), tuple(int(BG_TOP[i] + (BG_BOTTOM[i] - BG_TOP[i]) * t) for i in range(3)))
+    img = strip.resize((w, h), Image.BILINEAR).convert("RGBA")
+    blob = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(blob)
+    r = int(w * 0.70)
+    d.ellipse([int(w * 0.45), -int(r * 0.66), int(w * 0.45) + 2 * r, -int(r * 0.66) + 2 * r],
+              fill=BLOB + (160,))
+    r2 = int(w * 0.52)
+    d.ellipse([-r2, int(h * 0.82), r2, int(h * 0.82) + 2 * r2], fill=BLOB + (100,))
+    return Image.alpha_composite(img, blob.filter(ImageFilter.GaussianBlur(3)))
+
+
+def tokens(runs):
+    """Split coloured runs into (word, colour) tokens, keeping the spaces."""
+    out = []
+    for text, col in runs:
+        parts = text.split(" ")
+        for i, p in enumerate(parts):
+            if p:
+                out.append((p, col, i < len(parts) - 1))
+    return out
+
+
+def wrap(d, toks, f, max_w, rtl):
+    """Greedy wrap into lines of (word, colour) tokens."""
+    lines, line, width = [], [], 0.0
+    space = text_len(d, " ", f, rtl)
+    for word, col, trailing in toks:
+        wdt = text_len(d, word, f, rtl)
+        add = wdt + (space if line else 0)
+        if line and width + add > max_w:
+            lines.append(line)
+            line, width = [(word, col)], wdt
+        else:
+            line.append((word, col))
+            width += add
+    if line:
+        lines.append(line)
+    return lines
+
+
+def draw_line(canvas, line, f, cx, y, rtl):
+    d = ImageDraw.Draw(canvas)
+    dr, lang = direction(rtl)
+    space = text_len(d, " ", f, rtl)
+    widths = [text_len(d, w, f, rtl) for w, _ in line]
+    total = sum(widths) + space * (len(line) - 1)
+    x = cx - total / 2
+    if rtl:
+        x = cx + total / 2
+        for (w, col), wdt in zip(line, widths):
+            x -= wdt
+            d.text((x, y), w, font=f, fill=CREAM if col == "c" else PINK, direction=dr, language=lang)
+            x -= space
+    else:
+        for (w, col), wdt in zip(line, widths):
+            d.text((x, y), w, font=f, fill=CREAM if col == "c" else PINK, direction=dr, language=lang)
+            x += wdt + space
+
+
+def layout(d, runs, f, max_w, rtl, max_lines=3):
+    toks = tokens(runs)
+    lines = wrap(d, toks, f, max_w, rtl)
+    while len(lines) > max_lines and f.size > 60:
+        f = font("ExtraBold", f.size - 4)
+        lines = wrap(d, toks, f, max_w, rtl)
+    return lines, f
+
+
+def crop_capture(img):
+    """Drop the Android status bar the device drew."""
+    w, h = img.size
+    return img.crop((0, int(h * 0.028), w, h))
+
+
+def framed(canvas, shot, box, radius, bezel):
+    x0, y0, x1, y1 = box
+    sh = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
+    ImageDraw.Draw(sh).rounded_rectangle([x0, y0 + bezel, x1, y1 + bezel],
+                                         radius=radius, fill=(0, 0, 0, 110))
+    canvas = Image.alpha_composite(canvas, sh.filter(ImageFilter.GaussianBlur(bezel * 3)))
+    d = ImageDraw.Draw(canvas)
+    d.rounded_rectangle([x0, y0, x1, y1], radius=radius, fill=FRAME)
+    inner = (x0 + bezel, y0 + bezel, x1 - bezel, y1 - bezel)
+    iw, ih = inner[2] - inner[0], inner[3] - inner[1]
+    s = crop_capture(shot)
+    scale = iw / s.width
+    img = s.resize((iw, max(int(s.height * scale), ih)), Image.LANCZOS)
+    mask = Image.new("L", (iw, ih), 0)
+    ImageDraw.Draw(mask).rounded_rectangle([0, 0, iw - 1, ih - 1], radius=max(radius - bezel, 2), fill=255)
+    canvas.paste(img.crop((0, 0, iw, ih)), (inner[0], inner[1]), mask)
+    return canvas
+
+
+def portrait(locale, tag, w, h, outdir):
+    os.makedirs(outdir, exist_ok=True)
+    s = w / 1320.0
+    rtl = locale == "ar"
+    margin = int(w * 0.055)
+    max_w = w - 2 * margin
+    badge_font = font("ExtraBold", int(42 * s))
+    title_size = int(112 * s)
+    sub_font = font("Bold", int(44 * s))
+    title_gap_ratio = 1.16
+
+    probe = ImageDraw.Draw(Image.new("RGBA", (10, 10)))
+    plans = []
+    tallest = 0
+    for cap, btext, runs, sub in SPEC[locale]:
+        tf = font("ExtraBold", title_size)
+        lines, tf = layout(probe, runs, tf, max_w, rtl)
+        sub_lines = wrap(probe, tokens([(sub, "c")]), sub_font, max_w, rtl)
+        block = (badge_font.size * 1.42 + int(22 * s)
+                 + len(lines) * int(tf.size * title_gap_ratio)
+                 + int(10 * s) + len(sub_lines) * int(sub_font.size * 1.32))
+        tallest = max(tallest, block)
+        plans.append((cap, btext, lines, tf, sub_lines))
+
+    top = int(40 * s)
+    frame_top = max(int(560 * s), top + int(tallest) + int(44 * s))
+    frame_top = min(frame_top, int(760 * s))
+
+    made = []
+    for idx, (cap, btext, lines, tf, sub_lines) in enumerate(plans, start=1):
+        path = os.path.join(CAP, tag, f"{cap}.png")
+        if not os.path.exists(path):
+            print("missing capture", path)
+            continue
+        shot = Image.open(path).convert("RGB")
+        canvas = background(w, h)
+        cx = w // 2
+
+        d = ImageDraw.Draw(canvas)
+        bw = text_len(d, btext, badge_font, rtl)
+        pad_x, pad_y = int(badge_font.size * 0.78), int(badge_font.size * 0.34)
+        asc, desc = badge_font.getmetrics()
+        box_h = asc + desc + 2 * pad_y
+        d.rounded_rectangle([cx - bw / 2 - pad_x, top, cx + bw / 2 + pad_x, top + box_h],
+                            radius=int(box_h / 2), fill=PINK)
+        dr, lang = direction(rtl)
+        d.text((cx - bw / 2, top + pad_y), btext, font=badge_font, fill=INK,
+               direction=dr, language=lang)
+
+        y = top + box_h + int(22 * s)
+        gap = int(tf.size * title_gap_ratio)
+        for line in lines:
+            draw_line(canvas, line, tf, cx, y, rtl)
+            y += gap
+        y += int(10 * s)
+        for line in sub_lines:
+            draw_line(canvas, line, sub_font, cx, y, rtl)
+            y += int(sub_font.size * 1.32)
+
+        canvas = framed(canvas, shot, (margin, frame_top, w - margin, h + int(60 * s)),
+                        int(70 * s), int(12 * s))
+        out = os.path.join(outdir, f"{idx:02d}.png")
+        canvas.convert("RGB").save(out, "PNG")
+        made.append(out)
+    print(tag, locale, "frame top", frame_top)
+    return made
+
+
+if __name__ == "__main__":
+    tags = sys.argv[1:] or list(SIZES)
+    for tag in tags:
+        w, h = SIZES[tag]
+        for loc in ("en", "ar"):
+            portrait(loc, tag, w, h, os.path.join(OUT, tag, loc))
+
+
+def wide(locale, w, h, outdir, name, capture, runs, sub, badge_text, header):
+    """Apple header or search: the capture in a frame at one side, copy at the other."""
+    os.makedirs(outdir, exist_ok=True)
+    rtl = locale == "ar"
+    dr, lang = direction(rtl)
+    canvas = background(w, h)
+    shot = Image.open(capture).convert("RGB")
+
+    fh = int(h * (0.78 if header else 0.70))
+    fw = int(fh * 0.462)
+    margin = int(w * (0.075 if header else 0.055))
+    x0 = (w - margin - fw) if rtl else margin
+    y0 = (h - fh) // 2
+    canvas = framed(canvas, shot, (x0, y0, x0 + fw, y0 + fh),
+                    int(fw * 0.055), max(6, int(fw * 0.012)))
+
+    text_span = w - 2 * margin - fw - int(w * 0.055)
+    if rtl:
+        right, left = margin, margin + text_span
+    else:
+        left, right = w - margin - text_span, w - margin
+
+    d = ImageDraw.Draw(canvas)
+    badge_font = font("ExtraBold", int(h * (0.030 if header else 0.026)))
+    title_size = int(h * (0.098 if header else 0.076))
+    sub_font = font("Bold", int(h * (0.038 if header else 0.031)))
+
+    tf = font("ExtraBold", title_size)
+    lines, tf = layout(d, runs, tf, text_span, rtl)
+    sub_lines = wrap(d, tokens([(sub, "c")]), sub_font, text_span, rtl)
+
+    pad_x, pad_y = int(badge_font.size * 0.78), int(badge_font.size * 0.34)
+    asc, desc = badge_font.getmetrics()
+    box_h = asc + desc + 2 * pad_y
+    title_gap = int(tf.size * 1.16)
+    block = box_h + int(h * 0.028) + len(lines) * title_gap + int(h * 0.012) + \
+        len(sub_lines) * int(sub_font.size * 1.3)
+    y = (h - block) // 2
+
+    bw = text_len(d, badge_text, badge_font, rtl)
+    bx = (right - bw - pad_x) if rtl else left
+    d.rounded_rectangle([bx, y, bx + bw + 2 * pad_x, y + box_h], radius=int(box_h / 2), fill=PINK)
+    d.text((bx + pad_x, y + pad_y), badge_text, font=badge_font, fill=INK, direction=dr, language=lang)
+    y += box_h + int(h * 0.028)
+
+    for line in lines:
+        draw_line(canvas, line, tf, (left + right) / 2, y, rtl)
+        y += title_gap
+    y += int(h * 0.012)
+    for line in sub_lines:
+        draw_line(canvas, line, sub_font, (left + right) / 2, y, rtl)
+        y += int(sub_font.size * 1.3)
+
+    out = os.path.join(outdir, name)
+    canvas.convert("RGB").save(out, "PNG")
+    return out
