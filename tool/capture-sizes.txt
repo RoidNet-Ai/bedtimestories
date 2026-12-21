@@ -1,1 +1,2 @@
+# sizes to capture; one tag per line. run 2: the +3 merge.
 iphone-6.7
