@@ -91,6 +91,9 @@ class SettingsPage extends ConsumerWidget {
                   leading: const Icon(Icons.format_size),
                   title: Text(context.tr('settingsText')),
                   subtitle: SegmentedButton<double>(
+                    // Same reason as the language row: the tick squeezed
+                    // "Normal" onto two lines.
+                    showSelectedIcon: false,
                     segments: [
                       ButtonSegment(
                           value: 1.0, label: Text(context.tr('textNormal'))),
