@@ -258,3 +258,24 @@ repeated paragraph, an unintroduced character, an answer with no question).
 
 Gates after the English edits: `flutter test` in two batches at three workers, 48
 and 85, all passing, 2 skipped.
+
+## Batch three, continued, and one structural defect worth naming
+
+Read fully: s32, s34. s35, s37, s38, s39 next.
+
+s32 (The Tortoise and Her House) is out of order, and it is out of order in both
+languages, so it is a defect in the story rather than in the translation. Page 5
+has them reaching the stream in the afternoon; page 9 has the night walk and the
+light of the new field; page 10 repeats page 5 almost word for word (stream,
+Bateeta last, "You made it"); page 11 repeats the guiding paragraph and arrives at
+the new field a second time; page 12 is the ending. A reader meets the same arrival
+twice and the same stream twice.
+
+Not fixed in this pass: the repair is an ordering decision - cut page 10, move page
+11 before page 9 - and it should be made with the whole story in view rather than
+at the end of a run. Recorded so it is not lost.
+
+Tally so far: 7 defects in 41 bodies read. Four in the English (a repeated
+paragraph, an unintroduced character, an answer with no question, and this
+out-of-order story), three in the Arabic (a dropped clause, a wrong-sense verb, a
+swapped subject and object).
