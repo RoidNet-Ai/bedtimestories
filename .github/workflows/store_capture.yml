@@ -5,20 +5,26 @@ name: Store capture (real device)
 # render, no widget tree, no composed mock. The script asserts a
 # destination-only string before each shot and refuses Arabic-Indic digits.
 # Nothing is uploaded anywhere; the artifact is what a person inspects.
+#
+# Two ways in: dispatch it (inputs.only picks one size), or push a change to
+# tool/capture-sizes.txt, which names the sizes to run, one tag per line.
 on:
   workflow_dispatch:
     inputs:
       app_ref:
-        description: 'App commit to build (defaults to the +3 build the store images are refreshed from)'
+        description: 'App commit to build (the +3 build the store images are refreshed from)'
         required: false
         default: 'e6a2438ba7886bfa7298a43cb312f0656f811b14'
       only:
         description: 'Run a single size tag (iphone-6.7, iphone-6.1, ipad-13); empty runs all'
         required: false
         default: ''
+  push:
+    paths:
+      - 'tool/capture-sizes.txt'
 
 concurrency:
-  group: store-capture-${{ github.ref }}-${{ inputs.only }}
+  group: store-capture-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -27,6 +33,7 @@ jobs:
     outputs:
       sizes: ${{ steps.pick.outputs.sizes }}
     steps:
+      - uses: actions/checkout@v4
       - id: pick
         env:
           ONLY: ${{ inputs.only }}
@@ -39,10 +46,16 @@ jobs:
               {'tag': 'ipad-13', 'w': 2048, 'h': 2732, 'd': 320},
           ]
           only = (os.environ.get('ONLY') or '').strip()
-          if only:
-              sizes = [s for s in sizes if s['tag'] == only]
+          if not only and os.path.exists('tool/capture-sizes.txt'):
+              only = ','.join(
+                  line.strip() for line in open('tool/capture-sizes.txt')
+                  if line.strip() and not line.startswith('#'))
+          wanted = {t.strip() for t in only.split(',') if t.strip()}
+          if wanted:
+              sizes = [s for s in sizes if s['tag'] in wanted]
           print('sizes=' + json.dumps(sizes))
           PY
+          cat "$GITHUB_OUTPUT"
 
   capture:
     needs: plan
@@ -56,7 +69,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.app_ref }}
+          ref: ${{ inputs.app_ref || 'e6a2438ba7886bfa7298a43cb312f0656f811b14' }}
           path: app
           fetch-depth: 1
       - uses: actions/checkout@v4
