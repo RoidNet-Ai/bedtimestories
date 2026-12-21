@@ -78,6 +78,9 @@ class SettingsPage extends ConsumerWidget {
                           value: 'system',
                           label: Text(context.tr('langSystem'))),
                     ],
+                    // Three labels in one row: the tick would take the room
+                    // "English" needs and wrap it onto a second line.
+                    showSelectedIcon: false,
                     selected: {progress.localeCode},
                     onSelectionChanged: (s) => ref
                         .read(storiesProvider.notifier)

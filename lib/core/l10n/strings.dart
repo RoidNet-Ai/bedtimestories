@@ -114,6 +114,7 @@ class Strings {
       'theme_animals': 'الحيوانات',
       'theme_honesty': 'الصدق',
       'theme_heritage': 'التراث',
+      'theme_going-to-sleep': 'النوم',
       'filterEmpty': 'لا حكاية هنا. جرّب تصفية أخرى.',
       'librarySub': 'اختر حكاية.',
       'libraryFree': '{n} حكاية مجانية من {m}، وتبقى مجانية.',
@@ -197,7 +198,7 @@ class Strings {
       'settingsLanguage': 'اللغة',
       'langArabic': 'العربية',
       'langEnglish': 'English',
-      'langSystem': 'حسب الجهاز',
+      'langSystem': 'الجهاز',
     },
     'en': {
       'appName': 'Bedtime Stories',
@@ -260,6 +261,7 @@ class Strings {
       'theme_animals': 'Animals',
       'theme_honesty': 'Honesty',
       'theme_heritage': 'Heritage',
+      'theme_going-to-sleep': 'Sleep',
       'filterEmpty': 'No story here. Try another filter.',
       'librarySub': 'Pick a story.',
       'libraryFree': '{n} free stories of {m}, and they stay free.',
@@ -337,7 +339,7 @@ class Strings {
       'settingsLanguage': 'Language',
       'langArabic': 'Arabic',
       'langEnglish': 'English',
-      'langSystem': 'Device language',
+      'langSystem': 'Device',
     },
   };
 }
