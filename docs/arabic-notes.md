@@ -228,3 +228,33 @@ than one bad habit.
 
 Gates: `flutter test` in two batches at three workers, 48 and 85, all passing, 2
 skipped.
+
+## The English defects, fixed in both languages
+
+The README says these stories were written for this app and adapt nothing, so the
+English is ours to edit. Three defects, each fixed in both languages so the Arabic
+stays a translation of the same scene rather than of a different one:
+
+- s23 page 10: the neighbour's-cat paragraph repeated from page 7 was cut. The
+  butterfly paragraph, which is that page's own event, stays.
+- s25 page 7: Karim now arrives before he speaks - فلحقه كريم، زميله في الصف - in
+  both languages. Before this, a character talked in the middle of a scene about
+  honesty without ever having been introduced.
+- s27 page 5: the mother's "No. But let us wait, and do nothing" was answering a
+  question nobody asked. The question is there now, in both languages: shall I dig
+  it up to see?
+
+## Batch three, in progress
+
+Read fully in this pass: s27, s28, s30, s31. s32 started. No Arabic defect so far
+in these; the only defect is the s27 dangling answer above, which was in the
+English.
+
+## Tally, one number rather than two
+
+Defects found in 39 bodies read so far: 6. Three Arabic (a dropped clause, a
+verb whose sense is wrong, a subject and object swapped), three English (a
+repeated paragraph, an unintroduced character, an answer with no question).
+
+Gates after the English edits: `flutter test` in two batches at three workers, 48
+and 85, all passing, 2 skipped.
