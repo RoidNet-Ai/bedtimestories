@@ -189,3 +189,42 @@ Running total: 25 of 70 bodies read; 45 remain, about 70,000 characters.
 
 Gates: `flutter test` in two batches at three workers - 48 and 85, all passing,
 2 skipped.
+
+## Batch two of the remaining bodies (s14-s26), ten read
+
+Read end to end in both languages: s14, s15, s16, s18, s20, s21, s22, s23, s25,
+s26.
+
+Strings changed: 0. No Arabic defect found in these ten.
+
+Two defects in the ENGLISH, reported and not changed here, because in both the
+Arabic says exactly what the English says and the English is what is wrong:
+
+- s23 (Two Small Hands), page 10: the paragraph about the neighbour's cat and the
+  empty plate is a near-verbatim repeat of the same paragraph on page 7, in both
+  languages. Page 10 already carries the butterfly, so the repeat adds nothing and
+  a reader hears the same sentence twice in three pages.
+- s25 (The Forgotten Bag), page 7: Karim speaks ("But the money was a lot") and
+  then is named again in the next line, but he has never been introduced - no
+  earlier page mentions him, in either language. A character appears out of
+  nowhere in the middle of a scene about honesty.
+
+Both belong to whoever owns the story text; changing them is a content edit, not
+a translation fix.
+
+## The shape of the defects so far, labelled
+
+Batch one, three defects: one dropped clause that carried the point of the scene
+(s04, the arrival), one verb whose sense is wrong (s09, ترجّل for dangling), one
+subject and object swapped so the scene says the opposite (s13, the cover
+described to the man who asked about it).
+
+Batch two: none.
+
+Running total: 35 of 70 bodies read; 35 remain, about 55,000 characters. The rate
+went 1 in 15, then 3 in 10, then 0 in 10 - so the corpus is uneven rather than
+uniformly weak, and the three defects so far are three different shapes rather
+than one bad habit.
+
+Gates: `flutter test` in two batches at three workers, 48 and 85, all passing, 2
+skipped.
