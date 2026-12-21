@@ -1,2 +1,2 @@
-# sizes to capture; one tag per line. run 4: close the interstitial before the locked tale.
+# sizes to capture; one tag per line. run 5: cover tap for the locked tale, gate from restore.
 iphone-6.7

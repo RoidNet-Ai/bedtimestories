@@ -209,9 +209,9 @@ sleep 3
 # A cover the shelf marks as locked: its badge is the label, and when the
 # label is not exposed the fourth cover of the first row is the one with the
 # lock on this shelf (the app puts the paid tales after the free ones).
-lock=$(find_node 'مقفل|locked')
-if [ -n "$lock" ]; then say "locked cover at $lock"; adb shell input tap $lock || true
-else say 'no lock label, tapping the fourth cover'; adb shell input tap $((W * 78 / 100)) $((H * 40 / 100)) || true; fi
+# The shelf's first row sits below the filter chips; the first cover there is
+# a paid tale (the free ones carry the "read" mark, the paid ones the lock).
+adb shell input tap $((W * 25 / 100)) $((H * 647 / 1000)) || true
 sleep 6
 # Opening a cover can break for an interstitial first: close it, never tap it.
 if [ -n "$(find_node 'Test Ad|إعلان تجريبي|Watch Now|Watch again')" ]; then
@@ -224,6 +224,11 @@ if capture 12-locked-story 'في النسخة الكاملة' 'locked story'; th
 else
   echo "::warning::[$TAG] the locked screen did not open from that cover"
 fi
+# The purchase path is gated, so restoring a purchase opens the parental gate.
+back
+tap_text '^الإعدادات$' $((W / 10)) $((H * 19 / 20)) 5
+tap_text 'استعادة الشراء' $((W / 2)) $((H * 55 / 100)) 5
+capture 13-parental-gate 'للآباء فقط' 'parental gate' || true
 back
 # Leave the device's type size as it was found.
 tap_text '^الإعدادات$' $((W / 10)) $((H * 19 / 20)) 5
