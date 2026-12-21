@@ -14,7 +14,7 @@ on:
       app_ref:
         description: 'App commit to build (the +3 build the store images are refreshed from)'
         required: false
-        default: 'e6a2438ba7886bfa7298a43cb312f0656f811b14'
+        default: 'e256683a8b450870f959aca3b0824196989276f0'
       only:
         description: 'Run a single size tag (iphone-6.7, iphone-6.1, ipad-13); empty runs all'
         required: false
@@ -69,7 +69,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.app_ref || 'e6a2438ba7886bfa7298a43cb312f0656f811b14' }}
+          ref: ${{ inputs.app_ref || 'e256683a8b450870f959aca3b0824196989276f0' }}
           path: app
           fetch-depth: 1
       - uses: actions/checkout@v4
