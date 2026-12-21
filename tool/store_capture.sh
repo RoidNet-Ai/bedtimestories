@@ -213,6 +213,10 @@ lock=$(find_node 'مقفل|locked')
 if [ -n "$lock" ]; then say "locked cover at $lock"; adb shell input tap $lock || true
 else say 'no lock label, tapping the fourth cover'; adb shell input tap $((W * 78 / 100)) $((H * 40 / 100)) || true; fi
 sleep 6
+# Opening a cover can break for an interstitial first: close it, never tap it.
+if [ -n "$(find_node 'Test Ad|إعلان تجريبي|Watch Now|Watch again')" ]; then
+  close_fullscreen_ad locked-interstitial
+fi
 if capture 12-locked-story 'في النسخة الكاملة' 'locked story'; then
   tap_text '^كل الحكايات$' $((W / 2)) $((H * 3 / 4)) 5
   capture 13-parental-gate 'للآباء فقط' 'parental gate' || true

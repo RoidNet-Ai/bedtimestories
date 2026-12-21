@@ -1,2 +1,2 @@
-# sizes to capture; one tag per line. run 3: locked story and the gate.
+# sizes to capture; one tag per line. run 4: close the interstitial before the locked tale.
 iphone-6.7
