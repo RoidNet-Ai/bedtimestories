@@ -129,3 +129,36 @@ member in the same file before you close the app - the next reader will not
 re-open it, and a half-fixed class reads exactly like a finished one. In this
 fleet the count strings are the ones most often left half-fixed: check every
 string whose English contains a number.
+
+## Third read, continued: six more stories
+
+Read end to end in both languages in this pass: s02 (The Elephant Who Loved
+Rain), s24 (Samir's Umbrella), s43 (The Wet Book), s55 (Rain on the Roof), s63
+(The Goat That Cried in the Night), s70 (A Door the Size of Lamis). With s49 and
+s67 from the earlier pass and s01 from the first, that is 9 of 70 stories read
+page by page against their English.
+
+Strings changed: 2, both in one story and both the same wrong word.
+
+s55 is a story about the sounds rain makes on different things. The English has
+"the tin, the leaves, the clay, and the big water jar", and the Arabic said
+الحديد، والورق، والطين - ورق is paper, not leaves. A page later the mother says
+"the leaves are soft" and it read والورق صوته خفيف, paper again, while two pages
+earlier the same story says أوراق الشجر correctly. Now أوراق الشجر in both places,
+and the adjective agrees with it (صوتها خفيف).
+
+Nothing else changed. The five other stories track their English page for page,
+including the small things that are easy to drop: the hole worn in Samir's
+umbrella, the librarian's "that is not a fault, but the silence would have been",
+the goat's leg jammed between two posts.
+
+## How much was looked at (updated)
+
+UI: 140 of 140 keys. Content: 70 of 70 titles, 70 of 70 morals, 9 of 70 story
+bodies read end to end in both languages. 61 of 70 bodies - roughly 95,000 Arabic
+characters - are still unread, and the structural pass recorded above is all that
+stands behind them. That is the gap, stated as a number.
+
+Gates: `flutter test` in two batches at three workers - 48 and 85 tests, all
+passing, 2 skipped. analyze was not re-run in this pass; the change is inside a
+JSON asset and the test suite covers it.
