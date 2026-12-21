@@ -305,3 +305,68 @@ where a string was needed), three in the Arabic.
 
 Gates: `flutter test` in two batches at three workers, 48 and 85, all passing, 2
 skipped.
+
+## Batch five, and the end of the bank (s48-s69 plus five read to close gaps)
+
+Read end to end in both languages: s48, s51, s52, s53, s54, s56, s57, s59, s60,
+s61, s62, s65, s66, s69. Five more were read to close gaps left by the earlier
+batches, which had counted them inside ranges without naming them: s10, s19, s29,
+s36, s50.
+
+That is 70 of 70 story bodies read in both languages, end to end. Nothing in the
+bank is now unread except the per-page prompts, which were read only for the
+sample story (s01); the titles and the morals were read as pairs for all 70.
+
+Three defects in these nineteen, all in the English.
+
+s50 (The Lemon Tree), page 1. The Arabic opens in the first person - "every visit
+to my grandmother's house ... she sets the tea in front of us" - and then names
+Adam in the third person from page 2 on, which is how an oral teller works. The
+English flattened the opening to the third person and left the plural pronoun
+stranded: "his grandmother's house ... in front of them", with no "them" anywhere
+in the story. English put back to the first person it was translated from.
+
+s69 (My Mother's Handwriting) has two dropped clauses, both in the English, and
+both at the point where the page turns:
+- page 1, the Arabic says the mother's hand is the one she writes the market list
+  with on a small sheet, everything on it in order. The English stopped at "like
+  my mother's", so the reader never sees the hand at work before the notebook is
+  found.
+- page 8, the Arabic ends the teacher's moment with "and she did not ask me how I
+  wrote it". The English ended at "went on to someone else". That clause is the
+  story's quiet point: the mark was not the thing, and neither was the asking.
+
+## The tally, and where the defects actually are
+
+Eleven defects in 70 bodies: eight in the English, three in the Arabic.
+
+By shape:
+- English, repetition: 2 (a repeated paragraph in s23; s32's arrival told twice)
+- English, omission: 3 (s25 introduces Karim without introducing him; s27 answers
+  a question nobody asked; s69's two dropped clauses, counted as one defect here
+  and as two pages above)
+- English, structure: 1 (s32 told out of order)
+- English, wrong thing in the scene: 1 (s41's cloth where the Arabic's string ties
+  a branch)
+- English, person: 1 (s50's stranded "them")
+- Arabic, dropped clause: 1 (s04 loses the arrival clause)
+- Arabic, wrong-sense verb: 1 (s09's ترجّل for dangling)
+- Arabic, swapped subject and object: 1 (s13)
+
+The finding worth carrying out of this repo: the English source is the weaker
+text, and the Arabic has been faithful to it. Eight of eleven defects are in the
+language this bank was written in, and in the last three batches the Arabic had
+no defect at all.
+
+Is there one authoring pattern? Partly. Four of the eight English defects are
+omissions or duplications - a paragraph repeated, an arrival told twice, a
+question never asked, a clause dropped at a page turn - and those are what
+writing page by page and never reading the story back as one piece produces. That
+group is predictable and sweepable: read each story's English straight through
+and look for a beat that arrives twice or a beat that is never set up.
+
+The other four have no common cause and are not sweepable: a character who
+appears without an introduction, a concrete noun that cannot do what the sentence
+needs it to do, a pronoun with no referent, and a story told out of order. Those
+are four separate accidents, and finding the rest of them is a reading job, not a
+search.
