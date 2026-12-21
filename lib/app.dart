@@ -78,6 +78,13 @@ class _BedtimeStoriesAppState extends ConsumerState<BedtimeStoriesApp> {
       'dark' => ThemeMode.dark,
       _ => ThemeMode.system,
     };
+    // A chosen language wins; 'system' leaves it to the device, and the
+    // resolution below reads English only when the device asks for it.
+    final locale = switch (progress.localeCode) {
+      'ar' => const Locale('ar'),
+      'en' => const Locale('en'),
+      _ => null,
+    };
     return MaterialApp.router(
       routerConfig: _router,
       onGenerateTitle: (ctx) => ctx.tr('appName'),
@@ -85,11 +92,19 @@ class _BedtimeStoriesAppState extends ConsumerState<BedtimeStoriesApp> {
       theme: AppTheme.build(Brightness.light),
       darkTheme: AppTheme.build(Brightness.dark),
       themeMode: mode,
-      // One locale. The owner's decision on 2026-12-13: this app is Arabic
-      // only, because the stories are read in Arabic and an English shell
-      // around an Arabic story made no sense to him.
-      locale: const Locale('ar'),
-      supportedLocales: const [Locale('ar')],
+      // Two locales. The owner's decision on 2026-12-13 was Arabic only,
+      // because an English shell around an Arabic story made no sense; the
+      // stories now carry their own English pages, titles and morals, so the
+      // shell follows the reader instead. The stories stay the app's own:
+      // whatever the device asks for, only these two are honoured.
+      locale: locale,
+      supportedLocales: const [Locale('ar'), Locale('en')],
+      localeListResolutionCallback: (locales, supported) {
+        for (final l in locales ?? const <Locale>[]) {
+          if (l.languageCode == 'en') return const Locale('en');
+        }
+        return const Locale('ar');
+      },
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
       builder: (context, child) {
         // The system bars take the app's own surface, so the page does not

@@ -66,6 +66,25 @@ class SettingsPage extends ConsumerWidget {
                   ),
                 ),
                 ListTile(
+                  leading: const Icon(Icons.translate),
+                  title: Text(context.tr('settingsLanguage')),
+                  subtitle: SegmentedButton<String>(
+                    segments: [
+                      ButtonSegment(
+                          value: 'ar', label: Text(context.tr('langArabic'))),
+                      ButtonSegment(
+                          value: 'en', label: Text(context.tr('langEnglish'))),
+                      ButtonSegment(
+                          value: 'system',
+                          label: Text(context.tr('langSystem'))),
+                    ],
+                    selected: {progress.localeCode},
+                    onSelectionChanged: (s) => ref
+                        .read(storiesProvider.notifier)
+                        .setLocaleCode(s.first),
+                  ),
+                ),
+                ListTile(
                   leading: const Icon(Icons.format_size),
                   title: Text(context.tr('settingsText')),
                   subtitle: SegmentedButton<double>(

@@ -1,12 +1,12 @@
-// Every key used through context.tr('...') must exist in the table. The app
-// is Arabic only, so there is one table: this is the guard that catches a raw
-// key leaking into the UI.
+// Every key used through context.tr('...') must exist in both tables. Two
+// tables mean a key can be added to one and forgotten in the other, and the
+// reader who chose that language is the one who sees the raw key.
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  test('every tr() key exists in the Arabic table', () {
+  test('every tr() key exists in both tables', () {
     final src = File('lib/core/l10n/strings.dart').readAsStringSync();
     Set<String> keysOf(String loc) {
       final start = src.indexOf("'$loc': {");
@@ -28,8 +28,10 @@ void main() {
     }
     expect(used, isNotEmpty);
     final ar = keysOf('ar');
+    final en = keysOf('en');
     for (final k in used) {
       expect(ar.contains(k), isTrue, reason: 'missing in ar: $k');
+      expect(en.contains(k), isTrue, reason: 'missing in en: $k');
     }
   });
 }
