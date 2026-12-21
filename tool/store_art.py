@@ -26,15 +26,18 @@ FRAME = (9, 11, 22)
 
 SPEC = {
     "en": [
-        ("03-home", "BEDTIME STORIES",
+        ("01-onboarding", "BEDTIME STORIES",
          [("One Arabic story ", "c"), ("every night", "p")],
+         "70 tales written for this app"),
+        ("03-home", "TONIGHT'S PICK",
+         [("Two lengths, ", "c"), ("one tap", "p")],
          "Pick 5 or 10 minutes and start"),
-        ("04-library", "SEVENTY TALES",
+        ("04b-library-scrolled", "THE LIBRARY",
          [("Seventy original ", "c"), ("Arabic tales", "p")],
-         "Written for this app, no borrowed characters"),
+         "Every cover drawn for this app"),
         ("05-reader-page1", "ONE PAGE PER SCREEN",
          [("Read without ", "c"), ("squinting", "p")],
-         "One page per screen, no scrolling"),
+         "Large type, no scrolling"),
         ("07-reader-audio", "READ ALOUD",
          [("A tale ", "c"), ("read aloud", "p")],
          "Narration from 2 to 8 minutes"),
@@ -44,29 +47,29 @@ SPEC = {
         ("08-settings", "PARENT SETTINGS",
          [("Text size and ", "c"), ("quiet", "p")],
          "Set it once, it stays"),
+        ("12-locked-story", "MARKED BEFORE YOU TAP",
+         [("A locked tale ", "c"), ("says so", "p")],
+         "No surprise charges inside a story"),
         ("13-parental-gate", "PARENTAL GATE",
          [("Links stay behind ", "c"), ("the gate", "p")],
          "Purchases and links need an adult"),
-        ("12-locked-story", "SOME TALES NEED A PARENT",
-         [("Every tale is ", "c"), ("marked", "p")],
-         "No surprise charges inside a story"),
-        ("11-about", "WHAT PARENTS SHOULD KNOW",
-         [("Written for ", "c"), ("reading aloud", "p")],
-         "No ads inside the story"),
         ("14-story-end", "A CALM ENDING",
          [("Every night ends ", "c"), ("quietly", "p")],
          "Another tale is one tap away"),
     ],
     "ar": [
-        ("03-home", "حكايات قبل النوم",
-         [("حكاية واحدة ", "c"), ("كل ليلة", "p")],
+        ("01-onboarding", "حكايات قبل النوم",
+         [("حكاية عربية واحدة ", "c"), ("كل ليلة", "p")],
+         "70 حكاية مكتوبة لهذا التطبيق"),
+        ("03-home", "حكاية الليلة",
+         [("طولان ", "c"), ("ولمسة واحدة", "p")],
          "اختر 5 أو 10 دقائق وابدأ"),
-        ("04-library", "سبعون حكاية",
-         [("سبعون حكاية ", "c"), ("أصلية", "p")],
-         "مكتوبة لهذا التطبيق، بلا شخصيات معروفة"),
+        ("04b-library-scrolled", "المكتبة",
+         [("سبعون حكاية ", "c"), ("عربية أصلية", "p")],
+         "كل غلاف مرسوم لهذا التطبيق"),
         ("05-reader-page1", "صفحة واحدة لكل شاشة",
          [("اقرأ دون ", "c"), ("إجهاد العين", "p")],
-         "صفحة واحدة لكل شاشة، بلا تمرير"),
+         "خط كبير، بلا تمرير"),
         ("07-reader-audio", "تُقرأ بصوت عالٍ",
          [("حكاية ", "c"), ("تُقرأ بصوت عالٍ", "p")],
          "الصوت من 2 إلى 8 دقائق"),
@@ -76,15 +79,12 @@ SPEC = {
         ("08-settings", "إعدادات الوالدين",
          [("حجم الخط ", "c"), ("والهدوء", "p")],
          "اضبطها مرة واحدة وتبقى"),
+        ("12-locked-story", "معلّمة قبل اللمس",
+         [("الحكاية المقفلة ", "c"), ("تقول ذلك", "p")],
+         "لا رسوم مفاجئة داخل الحكاية"),
         ("13-parental-gate", "بوابة الوالدين",
          [("الشراء والروابط خلف ", "c"), ("البوابة", "p")],
          "الشراء والروابط تحتاج والدًا"),
-        ("12-locked-story", "بعض الحكايات للوالدين",
-         [("كل حكاية ", "c"), ("معلّمة", "p")],
-         "لا رسوم مفاجئة داخل الحكاية"),
-        ("11-about", "ما يجب أن يعرفه الوالدون",
-         [("مكتوبة ", "c"), ("للقراءة بصوت عالٍ", "p")],
-         "لا إعلانات داخل الحكاية"),
         ("14-story-end", "نهاية هادئة",
          [("كل ليلة تنتهي ", "c"), ("بهُدوء", "p")],
          "حكاية أخرى على بعد لمسة"),
@@ -185,10 +185,16 @@ def layout(d, runs, f, max_w, rtl, max_lines=3):
     return lines, f
 
 
+# The device's status bar, and the banner slot above the bottom bar. Cropping
+# both to the same fraction in every frame keeps the set consistent and keeps a
+# test ad out of store art.
+TOP_CROP = 0.028
+BOTTOM_CROP = 0.845
+
+
 def crop_capture(img):
-    """Drop the Android status bar the device drew."""
     w, h = img.size
-    return img.crop((0, int(h * 0.028), w, h))
+    return img.crop((0, int(h * TOP_CROP), w, int(h * BOTTOM_CROP)))
 
 
 def framed(canvas, shot, box, radius, bezel):
@@ -269,8 +275,17 @@ def portrait(locale, tag, w, h, outdir):
             draw_line(canvas, line, sub_font, cx, y, rtl)
             y += int(sub_font.size * 1.32)
 
-        canvas = framed(canvas, shot, (margin, frame_top, w - margin, h + int(60 * s)),
-                        int(70 * s), int(12 * s))
+        cw, ch = shot.size
+        aspect = (ch * (BOTTOM_CROP - TOP_CROP)) / cw
+        fw = w - 2 * margin
+        fh = int(fw * aspect)
+        room = h - frame_top - int(30 * s)
+        if fh > room:
+            fh = room
+            fw = int(fh / aspect)
+        fx = (w - fw) // 2
+        canvas = framed(canvas, shot, (fx, frame_top, fx + fw, frame_top + fh),
+                        int(fw * 0.06), max(6, int(fw * 0.011)))
         out = os.path.join(outdir, f"{idx:02d}.png")
         canvas.convert("RGB").save(out, "PNG")
         made.append(out)
