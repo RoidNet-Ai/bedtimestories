@@ -340,7 +340,6 @@ class Strings {
       'langSystem': 'Device language',
     },
   };
-  };
 }
 
 /// The Arabic count form for [n]. Arabic counts a noun in six ways, and a
