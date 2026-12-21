@@ -49,6 +49,11 @@ class SettingsPage extends ConsumerWidget {
                   leading: const Icon(Icons.brightness_6_outlined),
                   title: Text(context.tr('settingsTheme')),
                   subtitle: SegmentedButton<String>(
+                    // No tick on any of the three rows: at 360dp the tick
+                    // took the room "النظام" needs and wrapped it, and the
+                    // three rows read as one card only if they match. The
+                    // fill still marks the selected segment.
+                    showSelectedIcon: false,
                     segments: [
                       ButtonSegment(
                           value: 'system',

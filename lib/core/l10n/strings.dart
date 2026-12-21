@@ -47,6 +47,10 @@ class Strings {
   /// Arabic-Indic digits out of it.
   static Map<String, String> get englishTable => _table['en']!;
 
+  /// The languages the tables answer for, so a guard that has to run per
+  /// language runs for the next table too instead of the two written today.
+  static Iterable<String> get debugLocales => _table.keys;
+
   /// Every key any locale table carries, for the font-coverage test: a string
   /// the tables can answer has to be drawable in the faces the app ships.
   static Iterable<String> get debugKeys =>
