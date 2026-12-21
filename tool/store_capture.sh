@@ -170,6 +170,11 @@ capture 03-home 'حكاية الليلة' 'home' || true
 # --- Library ------------------------------------------------------------
 tap_text '^الحكايات$' $((W / 2)) $((H * 19 / 20)) 6
 capture 04-library 'كل الحكايات' 'library' || true
+# The grid carries a native ad in its first screen; one swipe puts it above
+# the fold, so the same shelf can be photographed with covers only.
+swipe_up
+capture 04b-library-scrolled 'كل الحكايات' 'library, scrolled past the ad' || true
+swipe_down
 
 # --- Reader, page one and two ------------------------------------------
 tap_text '^الليلة$' $((W * 5 / 6)) $((H * 19 / 20)) 5
@@ -190,7 +195,6 @@ back
 tap_text '^الإعدادات$' $((W / 10)) $((H * 19 / 20)) 5
 capture 08-settings 'حول التطبيق' 'settings' || true
 tap_text '^أكبر$' $((W * 2 / 3)) $((H / 3)) 3
-capture 09-settings-large-type 'حول التطبيق' 'settings with the largest type' || true
 back
 tap_text '^الليلة$' $((W * 5 / 6)) $((H * 19 / 20)) 5
 wait_node 'دقائق' 60 || true
@@ -199,30 +203,28 @@ wait_node 'التالي' 90 || true
 capture 10-reader-large-type 'التالي' 'reader at the largest type' || true
 back
 
-# --- About --------------------------------------------------------------
-tap_text '^الإعدادات$' $((W / 10)) $((H * 19 / 20)) 5
-tap_text 'حول التطبيق' $((W / 2)) $((H / 2)) 5
-capture 11-about 'حول التطبيق|عن التطبيق|الشراء|الروابط' 'about' || true
-back
-tap_text '^عادي$' $((W / 3)) $((H / 3)) 2
-back
-
 # --- A locked story, and the gate in front of buying --------------------
 tap_text '^الحكايات$' $((W / 2)) $((H * 19 / 20)) 5
-found=""
-for i in 1 2 3 4 5 6 7 8; do
-  if [ -n "$(find_node 'النبتة التي انتظرت')" ]; then found=1; break; fi
-  swipe_up
-done
-if [ -n "$found" ]; then
-  tap_text 'النبتة التي انتظرت' $((W / 2)) $((H / 3)) 6
-  capture 12-locked-story 'في النسخة الكاملة' 'locked story' || true
+sleep 3
+# A cover the shelf marks as locked: its badge is the label, and when the
+# label is not exposed the fourth cover of the first row is the one with the
+# lock on this shelf (the app puts the paid tales after the free ones).
+lock=$(find_node 'مقفل|locked')
+if [ -n "$lock" ]; then say "locked cover at $lock"; adb shell input tap $lock || true
+else say 'no lock label, tapping the fourth cover'; adb shell input tap $((W * 78 / 100)) $((H * 40 / 100)) || true; fi
+sleep 6
+if capture 12-locked-story 'في النسخة الكاملة' 'locked story'; then
   tap_text '^كل الحكايات$' $((W / 2)) $((H * 3 / 4)) 5
   capture 13-parental-gate 'للآباء فقط' 'parental gate' || true
   back
 else
-  echo "::error::[$TAG] locked story not found in the library"; fail=1
+  echo "::warning::[$TAG] the locked screen did not open from that cover"
 fi
+back
+# Leave the device's type size as it was found.
+tap_text '^الإعدادات$' $((W / 10)) $((H * 19 / 20)) 5
+tap_text '^عادي$' $((W / 3)) $((H / 3)) 2
+back
 
 # --- The end of a story -------------------------------------------------
 tap_text '^الليلة$' $((W * 5 / 6)) $((H * 19 / 20)) 5

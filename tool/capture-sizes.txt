@@ -1,2 +1,2 @@
-# sizes to capture; one tag per line. run 2: the +3 merge.
+# sizes to capture; one tag per line. run 3: locked story and the gate.
 iphone-6.7
