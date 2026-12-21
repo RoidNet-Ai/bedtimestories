@@ -284,3 +284,24 @@ Tally so far: 7 defects in 41 bodies read. Four in the English (a repeated
 paragraph, an unintroduced character, an answer with no question, and this
 out-of-order story), three in the Arabic (a dropped clause, a wrong-sense verb, a
 swapped subject and object).
+
+## Batch four (s35-s46), ten read
+
+Read end to end in both languages: s35, s37, s38, s39, s40, s41, s42, s44, s45,
+s46.
+
+One defect, in the English: s41 (The Street's Tree), the broken branch. The Arabic
+says she brought a خيط - a string - to tie the branch to a stick, which is what the
+scene needs; the English said "a piece of cloth". A cloth cannot tie a branch.
+English now says string; the Arabic was already right, so it was not touched.
+
+Nothing else changed. These ten read well: the radio carried from the city on a
+shoulder, the cat counting lit windows, the oven that "lies while it is young",
+the grandmother's card with no numbers on it.
+
+Tally: 8 defects in 51 bodies read. Five in the English (a repeated paragraph, an
+unintroduced character, an answer with no question, an out-of-order story, a cloth
+where a string was needed), three in the Arabic.
+
+Gates: `flutter test` in two batches at three workers, 48 and 85, all passing, 2
+skipped.
