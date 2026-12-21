@@ -1,0 +1,105 @@
+name: Store capture (real device)
+
+# Real screenshots of the release build, photographed on an Android emulator at
+# the store's own pixel sizes. Every PNG is what the device drew: no golden
+# render, no widget tree, no composed mock. The script asserts a
+# destination-only string before each shot and refuses Arabic-Indic digits.
+# Nothing is uploaded anywhere; the artifact is what a person inspects.
+on:
+  workflow_dispatch:
+    inputs:
+      app_ref:
+        description: 'App commit to build (defaults to the +3 build the store images are refreshed from)'
+        required: false
+        default: 'e6a2438ba7886bfa7298a43cb312f0656f811b14'
+      only:
+        description: 'Run a single size tag (iphone-6.7, iphone-6.1, ipad-13); empty runs all'
+        required: false
+        default: ''
+
+concurrency:
+  group: store-capture-${{ github.ref }}-${{ inputs.only }}
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      sizes: ${{ steps.pick.outputs.sizes }}
+    steps:
+      - id: pick
+        env:
+          ONLY: ${{ inputs.only }}
+        run: |
+          python3 - >> "$GITHUB_OUTPUT" <<'PY'
+          import json, os
+          sizes = [
+              {'tag': 'iphone-6.7', 'w': 1320, 'h': 2868, 'd': 480},
+              {'tag': 'iphone-6.1', 'w': 1179, 'h': 2556, 'd': 480},
+              {'tag': 'ipad-13', 'w': 2048, 'h': 2732, 'd': 320},
+          ]
+          only = (os.environ.get('ONLY') or '').strip()
+          if only:
+              sizes = [s for s in sizes if s['tag'] == only]
+          print('sizes=' + json.dumps(sizes))
+          PY
+
+  capture:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        size: ${{ fromJSON(needs.plan.outputs.sizes) }}
+    name: ${{ matrix.size.tag }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.app_ref }}
+          path: app
+          fetch-depth: 1
+      - uses: actions/checkout@v4
+        with:
+          path: harness
+          fetch-depth: 1
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Build the release APK the store images are refreshed from
+        working-directory: app
+        env:
+          ADMOB_APP_ID_ANDROID: ca-app-pub-1953373847953177~9249176651
+        run: |
+          flutter pub get
+          flutter build apk --release --target-platform android-x64 \
+            --dart-define=RC_ANDROID_KEY="" --dart-define=RC_IOS_KEY="" \
+            --dart-define=PAYWALL_PREVIEW=true
+          ls -la build/app/outputs/flutter-apk/app-release.apk
+          grep -E '^version' pubspec.yaml
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Photograph the app on the emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect
+          script: cd app && bash ../harness/tool/store_capture.sh ${{ matrix.size.w }} ${{ matrix.size.h }} ${{ matrix.size.d }} ${{ matrix.size.tag }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: store-captures-${{ matrix.size.tag }}
+          path: app/build/store-captures/
+          if-no-files-found: warn

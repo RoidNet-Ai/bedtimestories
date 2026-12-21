@@ -1,0 +1,268 @@
+#!/usr/bin/env bash
+# Real-device store captures: installs the release APK on the CI emulator at a
+# store pixel size and photographs the app's own screens with adb screencap.
+# Nothing here is a widget render: every PNG is what the device drew.
+#
+# Usage: tool/store_capture.sh <WIDTH> <HEIGHT> <DENSITY> <TAG>
+#   tool/store_capture.sh 1320 2868 480 iphone-6.7
+#
+# Every shot is taken only after the screen proves what it is: the script
+# asserts a string that exists on that screen alone, and refuses any screen
+# carrying an Arabic-Indic digit. A missing assertion fails the run.
+set -uo pipefail
+
+W="${1:?width}"; H="${2:?height}"; DENSITY="${3:?density}"; TAG="${4:?tag}"
+pkg=com.roidnet.bedtimestories
+out="build/store-captures/$TAG"
+mkdir -p "$out"
+fail=0
+
+say() { echo "[$TAG] $*"; }
+
+# Screen size, read from the device so taps use real coordinates.
+shot() {
+  local name="$1"
+  adb exec-out screencap -p > "$out/$name.png" || { echo "::error::capture $name failed"; fail=1; }
+  say "captured $name"
+}
+dump_ui() {
+  adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
+  adb pull /sdcard/ui.xml "$out/last-ui.xml" >/dev/null 2>&1 || true
+  cp "$out/last-ui.xml" /tmp/ui.xml 2>/dev/null || true
+}
+# First on-screen node whose text or description matches, as "x y".
+find_node() {
+  local pattern="$1"
+  dump_ui
+  python3 - "$pattern" "$W" "$H" <<'PY'
+import re, sys, xml.etree.ElementTree as ET
+try:
+    root = ET.parse('/tmp/ui.xml').getroot()
+except Exception:
+    sys.exit(0)
+pat = re.compile(sys.argv[1])
+W, H = int(sys.argv[2]), int(sys.argv[3])
+for node in root.iter('node'):
+    text = (node.get('text') or '') + ' ' + (node.get('content-desc') or '')
+    m = re.match(r'\[(\d+),(\d+)\]\[(\d+),(\d+)\]', node.get('bounds') or '')
+    if not (text.strip() and pat.search(text) and m):
+        continue
+    x = (int(m.group(1)) + int(m.group(3))) // 2
+    y = (int(m.group(2)) + int(m.group(4))) // 2
+    if 0 <= x <= W and 0 <= y <= H:
+        print(x, y)
+        break
+PY
+}
+wait_node() {
+  local pattern="$1" limit="${2:-150}" t=0
+  while [ "$t" -lt "$limit" ]; do
+    if [ -n "$(find_node "$pattern")" ]; then say "'$pattern' on screen after ${t}s"; return 0; fi
+    sleep 3; t=$((t + 3))
+  done
+  echo "::error::[$TAG] '$pattern' never appeared"; fail=1; return 1
+}
+tap_text() {
+  local pattern="$1" fx="$2" fy="$3" wait="${4:-3}" coords
+  coords=$(find_node "$pattern")
+  if [ -n "$coords" ]; then say "tap '$pattern' at $coords"; adb shell input tap $coords || true
+  else say "no node for '$pattern', tapping $fx,$fy"; adb shell input tap "$fx" "$fy" || true; fi
+  sleep "$wait"
+}
+# A shot is allowed only when the screen proves its own identity.
+assert_screen() {
+  local pattern="$1" label="$2" limit="${3:-30}" t=0
+  while [ "$t" -lt "$limit" ]; do
+    if [ -n "$(find_node "$pattern")" ]; then say "screen is $label"; return 0; fi
+    sleep 2; t=$((t + 2))
+  done
+  echo "::error::[$TAG] screen is not $label (no /$pattern/)"; fail=1; return 1
+}
+assert_no_arabic_indic() {
+  local label="$1"
+  dump_ui
+  python3 - "$label" <<'PY' || fail=1
+import re, sys
+text = open('/tmp/ui.xml', encoding='utf-8', errors='replace').read()
+bad = re.findall(r'[\u0660-\u0669\u06f0-\u06f9]', text)
+if bad:
+    print('::error::Arabic-Indic digits on %s: %s' % (sys.argv[1], ''.join(bad[:20])))
+    sys.exit(1)
+print('no Arabic-Indic digits on %s' % sys.argv[1])
+PY
+}
+# A capture step: prove the screen, refuse Arabic-Indic digits, photograph.
+capture() {
+  local name="$1" pattern="$2" label="$3"
+  assert_screen "$pattern" "$label" || { shot "$name"; return 1; }
+  assert_no_arabic_indic "$label"
+  sleep 1
+  shot "$name"
+  cp /tmp/ui.xml "$out/$name.ui.xml" 2>/dev/null || true
+  python3 - "$out/$name.ui.xml" "$name" <<'PY' || fail=1
+import sys
+try:
+    text = open(sys.argv[1], encoding='utf-8', errors='replace').read()
+except Exception:
+    sys.exit(0)
+if not text.strip():
+    print('::warning::no ui dump beside %s' % sys.argv[2])
+PY
+}
+swipe_up() { adb shell input swipe $((W / 2)) $((H * 3 / 4)) $((W / 2)) $((H / 4)) 400 || true; sleep 2; }
+swipe_down() { adb shell input swipe $((W / 2)) $((H / 4)) $((W / 2)) $((H * 3 / 4)) 400 || true; sleep 2; }
+back() { adb shell input keyevent 4 || true; sleep 3; }
+ensure_foreground() {
+  local resumed
+  resumed=$(adb shell dumpsys activity activities 2>/dev/null | grep -m1 -E 'ResumedActivity|mResumedActivity' || true)
+  case "$resumed" in
+    *"$pkg"*) ;;
+    *) adb shell input keyevent 4 || true; sleep 2
+       adb shell am start -W -n "$pkg/.MainActivity" >/dev/null || true; sleep 4 ;;
+  esac
+}
+# Close a full-screen test ad without ever touching the ad body.
+close_fullscreen_ad() {
+  sleep 5
+  tap_text 'Continue to app|العودة إلى التطبيق' $((W - 80)) $((H / 12)) 3
+  if [ -n "$(find_node 'Test Ad|إعلان تجريبي')" ]; then adb shell input tap $((W - 40)) $((H / 12)) || true; sleep 3; fi
+  ensure_foreground
+}
+
+adb wait-for-device
+say "device $(adb shell getprop ro.product.model | tr -d '\r')"
+# The store pixel size, on a real Android surface.
+adb shell wm size "${W}x${H}" || { echo "::error::wm size failed"; exit 1; }
+adb shell wm density "$DENSITY" || true
+adb shell wm size; adb shell wm density
+for s in window_animation_scale transition_animation_scale animator_duration_scale; do
+  adb shell settings put global "$s" 0 || true
+done
+adb shell am force-stop com.google.android.apps.nexuslauncher || true
+adb shell settings put global anr_show_background 0 || true
+adb logcat -c || true
+
+say "installing release APK"
+adb install -r build/app/outputs/flutter-apk/app-release.apk || { echo "::error::install failed"; exit 1; }
+adb shell am start -W -n "$pkg/.MainActivity" >/dev/null || true
+
+# --- Onboarding -> disclaimer -> paywall -> home -------------------------
+wait_node 'لنبدأ' 240 || exit 1
+capture 01-onboarding 'حكايات ما قبل النوم|لنبدأ' 'onboarding' || true
+tap_text 'لنبدأ' $((W / 2)) $((H * 9 / 10)) 5
+wait_node 'فهمت' 90 || exit 1
+capture 02-disclaimer 'فهمت' 'disclaimer' || true
+tap_text 'فهمت' $((W / 2)) $((H * 4 / 5)) 6
+
+# The first paywall and the discount offer are passed, not photographed:
+# their prices belong to the store, not to a screenshot that outlives them.
+if wait_node 'ليس الآن' 60; then
+  tap_text 'ليس الآن' $((W / 2)) $((H * 9 / 10)) 5
+fi
+if wait_node 'عرض خاص' 45; then
+  tap_text 'ليس الآن|إغلاق' $((W / 2)) $((H * 9 / 10)) 5
+fi
+wait_node 'حكاية الليلة|دقائق' 90 || exit 1
+sleep 8
+ensure_foreground
+capture 03-home 'حكاية الليلة' 'home' || true
+
+# --- Library ------------------------------------------------------------
+tap_text '^الحكايات$' $((W / 2)) $((H * 19 / 20)) 6
+capture 04-library 'كل الحكايات' 'library' || true
+
+# --- Reader, page one and two ------------------------------------------
+tap_text '^الليلة$' $((W * 5 / 6)) $((H * 19 / 20)) 5
+wait_node 'دقائق' 60 || exit 1
+tap_text 'دقائق 5|5 دقائق' $((W * 3 / 4)) $((H / 4)) 7
+wait_node 'التالي' 90 || exit 1
+capture 05-reader-page1 'التالي' 'reader page one' || true
+tap_text '^التالي$' $((W / 2)) $((H * 4 / 5)) 4
+capture 06-reader-page2 'التالي' 'reader page two' || true
+
+# --- Reader with the largest type, playing its narration ----------------
+tap_text 'تشغيل الحكاية' $((W - 40)) $((H * 3 / 4)) 5
+capture 07-reader-audio 'إيقاف الحكاية مؤقتًا|تشغيل الحكاية' 'reader with narration' || true
+tap_text 'إيقاف الحكاية مؤقتًا' $((W - 40)) $((H * 3 / 4)) 2
+back
+
+# --- Settings, then the largest type applied to the reader --------------
+tap_text '^الإعدادات$' $((W / 10)) $((H * 19 / 20)) 5
+capture 08-settings 'حول التطبيق' 'settings' || true
+tap_text '^أكبر$' $((W * 2 / 3)) $((H / 3)) 3
+capture 09-settings-large-type 'حول التطبيق' 'settings with the largest type' || true
+back
+tap_text '^الليلة$' $((W * 5 / 6)) $((H * 19 / 20)) 5
+wait_node 'دقائق' 60 || true
+tap_text 'دقائق 5|5 دقائق' $((W * 3 / 4)) $((H / 4)) 7
+wait_node 'التالي' 90 || true
+capture 10-reader-large-type 'التالي' 'reader at the largest type' || true
+back
+
+# --- About --------------------------------------------------------------
+tap_text '^الإعدادات$' $((W / 10)) $((H * 19 / 20)) 5
+tap_text 'حول التطبيق' $((W / 2)) $((H / 2)) 5
+capture 11-about 'حول التطبيق|عن التطبيق|الشراء|الروابط' 'about' || true
+back
+tap_text '^عادي$' $((W / 3)) $((H / 3)) 2
+back
+
+# --- A locked story, and the gate in front of buying --------------------
+tap_text '^الحكايات$' $((W / 2)) $((H * 19 / 20)) 5
+found=""
+for i in 1 2 3 4 5 6 7 8; do
+  if [ -n "$(find_node 'النبتة التي انتظرت')" ]; then found=1; break; fi
+  swipe_up
+done
+if [ -n "$found" ]; then
+  tap_text 'النبتة التي انتظرت' $((W / 2)) $((H / 3)) 6
+  capture 12-locked-story 'في النسخة الكاملة' 'locked story' || true
+  tap_text '^كل الحكايات$' $((W / 2)) $((H * 3 / 4)) 5
+  capture 13-parental-gate 'للآباء فقط' 'parental gate' || true
+  back
+else
+  echo "::error::[$TAG] locked story not found in the library"; fail=1
+fi
+
+# --- The end of a story -------------------------------------------------
+tap_text '^الليلة$' $((W * 5 / 6)) $((H * 19 / 20)) 5
+wait_node 'دقائق' 60 || true
+tap_text 'دقائق 5|5 دقائق' $((W * 3 / 4)) $((H / 4)) 7
+wait_node 'التالي' 90 || true
+for i in $(seq 1 18); do
+  if [ -n "$(find_node 'النهاية')" ]; then break; fi
+  tap_text '^التالي$' $((W / 2)) $((H * 4 / 5)) 2
+done
+capture 14-story-end 'النهاية' 'end of story' || true
+
+adb logcat -d > "$out/logcat.txt" 2>/dev/null || true
+if grep -a "FATAL EXCEPTION" "$out/logcat.txt" | grep -a "$pkg"; then
+  echo "::error::[$TAG] FATAL EXCEPTION for $pkg"; fail=1
+fi
+
+# The manifest a reviewer reads: size, hash, and the size on disk.
+python3 - "$out" "$TAG" <<'PY'
+import hashlib, json, os, sys
+out, tag = sys.argv[1], sys.argv[2]
+rows = []
+for name in sorted(os.listdir(out)):
+    if not name.endswith('.png'):
+        continue
+    path = os.path.join(out, name)
+    with open(path, 'rb') as fh:
+        head = fh.read(33)
+        digest = hashlib.sha256()
+        fh.seek(0)
+        for chunk in iter(lambda: fh.read(1 << 20), b''):
+            digest.update(chunk)
+    w = int.from_bytes(head[16:20], 'big')
+    h = int.from_bytes(head[20:24], 'big')
+    rows.append({'shot': name, 'width': w, 'height': h,
+                 'bytes': os.path.getsize(path), 'sha256': digest.hexdigest()})
+json.dump({'tag': tag, 'shots': rows}, open(os.path.join(out, 'manifest.json'), 'w'), indent=1)
+print(tag, len(rows), 'captures')
+for r in rows:
+    print(' ', r['shot'], r['width'], 'x', r['height'], r['bytes'], 'bytes')
+PY
+ls -la "$out"
+exit $fail
