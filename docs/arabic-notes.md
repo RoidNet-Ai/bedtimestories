@@ -271,9 +271,14 @@ Bateeta last, "You made it"); page 11 repeats the guiding paragraph and arrives 
 the new field a second time; page 12 is the ending. A reader meets the same arrival
 twice and the same stream twice.
 
-Not fixed in this pass: the repair is an ordering decision - cut page 10, move page
-11 before page 9 - and it should be made with the whole story in view rather than
-at the end of a run. Recorded so it is not lost.
+FIXED in the next pass, with the whole story in view. Page 10 (the repeated
+stream) is cut; the old page 11 is split - its walking-and-naming-the-marks half
+now comes before the darkness page, and its arrival half after it - so the order is
+intro, the decision to move, the stone, the tired rabbit, the stream, the dog, the
+food, the stone left as a mark, Bateeta naming what she sees, the darkness and the
+hand on her back, the arrival, the ending. Twelve pages before and after; the
+story lost one repeated page and gained a split one. Both languages changed the
+same way.
 
 Tally so far: 7 defects in 41 bodies read. Four in the English (a repeated
 paragraph, an unintroduced character, an answer with no question, and this
