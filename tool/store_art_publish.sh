@@ -6,8 +6,10 @@ set -euo pipefail
 
 CAPTURES=build/store-captures python3 tool/store_art.py iphone-6.7 iphone-6.1 ipad-13 play
 
-# Apple: 6.7in, 6.1in, iPad 13in, then the two creative assets.
-for loc in en ar; do
+# Arabic only for now: the English shell is not shipped yet, so an en-US frame
+# would be an Arabic screen under an English listing. Add "en" here the day the
+# localisation PR lands.
+for loc in ar; do
   apple=$( [ "$loc" = en ] && echo en-US || echo ar-SA )
   mkdir -p "fastlane/screenshots/$apple/designed" \
            "fastlane/screenshots/$apple/designed-1179x2556" \
@@ -17,8 +19,8 @@ for loc in en ar; do
   cp store/art-out/ipad-13/$loc/*.png "fastlane/screenshots/$apple/ipad13/"
 done
 
-# Play: eight frames per locale plus the feature graphic.
-for loc in en ar; do
+# Play: eight frames per locale plus the feature graphic, Arabic only for now.
+for loc in ar; do
   play=$( [ "$loc" = en ] && echo en-US || echo ar )
   mkdir -p "fastlane/metadata/android/$play/images/phoneScreenshots/designed"
   for i in 01 02 03 04 05 06 07 08; do

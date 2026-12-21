@@ -49,7 +49,7 @@ SPEC = {
          "Set it once, it stays"),
         ("12-locked-story", "MARKED BEFORE YOU TAP",
          [("A locked tale ", "c"), ("says so", "p")],
-         "No surprise charges inside a story"),
+         "The lock shows before you open"),
         ("13-parental-gate", "PARENTAL GATE",
          [("Links stay behind ", "c"), ("the gate", "p")],
          "Purchases and links need an adult"),
@@ -81,7 +81,7 @@ SPEC = {
          "اضبطها مرة واحدة وتبقى"),
         ("12-locked-story", "معلّمة قبل اللمس",
          [("الحكاية المقفلة ", "c"), ("تقول ذلك", "p")],
-         "لا رسوم مفاجئة داخل الحكاية"),
+         "القفل ظاهر قبل أن تفتح"),
         ("13-parental-gate", "بوابة الوالدين",
          [("الشراء والروابط خلف ", "c"), ("البوابة", "p")],
          "الشراء والروابط تحتاج والدًا"),
@@ -192,7 +192,15 @@ TOP_CROP = 0.028
 BOTTOM_CROP = 0.975
 # The banner slot sits at y=2406 on a 2868-tall screen; these screens carry
 # it, so their frame ends just above it and the ad never ships.
-AD_SCREENS = {"03-home", "04-library", "04b-library-scrolled", "08-settings"}
+AD_SCREENS = {
+    "03-home",
+    "04-library",
+    "04b-library-scrolled",
+    "08-settings",
+    # A dialog over settings hides the ad from the accessibility tree but
+    # not from the pixels: the banner is still drawn under it.
+    "13-parental-gate",
+}
 AD_CROP = 0.838
 
 

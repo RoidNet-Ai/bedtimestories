@@ -206,24 +206,56 @@ back
 # --- A locked story, and the gate in front of buying --------------------
 tap_text '^الحكايات$' $((W / 2)) $((H * 19 / 20)) 5
 sleep 3
-# A cover the shelf marks as locked: its badge is the label, and when the
-# label is not exposed the fourth cover of the first row is the one with the
-# lock on this shelf (the app puts the paid tales after the free ones).
-# The shelf's first row sits below the filter chips; the first cover there is
-# a paid tale (the free ones carry the "read" mark, the paid ones the lock).
-adb shell input tap $((W * 25 / 100)) $((H * 647 / 1000)) || true
-sleep 6
-# Opening a cover can break for an interstitial first: close it, never tap it.
-if [ -n "$(find_node 'Test Ad|إعلان تجريبي|Watch Now|Watch again')" ]; then
-  close_fullscreen_ad locked-interstitial
-fi
-if capture 12-locked-story 'في النسخة الكاملة' 'locked story'; then
-  tap_text '^كل الحكايات$' $((W / 2)) $((H * 3 / 4)) 5
-  capture 13-parental-gate 'للآباء فقط' 'parental gate' || true
+
+# The paid tales are the covers the shelf does not describe as ready offline: a
+# free tale can be downloaded, a paid one cannot, so the shelf's own description
+# says which is which. Read it instead of guessing a position. Tapping a free
+# cover opens the reader, and the run then photographs the wrong screen while
+# claiming it is the locked one, which is how the first four attempts failed.
+paid_cover() {
+  dump_ui
+  python3 - <<'PY'
+import re, sys, xml.etree.ElementTree as ET
+try:
+    root = ET.parse('/tmp/ui.xml').getroot()
+except Exception:
+    sys.exit(0)
+for node in root.iter('node'):
+    if node.get('clickable') != 'true':
+        continue
+    desc = (node.get('content-desc') or '').strip()
+    m = re.match(r'\[(\d+),(\d+)\]\[(\d+),(\d+)\]', node.get('bounds') or '')
+    if not (desc and m) or '\n' not in desc:
+        continue
+    if desc.startswith('جاهزة بلا إنترنت') or 'علامة التبويب' in desc:
+        continue
+    print((int(m.group(1)) + int(m.group(3))) // 2,
+          (int(m.group(2)) + int(m.group(4))) // 2)
+    break
+PY
+}
+
+locked=0
+for attempt in 1 2 3 4 5 6 7 8; do
+  coords=$(paid_cover)
+  if [ -z "$coords" ]; then say "no paid cover in view, scrolling"; swipe_up; continue; fi
+  say "paid cover at $coords (attempt $attempt)"
+  adb shell input tap $coords || true
+  sleep 6
+  if [ -n "$(find_node 'Test Ad|إعلان تجريبي|Watch Now|Watch again')" ]; then
+    close_fullscreen_ad "locked-interstitial-$attempt"
+  fi
+  if [ -n "$(find_node 'في النسخة الكاملة')" ]; then
+    capture 12-locked-story 'في النسخة الكاملة' 'locked story' && locked=1 && break
+  fi
+  say "that cover opened something else, going back"
   back
-else
-  echo "::warning::[$TAG] the locked screen did not open from that cover"
+done
+if [ "$locked" != 1 ]; then
+  echo "::error::[$TAG] no locked cover opened; the locked frame is missing"
+  fail=1
 fi
+
 # The purchase path is gated, so restoring a purchase opens the parental gate.
 back
 tap_text '^الإعدادات$' $((W / 10)) $((H * 19 / 20)) 5
