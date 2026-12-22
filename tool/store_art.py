@@ -238,7 +238,11 @@ def shelf_cut(path):
         m = re.match(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", node.get("bounds") or "")
         if not m:
             continue
-        top, bottom = int(m.group(2)), int(m.group(4))
+        x0, top, x1, bottom = (int(g) for g in m.groups())
+        # A node that spans the whole width is the scroll view, not a card: it
+        # covers every row on the screen and would hide the paint test below.
+        if not (x0 <= 2 and x1 >= shot.width - 2):
+            covered.append((top, bottom))
         desc = (node.get("content-desc") or "").strip()
         text = (node.get("text") or "").strip()
         if "علامة التبويب" in desc:
@@ -268,6 +272,38 @@ def shelf_cut(path):
     return limit / h
 
 
+def clear_of_paint(shot, prev_bottom, cut, covered, margin_frac=0.06):
+    """Pull a cut up when something the dump does not list is painted in the gap.
+
+    The dump lists nodes, not paint: the home screen draws a scrollbar thumb
+    between its last row and the next section header, and the thumb has no
+    node. A cut below it kept the whole thumb inside the frame; a cut through
+    it shipped a sliver. So the cut stops just above the first row that is
+    neither the screen's own background nor inside any node: a card the last
+    label sits on is covered by its container and is content, while the thumb
+    is covered by nothing at all.
+    """
+    w, h = shot.size
+    lo, hi = int(w * margin_frac), w - int(w * margin_frac)
+    counts = {}
+    for y in range(int(h * TOP_CROP), cut, 4):
+        row = shot.crop((lo, y, hi, y + 1)).getcolors(maxcolors=4096)
+        if row is not None and len(row) == 1:
+            counts[row[0][1]] = counts.get(row[0][1], 0) + 1
+    if not counts:
+        return cut
+    bg = max(counts, key=counts.get)
+    floor = prev_bottom + 2
+    for y in range(floor, cut):
+        row = shot.crop((lo, y, hi, y + 1)).getcolors(maxcolors=4096)
+        if row is not None and len(row) == 1 and row[0][1] == bg:
+            continue
+        if any(t <= y < b for t, b in covered):
+            continue
+        return max(floor, y - 2)
+    return cut
+
+
 def content_cut(path, default, floor=0):
     """Where a frame can end: above the ads, and on a line that cuts nothing.
 
@@ -284,15 +320,20 @@ def content_cut(path, default, floor=0):
         root = ET.parse(xml).getroot()
     except Exception:
         return None
-    h = Image.open(path).height
+    shot = Image.open(path)
+    h = shot.height
     limit = int(h * default)
     ad_top = None
-    spans, controls = [], []
+    spans, controls, covered = [], [], []
     for node in root.iter("node"):
         m = re.match(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", node.get("bounds") or "")
         if not m:
             continue
-        top, bottom = int(m.group(2)), int(m.group(4))
+        x0, top, x1, bottom = (int(g) for g in m.groups())
+        # A node that spans the whole width is the scroll view, not a card: it
+        # covers every row on the screen and would hide the paint test below.
+        if not (x0 <= 2 and x1 >= shot.width - 2):
+            covered.append((top, bottom))
         desc = (node.get("content-desc") or "").strip()
         text = (node.get("text") or "").strip()
         if (desc or text) in AD_MARKERS:
@@ -374,6 +415,7 @@ def content_cut(path, default, floor=0):
         # ending below it would open on the slice the gap test just avoided.
         if any(t < cut < b for t, b in spans):
             cut = cut_gap
+    cut = clear_of_paint(shot, prev_bottom, cut, covered)
     if cut <= h * (TOP_CROP + 0.25):
         return None
     return cut / h

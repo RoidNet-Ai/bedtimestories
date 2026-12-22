@@ -2,5 +2,5 @@
 # path<TAB>sha256<TAB>painted count. test/art_manifest_test.dart fails when a
 # shipping file does not match its hash, or the painted count is not the bank
 # floored above a hundred and stated exactly below it.
-fastlane/metadata/android/ar/images/featureGraphic.png	95fd92d0badf5e821cb95e8a9b37519e19c57732ac4ae1169cb730998fdf67d3	70
+fastlane/metadata/android/ar/images/featureGraphic.png	6d7fde97866fd1cb882780d1b6b4cd766d77de51d2746548326a1df7f6493030	70
 fastlane/metadata/android/en-US/images/featureGraphic.png	21747114a3fcd2fe4049c5be9b16d7ae0eb5d7055d079a46077f96d52a07e61c	70
