@@ -99,6 +99,8 @@ SIZES = {
     "ipad-13": (2048, 2732),
     "play": (1080, 1920),
 }
+# dpi the captures were taken at, for the status bar height.
+DENSITY = {"iphone-6.7": 480, "iphone-6.1": 480, "ipad-13": 320, "play": 420}
 
 
 def font(weight, size):
@@ -372,12 +374,23 @@ def bottom_crop(name, path=None, tag=None):
     return default
 
 
-def crop_capture(img, bottom=BOTTOM_CROP):
+def top_crop(tag, h):
+    """The status bar, in this device's own pixels.
+
+    A fixed fraction left a sliver of the clock and the signal icons along the
+    top edge on the phones and cleared the tablet by luck. The bar is 24dp, so
+    its height in pixels follows the density, and the frame starts below it.
+    """
+    dpi = DENSITY.get(tag, 480)
+    return max(TOP_CROP, (24 * dpi / 160.0 * 1.4) / h)
+
+
+def crop_capture(img, bottom=BOTTOM_CROP, top=TOP_CROP):
     w, h = img.size
-    return img.crop((0, int(h * TOP_CROP), w, int(h * bottom)))
+    return img.crop((0, int(h * top), w, int(h * bottom)))
 
 
-def framed(canvas, shot, box, radius, bezel, bottom=BOTTOM_CROP):
+def framed(canvas, shot, box, radius, bezel, bottom=BOTTOM_CROP, top=TOP_CROP):
     x0, y0, x1, y1 = box
     sh = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
     ImageDraw.Draw(sh).rounded_rectangle([x0, y0 + bezel, x1, y1 + bezel],
@@ -387,7 +400,7 @@ def framed(canvas, shot, box, radius, bezel, bottom=BOTTOM_CROP):
     d.rounded_rectangle([x0, y0, x1, y1], radius=radius, fill=FRAME)
     inner = (x0 + bezel, y0 + bezel, x1 - bezel, y1 - bezel)
     iw, ih = inner[2] - inner[0], inner[3] - inner[1]
-    s = crop_capture(shot, bottom)
+    s = crop_capture(shot, bottom, top)
     scale = iw / s.width
     img = s.resize((iw, max(int(s.height * scale), ih)), Image.LANCZOS)
     mask = Image.new("L", (iw, ih), 0)
@@ -470,7 +483,8 @@ def portrait(locale, tag, w, h, outdir):
         top_here = frame_top + max(0, (room - fh) // 2)
         fx = (w - fw) // 2
         canvas = framed(canvas, shot, (fx, top_here, fx + fw, top_here + fh),
-                        int(fw * 0.06), max(6, int(fw * 0.011)), bottom)
+                        int(fw * 0.06), max(6, int(fw * 0.011)), bottom,
+                        top_crop(tag, h))
         out = os.path.join(outdir, f"{idx:02d}.png")
         canvas.convert("RGB").save(out, "PNG")
         made.append(out)
