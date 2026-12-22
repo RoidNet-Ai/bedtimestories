@@ -1,2 +1,2 @@
-# sizes to capture; one tag per line. run 12: 6.1 only, after two emulator flakes on that runner.
-iphone-6.1
+# sizes to capture; one tag per line. run 13: play only, the 16:9 art the Play listing reads.
+play

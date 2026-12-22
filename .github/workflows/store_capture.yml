@@ -16,7 +16,7 @@ on:
         required: false
         default: 'e256683a8b450870f959aca3b0824196989276f0'
       only:
-        description: 'Run a single size tag (iphone-6.7, iphone-6.1, ipad-13); empty runs all'
+        description: 'Run a single size tag (iphone-6.7, iphone-6.1, ipad-13, play); empty runs all'
         required: false
         default: ''
   push:
@@ -44,6 +44,9 @@ jobs:
               {'tag': 'iphone-6.7', 'w': 1320, 'h': 2868, 'd': 480},
               {'tag': 'iphone-6.1', 'w': 1179, 'h': 2556, 'd': 480},
               {'tag': 'ipad-13', 'w': 2048, 'h': 2732, 'd': 320},
+              # Play's own canvas. The composer sizes the frame from the canvas
+              # aspect, so a 19.5:9 phone capture cannot stand in for 16:9 art.
+              {'tag': 'play', 'w': 1080, 'h': 1920, 'd': 420},
           ]
           only = (os.environ.get('ONLY') or '').strip()
           if not only and os.path.exists('tool/capture-sizes.txt'):
