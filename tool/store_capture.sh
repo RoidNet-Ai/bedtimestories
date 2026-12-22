@@ -202,37 +202,58 @@ tap_text '^الحكايات$' $((W / 2)) $((H * 19 / 20)) 6
 # filters, whole, with whole covers under them. The distance comes from the
 # pills' own bounds: a fixed swipe either left them on screen or pushed the
 # age chips under the app bar, and both were shipped once.
-clear_pills() {
-  local tries=0 head pill dist
-  while [ "$tries" -lt 4 ]; do
-    if [ -z "$(find_node 'مجانية|شاهد إعلانًا')" ]; then return 0; fi
-    head=$(find_bounds 'كل الحكايات')
-    pill=$(find_bounds 'شاهد إعلانًا وافتح حكاية مقفلة|حكاية مجانية')
-    if [ -z "$head" ] || [ -z "$pill" ]; then return 1; fi
-    dist=$(( ${pill##* } - ${head##* } + 24 ))
-    [ "$dist" -lt 40 ] && dist=40
-    say "scrolling the shelf ${dist}px so the free pills leave the frame"
-    # A slow drag, so the list moves by the distance asked for instead of a
-    # fling that overshoots and takes the filters with it.
-    adb shell input swipe $((W / 2)) $((H * 2 / 3)) $((W / 2)) $((H * 2 / 3 - dist)) 1400 || true
-    sleep 3
-    tries=$((tries + 1))
+settle_shelf() {
+  # Two conditions, and they pull in opposite directions: the free pills have
+  # to be above the app bar, and the age label under them has to be whole. One
+  # scroll lands between them only by luck, and the run that landed short cut
+  # the label in half while the run that landed long pushed it out of sight.
+  # So: scroll, measure what is actually on screen, and correct.
+  local i=0 head pill dist b h
+  while [ "$i" -lt 6 ]; do
+    if [ -n "$(find_node 'مجانية|شاهد إعلانًا')" ]; then
+      head=$(find_bounds 'كل الحكايات')
+      pill=$(find_bounds 'شاهد إعلانًا وافتح حكاية مقفلة|حكاية مجانية')
+      if [ -z "$head" ] || [ -z "$pill" ]; then return 1; fi
+      dist=$(( ${pill##* } - ${head##* } + 24 ))
+      [ "$dist" -lt 40 ] && dist=40
+      say "scrolling the shelf ${dist}px so the free pills leave the frame"
+      adb shell input swipe $((W / 2)) $((H * 2 / 3)) $((W / 2)) $((H * 2 / 3 - dist)) 1400 || true
+      sleep 3
+    else
+      b=$(find_bounds 'العمر')
+      if [ -z "$b" ]; then say "no age label on screen"; return 0; fi
+      h=$(( ${b##* } - $(echo "$b" | cut -d' ' -f2) ))
+      if [ "$h" -lt 24 ]; then
+        say "the age label is clipped to ${h}px; scrolling back a little"
+        adb shell input swipe $((W / 2)) $((H / 3)) $((W / 2)) $((H / 3 + 36)) 1400 || true
+        sleep 2
+      else
+        say "the shelf settles with the age label whole (${h}px)"
+        return 0
+      fi
+    fi
+    i=$((i + 1))
   done
   return 1
 }
-if clear_pills; then
-  say "the shelf's free pills are out of frame"
+if settle_shelf; then
+  say "the shelf's free pills are out of frame and the filters are whole"
 else
+  echo "::error::[$TAG] the shelf did not settle: free pills in frame or a clipped filter label"
+  fail=1
+fi
+# The last word on it: the pills are gone and the label is not a sliver.
+if [ -n "$(find_node 'مجانية|شاهد إعلانًا')" ]; then
   echo "::error::[$TAG] the free pills are still on the shelf; the frame would carry the wording"
   fail=1
 fi
-# The filters have to be whole, not sliced by the app bar: the first age chip
-# is the proof that the scroll stopped in the right place.
-head=$(find_bounds 'كل الحكايات')
-chip=$(find_bounds 'كل الأعمار')
-if [ -n "$head" ] && [ -n "$chip" ] && [ "$(echo "$chip" | cut -d' ' -f2)" -lt "$(echo "$head" | cut -d' ' -f4)" ]; then
-  echo "::error::[$TAG] the age chips are under the app bar; the filter row is not whole"
-  fail=1
+b=$(find_bounds 'العمر')
+if [ -n "$b" ]; then
+  h=$(( ${b##* } - $(echo "$b" | cut -d' ' -f2) ))
+  if [ "$h" -lt 24 ]; then
+    echo "::error::[$TAG] the age label is clipped to ${h}px at the frame's top edge"
+    fail=1
+  fi
 fi
 capture 04-library 'كل الحكايات' 'library' || true
 

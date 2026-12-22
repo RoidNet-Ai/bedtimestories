@@ -1,4 +1,4 @@
-# sizes to capture; one tag per line. run 10: unanchored screen assertions.
+# sizes to capture; one tag per line. run 11: shelf settles with whole filters.
 iphone-6.7
 iphone-6.1
 ipad-13
