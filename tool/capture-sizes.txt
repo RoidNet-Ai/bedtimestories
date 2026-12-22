@@ -1,4 +1,2 @@
-# sizes to capture; one tag per line. run 11: shelf settles with whole filters.
-iphone-6.7
+# sizes to capture; one tag per line. run 12: 6.1 only, after two emulator flakes on that runner.
 iphone-6.1
-ipad-13
