@@ -8,7 +8,9 @@ Copy is wrapped to the canvas before it is drawn: a title that runs past the
 edge is the one failure a screenshot set cannot survive.
 """
 import os
+import re
 import sys
+import xml.etree.ElementTree as ET
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
@@ -32,7 +34,7 @@ SPEC = {
         ("03-home", "TONIGHT'S PICK",
          [("Two lengths, ", "c"), ("one tap", "p")],
          "Pick 5 or 10 minutes and start"),
-        ("04b-library-scrolled", "THE LIBRARY",
+        ("04-library", "THE LIBRARY",
          [("Seventy original ", "c"), ("Arabic tales", "p")],
          "Every cover drawn for this app"),
         ("05-reader-page1", "ONE PAGE PER SCREEN",
@@ -64,7 +66,7 @@ SPEC = {
         ("03-home", "حكاية الليلة",
          [("طولان ", "c"), ("ولمسة واحدة", "p")],
          "اختر 5 أو 10 دقائق وابدأ"),
-        ("04b-library-scrolled", "المكتبة",
+        ("04-library", "المكتبة",
          [("سبعون حكاية ", "c"), ("عربية أصلية", "p")],
          "كل غلاف مرسوم لهذا التطبيق"),
         ("05-reader-page1", "صفحة واحدة لكل شاشة",
@@ -204,7 +206,69 @@ AD_SCREENS = {
 AD_CROP = 0.838
 
 
-def bottom_crop(name):
+# The shelf is the one screen whose own layout fights the crop: it carries an
+# ad cell in the flow and a banner under it, and the row the banner covers is
+# cut in half by the screen's edge. A fixed fraction therefore shipped a frame
+# with an ad in it and a row of captions sliced at the bottom.
+LIBRARY_SCREENS = {"04-library", "04b-library-scrolled"}
+AD_MARKERS = {"إعلان", "Advertisement"}
+
+
+def shelf_cut(path):
+    """Where a shelf frame can end: above any ad, in the gap after a whole row.
+
+    Read from the capture's own accessibility dump, so it holds on every device
+    size instead of being a fraction tuned for one. None when the dump is
+    missing or the answer would be absurdly short.
+    """
+    xml = path[:-4] + ".ui.xml"
+    if not os.path.exists(xml):
+        return None
+    try:
+        root = ET.parse(xml).getroot()
+    except Exception:
+        return None
+    h = Image.open(path).height
+    ads, covers, nav = [], [], []
+    for node in root.iter("node"):
+        m = re.match(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", node.get("bounds") or "")
+        if not m:
+            continue
+        top, bottom = int(m.group(2)), int(m.group(4))
+        desc = (node.get("content-desc") or "").strip()
+        text = (node.get("text") or "").strip()
+        if "علامة التبويب" in desc:
+            nav.append(top)
+            continue
+        if (desc or text) in AD_MARKERS:
+            ads.append(top)
+            continue
+        if (node.get("clickable") == "true" and "\n" in desc):
+            covers.append((top, bottom))
+    # The banner ad sits above the tab bar and covers whatever row is under it,
+    # so nothing within a banner's height of the tabs counts as a whole row. An
+    # ad cell in the flow is a cut point of its own.
+    limit = min(nav) - 200 if nav else h
+    if ads:
+        limit = min(limit, min(ads))
+    margin = 24
+    moved = True
+    while moved:
+        moved = False
+        for top, bottom in covers:
+            if top < limit and bottom > limit - margin:
+                limit = top - 12
+                moved = True
+    if limit <= h * (TOP_CROP + 0.25):
+        return None
+    return limit / h
+
+
+def bottom_crop(name, path=None):
+    if name in LIBRARY_SCREENS and path:
+        cut = shelf_cut(path)
+        if cut:
+            return cut
     return AD_CROP if name in AD_SCREENS else BOTTOM_CROP
 
 
@@ -297,7 +361,7 @@ def portrait(locale, tag, w, h, outdir):
             y += int(sub_font.size * 1.32)
 
         cw, ch = shot.size
-        bottom = bottom_crop(cap)
+        bottom = bottom_crop(cap, path)
         aspect = (ch * (bottom - TOP_CROP)) / cw
         # One width for the whole set: the tallest frame (a full-height screen)
         # decides it, so every phone in the set is the same size on the page.
