@@ -264,11 +264,6 @@ def shelf_cut(path):
     return limit / h
 
 
-# The tablet draws a system taskbar under the app; the phones do not. Measured
-# from the capture: on ipad-13 the taskbar's own node starts at 2612 of 2732.
-CHROME_BY_SIZE = {"ipad-13": 0.956}
-
-
 def content_cut(path, default):
     """Where a frame can end: above the ads, and on a line that cuts nothing.
 
@@ -287,7 +282,7 @@ def content_cut(path, default):
         return None
     h = Image.open(path).height
     limit = int(h * default)
-    spans = []
+    spans, controls = [], []
     for node in root.iter("node"):
         m = re.match(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", node.get("bounds") or "")
         if not m:
@@ -298,6 +293,8 @@ def content_cut(path, default):
         if (desc or text) in AD_MARKERS:
             limit = min(limit, top)
             continue
+        if node.get("clickable") == "true" and "علامة التبويب" not in desc:
+            controls.append(bottom)
         if not (desc or text) or "علامة التبويب" in desc:
             continue
         # Only leaves are content. A container that holds other nodes spans
@@ -307,6 +304,25 @@ def content_cut(path, default):
         if len(list(node)) > 0 or bottom < h * 0.12:
             continue
         spans.append((top, bottom))
+    # The device's own bar under the app: the tablet draws a taskbar, the
+    # phone a gesture bar. Found from the capture, never from the size: a thin
+    # empty leaf that touches the bottom edge is that bar, whatever device
+    # drew it, so a different tablet needs no new constant here.
+    bars = []
+    for node in root.iter("node"):
+        m = re.match(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", node.get("bounds") or "")
+        if not m:
+            continue
+        top, bottom = int(m.group(2)), int(m.group(4))
+        if bottom < h - 2 or top < h * 0.85 or len(list(node)) > 0:
+            continue
+        if (node.get("text") or "").strip() or (node.get("content-desc") or "").strip():
+            continue
+        if 0.015 * h <= bottom - top <= 0.06 * h:
+            bars.append(top)
+    if bars:
+        limit = min(limit, min(bars))
+
     lines = sorted({b for _, b in spans} | {t for t, _ in spans})
     clean = [ln for ln in lines
              if ln <= limit and not any(t < ln < b for t, b in spans)]
@@ -323,25 +339,32 @@ def content_cut(path, default):
     cut = min(prev_bottom + 16, next_top - 4)
     if cut <= prev_bottom:
         cut = (prev_bottom + next_top) // 2
+    # A frame must not lose the control that does the work: the button the
+    # screen is for. When the cut lands above one, end just below it instead,
+    # as long as that still clears the ads and the device bar.
+    below = [c for c in controls if cut < c and c + 16 <= limit]
+    if below:
+        cut = max(cut, max(below) + 16)
     if cut <= h * (TOP_CROP + 0.25):
         return None
     return cut / h
 
 
 # A dialog sits in the middle of the screen, so a cut that dodges a list's
-# rows would run through the dialog instead. Those keep the fixed crop.
+# rows would run through the dialog instead. Those keep the fixed crop. This
+# is a reason, not an inconsistency: do not "fix" it for consistency.
 DIALOG_SCREENS = {"13-parental-gate"}
+
+
+# Sizes whose own layout fights a fixed fraction. The number for the bar is
+# never a constant: it is read from the capture's chrome node, so another
+# tablet needs no entry here.
+MEASURED_SIZES = {"ipad-13"}
 
 
 def bottom_crop(name, path=None, tag=None):
     default = AD_CROP if name in AD_SCREENS else BOTTOM_CROP
-    if tag in CHROME_BY_SIZE:
-        default = min(default, CHROME_BY_SIZE[tag])
-    # The dump-driven cut is for the screens whose own layout fights a fixed
-    # fraction: the shelf, which carries an ad cell and rows that run under the
-    # banner, and the tablet, which draws a taskbar under the app.
-    measured = path and name not in DIALOG_SCREENS and (
-        name in LIBRARY_SCREENS or tag in CHROME_BY_SIZE)
+    measured = path and name not in DIALOG_SCREENS
     if measured:
         cut = content_cut(path, default)
         if cut:
