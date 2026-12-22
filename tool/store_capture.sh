@@ -169,12 +169,23 @@ capture 03-home 'حكاية الليلة' 'home' || true
 
 # --- Library ------------------------------------------------------------
 tap_text '^الحكايات$' $((W / 2)) $((H * 19 / 20)) 6
+# The shelf prints what is free, and a store frame is an advert: no free
+# wording goes in the art. Scroll the pills under the app bar rather than
+# cropping them out, so the frame keeps its full height and opens on the
+# filters, whole, with whole covers under them.
+pill=$(find_node 'شاهد إعلانًا وافتح حكاية مقفلة|حكاية مجانية')
+head=$(find_node '^كل الحكايات$')
+if [ -n "$pill" ] && [ -n "$head" ]; then
+  dist=$(( ${pill#* } - ${head#* } + 60 ))
+  say "scrolling the shelf ${dist}px so the free pills leave the frame"
+  adb shell input swipe $((W / 2)) $((H / 2)) $((W / 2)) $((H / 2 - dist)) 700 || true
+  sleep 3
+fi
+if [ -n "$(find_node 'مجانية|شاهد إعلانًا')" ]; then
+  echo "::error::[$TAG] the free pills are still on the shelf; the frame would carry the wording"
+  fail=1
+fi
 capture 04-library 'كل الحكايات' 'library' || true
-# The grid carries a native ad in its first screen; one swipe puts it above
-# the fold, so the same shelf can be photographed with covers only.
-swipe_up
-capture 04b-library-scrolled 'كل الحكايات' 'library, scrolled past the ad' || true
-swipe_down
 
 # --- Reader, page one and two ------------------------------------------
 tap_text '^الليلة$' $((W * 5 / 6)) $((H * 19 / 20)) 5

@@ -1,2 +1,4 @@
-# sizes to capture; one tag per line. run 7: 6.1in.
+# sizes to capture; one tag per line. run 8: all three sizes, shelf scrolled past the free pills.
+iphone-6.7
 iphone-6.1
+ipad-13

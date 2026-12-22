@@ -136,11 +136,31 @@ def build(lang, capture):
     return path, painted_count(bank)
 
 
-def ship():
+def ship(langs=None):
+    """Copy the graphics to the shipping paths, for [langs] only when given.
+
+    A language that is not shipped keeps its committed row: its file is left
+    alone, and the manifest still pins the bytes the store would upload, so the
+    guard keeps checking it instead of silently dropping it. That is how the
+    English graphic waits for the English shell: an English headline over an
+    Arabic screen is the mismatch the whole hold is about.
+    """
+    langs = set(langs) if langs else set(PLAY_LOCALE)
+    old = {}
+    if os.path.exists(os.path.join(ROOT, MANIFEST)):
+        for line in open(os.path.join(ROOT, MANIFEST), encoding="utf-8"):
+            if line.strip() and not line.startswith("#"):
+                path, digest, count = line.rstrip("\n").split("\t")
+                old[path] = (path, digest, count)
     rows = []
     for lang, locale in PLAY_LOCALE.items():
-        src = os.path.join(OUT, f"{lang}_feature_graphic.png")
         dst = SHIP.format(locale=locale)
+        if lang not in langs:
+            if dst in old:
+                rows.append(old[dst])
+                print("kept", dst, "unchanged: this language is not shipped yet")
+            continue
+        src = os.path.join(OUT, f"{lang}_feature_graphic.png")
         os.makedirs(os.path.dirname(os.path.join(ROOT, dst)), exist_ok=True)
         shutil.copyfile(src, os.path.join(ROOT, dst))
         digest = hashlib.sha256(open(os.path.join(ROOT, dst), "rb").read()).hexdigest()
@@ -164,4 +184,4 @@ if __name__ == "__main__":
         sys.exit(f"no device capture at {capture}: run tool/store_capture.sh first")
     for lang in PLAY_LOCALE:
         build(lang, capture)
-    ship()
+    ship(sys.argv[2:])
