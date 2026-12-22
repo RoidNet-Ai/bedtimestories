@@ -264,12 +264,89 @@ def shelf_cut(path):
     return limit / h
 
 
-def bottom_crop(name, path=None):
-    if name in LIBRARY_SCREENS and path:
-        cut = shelf_cut(path)
+# The tablet draws a system taskbar under the app; the phones do not. Measured
+# from the capture: on ipad-13 the taskbar's own node starts at 2612 of 2732.
+CHROME_BY_SIZE = {"ipad-13": 0.956}
+
+
+def content_cut(path, default):
+    """Where a frame can end: above the ads, and on a line that cuts nothing.
+
+    A fixed fraction is a guess about the device's layout, and it was wrong
+    three times: an ad inside the shelf, a sliced row of covers, and a tablet
+    taskbar along the bottom edge. This reads the capture's own accessibility
+    dump and picks the lowest line under the ads that no piece of content
+    crosses, so the frame ends in a gap instead of through a caption.
+    """
+    xml = path[:-4] + ".ui.xml"
+    if not os.path.exists(xml):
+        return None
+    try:
+        root = ET.parse(xml).getroot()
+    except Exception:
+        return None
+    h = Image.open(path).height
+    limit = int(h * default)
+    spans = []
+    for node in root.iter("node"):
+        m = re.match(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", node.get("bounds") or "")
+        if not m:
+            continue
+        top, bottom = int(m.group(2)), int(m.group(4))
+        desc = (node.get("content-desc") or "").strip()
+        text = (node.get("text") or "").strip()
+        if (desc or text) in AD_MARKERS:
+            limit = min(limit, top)
+            continue
+        if not (desc or text) or "علامة التبويب" in desc:
+            continue
+        # Only leaves are content. A container that holds other nodes spans
+        # them all, and counting it would make every line under it dirty and
+        # push the cut far too high. The app bar is the screen's own header,
+        # not something to cut above.
+        if len(list(node)) > 0 or bottom < h * 0.12:
+            continue
+        spans.append((top, bottom))
+    lines = sorted({b for _, b in spans} | {t for t, _ in spans})
+    clean = [ln for ln in lines
+             if ln <= limit and not any(t < ln < b for t, b in spans)]
+    if not clean:
+        return None
+    line = max(clean)
+    # End in the gap after the last whole element, never on top of it: the line
+    # itself is a node's own edge, and a margin applied on the wrong side of it
+    # shaves the element the line belongs to.
+    above = [b for _, b in spans if b <= line]
+    below = [t for t, _ in spans if t >= line]
+    prev_bottom = max(above) if above else 0
+    next_top = min(below) if below else limit
+    cut = min(prev_bottom + 16, next_top - 4)
+    if cut <= prev_bottom:
+        cut = (prev_bottom + next_top) // 2
+    if cut <= h * (TOP_CROP + 0.25):
+        return None
+    return cut / h
+
+
+# A dialog sits in the middle of the screen, so a cut that dodges a list's
+# rows would run through the dialog instead. Those keep the fixed crop.
+DIALOG_SCREENS = {"13-parental-gate"}
+
+
+def bottom_crop(name, path=None, tag=None):
+    default = AD_CROP if name in AD_SCREENS else BOTTOM_CROP
+    if tag in CHROME_BY_SIZE:
+        default = min(default, CHROME_BY_SIZE[tag])
+    # The dump-driven cut is for the screens whose own layout fights a fixed
+    # fraction: the shelf, which carries an ad cell and rows that run under the
+    # banner, and the tablet, which draws a taskbar under the app.
+    measured = path and name not in DIALOG_SCREENS and (
+        name in LIBRARY_SCREENS or tag in CHROME_BY_SIZE)
+    if measured:
+        cut = content_cut(path, default)
         if cut:
             return cut
-    return AD_CROP if name in AD_SCREENS else BOTTOM_CROP
+    return default
 
 
 def crop_capture(img, bottom=BOTTOM_CROP):
@@ -361,7 +438,7 @@ def portrait(locale, tag, w, h, outdir):
             y += int(sub_font.size * 1.32)
 
         cw, ch = shot.size
-        bottom = bottom_crop(cap, path)
+        bottom = bottom_crop(cap, path, tag)
         aspect = (ch * (bottom - TOP_CROP)) / cw
         # One width for the whole set: the tallest frame (a full-height screen)
         # decides it, so every phone in the set is the same size on the page.
