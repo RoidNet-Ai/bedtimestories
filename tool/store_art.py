@@ -213,7 +213,9 @@ AD_CROP = 0.838
 # cut in half by the screen's edge. A fixed fraction therefore shipped a frame
 # with an ad in it and a row of captions sliced at the bottom.
 LIBRARY_SCREENS = {"04-library", "04b-library-scrolled"}
-AD_MARKERS = {"إعلان", "Advertisement"}
+# "Test Ad" is the label Google puts on a test creative, so it marks an ad
+# in a capture taken with the test units exactly as "إعلان" marks a live one.
+AD_MARKERS = {"إعلان", "Advertisement", "Test Ad"}
 
 
 def shelf_cut(path):
@@ -266,7 +268,7 @@ def shelf_cut(path):
     return limit / h
 
 
-def content_cut(path, default):
+def content_cut(path, default, floor=0):
     """Where a frame can end: above the ads, and on a line that cuts nothing.
 
     A fixed fraction is a guess about the device's layout, and it was wrong
@@ -284,6 +286,7 @@ def content_cut(path, default):
         return None
     h = Image.open(path).height
     limit = int(h * default)
+    ad_top = None
     spans, controls = [], []
     for node in root.iter("node"):
         m = re.match(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", node.get("bounds") or "")
@@ -294,6 +297,9 @@ def content_cut(path, default):
         text = (node.get("text") or "").strip()
         if (desc or text) in AD_MARKERS:
             limit = min(limit, top)
+            # The ad is a boundary like any other node: without this the gap
+            # test reads the ad's own pixels as free space.
+            ad_top = top if ad_top is None else min(ad_top, top)
             continue
         if node.get("clickable") == "true" and "علامة التبويب" not in desc:
             controls.append(bottom)
@@ -327,34 +333,57 @@ def content_cut(path, default):
 
     lines = sorted({b for _, b in spans} | {t for t, _ in spans})
     clean = [ln for ln in lines
-             if ln <= limit and not any(t < ln < b for t, b in spans)]
+             if floor <= ln <= limit and not any(t < ln < b for t, b in spans)]
     if not clean:
         return None
-    line = max(clean)
-    # End in the gap after the last whole element, never on top of it: the line
-    # itself is a node's own edge, and a margin applied on the wrong side of it
-    # shaves the element the line belongs to.
-    above = [b for _, b in spans if b <= line]
-    below = [t for t, _ in spans if t >= line]
-    prev_bottom = max(above) if above else 0
-    next_top = min(below) if below else limit
-    cut = min(prev_bottom + 16, next_top - 4)
-    if cut <= prev_bottom:
-        cut = (prev_bottom + next_top) // 2
+    # Walk down from the lowest line and take the first one that leaves a gap
+    # on both sides. A line with no gap is a boundary the capture itself
+    # clipped: on the 6.1 shelf the ad slot starts exactly where the next row
+    # of covers is cut off, so that row's own edge is not a place to end - the
+    # frame would open on a sliced row. The gap test sends the cut up to the
+    # row above it, which is whole.
+    gap_min = max(12, int(h * 0.006))
+    cut = None
+    for line in reversed(clean):
+        above = [b for _, b in spans if b <= line]
+        below = [t for t, _ in spans if t >= line]
+        prev_bottom = max(above) if above else 0
+        next_top = min(below) if below else limit
+        if ad_top is not None:
+            next_top = min(next_top, ad_top)
+        if next_top - prev_bottom < gap_min:
+            continue
+        # End in the gap after the last whole element, never on top of it: the
+        # line is a node's own edge, and a margin on the wrong side of it
+        # shaves the element the line belongs to.
+        cut = min(prev_bottom + 16, next_top - 4)
+        if cut <= prev_bottom:
+            cut = (prev_bottom + next_top) // 2
+        break
+    if cut is None:
+        return None
     # A frame must not lose the control that does the work: the button the
     # screen is for. When the cut lands above one, end just below it instead,
     # as long as that still clears the ads and the device bar.
+    cut_gap = cut
     below = [c for c in controls if cut < c and c + 16 <= limit]
     if below:
         cut = max(cut, max(below) + 16)
+        # ...unless that lands inside something. A list row the ad slot cut off
+        # is clickable too, so the row is not a control the frame must keep;
+        # ending below it would open on the slice the gap test just avoided.
+        if any(t < cut < b for t, b in spans):
+            cut = cut_gap
     if cut <= h * (TOP_CROP + 0.25):
         return None
     return cut / h
 
 
 # A dialog sits in the middle of the screen, so a cut that dodges a list's
-# rows would run through the dialog instead. Those keep the fixed crop. This
-# is a reason, not an inconsistency: do not "fix" it for consistency.
+# rows would run through the dialog instead. Those end below the dialog card
+# itself, which the dump gives: the smallest text-free container that holds
+# every line of the dialog. A fixed fraction of the screen was measured on one
+# device and shipped a strip of the ad under it on a shorter one.
 DIALOG_SCREENS = {"13-parental-gate"}
 
 
@@ -364,10 +393,59 @@ DIALOG_SCREENS = {"13-parental-gate"}
 MEASURED_SIZES = {"ipad-13"}
 
 
+def dialog_cut(path, default):
+    """End below the dialog card, wherever the device put it."""
+    xml = path[:-4] + ".ui.xml"
+    if not os.path.exists(xml):
+        return None
+    try:
+        root = ET.parse(xml).getroot()
+    except Exception:
+        return None
+    im = Image.open(path)
+    h, w = im.height, im.width
+    buttons, boxes = [], []
+    for node in root.iter("node"):
+        m = re.match(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", node.get("bounds") or "")
+        if not m:
+            continue
+        x0, top, x1, bottom = (int(g) for g in m.groups())
+        desc = (node.get("content-desc") or "").strip()
+        text = (node.get("text") or "").strip()
+        if not (desc or text):
+            boxes.append((x0, top, x1, bottom))
+        elif (node.get("clickable") == "true"
+              and top > h * 0.2 and bottom < h * 0.85):
+            # The dialog's own buttons. The dimmed screen behind carries rows
+            # of text too, so the card is found from the controls it holds.
+            buttons.append((x0, top, x1, bottom))
+    if not buttons:
+        return None
+    lo = min(b[1] for b in buttons)
+    hi = max(b[3] for b in buttons)
+    lx = min(b[0] for b in buttons)
+    rx = max(b[2] for b in buttons)
+    cards = [b for b in boxes
+             if b[1] <= lo and b[3] >= hi and b[0] <= lx and b[2] >= rx
+             and (b[2] - b[0]) < w * 0.95]
+    if not cards:
+        return None
+    card = min(cards, key=lambda b: (b[2] - b[0]) * (b[3] - b[1]))
+    # End on the card's own edge: a margin below it lands in whatever the
+    # dimmed screen behind happens to put there, and that row ships sliced.
+    return min(default, card[3] / h)
+
+
 def bottom_crop(name, path=None, tag=None):
     default = AD_CROP if name in AD_SCREENS else BOTTOM_CROP
-    measured = path and name not in DIALOG_SCREENS
-    if measured:
+    if path and name in DIALOG_SCREENS:
+        # The dialog stays whole, and the dimmed screen behind it is still
+        # content: below the card, the frame ends in a gap of that screen too.
+        card = dialog_cut(path, default)
+        if card:
+            cut = content_cut(path, default, floor=int(card * Image.open(path).height))
+            return cut or card
+    if path:
         cut = content_cut(path, default)
         if cut:
             return cut
