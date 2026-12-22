@@ -1,4 +1,4 @@
-# sizes to capture; one tag per line. run 9: all three, shelf scrolled by the pills own bounds.
+# sizes to capture; one tag per line. run 10: unanchored screen assertions.
 iphone-6.7
 iphone-6.1
 ipad-13

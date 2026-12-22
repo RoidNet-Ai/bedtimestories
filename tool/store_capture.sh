@@ -206,7 +206,7 @@ clear_pills() {
   local tries=0 head pill dist
   while [ "$tries" -lt 4 ]; do
     if [ -z "$(find_node 'مجانية|شاهد إعلانًا')" ]; then return 0; fi
-    head=$(find_bounds '^كل الحكايات$')
+    head=$(find_bounds 'كل الحكايات')
     pill=$(find_bounds 'شاهد إعلانًا وافتح حكاية مقفلة|حكاية مجانية')
     if [ -z "$head" ] || [ -z "$pill" ]; then return 1; fi
     dist=$(( ${pill##* } - ${head##* } + 24 ))
@@ -228,8 +228,8 @@ else
 fi
 # The filters have to be whole, not sliced by the app bar: the first age chip
 # is the proof that the scroll stopped in the right place.
-head=$(find_bounds '^كل الحكايات$')
-chip=$(find_bounds '^كل الأعمار$')
+head=$(find_bounds 'كل الحكايات')
+chip=$(find_bounds 'كل الأعمار')
 if [ -n "$head" ] && [ -n "$chip" ] && [ "$(echo "$chip" | cut -d' ' -f2)" -lt "$(echo "$head" | cut -d' ' -f4)" ]; then
   echo "::error::[$TAG] the age chips are under the app bar; the filter row is not whole"
   fail=1
@@ -253,7 +253,7 @@ back
 
 # --- Settings, then the largest type applied to the reader --------------
 tap_text '^الإعدادات$' $((W / 10)) $((H * 19 / 20)) 5
-capture 08-settings '^المظهر$' 'settings' || true
+capture 08-settings 'المظهر' 'settings' || true
 tap_text '^أكبر$' $((W * 2 / 3)) $((H / 3)) 3
 back
 tap_text '^الليلة$' $((W * 5 / 6)) $((H * 19 / 20)) 5
