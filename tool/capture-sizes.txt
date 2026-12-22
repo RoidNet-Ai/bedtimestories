@@ -1,2 +1,2 @@
-# sizes to capture; one tag per line. run 6: pick a paid cover from the shelf.
-iphone-6.7
+# sizes to capture; one tag per line. run 7: 6.1in.
+iphone-6.1
