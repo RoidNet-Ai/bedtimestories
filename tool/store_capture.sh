@@ -54,6 +54,33 @@ for node in root.iter('node'):
         break
 PY
 }
+# Bounds of the last on-screen node whose text or description matches, as
+# "left top right bottom". The shelf's free pills both match one pattern, and
+# it is the lower of the two that has to leave the frame.
+find_bounds() {
+  local pattern="$1"
+  dump_ui
+  python3 - "$pattern" "$W" "$H" <<'PY'
+import re, sys, xml.etree.ElementTree as ET
+try:
+    root = ET.parse('/tmp/ui.xml').getroot()
+except Exception:
+    sys.exit(0)
+pat = re.compile(sys.argv[1])
+W, H = int(sys.argv[2]), int(sys.argv[3])
+hit = None
+for node in root.iter('node'):
+    text = (node.get('text') or '') + ' ' + (node.get('content-desc') or '')
+    m = re.match(r'\[(\d+),(\d+)\]\[(\d+),(\d+)\]', node.get('bounds') or '')
+    if not (text.strip() and pat.search(text) and m):
+        continue
+    left, top, right, bottom = (int(m.group(i)) for i in (1, 2, 3, 4))
+    if 0 <= (left + right) // 2 <= W and 0 <= (top + bottom) // 2 <= H:
+        hit = (left, top, right, bottom)
+if hit:
+    print(*hit)
+PY
+}
 wait_node() {
   local pattern="$1" limit="${2:-150}" t=0
   while [ "$t" -lt "$limit" ]; do
@@ -170,19 +197,41 @@ capture 03-home 'حكاية الليلة' 'home' || true
 # --- Library ------------------------------------------------------------
 tap_text '^الحكايات$' $((W / 2)) $((H * 19 / 20)) 6
 # The shelf prints what is free, and a store frame is an advert: no free
-# wording goes in the art. Scroll the pills under the app bar rather than
+# wording goes in the art. Scroll the two pills under the app bar instead of
 # cropping them out, so the frame keeps its full height and opens on the
-# filters, whole, with whole covers under them.
-pill=$(find_node 'شاهد إعلانًا وافتح حكاية مقفلة|حكاية مجانية')
-head=$(find_node '^كل الحكايات$')
-if [ -n "$pill" ] && [ -n "$head" ]; then
-  dist=$(( ${pill#* } - ${head#* } + 60 ))
-  say "scrolling the shelf ${dist}px so the free pills leave the frame"
-  adb shell input swipe $((W / 2)) $((H / 2)) $((W / 2)) $((H / 2 - dist)) 700 || true
-  sleep 3
-fi
-if [ -n "$(find_node 'مجانية|شاهد إعلانًا')" ]; then
+# filters, whole, with whole covers under them. The distance comes from the
+# pills' own bounds: a fixed swipe either left them on screen or pushed the
+# age chips under the app bar, and both were shipped once.
+clear_pills() {
+  local tries=0 head pill dist
+  while [ "$tries" -lt 4 ]; do
+    if [ -z "$(find_node 'مجانية|شاهد إعلانًا')" ]; then return 0; fi
+    head=$(find_bounds '^كل الحكايات$')
+    pill=$(find_bounds 'شاهد إعلانًا وافتح حكاية مقفلة|حكاية مجانية')
+    if [ -z "$head" ] || [ -z "$pill" ]; then return 1; fi
+    dist=$(( ${pill##* } - ${head##* } + 24 ))
+    [ "$dist" -lt 40 ] && dist=40
+    say "scrolling the shelf ${dist}px so the free pills leave the frame"
+    # A slow drag, so the list moves by the distance asked for instead of a
+    # fling that overshoots and takes the filters with it.
+    adb shell input swipe $((W / 2)) $((H * 2 / 3)) $((W / 2)) $((H * 2 / 3 - dist)) 1400 || true
+    sleep 3
+    tries=$((tries + 1))
+  done
+  return 1
+}
+if clear_pills; then
+  say "the shelf's free pills are out of frame"
+else
   echo "::error::[$TAG] the free pills are still on the shelf; the frame would carry the wording"
+  fail=1
+fi
+# The filters have to be whole, not sliced by the app bar: the first age chip
+# is the proof that the scroll stopped in the right place.
+head=$(find_bounds '^كل الحكايات$')
+chip=$(find_bounds '^كل الأعمار$')
+if [ -n "$head" ] && [ -n "$chip" ] && [ "$(echo "$chip" | cut -d' ' -f2)" -lt "$(echo "$head" | cut -d' ' -f4)" ]; then
+  echo "::error::[$TAG] the age chips are under the app bar; the filter row is not whole"
   fail=1
 fi
 capture 04-library 'كل الحكايات' 'library' || true
@@ -204,7 +253,7 @@ back
 
 # --- Settings, then the largest type applied to the reader --------------
 tap_text '^الإعدادات$' $((W / 10)) $((H * 19 / 20)) 5
-capture 08-settings 'حول التطبيق' 'settings' || true
+capture 08-settings '^المظهر$' 'settings' || true
 tap_text '^أكبر$' $((W * 2 / 3)) $((H / 3)) 3
 back
 tap_text '^الليلة$' $((W * 5 / 6)) $((H * 19 / 20)) 5
