@@ -370,3 +370,60 @@ appears without an introduction, a concrete noun that cannot do what the sentenc
 needs it to do, a pronoun with no referent, and a story told out of order. Those
 are four separate accidents, and finding the rest of them is a reading job, not a
 search.
+
+## The parent prompts, and a class the earlier pass left half-fixed (23 December 2026)
+
+The 220 prompts (three or four per story, rendered on the reader page under
+`promptsTitle`) had never been read: the earlier passes read s01's prompts and
+none of the other 69 stories'. All 220 were read in both languages in this pass.
+
+Nine meaning defects and twelve polish items. The meaning ones, worst first:
+
+- s55 prompt 2 and pages 6 and 9, the leaves. The December pass fixed أوراق الشجر
+  on pages 3 and 5 and stopped there: page 6 still counted «اثنان على الورق»,
+  page 9 still said «والورق يلمع تحت المطر», and the prompt still asked about the
+  rain's sound «على الورق» - paper, in a story whose whole subject is the
+  different sounds rain makes on different things. Same wrong word, same story,
+  three places the earlier fix did not reach. This is the "class half-fixed looks
+  done" rule biting in the app that states the rule.
+- s64 prompt 2, «لماذا قامت ريما قبل أمّي في الليل؟» against "why did Rima get up
+  before her mother". أمّي is the asker's mother; the sentence needs أمّها. A
+  parent reading the prompt aloud says "my mother" about a character.
+- s19 page 12, «كبرت الدراجة على كريم» against "the bicycle grew too small for
+  Karim". The Arabic has the bicycle outgrowing him, which is the opposite
+  relation; now «صارت الدراجة صغيرة على كريم».
+- s03 page 1, «ريشة تفقأ أنفها» against "a feather that pricked her nose". فقأ is
+  for gouging an eye out, not for a feather in a nose; now «وخزت أنفها».
+- s46 prompt 3, «ماذا يقول القمر لنا في الليل؟» against "what does the moon do
+  for us at night" - says instead of does.
+- s08 prompt 1, «ثم جرّبه وصار يحبه» against "then turned out fine"; the Arabic
+  asks a different question from the one the English asks.
+- s06 prompt 2 dropped "is not quite a button" and replaced it with "nobody knows
+  what it is", which loses the only specific thing in the question.
+
+Polish, changed but not counted as defects: a Persian keheh in s32 prompt 1
+(«تترک» for «تترك»), a shadda on the wrong letter in s22 prompt 2 («ثلاثّة»),
+s66 prompt 1 calling the kite «الطائرة» when the story's own text says طائرة
+ورقية, s37 prompt 3 calquing "switch the window off" as «تطفئا النافذة», and six
+prompts that had dropped one word the English carries (the elephant in s02, "old"
+in s13, "boy" for hero in s35, room for house in s14, chalk in s20, "fair" in
+s19's rule, "quiet inside" in s31).
+
+Left alone as voice, not defects: s65 prompt 1 says «ستّي سُهى» and s45 prompt 2
+says «تيتا» where the library elsewhere says جدّة. A colloquial word for
+grandmother inside one story is a narrator's voice, the same call this file
+already made for s67.
+
+### How much was looked at in this pass
+
+Prompts: 220 of 220, both languages. Titles and morals: not re-read here (all 70
+pairs were read twice in December and nothing was found). Story bodies: s01-s07,
+s10, s19, s29, s36 and s50 read end to end in both languages in this pass - 12 of
+70, chosen because s10, s19, s29, s36 and s50 were the five the earlier pass read
+only to close a gap in its own batch list. The other 58 bodies rest on the 21
+December bilingual pass and were not re-derived; what was checked here is that
+its eleven fixes are all present in the tree, and one of its classes was not.
+
+Gates: `tools/l10n_content_gate.py` 280 of 280 content units in Arabic, 100%. The
+JSON parses. Flutter is not installed in this environment, so `flutter test` was
+not run; the change is inside one JSON asset.
