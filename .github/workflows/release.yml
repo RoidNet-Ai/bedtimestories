@@ -295,6 +295,7 @@ jobs:
         # Same keystore, same job, and the same refusal: if the certificate on
         # this APK is the debug one, the step fails and nothing is handed back.
         run: |
+          set -o pipefail
           flutter build apk --release --target-platform android-arm64 \
             --dart-define=RC_ANDROID_KEY="$RC_ANDROID" \
             --dart-define=RC_IOS_KEY=""
