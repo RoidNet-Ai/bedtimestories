@@ -1,27 +1,49 @@
 {
-  "_comment": "The copy on each designed store frame, transcribed from the frames this app shipped on 24 December 2026. Nothing here is generated. `capture` names the file under test/screenshots/<locale>/ that the phone shows. Partial on purpose: en-US 01-04 are transcribed and the rest are not yet, and a frame with no entry here is a frame this file cannot draw.",
+  "_comment": "The copy on each designed store frame, transcribed from the frames this app shipped on 24 December 2026. Nothing here is generated. A headline is a list of parts so the accent colour is structure rather than a rule about 'the last words': the parts marked accent are drawn in the accent colour and the rest in the ink colour. `capture` names the file under test/screenshots/<locale>/ that the phone shows. Partial on purpose: en-US 01-04 are transcribed and the rest are not yet, and a frame with no entry here is a frame this file cannot draw.",
+  "frame": {
+    "canvas": [1080, 1920],
+    "card": {
+      "sides": "full-bleed",
+      "bottom": "cut",
+      "corner": "rounded-top"
+    }
+  },
   "en-US": [
     {
       "label": "BEDTIME STORIES",
-      "headline": "One story every night",
+      "headline": [
+        {"text": "One story "},
+        {"text": "every", "accent": true},
+        {"text": " night"}
+      ],
       "sub": "Pick 5 or 10 minutes and start",
       "capture": "home"
     },
     {
       "label": "ORIGINAL STORIES ONLY",
-      "headline": "Seventy stories, all original",
+      "headline": [
+        {"text": "Seventy stories, "},
+        {"text": "all original", "accent": true}
+      ],
       "sub": "No borrowed characters, ever",
       "capture": "library"
     },
     {
       "label": "LARGE TYPE READER",
-      "headline": "Read without squinting",
+      "headline": [
+        {"text": "Read without "},
+        {"text": "squinting", "accent": true}
+      ],
       "sub": "One page per screen, no scrolling",
       "capture": "reader"
     },
     {
       "label": "PICK UP WHERE YOU LEFT",
-      "headline": "Back to the same page",
+      "headline": [
+        {"text": "Back to the "},
+        {"text": "same", "accent": true},
+        {"text": " page"}
+      ],
       "sub": "It remembers tonight's story",
       "capture": "reader_resume"
     }
