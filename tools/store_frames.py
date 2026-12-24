@@ -1,0 +1,207 @@
+#!/usr/bin/env python3
+"""Draw this app's designed store frames from the repo's own captures and copy.
+
+Input: store/frames_copy.json (the copy, transcribed from the frames the app
+shipped) and test/screenshots/<locale>/<capture>.png (the app's own renders).
+Output: fastlane/metadata/android/<locale>/images/phoneScreenshots/designed/NN.png
+
+Run: python3 tools/store_frames.py [--locale en-US] [--frame 1] [--out DIR]
+
+Every number here is measured off the shipped frames and recorded in
+store/frames_geometry.md. If the render disagrees with a frame, the number is
+wrong and the doc gets corrected with it - the constants are not to be tuned
+until the picture looks nice.
+"""
+import argparse
+import json
+import os
+
+from PIL import Image, ImageDraw, ImageFont
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+COPY = os.path.join(ROOT, "store", "frames_copy.json")
+CAPTURES = os.path.join(ROOT, "test", "screenshots")
+OUT = os.path.join(ROOT, "fastlane", "metadata", "android")
+
+W, H = 1080, 1920
+BG_TOP = (21, 24, 48)
+BG_LOW = (18, 21, 42)
+BG_GRADIENT_TO = 600
+
+PILL = (201, 138, 168)
+PILL_INK = (33, 36, 56)
+PILL_TOP, PILL_H = 70, 97
+PILL_SIZE = 43
+PILL_PAD_X = 134
+
+INK = (247, 239, 221)
+ACCENT = (201, 138, 168)
+SUB = (217, 201, 174)
+
+HEAD_TOP = 210
+HEAD_SIZE = 111
+HEAD_PITCH = 138
+HEAD_MAX_W = 940
+
+SUB_TOP = 485
+SUB_SIZE = 52
+
+BEZEL = (14, 18, 20)
+CARD_X0, CARD_X1 = 74, 1005
+CARD_TOP = 596
+CARD_R = 45
+BEZEL_W = 16
+SCREEN_INSET = 35
+SCREEN_R = 40
+
+FONT_BOLD = os.path.join(ROOT, "assets", "fonts", "almarai", "Almarai-ExtraBold.ttf")
+FONT_REG = os.path.join(ROOT, "assets", "fonts", "almarai", "Almarai-Regular.ttf")
+RTL = {"ar", "ur"}
+
+
+def background():
+    img = Image.new("RGB", (W, H), BG_LOW)
+    d = ImageDraw.Draw(img)
+    for y in range(0, BG_GRADIENT_TO):
+        t = y / float(BG_GRADIENT_TO)
+        d.line([(0, y), (W, y)],
+               fill=tuple(int(BG_TOP[i] + (BG_LOW[i] - BG_TOP[i]) * t) for i in range(3)))
+    return img
+
+
+def tokens(parts):
+    """Flatten headline parts into (word, colour) tokens, keeping the accent.
+
+    The unit of layout is the part, not the line: a part may span a wrap, so
+    each word carries the colour of the part it came from.
+    """
+    out = []
+    for part in parts:
+        colour = ACCENT if part.get("accent") else INK
+        for word in part["text"].split(" "):
+            if word:
+                out.append((word, colour))
+    return out
+
+
+def wrap(toks, font, max_w):
+    lines, cur, cur_w = [], [], 0
+    space = font.getlength(" ")
+    for word, colour in toks:
+        w = font.getlength(word)
+        add = w if not cur else space + w
+        if cur and cur_w + add > max_w:
+            lines.append(cur)
+            cur, cur_w = [(word, colour)], w
+        else:
+            cur.append((word, colour))
+            cur_w += add
+    if cur:
+        lines.append(cur)
+    return lines
+
+
+def draw_headline(d, parts, locale):
+    font = ImageFont.truetype(FONT_BOLD, HEAD_SIZE)
+    rtl = locale in RTL
+    lines = wrap(tokens(parts), font, HEAD_MAX_W)
+    y = HEAD_TOP
+    for line in lines:
+        space = font.getlength(" ")
+        width = sum(font.getlength(w) for w, _ in line) + space * (len(line) - 1)
+        x = (W - width) / 2.0
+        seq = list(reversed(line)) if rtl else line
+        # Anchor on the ink, not the em box: the measured rows are ink rows.
+        top = min(font.getbbox(w)[1] for w, _ in line)
+        for word, colour in seq:
+            d.text((x, y - top), word, font=font, fill=colour,
+                   direction="rtl" if rtl else "ltr", language=locale.split("-")[0])
+            x += font.getlength(word) + space
+        y += HEAD_PITCH
+    return y
+
+
+def draw_pill(d, label, locale):
+    font = ImageFont.truetype(FONT_BOLD, PILL_SIZE)
+    rtl = locale in RTL
+    tw = font.getlength(label)
+    pw = int(min(tw + PILL_PAD_X * 2, 940))
+    x0 = (W - pw) // 2
+    d.rounded_rectangle([x0, PILL_TOP, x0 + pw, PILL_TOP + PILL_H],
+                        radius=PILL_H // 2, fill=PILL)
+    d.text((W / 2.0, PILL_TOP + PILL_H / 2.0), label, font=font, fill=PILL_INK,
+           anchor="mm", direction="rtl" if rtl else "ltr",
+           language=locale.split("-")[0])
+
+
+def capture_path(locale, name):
+    for cand in (os.path.join(CAPTURES, locale, name + ".png"),
+                 os.path.join(CAPTURES, "ar", name + ".png")):
+        if os.path.exists(cand):
+            return cand
+    raise SystemExit("no capture %s for %s under %s" % (name, locale, CAPTURES))
+
+
+def draw_card(img, locale, capture):
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle([CARD_X0, CARD_TOP, CARD_X1, H + CARD_R],
+                        radius=CARD_R, fill=BEZEL)
+    inner = [CARD_X0 + BEZEL_W, CARD_TOP + BEZEL_W, CARD_X1 - BEZEL_W, H + CARD_R]
+    d.rounded_rectangle(inner, radius=CARD_R - BEZEL_W,
+                        fill=tuple(int(BG_TOP[i] + (BG_LOW[i] - BG_TOP[i]) * 0.9) for i in range(3)))
+    shot = Image.open(capture).convert("RGB")
+    sx0 = CARD_X0 + BEZEL_W + SCREEN_INSET
+    sx1 = CARD_X1 - BEZEL_W - SCREEN_INSET
+    sw = sx1 - sx0
+    scale = sw / float(shot.width)
+    shot = shot.resize((sw, int(shot.height * scale)), Image.LANCZOS)
+    top = CARD_TOP + BEZEL_W + SCREEN_INSET
+    avail = H - top
+    shot = shot.crop((0, 0, sw, min(avail, shot.height)))
+    mask = Image.new("L", shot.size, 0)
+    ImageDraw.Draw(mask).rounded_rectangle([0, 0, shot.width - 1, shot.height + SCREEN_R * 2],
+                                           radius=SCREEN_R, fill=255)
+    img.paste(shot, (sx0, top), mask)
+
+
+def render(locale, index, frame, out_dir):
+    img = background()
+    d = ImageDraw.Draw(img)
+    draw_pill(d, frame["label"], locale)
+    draw_headline(d, frame["headline"], locale)
+    sub = ImageFont.truetype(FONT_REG, SUB_SIZE)
+    rtl = locale in RTL
+    top = sub.getbbox(frame["sub"])[1]
+    d.text((W / 2.0, SUB_TOP - top), frame["sub"], font=sub, fill=SUB, anchor="ma",
+           direction="rtl" if rtl else "ltr", language=locale.split("-")[0])
+    draw_card(img, locale, capture_path(locale, frame["capture"]))
+    path = os.path.join(out_dir, "%02d.png" % index)
+    img.save(path)
+    return path
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--locale")
+    ap.add_argument("--frame", type=int)
+    ap.add_argument("--out", help="write here instead of the fastlane folders")
+    args = ap.parse_args()
+    with open(COPY, encoding="utf-8") as fh:
+        copy = json.load(fh)
+    locales = [args.locale] if args.locale else [k for k in copy if isinstance(copy[k], list)]
+    made = []
+    for locale in locales:
+        frames = copy[locale]
+        if args.frame:
+            frames = [frames[args.frame - 1]]
+        out_dir = args.out or os.path.join(OUT, locale, "images", "phoneScreenshots", "designed")
+        os.makedirs(out_dir, exist_ok=True)
+        for i, frame in enumerate(frames, start=args.frame or 1):
+            made.append(render(locale, i, frame, out_dir))
+    print("frames: %d" % len(made))
+    for p in made[:4]:
+        print("  " + os.path.relpath(p, ROOT))
+
+
+if __name__ == "__main__":
+    main()
