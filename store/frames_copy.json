@@ -1,0 +1,29 @@
+{
+  "_comment": "The copy on each designed store frame, transcribed from the frames this app shipped on 24 December 2026. Nothing here is generated. `capture` names the file under test/screenshots/<locale>/ that the phone shows. Partial on purpose: en-US 01-04 are transcribed and the rest are not yet, and a frame with no entry here is a frame this file cannot draw.",
+  "en-US": [
+    {
+      "label": "BEDTIME STORIES",
+      "headline": "One story every night",
+      "sub": "Pick 5 or 10 minutes and start",
+      "capture": "home"
+    },
+    {
+      "label": "ORIGINAL STORIES ONLY",
+      "headline": "Seventy stories, all original",
+      "sub": "No borrowed characters, ever",
+      "capture": "library"
+    },
+    {
+      "label": "LARGE TYPE READER",
+      "headline": "Read without squinting",
+      "sub": "One page per screen, no scrolling",
+      "capture": "reader"
+    },
+    {
+      "label": "PICK UP WHERE YOU LEFT",
+      "headline": "Back to the same page",
+      "sub": "It remembers tonight's story",
+      "capture": "reader_resume"
+    }
+  ]
+}
