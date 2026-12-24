@@ -16,7 +16,7 @@ import argparse
 import json
 import os
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 COPY = os.path.join(ROOT, "store", "frames_copy.json")
@@ -27,6 +27,15 @@ W, H = 1080, 1920
 BG_TOP = (21, 24, 48)
 BG_LOW = (18, 21, 42)
 BG_GRADIENT_TO = 600
+
+# The bloom in the upper right, measured off the shipped frames. It is not a
+# radial gradient: the lift is flat at about 10 per channel along the top, rises
+# to about 16 by y=490, and its edge is a straight diagonal - x=620 down to
+# y~370, and y~545 at the right edge - with a soft falloff. Sampled points:
+# (650,6)=10.4, (620..1080,200)=12.3, (950,480)=16.2, (760,425)=1.3.
+GLOW_LIFT_TOP, GLOW_LIFT_BOTTOM = 10.4, 16.3
+GLOW_EDGE = [(620, 0), (1080, 0), (1080, 545), (620, 370)]
+GLOW_FEATHER = 4
 
 PILL = (201, 138, 168)
 PILL_INK = (33, 36, 56)
@@ -61,12 +70,22 @@ RTL = {"ar", "ur"}
 
 def background():
     img = Image.new("RGB", (W, H), BG_LOW)
-    d = ImageDraw.Draw(img)
-    for y in range(0, BG_GRADIENT_TO):
-        t = y / float(BG_GRADIENT_TO)
-        d.line([(0, y), (W, y)],
-               fill=tuple(int(BG_TOP[i] + (BG_LOW[i] - BG_TOP[i]) * t) for i in range(3)))
-    return img
+    px = img.load()
+    for y in range(H):
+        t = min(1.0, y / float(BG_GRADIENT_TO))
+        base = [BG_TOP[i] + (BG_LOW[i] - BG_TOP[i]) * t for i in range(3)]
+        for x in range(W):
+            px[x, y] = tuple(int(v) for v in base)
+    mask = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(mask).polygon(GLOW_EDGE, fill=255)
+    mask = mask.filter(ImageFilter.GaussianBlur(GLOW_FEATHER))
+    glow = Image.new("RGB", (W, H))
+    gp = glow.load()
+    for y in range(H):
+        lift = int(GLOW_LIFT_TOP + (GLOW_LIFT_BOTTOM - GLOW_LIFT_TOP) * min(1.0, y / 500.0))
+        for x in range(W):
+            gp[x, y] = (lift, lift, lift)
+    return Image.composite(ImageChops.add(img, glow), img, mask)
 
 
 def tokens(parts):
