@@ -19,7 +19,8 @@ import os
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-COPY = os.path.join(ROOT, "store", "frames_copy.json")
+# The copy is read from store/sheet_config.py, the same file the copy gates read.
+CONFIG_PATH = os.path.join(ROOT, "store", "sheet_config.py")
 CAPTURES = os.path.join(ROOT, "test", "screenshots")
 OUT = os.path.join(ROOT, "fastlane", "metadata", "android")
 
@@ -199,18 +200,38 @@ def render(locale, index, frame, out_dir):
     return path
 
 
+def load_config():
+    """CONFIG from store/sheet_config.py, loaded by path so no package is needed."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("sheet_config", CONFIG_PATH)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod.CONFIG
+
+
+def as_render_frame(frame):
+    """A config frame in the shape render() draws."""
+    lines = frame["lines"]
+    assert len(lines) == 1, "render() draws a single headline line; %r has %d" % (frame["capture"], len(lines))
+    return {
+        "label": frame["pill"],
+        "headline": [{"text": text, "accent": accent} for text, accent in lines[0]],
+        "sub": frame["sub"],
+        "capture": frame["capture"],
+    }
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--locale")
     ap.add_argument("--frame", type=int)
     ap.add_argument("--out", help="write here instead of the fastlane folders")
     args = ap.parse_args()
-    with open(COPY, encoding="utf-8") as fh:
-        copy = json.load(fh)
-    locales = [args.locale] if args.locale else [k for k in copy if isinstance(copy[k], list)]
+    copy = load_config()["frames"]
+    locales = [args.locale] if args.locale else list(copy)
     made = []
     for locale in locales:
-        frames = copy[locale]
+        frames = [as_render_frame(f) for f in copy[locale]]
         if args.frame:
             frames = [frames[args.frame - 1]]
         out_dir = args.out or os.path.join(OUT, locale, "images", "phoneScreenshots", "designed")
