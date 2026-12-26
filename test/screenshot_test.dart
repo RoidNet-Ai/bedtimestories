@@ -1,5 +1,6 @@
-// Renders the Arabic screens with the bundled Almarai font and real art:
-//   STORE_SHOTS=1 flutter test test/screenshot_test.dart --update-goldens
+// Renders either supported locale with the bundled font and real art:
+//   STORE_SHOTS=1 STORE_LOCALE=en flutter test test/screenshot_test.dart --update-goldens
+//   STORE_SHOTS=1 STORE_LOCALE=ar flutter test test/screenshot_test.dart --update-goldens
 import 'dart:convert';
 import 'dart:io';
 
@@ -40,6 +41,24 @@ Future<void> _loadFonts() async {
 }
 
 final bool _runShots = Platform.environment['STORE_SHOTS'] == '1';
+const _shotLocales = {'ar', 'en'};
+
+String get _shotLocaleCode {
+  final locale = Platform.environment['STORE_LOCALE'];
+  if (locale == null || locale.isEmpty) {
+    throw StateError('STORE_LOCALE is required for screenshot captures.');
+  }
+  if (!_shotLocales.contains(locale)) {
+    throw StateError(
+      'Unsupported STORE_LOCALE: $locale. Use ar or en.',
+    );
+  }
+  return locale;
+}
+
+Locale get _shotLocale => Locale(_shotLocaleCode);
+
+String get _shotDirectory => 'screenshots/$_shotLocaleCode';
 
 /// The screenshots render the player's states directly; no audio device exists
 /// in a test, so the real controller is stubbed.
@@ -77,7 +96,9 @@ Future<void> _settle(WidgetTester t) async {
 }
 
 void main() {
-  testWidgets('arabic screens with art', skip: !_runShots, (t) async {
+  testWidgets('localized screens with art', skip: !_runShots, (t) async {
+    final locale = _shotLocale;
+    final screenshotDirectory = _shotDirectory;
     await _loadFonts();
     await _loadIcons();
     const state = StoriesProgress(
@@ -147,29 +168,36 @@ void main() {
           container: container,
           child: MaterialApp(
             debugShowCheckedModeBanner: false,
-            locale: const Locale('ar'),
-            supportedLocales: const [Locale('ar')],
+            locale: locale,
+            supportedLocales: const [Locale('ar'), Locale('en')],
             localizationsDelegates: GlobalMaterialLocalizations.delegates,
             theme: AppTheme.build(Brightness.dark),
             home: child,
           ),
         );
 
-    Directory('test/screenshots/ar').createSync(recursive: true);
+    Directory('test/$screenshotDirectory').createSync(recursive: true);
 
     // First launch: hero art, one promise, one button.
     await t.pumpWidget(wrap(const OnboardingPage()));
     await _settle(t);
     await expectLater(find.byType(MaterialApp),
-        matchesGoldenFile('screenshots/ar/onboarding.png'));
+        matchesGoldenFile('$screenshotDirectory/onboarding.png'));
 
     await t.pumpWidget(wrap(const HomePage()));
     await _settle(t);
-    final element = t.element(find.textContaining('حكاية').first);
+    final element = t.element(find.textContaining(
+      _shotLocaleCode == 'ar' ? 'حكاية' : 'Tonight',
+    ).first);
     final style = DefaultTextStyle.of(element).style;
-    expect([style.fontFamily, ...?style.fontFamilyFallback], contains('Almarai'));
+    expect(
+      [style.fontFamily, ...?style.fontFamilyFallback],
+      contains('Almarai'),
+    );
     await expectLater(
-        find.byType(MaterialApp), matchesGoldenFile('screenshots/ar/home.png'));
+      find.byType(MaterialApp),
+      matchesGoldenFile('$screenshotDirectory/home.png'),
+    );
 
     await t.pumpWidget(wrap(const LibraryPage()));
     await _settle(t);
@@ -177,15 +205,24 @@ void main() {
     // build. Wait for that answer instead of photographing the frame before
     // the shelf knows whether it is ready.
     for (var i = 0; i < 40; i++) {
-      if (find.textContaining('بلا إنترنت').evaluate().isNotEmpty) break;
+      if (find.textContaining(
+              _shotLocaleCode == 'ar' ? 'بلا إنترنت' : 'without internet')
+          .evaluate()
+          .isNotEmpty) {
+        break;
+      }
       await t.runAsync(
           () => Future<void>.delayed(const Duration(milliseconds: 50)));
       await t.pump(const Duration(milliseconds: 50));
     }
-    expect(find.textContaining('بلا إنترنت'), findsWidgets,
+    expect(find.textContaining(
+      _shotLocaleCode == 'ar' ? 'بلا إنترنت' : 'without internet',
+    ), findsWidgets,
         reason: 'the shelf has to say what works with no connection');
-    await expectLater(find.byType(MaterialApp),
-        matchesGoldenFile('screenshots/ar/library.png'));
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('$screenshotDirectory/library.png'),
+    );
 
     // A story the shelf does not lock. Opening a premium story directly would
     // produce a frame set that contradicts itself: locked on the shelf, being
@@ -207,8 +244,10 @@ void main() {
     );
     await t.pumpWidget(wrap(ReaderPage(args: ReaderArgs(story: story))));
     await _settle(t);
-    await expectLater(find.byType(MaterialApp),
-        matchesGoldenFile('screenshots/ar/reader.png'));
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('$screenshotDirectory/reader.png'),
+    );
 
     // A story whose narration is still being fetched the first time it opens:
     // a disabled control that says so, never a broken player.
@@ -225,16 +264,18 @@ void main() {
       container: loadingContainer,
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
-        locale: const Locale('ar'),
-        supportedLocales: const [Locale('ar')],
+        locale: locale,
+        supportedLocales: const [Locale('ar'), Locale('en')],
         localizationsDelegates: GlobalMaterialLocalizations.delegates,
         theme: AppTheme.build(Brightness.dark),
         home: ReaderPage(args: ReaderArgs(story: story)),
       ),
     ));
     await _settle(t);
-    await expectLater(find.byType(MaterialApp),
-        matchesGoldenFile('screenshots/ar/reader_loading.png'));
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('$screenshotDirectory/reader_loading.png'),
+    );
 
     // The place a parent stopped at last night: the player is parked there, so
     // the clock reads the place and the length together (1:24 / 4:24) and the
@@ -263,32 +304,39 @@ void main() {
       container: resumeContainer,
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
-        locale: const Locale('ar'),
-        supportedLocales: const [Locale('ar')],
+        locale: locale,
+        supportedLocales: const [Locale('ar'), Locale('en')],
         localizationsDelegates: GlobalMaterialLocalizations.delegates,
         theme: AppTheme.build(Brightness.dark),
         home: ReaderPage(args: ReaderArgs(story: story)),
       ),
     ));
     await _settle(t);
-    await expectLater(find.byType(MaterialApp),
-        matchesGoldenFile('screenshots/ar/reader_resume.png'));
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('$screenshotDirectory/reader_resume.png'),
+    );
     await prefs.setString(
         'bedtimestories_progress_v1', jsonEncode(state.toJson()));
 
     await t.pumpWidget(wrap(const SettingsPage()));
     await _settle(t);
-    await expectLater(find.byType(MaterialApp),
-        matchesGoldenFile('screenshots/ar/settings.png'));
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('$screenshotDirectory/settings.png'),
+    );
 
     // The overflow path: a page too long for any type step. It scrolls inside
     // a box trimmed to whole lines, so no line is sliced at the player.
+    final longPage =
+        List.filled(3, story.pagesIn(_shotLocaleCode).first).join(' ');
     final longStory = Story(
       id: 'long',
       writingTargetMinutes: 10,
       titleAr: story.titleAr,
       titleEn: story.titleEn,
-      pages: [List.filled(3, story.pages.first).join(' ')],
+      pages: [longPage],
+      pagesEn: _shotLocaleCode == 'en' ? [longPage] : const [],
       promptsAr: story.promptsAr,
       promptsEn: story.promptsEn,
       cover: story.cover,
@@ -296,8 +344,10 @@ void main() {
     );
     await t.pumpWidget(wrap(ReaderPage(args: ReaderArgs(story: longStory))));
     await _settle(t);
-    await expectLater(find.byType(MaterialApp),
-        matchesGoldenFile('screenshots/ar/reader_long.png'));
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('$screenshotDirectory/reader_long.png'),
+    );
 
     // The purchase sheet as it appears when the store is configured but no
     // product has come back yet: a real message and a way out, never a dead
@@ -312,16 +362,18 @@ void main() {
       container: gateContainer,
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
-        locale: const Locale('ar'),
-        supportedLocales: const [Locale('ar')],
+        locale: locale,
+        supportedLocales: const [Locale('ar'), Locale('en')],
         localizationsDelegates: GlobalMaterialLocalizations.delegates,
         theme: AppTheme.build(Brightness.light),
         home: const PaywallPage(),
       ),
     ));
     await _settle(t);
-    await expectLater(find.byType(MaterialApp),
-        matchesGoldenFile('screenshots/ar/paywall.png'));
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('$screenshotDirectory/paywall.png'),
+    );
   });
 }
 

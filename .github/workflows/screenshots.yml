@@ -6,6 +6,11 @@ name: Screenshots (render)
 on:
   workflow_dispatch:
     inputs:
+      locale:
+        description: 'Locale to capture. Unsupported locales fail instead of falling back.'
+        required: true
+        type: choice
+        options: [ar, en]
       reader_story_id:
         description: 'Story id for the reader capture; blank keeps the first free story.'
         required: false
@@ -25,8 +30,11 @@ jobs:
       - name: Render screenshots
         env:
           STORE_SHOTS: '1'
+          STORE_LOCALE: ${{ inputs.locale }}
           STORE_READER_STORY_ID: ${{ inputs.reader_story_id }}
-        run: flutter test test/screenshot_test.dart --update-goldens
+        run: |
+          flutter test test/screenshot_test.dart --update-goldens
+          flutter test test/paywall_gate_test.dart --update-goldens
       - uses: actions/upload-artifact@v4
         with:
           name: bedtimestories-screenshots

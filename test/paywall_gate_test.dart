@@ -2,7 +2,7 @@
 // a locked story asks the adult question first, and the paywall opens only
 // after a correct answer. The capture at the bottom renders the gate with the
 // app's own font and art:
-//   STORE_SHOTS=1 flutter test test/paywall_gate_test.dart --update-goldens
+//   STORE_SHOTS=1 STORE_LOCALE=en flutter test test/paywall_gate_test.dart --update-goldens
 import 'dart:convert';
 import 'dart:io';
 
@@ -27,6 +27,20 @@ class _FakeBilling extends BillingNotifier {
 }
 
 final bool _runShots = Platform.environment['STORE_SHOTS'] == '1';
+const _shotLocales = {'ar', 'en'};
+
+String get _captureLocaleCode {
+  final locale = Platform.environment['STORE_LOCALE'];
+  if (locale == null || locale.isEmpty) {
+    throw StateError('STORE_LOCALE is required for screenshot captures.');
+  }
+  if (!_shotLocales.contains(locale)) {
+    throw StateError(
+      'Unsupported STORE_LOCALE: $locale. Use ar or en.',
+    );
+  }
+  return locale;
+}
 
 Future<void> _loadIcons() async {
   final loader = FontLoader('MaterialIcons')
@@ -86,10 +100,18 @@ void main() {
       .toList();
 
   /// The whole app, with billing configured and nothing bought, on the shelf.
-  Future<void> pumpShelf(WidgetTester t, {bool pro = false}) async {
+  Future<void> pumpShelf(
+    WidgetTester t, {
+    bool pro = false,
+    String localeCode = 'ar',
+  }) async {
     SharedPreferences.setMockInitialValues({
-      'bedtimestories_progress_v1':
-          '{"onboarded":true,"disclaimerAccepted":true,"localeCode":"ar","themeCode":"dark"}',
+      'bedtimestories_progress_v1': jsonEncode({
+        'onboarded': true,
+        'disclaimerAccepted': true,
+        'localeCode': localeCode,
+        'themeCode': 'dark',
+      }),
     });
     final prefs = await SharedPreferences.getInstance();
     final container = ProviderContainer(overrides: [
@@ -212,19 +234,22 @@ void main() {
 
   testWidgets('the gate, as it looks over the shelf',
       skip: !_runShots, (t) async {
+    final localeCode = _captureLocaleCode;
     await _loadFonts();
     await _loadIcons();
-    await pumpShelf(t);
+    await pumpShelf(t, localeCode: localeCode);
     await _settle(t);
     await t.tap(find.byIcon(Icons.lock_outline).first);
     await t.pump(const Duration(milliseconds: 600));
     await _settle(t);
-    await t.tap(find.text(Strings('ar').t('paywallTitle')));
+    await t.tap(find.text(Strings(localeCode).t('paywallTitle')));
     await t.pump(const Duration(milliseconds: 400));
     await _settle(t);
-    expect(find.text(Strings('ar').t('gateTitle')), findsOneWidget);
-    Directory('test/screenshots/ar').createSync(recursive: true);
-    await expectLater(find.byType(MaterialApp),
-        matchesGoldenFile('screenshots/ar/parental_gate.png'));
+    expect(find.text(Strings(localeCode).t('gateTitle')), findsOneWidget);
+    Directory('test/screenshots/$localeCode').createSync(recursive: true);
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('screenshots/$localeCode/parental_gate.png'),
+    );
   });
 }
