@@ -1,3 +1,9 @@
+// STATUS 26 Dec 2026: these frames were RE-CUT, not failing. They had been last
+// written on 13 Dec (adb614f) and 33 commits had touched lib since, so every
+// frame was 30-66% behind the app. The visible changes were the two quick-start
+// chips on home, the topic filter row and the 24-of-70 count on library, the
+// illustrated header and EULA links on the paywall, and the icon list on
+// onboarding. Re-cut from head, each opened before committing.
 // Renders the Arabic screens with the bundled Almarai font and real art:
 //   STORE_SHOTS=1 flutter test test/screenshot_test.dart --update-goldens
 import 'dart:convert';
