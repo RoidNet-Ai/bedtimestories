@@ -1,257 +1,319 @@
 {
-  "_comment": "The copy on each designed store frame, transcribed from the frames this app shipped on 24 December 2026. Nothing here is generated. A headline is a list of parts so the accent colour is structure rather than a rule about 'the last words': the parts marked accent are drawn in the accent colour and the rest in the ink colour. `capture` names the file under test/screenshots/<locale>/ that the phone shows. Every shipped designed frame has an entry: eight per locale.",
-  "frame": {
-    "canvas": [
-      1080,
-      1920
-    ],
-    "card": {
-      "sides": "full-bleed",
-      "bottom": "cut",
-      "corner": "rounded-top"
-    }
-  },
-  "en-US": [
-    {
-      "label": "BEDTIME STORIES",
-      "headline": [
-        {
-          "text": "One story "
-        },
-        {
-          "text": "every",
-          "accent": true
-        },
-        {
-          "text": " night"
-        }
-      ],
-      "sub": "Pick 5 or 10 minutes and start",
-      "capture": "home"
-    },
-    {
-      "label": "ORIGINAL STORIES ONLY",
-      "headline": [
-        {
-          "text": "Seventy stories, "
-        },
-        {
-          "text": "all original",
-          "accent": true
-        }
-      ],
-      "sub": "No borrowed characters, ever",
-      "capture": "library"
-    },
-    {
-      "label": "LARGE TYPE READER",
-      "headline": [
-        {
-          "text": "Read without "
-        },
-        {
-          "text": "squinting",
-          "accent": true
-        }
-      ],
-      "sub": "One page per screen, no scrolling",
-      "capture": "reader"
-    },
-    {
-      "label": "PICK UP WHERE YOU LEFT",
-      "headline": [
-        {
-          "text": "Back to the "
-        },
-        {
-          "text": "same",
-          "accent": true
-        },
-        {
-          "text": " page"
-        }
-      ],
-      "sub": "It remembers tonight's story",
-      "capture": "reader_resume"
-    },
-    {
-      "label": "TEN MINUTE STORIES",
-      "headline": [
-        {
-          "text": "Longer tales",
-          "accent": true
-        },
-        {
-          "text": " for slow evenings"
-        }
-      ],
-      "sub": "Full-length stories when there is time",
-      "capture": "reader_long"
-    },
-    {
-      "label": "MADE FOR READING ALOUD",
-      "headline": [
-        {
-          "text": "Big text",
-          "accent": true
-        },
-        {
-          "text": " for dim light"
-        }
-      ],
-      "sub": "An adult reads, the child listens",
-      "capture": "home"
-    },
-    {
-      "label": "PARENT SETTINGS",
-      "headline": [
-        {
-          "text": "Text size, sound, "
-        },
-        {
-          "text": "quiet",
-          "accent": true
-        }
-      ],
-      "sub": "Set it once, it stays",
-      "capture": "settings"
-    },
-    {
-      "label": "PARENTAL GATE",
-      "headline": [
-        {
-          "text": "Links stay "
-        },
-        {
-          "text": "behind",
-          "accent": true
-        },
-        {
-          "text": " the gate"
-        }
-      ],
-      "sub": "Purchases and links need an adult",
-      "capture": "parental_gate"
-    }
+ "_comment": "The copy on each designed store frame, transcribed from the frames this app shipped on 24 December 2026. Nothing here is generated. A headline is a list of parts so the accent colour is structure rather than a rule about 'the last words': the parts marked accent are drawn in the accent colour and the rest in the ink colour. `capture` names the file under test/screenshots/<locale>/ that the phone shows. Every shipped designed frame has an entry: eight per locale. Frames 09 and 10 were transcribed from the shipped sets on 26 December 2026 - the copy that is already live, not new copy - because the sets carried ten frames and this file listed eight. The accent word is the one drawn in the accent colour on the shipped frame.",
+ "frame": {
+  "canvas": [
+   1080,
+   1920
   ],
-  "ar": [
+  "card": {
+   "sides": "full-bleed",
+   "bottom": "cut",
+   "corner": "rounded-top"
+  }
+ },
+ "en-US": [
+  {
+   "label": "BEDTIME STORIES",
+   "headline": [
     {
-      "label": "حكايات ما قبل النوم",
-      "headline": [
-        {
-          "text": "حكاية",
-          "accent": true
-        },
-        {
-          "text": " واحدة كل ليلة"
-        }
-      ],
-      "sub": "اختر 5 أو 10 دقائق وابدأ",
-      "capture": "home"
+     "text": "One story "
     },
     {
-      "label": "حكايات أصلية فقط",
-      "headline": [
-        {
-          "text": "سبعون حكاية "
-        },
-        {
-          "text": "أصلية",
-          "accent": true
-        }
-      ],
-      "sub": "بلا شخصيات معروفة، أبدًا",
-      "capture": "library"
+     "text": "every",
+     "accent": true
     },
     {
-      "label": "قارئ بخط كبير",
-      "headline": [
-        {
-          "text": "اقرأ",
-          "accent": true
-        },
-        {
-          "text": " دون إجهاد العين"
-        }
-      ],
-      "sub": "صفحة واحدة لكل شاشة بلا تمرير",
-      "capture": "reader"
-    },
-    {
-      "label": "أكمل من حيث توقفت",
-      "headline": [
-        {
-          "text": "عودة إلى الصفحة "
-        },
-        {
-          "text": "نفسها",
-          "accent": true
-        }
-      ],
-      "sub": "يتذكر حكاية الليلة",
-      "capture": "reader_resume"
-    },
-    {
-      "label": "حكايات عشر دقائق",
-      "headline": [
-        {
-          "text": "حكايات أطول",
-          "accent": true
-        },
-        {
-          "text": " للأمسيات الهادئة"
-        }
-      ],
-      "sub": "قصص كاملة عندما يتسع الوقت",
-      "capture": "reader_long"
-    },
-    {
-      "label": "مصمم للقراءة بصوت عالٍ",
-      "headline": [
-        {
-          "text": "خط "
-        },
-        {
-          "text": "كبير",
-          "accent": true
-        },
-        {
-          "text": " في الضوء الخفيف"
-        }
-      ],
-      "sub": "الكبير يقرأ والطفل يسمع",
-      "capture": "home"
-    },
-    {
-      "label": "إعدادات الوالدين",
-      "headline": [
-        {
-          "text": "حجم الخط والصوت "
-        },
-        {
-          "text": "والهدوء",
-          "accent": true
-        }
-      ],
-      "sub": "اضبطها مرة وتبقى",
-      "capture": "settings"
-    },
-    {
-      "label": "بوابة الوالدين",
-      "headline": [
-        {
-          "text": "الروابط "
-        },
-        {
-          "text": "خلف",
-          "accent": true
-        },
-        {
-          "text": " البوابة"
-        }
-      ],
-      "sub": "الشراء والروابط تحتاج شخصًا كبيرًا",
-      "capture": "parental_gate"
+     "text": " night"
     }
-  ]
+   ],
+   "sub": "Pick 5 or 10 minutes and start",
+   "capture": "home"
+  },
+  {
+   "label": "ORIGINAL STORIES ONLY",
+   "headline": [
+    {
+     "text": "Seventy stories, "
+    },
+    {
+     "text": "all original",
+     "accent": true
+    }
+   ],
+   "sub": "No borrowed characters, ever",
+   "capture": "library"
+  },
+  {
+   "label": "LARGE TYPE READER",
+   "headline": [
+    {
+     "text": "Read without "
+    },
+    {
+     "text": "squinting",
+     "accent": true
+    }
+   ],
+   "sub": "One page per screen, no scrolling",
+   "capture": "reader"
+  },
+  {
+   "label": "PICK UP WHERE YOU LEFT",
+   "headline": [
+    {
+     "text": "Back to the "
+    },
+    {
+     "text": "same",
+     "accent": true
+    },
+    {
+     "text": " page"
+    }
+   ],
+   "sub": "It remembers tonight's story",
+   "capture": "reader_resume"
+  },
+  {
+   "label": "TEN MINUTE STORIES",
+   "headline": [
+    {
+     "text": "Longer tales",
+     "accent": true
+    },
+    {
+     "text": " for slow evenings"
+    }
+   ],
+   "sub": "Full-length stories when there is time",
+   "capture": "reader_long"
+  },
+  {
+   "label": "MADE FOR READING ALOUD",
+   "headline": [
+    {
+     "text": "Big text",
+     "accent": true
+    },
+    {
+     "text": " for dim light"
+    }
+   ],
+   "sub": "An adult reads, the child listens",
+   "capture": "home"
+  },
+  {
+   "label": "PARENT SETTINGS",
+   "headline": [
+    {
+     "text": "Text size, sound, "
+    },
+    {
+     "text": "quiet",
+     "accent": true
+    }
+   ],
+   "sub": "Set it once, it stays",
+   "capture": "settings"
+  },
+  {
+   "label": "PARENTAL GATE",
+   "headline": [
+    {
+     "text": "Links stay "
+    },
+    {
+     "text": "behind",
+     "accent": true
+    },
+    {
+     "text": " the gate"
+    }
+   ],
+   "sub": "Purchases and links need an adult",
+   "capture": "parental_gate"
+  },
+  {
+   "label": "WHAT PARENTS SHOULD KNOW",
+   "headline": [
+    {
+     "text": "Written for "
+    },
+    {
+     "text": "reading",
+     "accent": true
+    },
+    {
+     "text": " aloud"
+    }
+   ],
+   "sub": "No ads inside the story, nothing to buy",
+   "capture": "settings"
+  },
+  {
+   "label": "FIRST OPEN",
+   "headline": [
+    {
+     "text": "Narration downloads "
+    },
+    {
+     "text": "once",
+     "accent": true
+    }
+   ],
+   "sub": "Then the story plays with no connection",
+   "capture": "reader_loading"
+  }
+ ],
+ "ar": [
+  {
+   "label": "حكايات ما قبل النوم",
+   "headline": [
+    {
+     "text": "حكاية",
+     "accent": true
+    },
+    {
+     "text": " واحدة كل ليلة"
+    }
+   ],
+   "sub": "اختر 5 أو 10 دقائق وابدأ",
+   "capture": "home"
+  },
+  {
+   "label": "حكايات أصلية فقط",
+   "headline": [
+    {
+     "text": "سبعون حكاية "
+    },
+    {
+     "text": "أصلية",
+     "accent": true
+    }
+   ],
+   "sub": "بلا شخصيات معروفة، أبدًا",
+   "capture": "library"
+  },
+  {
+   "label": "قارئ بخط كبير",
+   "headline": [
+    {
+     "text": "اقرأ",
+     "accent": true
+    },
+    {
+     "text": " دون إجهاد العين"
+    }
+   ],
+   "sub": "صفحة واحدة لكل شاشة بلا تمرير",
+   "capture": "reader"
+  },
+  {
+   "label": "أكمل من حيث توقفت",
+   "headline": [
+    {
+     "text": "عودة إلى الصفحة "
+    },
+    {
+     "text": "نفسها",
+     "accent": true
+    }
+   ],
+   "sub": "يتذكر حكاية الليلة",
+   "capture": "reader_resume"
+  },
+  {
+   "label": "حكايات عشر دقائق",
+   "headline": [
+    {
+     "text": "حكايات أطول",
+     "accent": true
+    },
+    {
+     "text": " للأمسيات الهادئة"
+    }
+   ],
+   "sub": "قصص كاملة عندما يتسع الوقت",
+   "capture": "reader_long"
+  },
+  {
+   "label": "مصمم للقراءة بصوت عالٍ",
+   "headline": [
+    {
+     "text": "خط "
+    },
+    {
+     "text": "كبير",
+     "accent": true
+    },
+    {
+     "text": " في الضوء الخفيف"
+    }
+   ],
+   "sub": "الكبير يقرأ والطفل يسمع",
+   "capture": "home"
+  },
+  {
+   "label": "إعدادات الوالدين",
+   "headline": [
+    {
+     "text": "حجم الخط والصوت "
+    },
+    {
+     "text": "والهدوء",
+     "accent": true
+    }
+   ],
+   "sub": "اضبطها مرة وتبقى",
+   "capture": "settings"
+  },
+  {
+   "label": "بوابة الوالدين",
+   "headline": [
+    {
+     "text": "الروابط "
+    },
+    {
+     "text": "خلف",
+     "accent": true
+    },
+    {
+     "text": " البوابة"
+    }
+   ],
+   "sub": "الشراء والروابط تحتاج شخصًا كبيرًا",
+   "capture": "parental_gate"
+  },
+  {
+   "label": "ما يجب أن يعرفه الوالدون",
+   "headline": [
+    {
+     "text": "مكتوبة لتُقرأ بصوت "
+    },
+    {
+     "text": "عالٍ",
+     "accent": true
+    }
+   ],
+   "sub": "لا إعلانات داخل الحكاية ولا شراء",
+   "capture": "settings"
+  },
+  {
+   "label": "أول متاح",
+   "headline": [
+    {
+     "text": "التسجيل يُنزَّل "
+    },
+    {
+     "text": "مرة",
+     "accent": true
+    },
+    {
+     "text": " واحدة"
+    }
+   ],
+   "sub": "ثم تعمل الحكاية بلا اتصال",
+   "capture": "reader_loading"
+  }
+ ]
 }
