@@ -162,7 +162,7 @@
     }
    ],
    "sub": "Then the story plays with no connection",
-   "capture": "reader_loading"
+   "capture": "reader_elephant"
   }
  ],
  "ar": [
@@ -313,7 +313,7 @@
     }
    ],
    "sub": "ثم تعمل الحكاية بلا اتصال",
-   "capture": "reader_loading"
+   "capture": "reader_elephant"
   }
  ]
 }
