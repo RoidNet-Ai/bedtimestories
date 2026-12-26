@@ -189,8 +189,22 @@ void main() {
 
     // A story the shelf does not lock. Opening a premium story directly would
     // produce a frame set that contradicts itself: locked on the shelf, being
-    // read in the reader.
-    final story = stories.firstWhere((s) => s.free);
+    // read in the reader. STORE_READER_STORY_ID selects a free story for a
+    // requested capture; when absent, retain the first-free default.
+    final requestedStoryId = Platform.environment['STORE_READER_STORY_ID'];
+    final story = requestedStoryId == null || requestedStoryId.isEmpty
+        ? stories.firstWhere((s) => s.free)
+        : stories.firstWhere(
+            (s) => s.id == requestedStoryId,
+            orElse: () => throw StateError(
+              'Unknown STORE_READER_STORY_ID: $requestedStoryId',
+            ),
+          );
+    expect(
+      story.free,
+      isTrue,
+      reason: 'the reader capture must use a story the shelf does not lock',
+    );
     await t.pumpWidget(wrap(ReaderPage(args: ReaderArgs(story: story))));
     await _settle(t);
     await expectLater(find.byType(MaterialApp),
