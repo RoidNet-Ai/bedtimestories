@@ -52,16 +52,15 @@ void main() {
     );
   });
 
-  testWidgets('asking for English still lands on the one declared locale',
+  testWidgets('asking for English lands on English, laid out left to right',
       (tester) async {
-    // The app is Arabic only since 2026-12-13, so a request for English must
-    // resolve to Arabic rather than quietly switching the UI to English. The
-    // guard is still worth having: it is the difference between a root that
-    // declares one locale and a root that would accept a second one.
+    // The app declares Arabic and English since 2026-12-22, and the root is
+    // where that has to reach the Navigator: a request for English must give
+    // an English root, not an Arabic screen with English text inside it.
     expect(
       await _rootDirection(tester, 'en'),
-      TextDirection.rtl,
-      reason: 'the app declares Arabic alone, so English must not be honoured',
+      TextDirection.ltr,
+      reason: 'English is declared, so its direction must reach the Navigator',
     );
   });
 }

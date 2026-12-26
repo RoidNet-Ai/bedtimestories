@@ -49,6 +49,11 @@ class SettingsPage extends ConsumerWidget {
                   leading: const Icon(Icons.brightness_6_outlined),
                   title: Text(context.tr('settingsTheme')),
                   subtitle: SegmentedButton<String>(
+                    // No tick on any of the three rows: at 360dp the tick
+                    // took the room "النظام" needs and wrapped it, and the
+                    // three rows read as one card only if they match. The
+                    // fill still marks the selected segment.
+                    showSelectedIcon: false,
                     segments: [
                       ButtonSegment(
                           value: 'system',
@@ -66,9 +71,34 @@ class SettingsPage extends ConsumerWidget {
                   ),
                 ),
                 ListTile(
+                  leading: const Icon(Icons.translate),
+                  title: Text(context.tr('settingsLanguage')),
+                  subtitle: SegmentedButton<String>(
+                    segments: [
+                      ButtonSegment(
+                          value: 'ar', label: Text(context.tr('langArabic'))),
+                      ButtonSegment(
+                          value: 'en', label: Text(context.tr('langEnglish'))),
+                      ButtonSegment(
+                          value: 'system',
+                          label: Text(context.tr('langSystem'))),
+                    ],
+                    // Three labels in one row: the tick would take the room
+                    // "English" needs and wrap it onto a second line.
+                    showSelectedIcon: false,
+                    selected: {progress.localeCode},
+                    onSelectionChanged: (s) => ref
+                        .read(storiesProvider.notifier)
+                        .setLocaleCode(s.first),
+                  ),
+                ),
+                ListTile(
                   leading: const Icon(Icons.format_size),
                   title: Text(context.tr('settingsText')),
                   subtitle: SegmentedButton<double>(
+                    // Same reason as the language row: the tick squeezed
+                    // "Normal" onto two lines.
+                    showSelectedIcon: false,
                     segments: [
                       ButtonSegment(
                           value: 1.0, label: Text(context.tr('textNormal'))),

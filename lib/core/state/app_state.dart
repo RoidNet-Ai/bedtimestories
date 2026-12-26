@@ -10,6 +10,7 @@ final prefsProvider = Provider<SharedPreferences>(
 class StoriesProgress {
   const StoriesProgress({
     this.themeCode = 'system',
+    this.localeCode = 'ar',
     this.onboarded = false,
     this.disclaimerAccepted = false,
     this.paywallShown = false,
@@ -20,6 +21,7 @@ class StoriesProgress {
   });
 
   final String themeCode; // system | light | dark
+  final String localeCode; // ar | en | system
   final bool onboarded;
   final bool disclaimerAccepted;
   final bool paywallShown;
@@ -33,6 +35,7 @@ class StoriesProgress {
 
   StoriesProgress copyWith({
     String? themeCode,
+    String? localeCode,
     bool? onboarded,
     bool? disclaimerAccepted,
     bool? paywallShown,
@@ -43,6 +46,7 @@ class StoriesProgress {
   }) =>
       StoriesProgress(
         themeCode: themeCode ?? this.themeCode,
+        localeCode: localeCode ?? this.localeCode,
         onboarded: onboarded ?? this.onboarded,
         disclaimerAccepted: disclaimerAccepted ?? this.disclaimerAccepted,
         paywallShown: paywallShown ?? this.paywallShown,
@@ -54,6 +58,7 @@ class StoriesProgress {
 
   Map<String, dynamic> toJson() => {
         'themeCode': themeCode,
+        'localeCode': localeCode,
         'onboarded': onboarded,
         'disclaimerAccepted': disclaimerAccepted,
         'paywallShown': paywallShown,
@@ -65,6 +70,7 @@ class StoriesProgress {
 
   static StoriesProgress fromJson(Map<String, dynamic> j) => StoriesProgress(
         themeCode: j['themeCode'] as String? ?? 'system',
+        localeCode: j['localeCode'] as String? ?? 'ar',
         onboarded: j['onboarded'] as bool? ?? false,
         disclaimerAccepted: j['disclaimerAccepted'] as bool? ?? false,
         paywallShown: j['paywallShown'] as bool? ?? false,
@@ -102,6 +108,11 @@ class StoriesNotifier extends Notifier<StoriesProgress> {
 
   Future<void> setTheme(String code) async {
     state = state.copyWith(themeCode: code);
+    await _save();
+  }
+
+  Future<void> setLocaleCode(String code) async {
+    state = state.copyWith(localeCode: code);
     await _save();
   }
 

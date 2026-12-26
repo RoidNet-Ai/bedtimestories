@@ -52,7 +52,7 @@ void main() {
 
   Future<void> pumpApp(WidgetTester t, {required bool pro}) async {
     SharedPreferences.setMockInitialValues({
-      'bedtimestories_progress_v1': '{"onboarded":true,"disclaimerAccepted":true,"localeCode":"en","themeCode":"dark"}',
+      'bedtimestories_progress_v1': '{"onboarded":true,"disclaimerAccepted":true,"localeCode":"ar","themeCode":"dark"}',
     });
     final prefs = await SharedPreferences.getInstance();
     final container = ProviderContainer(
@@ -146,7 +146,7 @@ void main() {
     await t.pumpWidget(const SizedBox.shrink());
     SharedPreferences.setMockInitialValues({
       'bedtimestories_progress_v1':
-          '{"onboarded":true,"disclaimerAccepted":true,"localeCode":"en"}',
+          '{"onboarded":true,"disclaimerAccepted":true,"localeCode":"ar"}',
     });
     final prefs = await SharedPreferences.getInstance();
     final container = ProviderContainer(

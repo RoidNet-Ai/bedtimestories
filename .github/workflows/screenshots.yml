@@ -5,6 +5,12 @@ name: Screenshots (render)
 # published; the artifact is what a person looks at.
 on:
   workflow_dispatch:
+    inputs:
+      reader_story_id:
+        description: 'Story id for the reader capture; blank keeps the first free story.'
+        required: false
+        type: string
+        default: ''
 
 jobs:
   shots:
@@ -19,6 +25,7 @@ jobs:
       - name: Render screenshots
         env:
           STORE_SHOTS: '1'
+          STORE_READER_STORY_ID: ${{ inputs.reader_story_id }}
         run: flutter test test/screenshot_test.dart --update-goldens
       - uses: actions/upload-artifact@v4
         with:
