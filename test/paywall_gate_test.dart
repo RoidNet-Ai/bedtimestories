@@ -239,6 +239,17 @@ void main() {
     await _loadIcons();
     await pumpShelf(t, localeCode: localeCode);
     await _settle(t);
+    // The lazy grid does not build offscreen cards, so the first paid lock
+    // may be below the initial viewport. Scroll until it is built, just as the
+    // other gate test does.
+    for (var i = 0;
+        i < 12 && find.byIcon(Icons.lock_outline).evaluate().isEmpty;
+        i++) {
+      await t.drag(find.byType(Scrollable).first, const Offset(0, -300));
+      await t.pump(const Duration(milliseconds: 400));
+    }
+    await t.pump(const Duration(milliseconds: 400));
+    expect(find.byIcon(Icons.lock_outline), findsWidgets);
     await t.tap(find.byIcon(Icons.lock_outline).first);
     await t.pump(const Duration(milliseconds: 600));
     await _settle(t);
