@@ -76,6 +76,14 @@ void main() {
         expect(hi, lessThanOrEqualTo(longest),
             reason: '$path ends its range above the longest clip');
       }
+      for (final m in RegExp(r'من (\d+) إلى (\d+)').allMatches(text)) {
+        final lo = int.parse(m.group(1)!);
+        final hi = int.parse(m.group(2)!);
+        expect(lo, greaterThanOrEqualTo(shortest),
+            reason: '$path starts its range below the shortest clip');
+        expect(hi, lessThanOrEqualTo(longest),
+            reason: '$path ends its range above the longest clip');
+      }
       for (final entry in words.entries) {
         final claim = RegExp('${entry.key} to (\\w+) minutes');
         final hit = claim.firstMatch(text);
@@ -86,8 +94,11 @@ void main() {
           expect(hi, lessThanOrEqualTo(longest), reason: path);
         }
       }
-      expect(range.hasMatch(text) || text.contains('minutes'),
-          isTrue, reason: '$path states no length at all');
+      final statesLength = range.hasMatch(text) ||
+          text.contains('minutes') ||
+          RegExp(r'من \d+ إلى \d+').hasMatch(text);
+      expect(statesLength, isTrue,
+          reason: '$path states no length at all');
     }
   });
 }
