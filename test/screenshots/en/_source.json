@@ -1,0 +1,9 @@
+{
+ "captures": "test/screenshots/en",
+ "count": 10,
+ "from": "GitHub Actions run 51959287069, artifact bedtimestories-screenshots (17917512107)",
+ "branch": "musa/capture-locale",
+ "run_created": "2026-12-26T14:11:28Z",
+ "committed": "2026-12-26",
+ "why": "A capture that lives only in a CI artifact is a capture the repo does not have: the English store set could not be drawn by anyone who clones this repo, and the app's own composer fell back to the Arabic captures when this directory was missing."
+}
