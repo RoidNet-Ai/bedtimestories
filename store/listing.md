@@ -55,7 +55,7 @@ Default language on both stores: English (United States). Arabic is an additiona
 
 ## Language
 
-The stories are in Arabic; the UI is in Arabic and English. The English listing says so.
+The stories and the app UI are in Arabic only (lib/app.dart forces Locale ar; supportedLocales is [ar]). English store frames carry English headlines over real Arabic in-app screens, and the English listing says the stories are Arabic. Never capture or ship an English in-app UI for this app.
 
 ## Ads
 
