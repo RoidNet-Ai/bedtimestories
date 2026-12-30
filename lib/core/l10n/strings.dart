@@ -10,10 +10,8 @@ class Strings {
   static Strings of(BuildContext context) =>
       Strings(Localizations.localeOf(context).languageCode);
 
-  Map<String, String> get _strings => _table[code] ?? _table['ar']!;
-
   String t(String key, [Map<String, String> args = const {}]) {
-    var value = _strings[key] ?? _table['ar']![key] ?? key;
+    var value = _table['ar']![key] ?? key;
     args.forEach((k, v) => value = value.replaceAll('{$k}', v));
     return d(value);
   }
@@ -21,16 +19,12 @@ class Strings {
   /// A string that carries a count, in the form this language needs for that
   /// number. Falls back to the plain key when a form has not been written.
   String tn(String key, int n, [Map<String, String> args = const {}]) {
-    final formed = '${key}_${countForm(n)}';
+    final formed = '${key}_${arCountForm(n)}';
     return t(has(formed) ? formed : key, {...args, 'n': '$n'});
   }
 
-  /// Arabic counts a noun in six forms, English in two.
-  String countForm(int n) =>
-      code == 'en' ? (n == 1 ? 'one' : 'other') : arCountForm(n);
-
   /// True when the table has [key], in this locale.
-  bool has(String key) => _strings.containsKey(key);
+  bool has(String key) => _table['ar']!.containsKey(key);
 
   /// A numeral the user will read. Latin digits (0-9) always, even when the
   /// store localises a price into Arabic-Indic digits.
@@ -38,9 +32,6 @@ class Strings {
 
   /// The Arabic table, for the guard test that keeps Arabic-Indic digits out.
   static Map<String, String> get arabicTable => _table['ar']!;
-
-  /// The English table, for the guard test that keeps Arabic out of it.
-  static Map<String, String> get englishTable => _table['en']!;
 
   /// Every key any locale table carries, for the font-coverage test: a string
   /// the tables can answer has to be drawable in the faces the app ships.
@@ -201,144 +192,6 @@ class Strings {
       'planLifetimeDiscount': 'مدى الحياة مخفّض',
       'lockedTag': 'مقفلة',
       'lockedBody': 'هذه الحكاية في النسخة الكاملة.',
-    },
-
-    'en': {
-      'appName': 'Bedtime Stories',
-      'tabTonight': 'Tonight',
-      'tabLibrary': 'Stories',
-      'tabSettings': 'Settings',
-      'pressBackAgain': 'Press back again to leave',
-      'back': 'Back',
-      'next': 'Next',
-      'cancel': 'Cancel',
-      'ok': 'OK',
-      'close': 'Close',
-      'retry': 'Try again',
-      'welcomeTitle': 'One story, every night',
-      'welcomeSub': 'Pick a story and read it to your child in large type.',
-      'welcomeB1': 'Stories with narration',
-      'welcomeB2': 'Large type for the night',
-      'welcomeB3': 'Questions to talk about together',
-      'onboardingDone': 'Let\'s begin',
-      'homeKicker': 'Tonight\'s story',
-      'homeSub': 'How many minutes do you have now?',
-      'pickHint': 'The story opens straight away, in large type.',
-      'libraryLink': 'All stories',
-      'storiesCount': '{n} stories',
-      'minutesShort': '{n} minutes',
-      'pageOf': '{i} of {n}',
-      'audioLoading': 'Loading the narration',
-      'audioUnavailable': 'The narration would not play',
-      'audioNone': 'This story has no narration yet',
-      'fromStart': 'From the start',
-      'endTitle': 'The end',
-      'promptsTitle': 'Talk about it together',
-      'moralTitle': 'What the story teaches',
-      'filterAll': 'All',
-      'ageLabel': 'ages {n}',
-      'anotherStory': 'Another story',
-      'readAgain': 'Read it again',
-      'doneHome': 'Done',
-      'libraryTitle': 'All stories',
-      'offlineTitle': 'Read without internet',
-      'offlineBody': 'Download the stories to read them with no network.',
-      'offlineDownload': 'Download the rest',
-      'offlineDownloading': 'Downloading {n} of {m}',
-      'offlineReady': 'Ready without internet',
-      'offlineFailed': 'The download failed. Try later.',
-      'offlineReadyMark': 'Ready without internet',
-      'filterAge': 'Age',
-      'ageAll': 'All ages',
-      'age35': '3 to 5 years',
-      'age57': '5 to 7 years',
-      'age79': '7 to 9 years',
-      'filterTheme': 'Theme',
-      'themeAll': 'All themes',
-      'theme_courage': 'Courage',
-      'theme_kindness': 'Kindness',
-      'theme_nature': 'Nature',
-      'theme_family': 'Family',
-      'theme_patience': 'Patience',
-      'theme_sharing': 'Sharing',
-      'theme_animals': 'Animals',
-      'theme_honesty': 'Honesty',
-      'theme_heritage': 'Heritage',
-      'theme_going-to-sleep': 'Sleep',
-      'filterEmpty': 'No story here. Try another filter.',
-      'librarySub': 'Pick a story.',
-      'libraryFree': '{n} free stories of {m}, and they stay free.',
-      'readTag': 'Read',
-      'favoritesOnly': 'Favourites only',
-      'favoritesLink': 'Favourites ({n})',
-      'favoritesSub': 'The stories you kept.',
-      'audioLength': 'Story length',
-      'playNarration': 'Play the story',
-      'pauseNarration': 'Pause the story',
-      'favoritesShowAll': 'All stories',
-      'favoritesEmpty': 'Tap the heart inside any story to keep it here.',
-      'favoriteAdd': 'Add to favourites',
-      'favoriteRemove': 'Remove from favourites',
-      'disclaimerTitle': 'Before we begin',
-      'disclaimerBody': 'Read the story to your child aloud. Buying sits behind a question for parents. If a story frightens your child, skip it and pick another.',
-      'disclaimerAccept': 'I understand',
-      'settingsTitle': 'Settings',
-      'settingsTheme': 'Appearance',
-      'themeSystem': 'System',
-      'themeLight': 'Light',
-      'themeDark': 'Dark',
-      'settingsText': 'Text size in the story',
-      'textNormal': 'Normal',
-      'textLarge': 'Large',
-      'textLarger': 'Largest',
-      'settingsAbout': 'About the app',
-      'settingsPrivacy': 'Privacy',
-      'settingsPrivacyBody': 'What you read stays on your device. Ads appear in the free version and go away with the full version.',
-      'settingsReset': 'Reset everything',
-      'settingsResetConfirm': 'This clears what you have read and your settings on this device. Continue?',
-      'settingsResetYes': 'Reset',
-      'contactWhatsapp': 'Contact us on WhatsApp',
-      'share': 'Share the app',
-      'rate': 'Rate the app',
-      'minutesShort_one': 'minute',
-      'minutesShort_other': '{n} minutes',
-      'libraryFree_one': 'One free story of {m}, and it stays free.',
-      'libraryFree_other': '{n} free stories of {m}, and they stay free.',
-      'gateTitle': 'For parents only',
-      'gateBody': 'Answer the question to continue.',
-      'gateBodyPurchase': 'Answer the question to continue.',
-      'gatePrompt': 'What is {a} + {b}?',
-      'gatePromptMultiply': 'What is {a} × {b}?',
-      'gateHint': 'Answer',
-      'gateWrong': 'That is not right. Try again.',
-      'gateContinue': 'Continue',
-      'paywallTitle': 'All the stories',
-      'paywallSub': 'Open every story with its narration, without ads.',
-      'paywallB1': 'Every story open',
-      'paywallB2': 'New stories later',
-      'paywallB3': 'No ads',
-      'paywallCta': 'Open all the stories',
-      'paywallUnavailable': 'The plans are not available now. Check the connection and try again.',
-      'paywallRestore': 'Restore purchase',
-      'paywallNotNow': 'Not now',
-      'paywallLegal': 'The subscription renews automatically unless you cancel it in your store account before the period ends. Lifetime is a single payment.',
-      'paywallThanks': 'It is open. Thank you!',
-      'purchaseFailed': 'The purchase did not complete. Nothing was charged.',
-      'rewardedCta': 'Watch an ad to open this story',
-      'rewardedEntry': 'Watch an ad and open a locked story',
-      'adLabel': 'Ad',
-      'rewardedUnavailable': 'The ad is not available now. The story stays locked, and you can try later.',
-      'paywallBestOffer': 'Best offer',
-      'discountTitle': 'A special offer',
-      'discountSub': 'A discount on yearly and lifetime.',
-      'planWeekly': 'Weekly',
-      'planMonthly': 'Monthly',
-      'planYearly': 'Yearly',
-      'planYearlyDiscount': 'Yearly, discounted',
-      'planLifetime': 'Lifetime',
-      'planLifetimeDiscount': 'Lifetime, discounted',
-      'lockedTag': 'Locked',
-      'lockedBody': 'This story is in the full version.',
     },
   };
 }
