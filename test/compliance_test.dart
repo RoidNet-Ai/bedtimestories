@@ -108,6 +108,39 @@ void main() {
       }
     }
 
+    // The 9-type privacy standard for an ads + RevenueCat app: a shorter
+    // manifest is a defect, not a smaller declaration.
+    if (manifest.existsSync()) {
+      final m = manifest.readAsStringSync();
+      for (final type in [
+        'DeviceID', 'AdvertisingData', 'ProductInteraction', 'CoarseLocation',
+        'PerformanceData', 'CrashData', 'OtherDiagnosticData', 'UserID',
+        'PurchaseHistory',
+      ]) {
+        if (!m.contains('NSPrivacyCollectedDataType$type')) {
+          offenders.add('PrivacyInfo.xcprivacy: missing $type (9 required)');
+        }
+      }
+    }
+    // The Turkish store-contact number lives in store fields only, never
+    // inside the app; and the rating request must exist at the value moment
+    // (finished story), not only buried in settings.
+    final turkishStorePhone = '+90' '5510185488';
+    if (lib.existsSync()) {
+      for (final f in lib.listSync(recursive: true).whereType<File>()) {
+        if (f.path.endsWith('.dart') &&
+            f.readAsStringSync().contains(turkishStorePhone)) {
+          offenders.add('${f.path}: Turkish store phone inside the app');
+        }
+      }
+    }
+    final reader = File('lib/features/reader/reader_page.dart');
+    if (!reader.existsSync() ||
+        !reader.readAsStringSync().contains('requestReview')) {
+      offenders.add('reader_page.dart: no automatic rating request at the '
+          'finished-story moment');
+    }
+
     expect(offenders, isEmpty, reason: offenders.join('\n'));
   });
 }

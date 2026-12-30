@@ -13,6 +13,7 @@ class StoriesProgress {
     this.onboarded = false,
     this.disclaimerAccepted = false,
     this.paywallShown = false,
+    this.reviewPromptShown = false,
     this.textScale = 1.0,
     this.readIds = const <String>[],
     this.favoriteIds = const <String>[],
@@ -23,6 +24,10 @@ class StoriesProgress {
   final bool onboarded;
   final bool disclaimerAccepted;
   final bool paywallShown;
+
+  /// The automatic rating request fires once, after a finished story, and
+  /// never again; the settings button stays as the manual path.
+  final bool reviewPromptShown;
   final double textScale; // 1.0 | 1.2 | 1.4
   final List<String> readIds;
   final List<String> favoriteIds;
@@ -36,6 +41,7 @@ class StoriesProgress {
     bool? onboarded,
     bool? disclaimerAccepted,
     bool? paywallShown,
+    bool? reviewPromptShown,
     double? textScale,
     List<String>? readIds,
     List<String>? favoriteIds,
@@ -46,6 +52,7 @@ class StoriesProgress {
         onboarded: onboarded ?? this.onboarded,
         disclaimerAccepted: disclaimerAccepted ?? this.disclaimerAccepted,
         paywallShown: paywallShown ?? this.paywallShown,
+        reviewPromptShown: reviewPromptShown ?? this.reviewPromptShown,
         textScale: textScale ?? this.textScale,
         readIds: readIds ?? this.readIds,
         favoriteIds: favoriteIds ?? this.favoriteIds,
@@ -57,6 +64,7 @@ class StoriesProgress {
         'onboarded': onboarded,
         'disclaimerAccepted': disclaimerAccepted,
         'paywallShown': paywallShown,
+        'reviewPromptShown': reviewPromptShown,
         'textScale': textScale,
         'readIds': readIds,
         'favoriteIds': favoriteIds,
@@ -68,6 +76,7 @@ class StoriesProgress {
         onboarded: j['onboarded'] as bool? ?? false,
         disclaimerAccepted: j['disclaimerAccepted'] as bool? ?? false,
         paywallShown: j['paywallShown'] as bool? ?? false,
+        reviewPromptShown: j['reviewPromptShown'] as bool? ?? false,
         textScale: (j['textScale'] as num?)?.toDouble() ?? 1.0,
         readIds: (j['readIds'] as List? ?? const []).cast<String>(),
         favoriteIds:
@@ -117,6 +126,12 @@ class StoriesNotifier extends Notifier<StoriesProgress> {
 
   Future<void> markPaywallShown() async {
     state = state.copyWith(paywallShown: true);
+    await _save();
+  }
+
+  Future<void> markReviewPromptShown() async {
+    if (state.reviewPromptShown) return;
+    state = state.copyWith(reviewPromptShown: true);
     await _save();
   }
 

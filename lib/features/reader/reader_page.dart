@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:in_app_review/in_app_review.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/ads/ads.dart';
@@ -130,6 +131,24 @@ class _ReaderPageState extends ConsumerState<ReaderPage> {
       setState(() => _index++);
     } else {
       setState(() => _ended = true);
+      unawaited(_maybeAskReview());
+    }
+  }
+
+  /// A finished story is the value moment: ask for a rating there, once,
+  /// after the parent has finished at least two stories. Never at launch,
+  /// never with an incentive; the settings button stays as the manual path.
+  Future<void> _maybeAskReview() async {
+    final progress = ref.read(storiesProvider);
+    if (progress.reviewPromptShown || progress.readIds.length < 2) return;
+    await _stories.markReviewPromptShown();
+    try {
+      final review = InAppReview.instance;
+      if (await review.isAvailable().timeout(const Duration(seconds: 3))) {
+        await review.requestReview().timeout(const Duration(seconds: 3));
+      }
+    } catch (_) {
+      // The store decides whether the prompt appears; nothing to recover.
     }
   }
 
