@@ -27,7 +27,7 @@
         }
       ],
       "sub": "Pick 5 or 10 minutes and start",
-      "capture": "home"
+      "capture": "onboarding"
     },
     {
       "label": "ORIGINAL STORIES ONLY",
@@ -100,7 +100,7 @@
         }
       ],
       "sub": "An adult reads, the child listens",
-      "capture": "home"
+      "capture": "reader_loading"
     },
     {
       "label": "PARENT SETTINGS",
@@ -147,7 +147,7 @@
         }
       ],
       "sub": "اختر 5 أو 10 دقائق وابدأ",
-      "capture": "home"
+      "capture": "onboarding"
     },
     {
       "label": "حكايات أصلية فقط",
@@ -220,7 +220,7 @@
         }
       ],
       "sub": "الكبير يقرأ والطفل يسمع",
-      "capture": "home"
+      "capture": "reader_loading"
     },
     {
       "label": "إعدادات الوالدين",
